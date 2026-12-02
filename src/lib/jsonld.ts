@@ -23,7 +23,7 @@ export function organizationLd(brand: Brand) {
     address: postalAddress(brand),
     sameAs: [brand.instagram, brand.lineUrl, "https://landing.lure.com.tw/"],
     award: brand.partners,
-    knowsAbout: ["美業行銷", "Meta 廣告", "Google 廣告", "社群代操", "設計師一頁式網站", "SEO", "AI 客服", "美業系統"],
+    knowsAbout: ["廣告代操", "Meta 廣告", "Google 廣告", "社群經營", "網站製作", "SEO", "AI 客服", "美業店務系統", "線上預約系統", "行銷課程"],
     contactPoint: {
       "@type": "ContactPoint",
       telephone: brand.phone,
@@ -115,7 +115,7 @@ export function serviceLd(opts: { name: string; description: string; path: strin
     url: absoluteUrl(opts.path),
     provider: { "@id": ORG_ID },
     areaServed: { "@type": "Country", name: "Taiwan" },
-    audience: { "@type": "BusinessAudience", audienceType: "美業店家與設計師" },
+    audience: { "@type": "BusinessAudience", audienceType: "品牌、門店與創業者" },
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: opts.name,
@@ -124,5 +124,39 @@ export function serviceLd(opts: { name: string; description: string; path: strin
         itemOffered: { "@type": "Service", name: it.name, description: it.description },
       })),
     },
+  };
+}
+
+export function itemListLd(items: { name: string; path: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: items.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.name, url: absoluteUrl(it.path) })),
+  };
+}
+
+export function softwareLd(opts: { name: string; description: string; path: string; url?: string | null }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: opts.name,
+    description: opts.description,
+    url: absoluteUrl(opts.path),
+    ...(opts.url ? { sameAs: [opts.url] } : {}),
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web",
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+export function courseLd(opts: { name: string; description: string; path: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: opts.name,
+    description: opts.description,
+    url: absoluteUrl(opts.path),
+    inLanguage: "zh-Hant-TW",
+    provider: { "@id": ORG_ID },
   };
 }

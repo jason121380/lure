@@ -19,14 +19,14 @@ export default async function AdminList({ params, searchParams }: Props) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-medium">{t.label}</h1>
         <div className="flex gap-2">
-          {t.key === "leads" && <a href="/admin/leads/export" className="btn btn-ghost !min-h-10 text-sm">匯出 CSV</a>}
-          {t.canCreate !== false && <Link href={`/admin/${t.key}/new`} className="btn btn-primary !min-h-10 text-sm">新增</Link>}
+          {t.key === "leads" && <a href="/admin/leads/export" className="btn btn-soft !min-h-10 text-sm">匯出 CSV</a>}
+          {t.canCreate !== false && <Link href={`/admin/${t.key}/new`} className="btn btn-ink !min-h-10 text-sm">新增</Link>}
         </div>
       </div>
       {t.description && <p className="mt-2 text-sm text-ash">{t.description}</p>}
       {sp.saved && <p role="status" className="mt-4 rounded-xl bg-paper p-3 text-sm">已儲存，網站已更新。</p>}
       {sp.deleted && <p role="status" className="mt-4 rounded-xl bg-paper p-3 text-sm">已刪除。</p>}
-      <div className="mt-6 overflow-x-auto rounded-card bg-paper shadow-float">
+      <div className="mt-6 overflow-x-auto rounded-[24px] bg-paper shadow-[0_12px_40px_rgb(255_107_44/0.07)]">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-hairline text-ash">
             <tr>
@@ -50,7 +50,7 @@ export default async function AdminList({ params, searchParams }: Props) {
                   <td key={c} className="max-w-[22rem] truncate px-4 py-3">{displayValue(r[c])}</td>
                 ))}
                 <td className="px-4 py-3 text-right">
-                  <Link href={`/admin/${t.key}/${encodeURIComponent(String(r[t.pk]))}`} className="link-u">編輯</Link>
+                  <Link href={`/admin/${t.key}/${encodeURIComponent(String(r[t.pk]))}`} className="underline underline-offset-4">編輯</Link>
                 </td>
               </tr>
             ))}

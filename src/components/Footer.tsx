@@ -1,83 +1,68 @@
 import Link from "next/link";
+import { kindMeta, pagePath, type PageKind } from "@/content/data";
 import type { SiteContent } from "@/lib/content";
 import { Logo } from "./Logo";
 
 export function Footer({ content }: { content: SiteContent }) {
-  const { brand, servicePages } = content;
+  const { brand, pages } = content;
+  const kinds: PageKind[] = ["service", "tool", "course"];
   return (
-    <footer className="relative mt-24 bg-graphite text-paper/80">
-      <div className="h-px w-full bg-paper/10" />
-      <div className="shell grid gap-14 py-16 md:grid-cols-12 md:py-20">
-        <div className="md:col-span-5">
-          <Logo light className="h-9 w-auto" />
-          <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-paper/70">
-            LURE 吸引力是吸引力科技有限公司的品牌，專注美業 AI 數位行銷：Meta／Google 廣告投放、社群經營、設計師一頁式網站與 lure ai 自研系統。
-          </p>
-          <p className="mt-6 flex flex-wrap gap-2 text-xs text-paper/60">
-            {brand.partners.map((p) => (
-              <span key={p} className="rounded-chip border border-paper/15 px-2.5 py-1">
-                {p}
-              </span>
-            ))}
-          </p>
-        </div>
-        <nav aria-label="服務" className="md:col-span-3">
-          <h2 className="text-sm text-paper/50">服務</h2>
-          <ul className="mt-4 space-y-2.5 text-[15px]">
-            {servicePages.map((s) => (
-              <li key={s.slug}>
-                <Link href={`/services/${s.slug}`} className="link-u hover:text-paper">
-                  {s.name}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/incubator" className="link-u hover:text-paper">
-                美業創業孵化器
-              </Link>
-            </li>
-            <li>
-              <a href="https://landing.lure.com.tw/" rel="noopener" className="link-u hover:text-paper">
-                設計師一頁式網站方案
-              </a>
-            </li>
-          </ul>
-        </nav>
-        <div className="md:col-span-4">
-          <h2 className="text-sm text-paper/50">聯絡 LURE 吸引力</h2>
-          <address className="mt-4 space-y-2.5 text-[15px] not-italic">
-            <p>{brand.address.full}</p>
-            <p>
-              <a href={`tel:${brand.phone.replace(/-/g, "")}`} className="link-u hover:text-paper">
-                {brand.phone}
-              </a>
+    <footer className="px-3 pb-3 md:px-5 md:pb-5">
+      <div className="card mx-auto max-w-[1240px] !bg-white/95 px-6 py-12 md:px-12 md:py-14">
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
+          <div>
+            <Logo className="h-8 w-auto" />
+            <p className="mt-5 max-w-sm text-[15px] text-muted">
+              LURE 吸引力（吸引力科技有限公司）：廣告代操、lure ai 自研工具與實戰課程。
             </p>
-            <p>{brand.hours.label}</p>
-            <p>統一編號 {brand.taxId}</p>
-          </address>
-          <div className="mt-6 flex gap-3">
-            <a href={brand.lineUrl} target="_blank" rel="noopener" className="btn btn-primary !min-h-11 text-sm">
-              LINE 諮詢
-            </a>
-            <a href={brand.instagram} target="_blank" rel="noopener" className="btn btn-ghost !min-h-11 text-sm text-paper/90">
-              Instagram
-            </a>
+            <ul className="mt-5 flex flex-wrap gap-2">
+              {brand.partners.map((p) => (
+                <li key={p} className="chip">{p}</li>
+              ))}
+            </ul>
+          </div>
+          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4">
+            {kinds.map((k) => (
+              <nav key={k} aria-label={kindMeta[k].label}>
+                <h2 className="text-sm font-medium text-ink">
+                  <Link href={kindMeta[k].base} className="hover:text-lure-ink">{kindMeta[k].label}</Link>
+                </h2>
+                <ul className="mt-3 space-y-2 text-[14px] text-muted">
+                  {pages
+                    .filter((p) => p.kind === k)
+                    .map((p) => (
+                      <li key={p.slug}>
+                        <Link href={pagePath(p)} className="hover:text-ink">{p.name}</Link>
+                      </li>
+                    ))}
+                </ul>
+              </nav>
+            ))}
+            <div>
+              <h2 className="text-sm font-medium text-ink">聯絡</h2>
+              <address className="mt-3 space-y-2 text-[14px] not-italic text-muted">
+                <p>{brand.address.full}</p>
+                <p>
+                  <a href={`tel:${brand.phone.replace(/-/g, "")}`} className="hover:text-ink">{brand.phone}</a>
+                </p>
+                <p>{brand.hours.label}</p>
+                <p className="flex gap-3">
+                  <a href={brand.lineUrl} target="_blank" rel="noopener" className="hover:text-ink">LINE</a>
+                  <a href={brand.instagram} target="_blank" rel="noopener" className="hover:text-ink">Instagram</a>
+                </p>
+              </address>
+            </div>
           </div>
         </div>
-      </div>
-      <div className="shell flex flex-col gap-3 border-t border-paper/10 py-6 text-xs text-paper/50 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} {brand.legalName} LURE 吸引力</p>
-        <ul className="flex gap-5">
-          <li>
-            <Link href="/about" className="hover:text-paper">關於我們</Link>
-          </li>
-          <li>
-            <Link href="/contact" className="hover:text-paper">聯絡我們</Link>
-          </li>
-          <li>
-            <Link href="/privacy" className="hover:text-paper">隱私權政策</Link>
-          </li>
-        </ul>
+        <div className="dash-x dash-fade-x mt-12" />
+        <div className="mt-6 flex flex-col gap-3 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {brand.legalName}｜統一編號 {brand.taxId}</p>
+          <ul className="flex gap-5">
+            <li><Link href="/about" className="hover:text-ink">關於 LURE</Link></li>
+            <li><Link href="/contact" className="hover:text-ink">聯絡我們</Link></li>
+            <li><Link href="/privacy" className="hover:text-ink">隱私權政策</Link></li>
+          </ul>
+        </div>
       </div>
     </footer>
   );

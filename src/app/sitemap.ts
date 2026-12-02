@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { pagePath } from "@/content/data";
 import { getContent } from "@/lib/content";
 import { absoluteUrl } from "@/lib/site";
 
@@ -16,10 +17,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     entry("/", 1, "weekly"),
     entry("/services", 0.9),
-    ...c.servicePages.map((p) => entry(`/services/${p.slug}`, 0.85)),
-    entry("/pricing", 0.85),
-    entry("/cases", 0.8),
-    entry("/incubator", 0.7),
+    entry("/ai-tools", 0.9),
+    entry("/courses", 0.9),
+    ...c.pages.map((p) => entry(pagePath(p), 0.85)),
     entry("/about", 0.7),
     entry("/contact", 0.6),
     entry("/privacy", 0.2),

@@ -36,7 +36,7 @@ export default async function AdminEdit({ params, searchParams }: Props) {
       <Link href={`/admin/${t.key}`} className="text-sm text-ash hover:text-ink">← {t.label}</Link>
       <h1 className="mt-2 text-2xl font-medium">{isNew ? `新增${t.label}` : `編輯${t.label}`}</h1>
       {error && <p role="alert" className="mt-4 rounded-xl bg-paper p-3 text-sm text-lure-ink">{error}</p>}
-      <form action={save} className="mt-6 space-y-5 rounded-card bg-paper p-6 shadow-float">
+      <form action={save} className="mt-6 space-y-5 rounded-[24px] bg-paper p-6 shadow-[0_12px_40px_rgb(255_107_44/0.07)]">
         {t.fields.map((f) => {
           const v = row[f.name];
           if (f.type === "readonly")
@@ -74,7 +74,7 @@ export default async function AdminEdit({ params, searchParams }: Props) {
           );
         })}
         <div className="flex items-center justify-between pt-2">
-          <button className="btn btn-primary !min-h-11">儲存</button>
+          <button className="btn btn-ink !min-h-11">儲存</button>
         </div>
       </form>
       {!isNew && t.key !== "settings" && (

@@ -1,4 +1,4 @@
-import { AnnouncementBar } from "@/components/AnnouncementBar";
+import { Aurora } from "@/components/Aurora";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
@@ -15,11 +15,11 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <JsonLd data={localBusinessLd(content.brand)} />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
       >
         跳到主要內容
       </a>
-      {content.announcements[0] && <AnnouncementBar {...content.announcements[0]} />}
+      <Aurora />
       <Header lineUrl={content.brand.lineUrl} />
       <main id="main">{children}</main>
       <Footer content={content} />

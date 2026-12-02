@@ -44,13 +44,8 @@ export function pageMetadata(opts: {
 }
 
 export const mainNav = [
-  { href: "/services", label: "服務" },
-  { href: "/services/ai-systems", label: "LURE AI" },
-  { href: "/cases", label: "成功案例" },
-  { href: "/pricing", label: "方案價格" },
-  { href: "/about", label: "關於 LURE" },
+  { href: "/services", label: "代操服務" },
+  { href: "/ai-tools", label: "AI 工具" },
+  { href: "/courses", label: "課程" },
+  { href: "/about", label: "關於" },
 ];
-
-export function formatPrice(n: number) {
-  return n.toLocaleString("zh-TW");
-}

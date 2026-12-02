@@ -2,13 +2,15 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <section className="shell py-32">
-      <p className="t-num text-[8rem] text-silver">404</p>
-      <h1 className="t-h2 mt-4">找不到這個頁面</h1>
-      <p className="mt-4 text-stone">網址可能已經更新。可以從首頁或服務總覽重新開始。</p>
-      <div className="mt-10 flex gap-3">
-        <Link href="/" className="btn btn-primary">回到首頁</Link>
-        <Link href="/services" className="btn btn-ghost">看服務總覽</Link>
+    <section className="container-x pb-24 pt-40 text-center md:pt-52">
+      <p className="text-flow text-[7rem] font-bold leading-none tracking-tight md:text-[10rem]">404</p>
+      <h1 className="t-h2 mt-6">找不到這個頁面</h1>
+      <p className="mt-4 text-muted">網址可能已經更新。可以從首頁或下面的入口重新開始。</p>
+      <div className="mt-10 flex flex-wrap justify-center gap-3">
+        <Link href="/" className="btn btn-ink">回到首頁</Link>
+        <Link href="/services" className="btn btn-soft">代操服務</Link>
+        <Link href="/ai-tools" className="btn btn-soft">AI 工具</Link>
+        <Link href="/courses" className="btn btn-soft">課程</Link>
       </div>
     </section>
   );

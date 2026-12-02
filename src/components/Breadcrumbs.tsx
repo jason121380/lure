@@ -6,18 +6,16 @@ export function Breadcrumbs({ items }: { items: { name: string; path: string }[]
   return (
     <>
       <JsonLd data={breadcrumbLd(items)} />
-      <nav aria-label="麵包屑" className="text-[13px] text-ash">
-        <ol className="flex flex-wrap items-center gap-2">
-          <li>
-            <Link href="/" className="link-u hover:text-ink">首頁</Link>
-          </li>
+      <nav aria-label="麵包屑" className="text-[13px] text-muted">
+        <ol className="flex flex-wrap items-center gap-1.5">
+          <li><Link href="/" className="hover:text-ink">首頁</Link></li>
           {items.map((it, i) => (
-            <li key={it.path} className="flex items-center gap-2">
-              <span aria-hidden className="text-silver">/</span>
+            <li key={it.path} className="flex items-center gap-1.5">
+              <span aria-hidden className="text-line-strong">/</span>
               {i === items.length - 1 ? (
-                <span aria-current="page" className="text-stone">{it.name}</span>
+                <span aria-current="page" className="text-ink">{it.name}</span>
               ) : (
-                <Link href={it.path} className="link-u hover:text-ink">{it.name}</Link>
+                <Link href={it.path} className="hover:text-ink">{it.name}</Link>
               )}
             </li>
           ))}

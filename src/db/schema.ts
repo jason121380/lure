@@ -29,10 +29,16 @@ export type ContentSection = { heading: string; body: string };
 export type ServiceItem = { name: string; description: string; href?: string };
 export type Faq = { q: string; a: string };
 
-/** 服務頁（/services/[slug]），每頁對準一組搜尋意圖 */
+/**
+ * 內容頁（v3）：kind = service → /services/[slug]、tool → /ai-tools/[slug]、course → /courses/[slug]
+ * 每頁對準一組搜尋意圖。（表名沿用 v2 的 service_pages，避免破壞性 migration）
+ */
 export const servicePages = pgTable("service_pages", {
   slug: text("slug").primaryKey(),
+  kind: text("kind").default("service").notNull(),
   name: text("name").notNull(),
+  tagline: text("tagline").default("").notNull(),
+  externalUrl: text("external_url"),
   summary: text("summary").notNull(),
   seoTitle: text("seo_title").notNull(),
   seoDescription: text("seo_description").notNull(),

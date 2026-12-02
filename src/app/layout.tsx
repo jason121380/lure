@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Noto_Sans_TC } from "next/font/google";
+import { Noto_Sans_TC } from "next/font/google";
 import Script from "next/script";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -11,19 +11,12 @@ const noto = Noto_Sans_TC({
   preload: false,
   variable: "--font-noto",
 });
-const instrument = Instrument_Serif({
-  weight: "400",
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-instrument",
-});
-
 export const revalidate = 300;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: "LURE 吸引力",
-  title: { default: "LURE 吸引力｜美業 AI 數位行銷、廣告投放與 lure ai 系統", template: "%s｜LURE 吸引力" },
+  title: { default: "LURE 吸引力｜廣告代操、lure ai 工具與行銷課程", template: "%s｜LURE 吸引力" },
   authors: [{ name: "吸引力科技有限公司" }],
   creator: "LURE 吸引力",
   publisher: "吸引力科技有限公司",
@@ -40,7 +33,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#ffffff",
+  themeColor: "#faf6f2",
   width: "device-width",
   initialScale: 1,
 };
@@ -52,7 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const gaId = process.env.NEXT_PUBLIC_GA_ID ?? "G-E85LBBXENY";
 
   return (
-    <html lang="zh-Hant-TW" className={`${noto.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang="zh-Hant-TW" className={noto.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
       </head>
