@@ -54,7 +54,7 @@ export default async function AboutPage() {
         </aside>
       </section>
       <section className="container-x pb-12" aria-labelledby="what-h">
-        <h2 id="what-h" className="t-h2" data-reveal>我們做的三件事</h2>
+        <h2 id="what-h" className="t-h2" data-split>我們做的三件事</h2>
         <ul className="mt-8 grid gap-4 md:grid-cols-3 md:gap-5">
           {kinds.map((k, i) => (
             <li key={k} data-reveal style={{ ["--d" as string]: `${i * 100}ms` }}>

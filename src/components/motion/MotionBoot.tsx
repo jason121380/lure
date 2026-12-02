@@ -11,7 +11,7 @@ function idle(cb: () => void) {
   else setTimeout(cb, 300);
 }
 
-/** 互動 JS 延後到瀏覽器閒置才載入，不擋 LCP；每次換頁重新掃描新內容。 */
+/** 互動 JS（含 Motion）延後到瀏覽器閒置才載入，不擋 LCP；每次換頁重新掃描新內容。 */
 export function MotionBoot() {
   const pathname = usePathname();
   useEffect(() => {
@@ -21,7 +21,9 @@ export function MotionBoot() {
     idle(() => {
       enginePromise ??= import("./engine");
       enginePromise.then((m) => {
-        if (!cancelled) cleanup = m.mount(document);
+        if (cancelled) return;
+        m.mountGlobal(); // 游標、光暈、陀螺儀：只裝一次，跨頁常駐
+        cleanup = m.mount(document);
       });
     });
     return () => {

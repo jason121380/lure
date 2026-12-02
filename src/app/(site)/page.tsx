@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LightBand } from "@/components/motion/LightBand";
+import { Split, splitLength } from "@/components/motion/Split";
+import { Marquee, Stats } from "@/components/sections/Showcase";
 import { ToolSwitcher } from "@/components/sections/ToolSwitcher";
 import { Arrow, CtaCard, FaqList, SectionHead } from "@/components/ui";
 import { kindMeta, pagePath, type PageKind } from "@/content/data";
@@ -35,22 +37,32 @@ export default async function HomePage() {
   const c = await getContent();
   const byKind = (k: PageKind) => c.pages.filter((p) => p.kind === k);
   const homeFaqs = c.faqs.filter((f) => f.page === "home").map((f) => ({ q: f.question, a: f.answer }));
+  const [l0, l1] = c.home.h1Lines;
+  const n0 = splitLength(l0);
+  const n1 = n0 + splitLength(l1);
   return (
     <>
       {/* ---------- Hero ---------- */}
-      <section className="relative overflow-hidden">
-        <LightBand className="inset-x-0 bottom-0 top-[38%] md:top-[34%]" />
+      <section className="relative overflow-hidden" data-hero>
+        <LightBand className="inset-x-0 bottom-0 top-[38%] md:top-[34%]" parallax={0.25} />
+        {/* 浮動光球：跟著滑鼠（手機：陀螺儀）有景深視差 */}
+        <div aria-hidden className="pointer-events-none absolute inset-0">
+          <i className="orb left-[8%] top-[22%] hidden h-64 w-64 md:block" data-depth="-36" />
+          <i className="orb orb-soft right-[6%] top-[14%] h-28 w-28 md:h-44 md:w-44" data-depth="28" />
+          <i className="orb orb-deep bottom-[26%] right-[18%] h-16 w-16 md:h-24 md:w-24" data-depth="-60" />
+        </div>
         <div className="container-x relative pb-24 pt-36 text-center md:pb-36 md:pt-52">
-          <h1>
-            <span className="tag rise">{c.home.tag}</span>
-            <span className="t-hero mt-7 block">
-              {c.home.h1Lines[0]}
+          <h1 aria-label={`${c.home.tag} ${l0}${l1}${c.home.h1Accent}。`}>
+            <span className="tag rise" aria-hidden data-depth="6">{c.home.tag}</span>
+            <span className="t-hero split-in mt-7 block" aria-hidden data-depth="12">
+              <Split text={l0} />
               <br />
-              {c.home.h1Lines[1]}
-              <em className="text-flow not-italic">{c.home.h1Accent}</em>。
+              <Split text={l1} from={n0} />
+              <em className="text-flow ch not-italic" style={{ ["--i" as string]: n1 }}>{c.home.h1Accent}</em>
+              <Split text="。" from={n1 + 1} />
             </span>
           </h1>
-          <p className="t-lead rise mx-auto mt-7 max-w-[26em] text-balance !text-body" style={{ ["--d" as string]: "200ms" }}>
+          <p className="t-lead rise mx-auto mt-7 max-w-[26em] text-balance !text-body" style={{ ["--d" as string]: "200ms" }} data-depth="5">
             {c.home.lead}
           </p>
           <div className="rise mt-10 flex flex-wrap justify-center gap-3" style={{ ["--d" as string]: "350ms" }}>
@@ -69,12 +81,23 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {/* ---------- 跑馬燈＋數字 ---------- */}
+      <Marquee items={[...c.pages.map((p) => p.name), ...c.brand.partners.map((p) => `${p} 官方認證`)]} />
+      <Stats
+        items={[
+          { n: byKind("service").length, unit: "項", label: "代操服務" },
+          { n: byKind("tool").length, unit: "套", label: "自研 AI 工具" },
+          { n: byKind("course").length, unit: "門", label: "實戰課程" },
+          { n: c.brand.partners.length, unit: "家", label: "官方認證夥伴" },
+        ]}
+      />
+
       {/* ---------- 三條線 ---------- */}
       <section className="container-x pb-20 md:pb-32" aria-labelledby="lines-h">
         <h2 id="lines-h" className="sr-only">LURE 吸引力的三項服務</h2>
         <div className="grid gap-4 md:grid-cols-3 md:gap-5">
           {lines.map((l, i) => (
-            <article key={l.kind} className="card group relative flex flex-col p-7 md:p-9" data-reveal data-spotlight style={{ ["--d" as string]: `${i * 110}ms` }}>
+            <article key={l.kind} className="card group relative flex flex-col p-7 md:p-9" data-reveal="scale" data-spotlight data-tilt style={{ ["--d" as string]: `${i * 110}ms` }}>
               <p className="relative text-[13px] text-lure-ink">0{i + 1}</p>
               <h3 className="relative mt-3 text-[26px] font-bold tracking-tight">
                 <Link href={kindMeta[l.kind].base} className="after:absolute after:inset-0 after:content-['']">{l.title}</Link>
@@ -95,7 +118,7 @@ export default async function HomePage() {
       {/* ---------- 品牌 ---------- */}
       <section className="container-x pb-20 md:pb-32" aria-labelledby="about-h">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-          <h2 id="about-h" className="t-h2 text-balance" data-reveal>
+          <h2 id="about-h" className="t-h2 text-balance" data-split data-parallax="-0.08">
             LURE 的意思，
             <br />
             就是吸引。
@@ -145,7 +168,7 @@ export default async function HomePage() {
         <ul className="mt-10 grid gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-4 md:gap-5">
           {byKind("course").map((p, i) => (
             <li key={p.slug} data-reveal style={{ ["--d" as string]: `${i * 90}ms` }}>
-              <Link href={pagePath(p)} className="card group flex h-full flex-col p-7" data-spotlight>
+              <Link href={pagePath(p)} className="card group flex h-full flex-col p-7" data-spotlight data-tilt>
                 <span className="relative text-[13px] text-lure-ink">{p.tagline}</span>
                 <h3 className="relative mt-2 text-xl font-bold tracking-tight">{p.name}</h3>
                 <p className="relative mt-3 flex-1 text-[15px] text-muted">{p.summary}</p>
@@ -159,7 +182,7 @@ export default async function HomePage() {
       {/* ---------- 合作流程 ---------- */}
       <section className="container-x pb-12" aria-labelledby="flow-h">
         <div className="card overflow-hidden p-7 md:p-12" data-reveal>
-          <h2 id="flow-h" className="t-h2">合作流程</h2>
+          <h2 id="flow-h" className="t-h2" data-split>合作流程</h2>
           <ol className="mt-10 grid gap-8 md:grid-cols-4 md:gap-6">
             {steps.map((s, i) => (
               <li key={s.t} className="relative">

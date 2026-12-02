@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { faqLd } from "@/lib/jsonld";
 import { JsonLd } from "./JsonLd";
+import { Split } from "./motion/Split";
 
 export function Arrow({ className = "" }: { className?: string }) {
   return (
@@ -30,7 +31,9 @@ export function PageHead({
         <div>
           {children}
           <p className="tag rise mt-6" style={{ ["--d" as string]: "0ms" }}>{tag}</p>
-          <h1 className="t-h1 mt-6 max-w-[16em] text-balance">{h1}</h1>
+          <h1 className="t-h1 split-in mt-6 max-w-[16em] text-balance" aria-label={h1}>
+            <span aria-hidden><Split text={h1} /></span>
+          </h1>
           <p className="t-lead rise mt-6 max-w-[34em]" style={{ ["--d" as string]: "150ms" }}>{lead}</p>
         </div>
         {aside && (
@@ -47,7 +50,7 @@ export function PageHead({
 export function SectionHead({ title, lead, id }: { title: string; lead?: string; id?: string }) {
   return (
     <div className="grid items-end gap-4 lg:grid-cols-[1.5fr_1fr] lg:gap-12" data-reveal>
-      <h2 id={id} className="t-h2 text-balance">{title}</h2>
+      <h2 id={id} className="t-h2 text-balance" data-split>{title}</h2>
       {lead && <p className="max-w-[30em] text-muted lg:justify-self-end">{lead}</p>}
     </div>
   );
@@ -60,7 +63,7 @@ export function FaqList({ faqs, title = "常見問題" }: { faqs: { q: string; a
       <JsonLd data={faqLd(faqs)} />
       <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div data-reveal>
-          <h2 id="faq-h" className="t-h2">{title}</h2>
+          <h2 id="faq-h" className="t-h2" data-split>{title}</h2>
           <p className="mt-4 text-muted">
             還有其他問題？<Link href="/contact" className="text-lure-ink underline underline-offset-4">留下訊息</Link>，我們會回覆你。
           </p>
@@ -85,8 +88,8 @@ export function CtaCard({ lineUrl, title = "聊聊你的品牌，找出下一步
   return (
     <section className="container-x pb-20 pt-8 md:pb-28">
       <div className="card beam relative overflow-hidden px-6 py-14 text-center md:px-16 md:py-20" data-reveal>
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-1/2 h-full [background:radial-gradient(50%_60%_at_50%_100%,#ffb27a88,transparent_70%)]" />
-        <h2 className="t-h2 relative mx-auto max-w-[16em]">{title}</h2>
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-1/2 h-full [background:radial-gradient(50%_60%_at_50%_100%,#ffb27a88,transparent_70%)]" data-parallax="-0.2" />
+        <h2 className="t-h2 relative mx-auto max-w-[16em]" data-split>{title}</h2>
         <p className="relative mx-auto mt-4 max-w-[32em] text-muted">{lead}</p>
         <div className="relative mt-8 flex flex-wrap justify-center gap-3">
           <a href={lineUrl} target="_blank" rel="noopener" className="btn btn-lure" data-magnetic>
