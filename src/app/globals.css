@@ -237,10 +237,13 @@ a.chip:hover {
 }
 .btn-lure {
   background: var(--color-lure);
-  color: var(--color-ink);
+  color: #fff;
   box-shadow: 0 10px 28px -10px rgb(255 107 44 / 0.75);
 }
-.btn-lure:hover { background: #ff7a40; }
+/* 橘底一律白字；hover／focus 改深一階的橘，讓白字對比不降反升 */
+.btn-lure:hover,
+.btn-lure:focus-visible,
+.btn-lure:active { background: #e8551a; color: #fff; }
 /* Magic UI Shimmer Button 的 CSS 版：滑過時一道柔光 */
 .btn-lure::after,
 .btn-ink::after {
@@ -257,6 +260,8 @@ a.chip:hover {
 .btn-ink:hover::after { left: 130%; }
 .btn-ink { background: var(--color-ink); color: #fff; }
 .btn-ink::after { background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.18), transparent); }
+/* 橘底的柔光調淡，避免掃過時白字被洗掉 */
+.btn-lure::after { background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.22), transparent); }
 .btn-soft {
   background: rgb(255 255 255 / 0.85);
   border: 1px solid #e3d6c8;

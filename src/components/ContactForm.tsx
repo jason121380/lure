@@ -72,7 +72,7 @@ export function ContactForm() {
           {interests.map((i) => (
             <label key={i} className="cursor-pointer">
               <input type="checkbox" name="interests" value={i} className="peer sr-only" />
-              <span className="inline-block rounded-full border border-line-strong bg-white px-4 py-2 text-[14px] transition-colors duration-500 peer-checked:border-lure peer-checked:bg-lure peer-checked:text-ink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-lure">
+              <span className="inline-block rounded-full border border-line-strong bg-white px-4 py-2 text-[14px] transition-colors duration-500 peer-checked:border-lure peer-checked:bg-lure peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-lure">
                 {i}
               </span>
             </label>
