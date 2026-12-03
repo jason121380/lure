@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Trophy } from "lucide-react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CaseGrid, TrackStats } from "@/components/sections/Cases";
 import { CtaCard, PageHead } from "@/components/ui";
@@ -6,7 +7,6 @@ import { DuoIcon } from "@/components/visual/Icons";
 import { casesHaveTodo, caseStudies, POSITIONING } from "@/content/data";
 import { getContent } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
-import { Trophy } from "lucide-react";
 
 export const revalidate = 300;
 
@@ -31,16 +31,19 @@ export default async function CasesPage() {
       >
         <Breadcrumbs items={[{ name: "服務實績", path: "/cases" }]} />
       </PageHead>
-      <section className="container-x pb-8" aria-label="服務實績">
-        <div className="mb-6 flex items-center gap-3" data-reveal>
+
+      <section className="container-x py-14 md:py-20" aria-label="服務實績">
+        <div className="mb-8 flex items-center gap-3" data-reveal>
           <DuoIcon icon={Trophy} size="sm" />
           <h2 className="t-h3">合作至今</h2>
         </div>
         <TrackStats />
       </section>
-      <section className="container-x pb-12 pt-10" aria-label="客戶案例">
+
+      <section className="container-x pb-16" aria-label="客戶案例">
         <CaseGrid />
       </section>
+
       <CtaCard lineUrl={brand.lineUrl} ask="也想成為下一個案例" title="2 種方式找到我們 聊聊你的品牌" />
     </>
   );

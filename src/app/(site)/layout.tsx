@@ -1,7 +1,6 @@
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
-import { Bubbles } from "@/components/motion/Bubbles";
 import { MotionBoot } from "@/components/motion/MotionBoot";
 import { getContent } from "@/lib/content";
 import { localBusinessLd, organizationLd, websiteLd } from "@/lib/jsonld";
@@ -15,11 +14,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <JsonLd data={localBusinessLd(content.brand)} />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-obsidian focus:px-4 focus:py-2 focus:text-white"
       >
         跳到主要內容
       </a>
-      <Bubbles variant="ambient" />
       <Header lineUrl={content.brand.lineUrl} />
       <main id="main">{children}</main>
       <Footer content={content} />

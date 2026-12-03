@@ -1,16 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Sans_TC } from "next/font/google";
+import { Noto_Sans_TC, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Google Fonts 已把 CJK 依 unicode-range 切成小片，next/font 自架後瀏覽器只下載用到的字
+// Latin 與數字用幾何現代字型，中文保留金萱（本機優先）與 Noto Sans TC 可變字重
+const latin = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-latin",
+});
+
 const noto = Noto_Sans_TC({
-  // 可變字重：一組 unicode-range 切片涵蓋全部字重，CSS 與下載量都較小
   display: "swap",
   preload: false,
   variable: "--font-noto",
 });
+
 export const revalidate = 300;
 
 export const metadata: Metadata = {
@@ -45,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   const gaId = process.env.NEXT_PUBLIC_GA_ID ?? "G-E85LBBXENY";
 
   return (
-    <html lang="zh-Hant-TW" className={noto.variable} suppressHydrationWarning>
+    <html lang="zh-Hant-TW" className={`${latin.variable} ${noto.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
       </head>
