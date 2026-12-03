@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useState } from "react";
 import { cardHeadline, pagePath, type PageData } from "@/content/data";
 import { Arrow } from "@/components/ui";
+import { DuoIcon, kindIcon, slugIcon } from "@/components/visual/Icons";
+import { ToolMock } from "@/components/visual/Mockups";
 
 /** 首頁 AI 工具：左側清單（滑過／聚焦就切換），右側大卡片顯示該工具 */
 export function ToolSwitcher({ tools }: { tools: PageData[] }) {
@@ -23,9 +25,12 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
                 idx === i ? "bg-chip" : "hover:bg-chip/60"
               }`}
             >
-              <span>
+              <span className="flex items-center gap-4">
+                <DuoIcon icon={slugIcon[tool.slug] ?? kindIcon.tool} size="sm" />
+                <span>
                 <span className="block text-lg font-bold tracking-tight">{tool.name}</span>
                 <span className="block text-[14px] text-muted">{tool.tagline}</span>
+                </span>
               </span>
               <span
                 aria-hidden
@@ -42,14 +47,8 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
           <p className="text-[13px] font-medium text-muted">{t.name}・{t.tagline}</p>
           <p className="mt-2 text-[40px] font-bold leading-tight tracking-tight">{cardHeadline(t)}</p>
           <p className="mt-4 max-w-[30em] text-muted">{t.summary}</p>
-          <ul className="mt-8 grid grid-cols-2 gap-3">
-            {t.items.slice(0, 4).map((it) => (
-              <li key={it.name} className="rounded-[22px] border border-line bg-chip p-4">
-                <span className="block font-medium">{it.name}</span>
-                <span className="mt-1 block text-[13px] text-muted">{it.description}</span>
-              </li>
-            ))}
-          </ul>
+          {/* 介面示意：每套工具各一張（HTML／CSS 做的，不是截圖） */}
+          <ToolMock slug={t.slug} className="mt-8" />
           <Link href={pagePath(t)} className="btn btn-ink mt-8">
             認識 {t.name} <Arrow />
           </Link>

@@ -27,9 +27,8 @@ const nextConfig: NextConfig = {
       { source: "/service-plans.html", destination: "/services", statusCode: 301 },
       { source: "/service-plans", destination: "/services", statusCode: 301 },
       { source: "/directory/index.html", destination: "/ai-tools", statusCode: 301 },
-      // v3 架構調整：拿掉的頁面 → 最接近的新頁
+      // v3 架構調整：拿掉的頁面 → 最接近的新頁（/cases 已改回實績頁，不再轉址）
       { source: "/pricing", destination: "/services", statusCode: 301 },
-      { source: "/cases", destination: "/services", statusCode: 301 },
       { source: "/incubator", destination: "/courses", statusCode: 301 },
       { source: "/directory", destination: "/ai-tools", statusCode: 301 },
       { source: "/services/designer-website", destination: "/services/web", statusCode: 301 },

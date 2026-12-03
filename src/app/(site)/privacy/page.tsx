@@ -23,7 +23,7 @@ export default async function PrivacyPage() {
   ];
   return (
     <>
-      <PageHead tag="LURE 吸引力 · 隱私權" h1={`LURE 吸引力隱私權政策｜${sections.length} 個重點，說清楚資料怎麼用`} lead={`${brand.legalName}（LURE 吸引力）重視你的個人資料。本頁說明網站蒐集哪些資料、如何使用與如何保護。`}>
+      <PageHead tag="LURE 吸引力 · 隱私權" ask="填資料之前，想先知道會被怎麼使用？" h1={`LURE 吸引力隱私權政策｜${sections.length} 個重點，說清楚資料怎麼用`} lead={`${brand.legalName}（LURE 吸引力）重視你的個人資料。本頁說明網站蒐集哪些資料、如何使用與如何保護。`}>
         <Breadcrumbs items={[{ name: "隱私權政策", path: "/privacy" }]} />
       </PageHead>
       <section className="container-x pb-24">

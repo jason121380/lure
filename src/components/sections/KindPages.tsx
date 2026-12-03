@@ -4,7 +4,10 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Arrow, CtaCard, FaqList, PageHead } from "@/components/ui";
-import { cardHeadline, countLabel, kindCount, kindMeta, overviews, pagePath, type PageData, type PageKind } from "@/content/data";
+import { cardHeadline, countLabel, kindCount, kindMeta, kindPain, overviews, pagePath, painQuestions, type PageData, type PageKind } from "@/content/data";
+import { CourseArt } from "@/components/visual/CourseArt";
+import { DuoIcon, kindIcon, slugIcon } from "@/components/visual/Icons";
+import { ToolMock } from "@/components/visual/Mockups";
 import { getContent, getPage, getPages } from "@/lib/content";
 import { serviceLd, itemListLd, softwareLd, courseLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/site";
@@ -29,7 +32,7 @@ export async function OverviewPage({ kind }: { kind: PageKind }) {
   return (
     <>
       <JsonLd data={itemListLd(pages.map((p) => ({ name: p.name, path: pagePath(p) })))} />
-      <PageHead tag={`LURE 吸引力 · ${kindMeta[kind].label}`} h1={o.h1.replace("{n}", String(pages.length))} lead={o.lead}>
+      <PageHead tag={`LURE 吸引力 · ${kindMeta[kind].label}`} icon={kindIcon[kind]} ask={kindPain[kind]} h1={o.h1.replace("{n}", String(pages.length))} lead={o.lead}>
         <Breadcrumbs items={[{ name: kindMeta[kind].label, path: base }]} />
       </PageHead>
       <section className="container-x pb-8" aria-label={`${kindMeta[kind].label}列表`}>
@@ -50,6 +53,11 @@ export async function OverviewPage({ kind }: { kind: PageKind }) {
 export function PageCard({ p, compact = false, as: H = "h3" }: { p: PageData; compact?: boolean; as?: "h2" | "h3" }) {
   return (
     <Link href={pagePath(p)} className="card group flex h-full flex-col overflow-hidden p-7 md:p-8" data-spotlight data-tilt>
+      {p.kind === "course" ? (
+        <CourseArt slug={p.slug} className="relative mb-5" />
+      ) : (
+        <DuoIcon icon={slugIcon[p.slug] ?? kindIcon[p.kind]} className="relative mb-5" />
+      )}
       <span className="relative text-[13px] font-medium text-muted">{p.name}</span>
       <H className={`relative mt-2 font-bold tracking-tight ${compact ? "text-xl" : "text-2xl md:text-[28px]"}`}>{cardHeadline(p)}</H>
       <p className="relative mt-3 flex-1 text-[15px] text-muted">{p.summary}</p>
@@ -98,6 +106,8 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
       <JsonLd data={ld} />
       <PageHead
         tag={`${meta.label} · ${p.tagline}`}
+        icon={slugIcon[p.slug] ?? kindIcon[kind]}
+        ask={painQuestions[p.slug]}
         h1={p.h1}
         lead={p.lead}
         aside={
@@ -139,6 +149,19 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
           </a>
         )}
       </div>
+
+      {kind === "tool" && (
+        <section className="container-x pb-16 md:pb-24" aria-label={`${p.name}介面示意`}>
+          <div className="mx-auto max-w-[640px]" data-reveal="scale">
+            <ToolMock slug={p.slug} />
+          </div>
+        </section>
+      )}
+      {kind === "course" && (
+        <section className="container-x pb-16 md:pb-24" aria-label={`${p.name}課程插圖`}>
+          <CourseArt slug={p.slug} className="mx-auto max-w-[520px]" />
+        </section>
+      )}
 
       {p.sections.length > 0 && (
         <section className="container-x pb-8" aria-label={`${p.name}說明`}>

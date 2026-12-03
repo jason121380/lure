@@ -22,6 +22,7 @@ export default async function ContactPage() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "ContactPage", url: absoluteUrl("/contact"), about: { "@id": ORG_ID } }} />
       <PageHead
         tag="LURE 吸引力 · 免費諮詢"
+        ask="想改變，卻不確定該從哪一步開始？"
         h1="聯絡 LURE 吸引力｜2 種方式，先聊聊你的品牌"
         lead="最快的方式是加 LINE，上班時間通常很快回覆。也可以填寫下方表單，顧問會主動與你聯繫。"
       >

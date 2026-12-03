@@ -180,6 +180,81 @@ html.motion .bubble > b {
 }
 
 /* ---------- 元件 ---------- */
+/* 雙色圖示：黑灰線條＋右上一顆橘色重點 */
+.duo {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 16px;
+  background: var(--color-chip);
+  color: var(--color-ink);
+}
+.duo > svg { width: 50%; height: 50%; }
+.duo > i {
+  position: absolute;
+  top: 18%;
+  right: 18%;
+  width: 22%;
+  height: 22%;
+  max-width: 10px;
+  max-height: 10px;
+  border-radius: 999px;
+  background: var(--color-lure);
+  box-shadow: 0 0 0 2px var(--color-chip);
+}
+.duo-sm { width: 36px; height: 36px; border-radius: 12px; }
+.duo-md { width: 48px; height: 48px; }
+.duo-lg { width: 64px; height: 64px; border-radius: 20px; }
+
+/* 產品介面示意 */
+.mock {
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.22), 0 2px 6px rgb(0 0 0 / 0.04);
+  text-align: left;
+}
+.mock-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #fafafa;
+  border-bottom: 1px solid var(--color-line);
+}
+.mock-dots { display: inline-flex; gap: 5px; }
+.mock-dots > i { width: 8px; height: 8px; border-radius: 999px; background: #e0e0e0; }
+.mock-note { margin-left: auto; font-size: 10px; color: #9e9e9e; white-space: nowrap; }
+
+/* 反問痛點：每段開場的一句提問（黑字、白話，比大標小） */
+.ask {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45em;
+  font-size: clamp(1.125rem, 1rem + 0.55vw, 1.5rem);
+  line-height: 1.45;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+.ask > svg { flex-shrink: 0; width: 1.05em; height: 1.05em; margin-top: 0.22em; color: var(--color-lure); }
+.text-center .ask, .ask.justify-center { justify-content: center; }
+/* {{待填:…}} 佔位：淺灰底標示，上線前要換掉 */
+.text-lure .todo { display: inline-block; font-size: 14px; line-height: 1.5; font-weight: 500; color: #555; }
+.todo {
+  display: inline;
+  padding: 0.05em 0.35em;
+  border-radius: 6px;
+  background: #ededed;
+  color: #555;
+  font-size: 0.88em;
+  font-weight: 500;
+  letter-spacing: 0;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .pill-nav {
   background: rgb(255 255 255 / 0.92);
   border: 1px solid var(--color-line);

@@ -3,8 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
-import { Arrow, CtaCard, PageHead } from "@/components/ui";
-import { countLabel, kindMeta, overviews, type PageKind } from "@/content/data";
+import { Arrow, Ask, CtaCard, PageHead } from "@/components/ui";
+import { DuoIcon, kindIcon } from "@/components/visual/Icons";
+import { countLabel, kindMeta, overviews, POSITIONING, type PageKind } from "@/content/data";
 import { getContent } from "@/lib/content";
 import { ORG_ID } from "@/lib/jsonld";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
@@ -14,7 +15,7 @@ export const revalidate = 300;
 export const metadata: Metadata = pageMetadata({
   title: "關於 LURE 吸引力｜吸引力科技有限公司與 lure ai",
   description:
-    "認識 LURE 吸引力（吸引力科技有限公司）：Meta Business Partner 與 Google Partner，提供廣告代操、自研 lure ai 工具並開設行銷課程，位於台北中山區。",
+    `認識 LURE 吸引力（吸引力科技有限公司），${POSITIONING}：Meta Business Partner 與 Google Partner，提供廣告代操、自研 lure ai 工具並開設行銷課程，位於台北中山區。`,
   path: "/about",
 });
 
@@ -26,7 +27,7 @@ export default async function AboutPage() {
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", url: absoluteUrl("/about"), about: { "@id": ORG_ID }, inLanguage: "zh-Hant-TW" }} />
-      <PageHead tag="LURE 吸引力 · 關於我們" h1="關於 LURE 吸引力｜專心做好 3 件事，讓品牌產生吸引力" lead={b.description}>
+      <PageHead tag="LURE 吸引力 · 關於我們" ask="客人有那麼多選擇，憑什麼選你？" h1="關於 LURE 吸引力｜專心做好 3 件事，讓品牌產生吸引力" lead={`LURE 吸引力是${POSITIONING}。${b.description}`}>
         <Breadcrumbs items={[{ name: "關於 LURE", path: "/about" }]} />
       </PageHead>
       <section className="container-x grid gap-5 pb-16 lg:grid-cols-[1.4fr_1fr]">
@@ -55,11 +56,13 @@ export default async function AboutPage() {
         </aside>
       </section>
       <section className="container-x pb-12" aria-labelledby="what-h">
+        <Ask className="mb-3">行銷、工具、教學，難道要找三個團隊？</Ask>
         <h2 id="what-h" className="t-h2" data-split>我們專心做的 {kinds.length} 件事</h2>
         <ul className="mt-8 grid gap-4 md:grid-cols-3 md:gap-5">
           {kinds.map((k, i) => (
             <li key={k} data-reveal style={{ ["--d" as string]: `${i * 100}ms` }}>
               <Link href={kindMeta[k].base} className="card group flex h-full flex-col p-8" data-spotlight data-tilt>
+                <DuoIcon icon={kindIcon[k]} className="relative mb-5" />
                 <h3 className="relative t-h3">
                   {countLabel(k, counts[k])}
                 </h3>

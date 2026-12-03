@@ -9,6 +9,16 @@
  */
 import type { ContentSection, Faq, ServiceItem } from "@/db/schema";
 
+/**
+ * 待填佔位：上線前必須換成真實資料（實績數字、案例名稱、「第一」的依據）。
+ * 一律用 TODO() 產生，方便 `grep "{{待填:"` 列出清單；頁面上會以淺灰底標示。
+ */
+export const TODO = (what: string) => `{{待填:${what}}}`;
+export const hasTodo = (...texts: string[]) => texts.some((t) => t.includes("{{待填:"));
+
+/** 品牌定位句（hero 副標、關於頁、meta description 共用） */
+export const POSITIONING = `美業數位轉型第一${TODO("第一的依據")}的團隊`;
+
 export const LINE_URL = "https://lin.ee/DGhde7E";
 export const LANDING_URL = "https://landing.lure.com.tw/";
 
@@ -69,7 +79,7 @@ export const home: HomeCopy = {
   tag: "LURE 吸引力 · 品牌成長夥伴",
   h1Lines: ["3 種方式，", "讓品牌產生"],
   h1Accent: "吸引力",
-  lead: "廣告代操、AI 工具與實戰課程，一個團隊幫你把流量變成業績。",
+  lead: `${POSITIONING}。廣告代操、AI 工具與實戰課程，一個團隊幫你把流量變成業績。`,
   brandStory: [
     "LURE 吸引力是吸引力科技有限公司的品牌，也是 Meta 與 Google 的官方認證合作夥伴。我們做三件事：替品牌代操廣告、社群與網站；開發 lure ai 系列工具，把重複的行銷與門店工作交給 AI；再把做法整理成課程，讓團隊自己也學得會。",
     "LURE 的意思就是「吸引」。好的行銷不是追著客人跑，而是讓品牌的價值被對的人看見，客人自己走進來。我們長期服務美業品牌，從美髮、美容到個人設計師，熟悉門店從曝光、詢問到預約的每一步。",
@@ -134,6 +144,71 @@ export const countLabel = (kind: PageKind, n: number) => {
   const { unit, noun } = kindCount[kind];
   return `${n} ${unit}${/^[A-Za-z0-9]/.test(noun) ? " " : ""}${noun}`;
 };
+
+/**
+ * 反問痛點：每段開場先用一句白話問出美業老闆／設計師的痛點，再接解法與數字化標題。
+ * 內容頁依 slug；總覽頁依 kind。只放在程式碼（不進資料庫）。
+ */
+export const painQuestions: Record<string, string> = {
+  ads: "廣告費一直燒，詢問和預約卻沒變多？",
+  social: "IG 天天發文，追蹤和預約還是沒起色？",
+  web: "客人搜尋你的名字，卻只找到別人？",
+  luredash: "廣告後台數字一大堆，看不出錢花得值不值？",
+  lurechat: "私訊回不完，一忙就漏接客人？",
+  lurebiz: "附近的人在找服務，卻先看到隔壁店？",
+  beautyos: "月底算抽成、對帳，又要忙到半夜？",
+  meimate: "預約靠私訊來回，一忙就漏接？",
+  marketing: "做了很多行銷，卻說不出哪一招有用？",
+  instagram: "IG 版面很亂，不知道下一篇要發什麼？",
+  photography: "作品明明很好，拍出來卻不吸引人？",
+  ai: "聽說 AI 很好用，卻不知道從哪裡開始？",
+};
+export const kindPain: Record<PageKind, string> = {
+  service: "廣告費一直燒，客人卻沒變多？",
+  tool: "私訊回不完、預約一直漏接？",
+  course: "每次都要等外包，內容才出得來？",
+};
+
+/* ───────────── 服務實績／客戶案例（全部待填，不可捏造） ───────────── */
+export type CaseStudy = {
+  brand: string;
+  industry: string;
+  /** 合作前的痛點（用一句反問寫） */
+  pain: string;
+  /** LURE 做了什麼 */
+  did: string;
+  /** 用到的服務／工具（slug，對應內容頁） */
+  uses: string[];
+  results: { value: string; label: string }[];
+  /** 案例圖片（門店或作品照，WebP，放 public/images/cases/；不要用含人臉的圖庫照） */
+  image?: { src: string; width: number; height: number; alt: string };
+  /** 還沒有圖片時，圖片位置顯示的待填說明 */
+  imageTodo: string;
+};
+export const trackRecord = {
+  stats: [
+    { value: TODO("服務過的客戶（品牌）數"), label: "服務過的美業品牌" },
+    { value: TODO("服務過的門店數"), label: "合作門店" },
+  ],
+};
+export const caseStudies: CaseStudy[] = [1, 2, 3].map((n) => ({
+  brand: TODO(`案例 ${n} 品牌名稱`),
+  industry: TODO(`案例 ${n} 業態，例：美髮沙龍`),
+  pain: TODO(`案例 ${n} 合作前的痛點（一句反問）`),
+  did: TODO(`案例 ${n} LURE 做了什麼（用了哪些服務或工具）`),
+  uses: [],
+  imageTodo: TODO(`案例 ${n} 圖片：門店或作品照（WebP、16:10、不含假圖庫人臉）`),
+  results: [
+    { value: TODO(`案例 ${n} 成效數字 1`), label: TODO(`案例 ${n} 成效指標 1，例：每月預約數`) },
+    { value: TODO(`案例 ${n} 成效數字 2`), label: TODO(`案例 ${n} 成效指標 2，例：廣告詢問成本`) },
+  ],
+}));
+
+/** 實績／案例是否還有待填佔位（有就 noindex、不進 sitemap） */
+export const casesHaveTodo = hasTodo(
+  ...trackRecord.stats.map((s) => s.value),
+  ...caseStudies.flatMap((c) => [c.brand, c.industry, c.pain, c.did, ...c.results.flatMap((r) => [r.value, r.label])]),
+);
 
 export function pagePath(p: Pick<PageData, "kind" | "slug">) {
   return `${kindMeta[p.kind].base}/${p.slug}`;

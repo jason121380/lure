@@ -47,5 +47,6 @@ export const mainNav = [
   { href: "/services", label: "代操服務" },
   { href: "/ai-tools", label: "AI 工具" },
   { href: "/courses", label: "課程" },
+  { href: "/cases", label: "實績" },
   { href: "/about", label: "關於" },
 ];

@@ -2,6 +2,8 @@ import Link from "next/link";
 import { faqLd } from "@/lib/jsonld";
 import { JsonLd } from "./JsonLd";
 import { Split } from "./motion/Split";
+import { AskIcon, DuoIcon } from "./visual/Icons";
+import type { LucideIcon } from "lucide-react";
 
 export function Arrow({ className = "" }: { className?: string }) {
   return (
@@ -11,15 +13,47 @@ export function Arrow({ className = "" }: { className?: string }) {
   );
 }
 
-/** 內頁頂部：膠囊標籤＋H1＋導言（Mainline 左文右點列的版型） */
+/** 文字裡的 {{待填:…}} 佔位以淺灰底標出，上線前一眼就找得到 */
+export function Fill({ text }: { text: string }) {
+  const parts = text.split(/(\{\{待填:[^}]*\}\})/);
+  return (
+    <>
+      {parts.map((t, i) =>
+        t.startsWith("{{待填:") ? (
+          <span key={i} className="todo">
+            {t}
+          </span>
+        ) : (
+          t
+        ),
+      )}
+    </>
+  );
+}
+
+/** 反問痛點：每段開場的一句白話提問 */
+export function Ask({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return (
+    <p className={`ask ${className}`}>
+      <AskIcon aria-hidden strokeWidth={2} />
+      <span>{children}</span>
+    </p>
+  );
+}
+
+/** 內頁頂部：膠囊標籤＋反問＋H1＋導言（Mainline 左文右點列的版型） */
 export function PageHead({
   tag,
+  ask,
+  icon,
   h1,
   lead,
   children,
   aside,
 }: {
   tag: string;
+  ask?: string;
+  icon?: LucideIcon;
   h1: string;
   lead: string;
   children?: React.ReactNode;
@@ -30,8 +64,12 @@ export function PageHead({
       <div className={`grid gap-12 ${aside ? "lg:grid-cols-[1.25fr_1fr] lg:gap-16" : ""}`}>
         <div>
           {children}
-          <p className="tag rise mt-6" style={{ ["--d" as string]: "0ms" }}>{tag}</p>
-          <h1 className="t-h1 split-in mt-6 max-w-[16em] text-balance" aria-label={h1}>
+          <div className="rise mt-6 flex items-center gap-3" style={{ ["--d" as string]: "0ms" }}>
+            {icon && <DuoIcon icon={icon} />}
+            <p className="tag">{tag}</p>
+          </div>
+          {ask && <Ask className="rise mt-6">{ask}</Ask>}
+          <h1 className={`t-h1 split-in ${ask ? "mt-3" : "mt-6"} max-w-[16em] text-balance`} aria-label={h1}>
             {(() => {
               const [main, sub] = h1.split("｜");
               return (
@@ -46,7 +84,7 @@ export function PageHead({
               );
             })()}
           </h1>
-          <p className="t-lead rise mt-6 max-w-[34em]" style={{ ["--d" as string]: "150ms" }}>{lead}</p>
+          <p className="t-lead rise mt-6 max-w-[34em]" style={{ ["--d" as string]: "150ms" }}><Fill text={lead} /></p>
         </div>
         {aside && (
           <div className="rise relative lg:pl-12" style={{ ["--d" as string]: "250ms" }}>
@@ -59,16 +97,19 @@ export function PageHead({
   );
 }
 
-export function SectionHead({ title, lead, id }: { title: string; lead?: string; id?: string }) {
+export function SectionHead({ title, lead, id, ask }: { title: string; lead?: string; id?: string; ask?: string }) {
   return (
     <div className="grid items-end gap-4 lg:grid-cols-[1.5fr_1fr] lg:gap-12" data-reveal>
-      <h2 id={id} className="t-h2 text-balance" data-split>{title}</h2>
+      <div>
+        {ask && <Ask className="mb-3">{ask}</Ask>}
+        <h2 id={id} className="t-h2 text-balance" data-split>{title}</h2>
+      </div>
       {lead && <p className="max-w-[30em] text-muted lg:justify-self-end">{lead}</p>}
     </div>
   );
 }
 
-export function FaqList({ faqs, title }: { faqs: { q: string; a: string }[]; title?: string }) {
+export function FaqList({ faqs, title, ask = "還有點猶豫，想先問清楚？" }: { faqs: { q: string; a: string }[]; title?: string; ask?: string }) {
   if (!faqs.length) return null;
   title ??= `你可能想問的 ${faqs.length} 件事`;
   return (
@@ -76,6 +117,7 @@ export function FaqList({ faqs, title }: { faqs: { q: string; a: string }[]; tit
       <JsonLd data={faqLd(faqs)} />
       <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
         <div data-reveal>
+          <Ask className="mb-3">{ask}</Ask>
           <h2 id="faq-h" className="t-h2" data-split>{title}</h2>
           <p className="mt-4 text-muted">
             還有其他問題？<Link href="/contact" className="text-ink underline underline-offset-4">留下訊息</Link>，我們會回覆你。
@@ -97,10 +139,21 @@ export function FaqList({ faqs, title }: { faqs: { q: string; a: string }[]; tit
   );
 }
 
-export function CtaCard({ lineUrl, title = "2 種方式找到我們，聊聊品牌的下一步", lead = "加入 LINE 或留下聯絡方式，顧問會在上班時間回覆你。諮詢不收費。" }: { lineUrl: string; title?: string; lead?: string }) {
+export function CtaCard({
+  lineUrl,
+  ask = "想改變，卻不知道從哪一步開始？",
+  title = "2 種方式找到我們，聊聊品牌的下一步",
+  lead = "加入 LINE 或留下聯絡方式，顧問會在上班時間回覆你。諮詢不收費。",
+}: {
+  lineUrl: string;
+  ask?: string;
+  title?: string;
+  lead?: string;
+}) {
   return (
     <section className="container-x pb-20 pt-8 md:pb-28">
       <div className="card relative overflow-hidden px-6 py-14 text-center md:px-16 md:py-20" data-reveal>
+        <Ask className="relative mb-3">{ask}</Ask>
         <h2 className="t-h2 relative mx-auto max-w-[16em]" data-split>{title}</h2>
         <p className="relative mx-auto mt-4 max-w-[32em] text-muted">{lead}</p>
         <div className="relative mt-8 flex flex-wrap justify-center gap-3">
