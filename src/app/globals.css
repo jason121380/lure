@@ -477,10 +477,16 @@ html.motion .marquee-track { animation: marquee 48s linear infinite; }
   letter-spacing: -0.03em;
   white-space: nowrap;
   color: transparent;
-  -webkit-text-stroke: 1.2px rgb(17 17 17 / 0.35);
+  /* 空心字：細、淡灰；字重降到 500，避免粗體字形筆畫交疊處描出雜線 */
+  font-weight: 500;
+  -webkit-text-stroke: 1px #bdbdbd;
+  paint-order: stroke fill;
   transition: color 0.5s var(--ease-soft);
 }
-.marquee-item:nth-child(3n + 1) { color: var(--color-ink); -webkit-text-stroke: 0; }
+@media (max-width: 767px) {
+  .marquee-item { -webkit-text-stroke-width: 0.8px; }
+}
+.marquee-item:nth-child(3n + 1) { color: var(--color-ink); font-weight: 700; -webkit-text-stroke: 0; }
 .marquee-item::after {
   content: "";
   width: 0.32em;
