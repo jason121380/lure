@@ -35,7 +35,7 @@ export function pageMetadata(opts: {
       siteName: SITE_NAME,
       title: fullTitle,
       description,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "LURE 吸引力 Meta Business Partner 與 Google Partner" }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "LURE 吸引力 美業成長與 AI 營運夥伴" }],
     },
     twitter: {
       card: "summary_large_image",

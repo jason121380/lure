@@ -319,26 +319,20 @@ html.page-hidden .marquee-track {
   }
 }
 
-/* ---------- 導覽列 ---------- */
+/* ---------- 導覽列（一律純白實色底，捲動絕不透出背後內容） ---------- */
 .site-header {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 60;
-  background: rgb(255 255 255 / 0);
-  border-bottom: 1px solid transparent;
-  transition: background-color 0.35s var(--ease-soft), border-color 0.35s var(--ease-soft);
+  background: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  transition: border-color 0.25s var(--ease-soft), box-shadow 0.25s var(--ease-soft);
 }
 
 .site-header[data-scrolled] {
-  background: rgb(255 255 255 / 0.92);
+  background: #ffffff;
   border-bottom-color: var(--color-line);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .site-header[data-scrolled] {
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-  }
+  box-shadow: 0 8px 24px -18px rgb(0 0 0 / 0.16);
 }
 
 /* ---------- 按鈕系統：橘底一律純白字，黑白乾淨俐落 ---------- */

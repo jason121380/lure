@@ -1,17 +1,18 @@
 /**
- * LURE 官網 v3 內容「單一真實來源」：
+ * LURE 官網內容「單一真實來源」：
  * - 本機或資料庫連不上時，網站直接用這份資料（build 不會失敗）
  * - scripts/seed.ts 用這份資料灌進 Railway Postgres
  *
- * 架構只有三條線：代操（廣告投放／社群經營／網站製作）、AI 工具（luredash／lurechat／lurebiz／BeautyOS／Meimate）、
- * 課程（行銷觀念／IG 經營／拍攝攝影／AI 應用）。
- * 不捏造客戶、數字、獎項；舊站沒有的產品細節寫保守版本，列在 report「待 Jason 確認」。
+ * 敘事主軸：針對美業商家（髮廊 美容 美甲 美睫等店家與品牌）的真實痛點，說明 LURE 能給什麼幫助。
+ * 實際解法只涵蓋公司現有三條線：代操（廣告投放 社群經營 網站製作）、AI 工具（luredash lurechat lurebiz BeautyOS Meimate）、
+ * 課程（行銷觀念 IG 經營 拍攝攝影 AI 應用）。
+ * 嚴格遵守：不捏造客戶、數字、獎項或未經證實的官方認證；未知數字保留 TODO(...) 佔位。
  */
 import type { ContentSection, Faq, ServiceItem } from "@/db/schema";
 
 /**
  * 待填佔位：上線前必須換成真實資料（實績數字、案例名稱、「第一」的依據）。
- * 一律用 TODO() 產生，方便 `grep "{{待填:"` 列出清單；頁面上會以淺灰底標示。
+ * 一律用 TODO() 產生，方便 `grep "{{待填:"` 列出清單；頁面上會以低調灰底標示。
  */
 export const TODO = (what: string) => `{{待填:${what}}}`;
 export const hasTodo = (...texts: string[]) => texts.some((t) => t.includes("{{待填:"));
@@ -52,7 +53,7 @@ export const brand: Brand = {
   alternateNames: ["LURE", "LURE 吸引力", "LURE AI", "lure ai", "吸引力", "吸引力科技"],
   slogan: "讓品牌 產生吸引力",
   description:
-    "LURE 吸引力 吸引力科技有限公司 lure ai 提供廣告代操 社群經營與網站製作 自研 luredash lurechat lurebiz BeautyOS Meimate 等 AI 工具 並開設行銷 IG 拍攝與 AI 應用課程",
+    "LURE 吸引力 吸引力科技有限公司 專為美髮 美容 美甲 美睫等美業商家解決找客難 廣告燒錢沒預約 私訊漏接 網路找不到與店務混亂 提供廣告社群網站代操 lure ai 自研工具與團隊實戰訓練",
   taxId: "90897371",
   phone: "02-2522-3061",
   address: {
@@ -72,17 +73,17 @@ export const brand: Brand = {
   },
   lineUrl: LINE_URL,
   instagram: "https://www.instagram.com/lure_marketing/",
-  partners: ["Meta Business Partner", "Google Partner"],
+  partners: [],
 };
 
 export const home: HomeCopy = {
-  tag: "LURE 吸引力 品牌成長夥伴",
-  h1Lines: ["3 種方式", "讓品牌產生"],
+  tag: "LURE 吸引力 美業成長與 AI 營運夥伴",
+  h1Lines: ["美業找客不再硬扛", "讓品牌產生"],
   h1Accent: "吸引力",
-  lead: `${POSITIONING} 廣告代操 AI 工具與實戰課程 一個團隊幫你把流量變成業績`,
+  lead: `LURE 吸引力是${POSITIONING} 針對美髮 美容 美甲 美睫店家最常卡關的找客 私訊漏接 搜尋找不到與店務混亂 替你對症安排代操 AI 工具與團隊訓練`,
   brandStory: [
-    "LURE 吸引力是吸引力科技有限公司的品牌 也是 Meta 與 Google 的官方認證合作夥伴 我們做三件事 替品牌代操廣告 社群與網站 開發 lure ai 系列工具 把重複的行銷與門店工作交給 AI 再把做法整理成課程 讓團隊自己也學得會",
-    "LURE 的意思就是 吸引 好的行銷不是追著客人跑 而是讓品牌的價值被對的人看見 客人自己走進來 我們長期服務美業品牌 從美髮 美容到個人設計師 熟悉門店從曝光 詢問到預約的每一步",
+    "很多美業老闆不是技術不夠好 而是每天光是服務客人 處理店務就已經分身乏術 還要自己研究廣告後台 回不完的私訊 整理 IG 版面與月底抽成對帳",
+    "LURE 吸引力 吸引力科技有限公司 長期貼近美髮 美容 美甲 美睫門店與個人設計師的日常 我們不推銷制式套餐 而是先看你現在卡在哪一段 再用合適的代操服務 lure ai 自研工具或實戰課程幫你把問題解決",
   ],
 };
 
@@ -112,62 +113,234 @@ export const kindMeta: Record<PageKind, { base: string; label: string; navLabel:
 };
 
 /**
- * 卡片標題（數字化）：{n} 會換成該頁 items 的數量，數字永遠跟內容一致。
- * 只放在程式碼，不進資料庫；沒有對應的 slug 就顯示名稱。
+ * 卡片標題（痛點導向白話文，不用內部項目數當賣點）
  */
 export const cardHeadlines: Record<string, string> = {
-  ads: "{n} 件事 讓廣告預算花對地方",
-  social: "{n} 件事 把社群經營成品牌",
-  web: "{n} 項服務 讓客人搜得到也約得到",
-  luredash: "{n} 個 AI 功能 一眼看懂廣告成效",
-  lurechat: "{n} 個功能 幫你接住每一則私訊",
-  lurebiz: "{n} 個功能 管好你的 Google 商家",
-  beautyos: "{n} 件店務 一套系統管好",
-  meimate: "{n} 個功能 24 小時幫你接預約",
-  marketing: "{n} 個單元 從零建立行銷觀念",
-  instagram: "{n} 個單元 IG 越經營越有感",
-  photography: "{n} 個單元 自己拍出好作品",
-  ai: "{n} 個單元 把 AI 用進日常工作",
+  ads: "讓廣告預算對準會進店的客人",
+  social: "讓客人看一眼 IG 就想預約",
+  web: "附近搜尋你 找得到也約得到",
+  luredash: "一眼看懂廣告預算花得值不值",
+  lurechat: "忙碌時段也能接住每一則私訊",
+  lurebiz: "讓附近找服務的客人先看到你",
+  beautyos: "結帳 抽成與庫存不用再熬夜對帳",
+  meimate: "讓客人 24 小時自己選時段預約",
+  marketing: "搞懂行銷邏輯 不再盲目亂試",
+  instagram: "把 IG 整理成會帶客的品牌門面",
+  photography: "用手機也能把好作品拍出高質感",
+  ai: "把重複文案與流程交給 AI 分擔",
 };
 export const cardHeadline = (p: Pick<PageData, "slug" | "name" | "items">) =>
-  cardHeadlines[p.slug]?.replace("{n}", String(p.items.length)) ?? p.name;
+  cardHeadlines[p.slug] ?? p.name;
 
-/** 各類的量詞：「3 種代操服務」「5 個 AI 工具」「4 堂實戰課」 */
+/** 舊 export 保留相容性 */
 export const kindCount: Record<PageKind, { unit: string; noun: string; item: string }> = {
-  service: { unit: "種", noun: "代操服務", item: "服務內容" },
-  tool: { unit: "個", noun: "AI 工具", item: "核心功能" },
-  course: { unit: "堂", noun: "實戰課", item: "課程單元" },
+  service: { unit: "項", noun: "代操解法", item: "協助重點" },
+  tool: { unit: "套", noun: "AI 解法", item: "解決環節" },
+  course: { unit: "門", noun: "實戰訓練", item: "帶練重點" },
 };
 
-/** 「5 個 AI 工具」「3 種代操服務」（英文前補空格） */
-export const countLabel = (kind: PageKind, n: number) => {
-  const { unit, noun } = kindCount[kind];
-  return `${n} ${unit}${/^[A-Za-z0-9]/.test(noun) ? " " : ""}${noun}`;
+export const countLabel = (kind: PageKind, _n?: number) => kindMeta[kind].label;
+
+/**
+ * 反問痛點：每頁與每段開場先講美業商家真實遇到的困擾
+ */
+export const painQuestions: Record<string, string> = {
+  ads: "廣告費一直扣 點擊不少 預約表卻還是空的",
+  social: "現場作品明明很有質感 發文後詢問與預約卻沒起色",
+  web: "客人搜尋你的店名或附近服務 第一眼卻只看到別家",
+  luredash: "廣告後台報表一大堆 看不出錢到底花得值不值",
+  lurechat: "手正在幫客人操作沒空回私訊 等忙完客人早就約別家了",
+  lurebiz: "附近的人在 Google 找髮廊美容美甲 卻先看到隔壁店",
+  beautyos: "結帳記在紙本 抽成與庫存散在試算表 月底對帳總要忙到半夜",
+  meimate: "預約全靠私訊一來一回喬時間 忙起來漏接又常遇到爽約",
+  marketing: "花了不少錢做行銷 卻說不出哪一招真的帶進客人",
+  instagram: "IG 版面雜亂 不知道下一篇要發什麼 滑過就忘",
+  photography: "作品現場看很美 自己拍出來卻暗沉平淡不吸引人",
+  ai: "知道 AI 能省下很多時間 卻不知道美業日常該從哪裡用起",
+};
+
+export const kindPain: Record<PageKind, string> = {
+  service: "每天忙著服務現場客人 沒時間研究廣告 社群與網站",
+  tool: "私訊回不完 預約靠人工記 月底算抽成又對帳到半夜",
+  course: "員工不會拍作品也不會經營社群 每次都要等外包排期",
+};
+
+/** 每個解法頁面的「痛點 → 我們怎麼幫 → 你會得到什麼」結構化摘要 */
+export type PagePainStory = {
+  situation: string;
+  howWeHelp: string;
+  outcome: string;
+};
+
+export const pagePainStories: Record<string, PagePainStory> = {
+  ads: {
+    situation: "廣告費持續支出 卻大多流向不相關的點擊 真正會走進門店的附近客人並沒變多",
+    howWeHelp: "替美業門店重新設定附近受眾 調整貼文與短影音素材 搭配 luredash 追蹤每次詢問成本並一起檢視私訊承接流程",
+    outcome: "不再憑感覺盲投 每一筆廣告花費都對得上詢問與預約 把預算集中在真正有意願進店的客群",
+  },
+  social: {
+    situation: "手藝明明很好 卻因為沒時間企劃與修圖 讓 IG 版面看起來凌亂 客人看過就滑走",
+    howWeHelp: "從帳號健檢與品牌定位出發 替門店規劃貼文主題 統一視覺設計 拍攝手藝與環境短影音並累積口碑討論",
+    outcome: "新客人決定前點進帳號就能一眼感受到專業與質感 從瀏覽作品自然累積信任並主動預約",
+  },
+  web: {
+    situation: "社群貼文很快被洗掉 價目與作品散落各地 客人在 Google 搜尋你的名字或地區服務時找不到入口",
+    howWeHelp: "打造手機優先 附後台可自行更新並做好基礎 SEO 的品牌官網與設計師一頁式網站 串聯作品 服務 評價與預約連結",
+    outcome: "擁有不受演算法影響的品牌門面 搜尋找得到 資訊一次看清楚 預約動線直接順暢",
+  },
+  luredash: {
+    situation: "Meta 廣告後台欄位複雜 老闆忙於店務沒時間每天盯數據 常常花完預算才發現投錯組別",
+    howWeHelp: "把 Meta 廣告帳戶數據集中到同一個畫面 由 AI 持續監控成效波動 判讀受眾與素材表現並提示調整方向",
+    outcome: "不用自己研究艱深報表 幾分鐘就能看懂預算流向與成效變化 更快做出停損或加碼判斷",
+  },
+  lurechat: {
+    situation: "尖峰時段同時湧入 FB 與 IG 私訊留言 設計師與櫃檯忙於現場服務 晚回覆一步客人就轉約別家",
+    howWeHelp: "把 Facebook 與 Instagram 私訊留言統一收進同一個收件匣 由 AI 協助分類詢問類型 草擬回覆並標記未處理對話",
+    outcome: "忙碌時段也能迅速接住每一位潛在客人 減少重複打字時間 避免重要預約詢問被洗掉遺漏",
+  },
+  lurebiz: {
+    situation: "附近有需求的人打開地圖搜尋髮廊 美容或美甲 因為商家資料沒維護 評論沒回覆而流失在地客源",
+    howWeHelp: "透過集中管理介面維護 Google 商家檔案 定期更新活動貼文與作品照片 並有效率地查看與回覆每一則顧客評論",
+    outcome: "在地搜尋與地圖曝光更穩定 新客打開評價就能看見細心經營的品牌態度 提高到店意願",
+  },
+  beautyos: {
+    situation: "每日結帳寫在紙本 設計師與助理抽成算法複雜 產品庫存靠目測 每到月底對帳算薪水總要熬夜",
+    howWeHelp: "把美業門店日常的打單結帳 收支紀錄 抽成與薪資計算 報表分析 商品進銷存與店內活動整合進同一套系統",
+    outcome: "每日帳務與每位夥伴的抽成清楚透明 收店不再重複對帳 老闆把心思放回服務品質與門店成長",
+  },
+  meimate: {
+    situation: "客人半夜想預約只能先傳私訊 白天雙方來回確認空檔耗掉大量時間 預約前沒提醒又容易遇到臨時爽約",
+    howWeHelp: "提供 24 小時手機線上預約 系統於預約前自動發送提醒 並整合顧客來店紀錄 回訪推播與設計師專屬行程後台",
+    outcome: "非營業時間也能自動接進預約 大幅減少私訊來回溝通 降低爽約空窗並累積可追蹤的熟客名單",
+  },
+  marketing: {
+    situation: "跟風發貼文 偶爾下廣告 找過不同外包卻始終不知道哪一步出了問題 錢花出去卻沒留下方法",
+    howWeHelp: "帶美業店主與團隊從客群 內容 廣告到詢問成交拆解完整行銷邏輯 釐清每一個環節該看什麼指標",
+    outcome: "不再靠運氣或聽信片面話術 團隊能清楚判斷自己現階段該補內容 投廣告還是優化成交承接",
+  },
+  instagram: {
+    situation: "想讓設計師和門店夥伴自己經營 IG 卻總是不知道拍什麼 寫什麼 帳號風格忽冷忽熱留不住人",
+    howWeHelp: "手把手建立 IG 作品牆版面規劃 貼文企劃節奏 限時動態互動技巧與個人檔案預約導流設計",
+    outcome: "團隊不用每天煩惱發文題材 每個帳號都能穩定產出風格一致 讓人想追蹤又好預約的內容",
+  },
+  photography: {
+    situation: "染燙剪裁 皮膚管理或美甲細節明明很到位 自己拿手機拍卻光線混濁 角度呆板 呈現不出該有的價值",
+    howWeHelp: "從美業作品最需要的構圖 打光 基礎修圖 到短影音腳本 拍攝與剪輯 直接用手機就能上手操作",
+    outcome: "不必每次都等攝影師檔期 設計師自己就能在店裡拍出乾淨俐落 展現手藝細節的作品照與短影音",
+  },
+  ai: {
+    situation: "每天光寫貼文 改圖 想活動與整理話術就耗掉下班時間 想用 AI 加速卻不知從何下手",
+    howWeHelp: "示範如何把 AI 工具實際接進美業日常 包含貼文與廣告文案發想 行銷素材調整 排程企劃與客服流程整理",
+    outcome: "不用會寫程式就能立刻上手 把重複耗時的整理工作交給 AI 讓團隊把精力留給創意與現場服務",
+  },
 };
 
 /**
- * 反問痛點：每段開場先用一句白話問出美業老闆／設計師的痛點，再接解法與數字化標題。
- * 內容頁依 slug；總覽頁依 kind。只放在程式碼（不進資料庫）。
+ * 首頁主軸：美業商家 6 大真實痛點章節（痛點 → LURE 怎麼幫 → 你會得到什麼）
  */
-export const painQuestions: Record<string, string> = {
-  ads: "廣告費一直燒 詢問和預約卻沒變多",
-  social: "IG 天天發文 追蹤和預約還是沒起色",
-  web: "客人搜尋你的名字 卻只找到別人",
-  luredash: "廣告後台數字一大堆 看不出錢花得值不值",
-  lurechat: "私訊回不完 一忙就漏接客人",
-  lurebiz: "附近的人在找服務 卻先看到隔壁店",
-  beautyos: "月底算抽成 對帳 又要忙到半夜",
-  meimate: "預約靠私訊來回 一忙就漏接",
-  marketing: "做了很多行銷 卻說不出哪一招有用",
-  instagram: "IG 版面很亂 不知道下一篇要發什麼",
-  photography: "作品明明很好 拍出來卻不吸引人",
-  ai: "聽說 AI 很好用 卻不知道從哪裡開始",
+export type PainChapter = {
+  id: string;
+  shortLabel: string;
+  category: string;
+  titleLines: [string, string];
+  situation: string;
+  howWeHelp: string;
+  outcome: string;
+  solutions: { label: string; href: string; kind: PageKind }[];
+  visual: "ads" | "inbox" | "search" | "ops" | "social" | "team";
 };
-export const kindPain: Record<PageKind, string> = {
-  service: "廣告費一直燒 客人卻沒變多",
-  tool: "私訊回不完 預約一直漏接",
-  course: "每次都要等外包 內容才出得來",
-};
+
+export const painChapters: PainChapter[] = [
+  {
+    id: "pain-ads",
+    shortLabel: "廣告花了沒預約",
+    category: "客源與廣告痛點",
+    titleLines: ["客人越來越難找", "廣告費花了卻沒換成預約"],
+    situation: "廣告費一直扣 貼文也有人點 預約表卻始終填不滿 也不知道問題出在受眾 素材還是私訊回覆",
+    howWeHelp:
+      "我們先替你盤點附近真正有需求的客群 透過廣告投放代操重整 Meta 與 Google 受眾及素材 搭配自研 luredash 監控每一組廣告成效並同步檢視私訊承接流程",
+    outcome: "每一筆廣告預算都看得到對應的詢問與表現 不再憑感覺盲燒 把錢集中在真正會走進店裡的客人身上",
+    solutions: [
+      { label: "廣告投放代操", href: "/services/ads", kind: "service" },
+      { label: "luredash 廣告 AI 分析", href: "/ai-tools/luredash", kind: "tool" },
+    ],
+    visual: "ads",
+  },
+  {
+    id: "pain-inbox",
+    shortLabel: "私訊回不完漏接",
+    category: "私訊與預約痛點",
+    titleLines: ["手正在服務客人", "私訊回不完一忙就漏接"],
+    situation: "正在剪髮 染燙 做臉或接睫毛 根本沒空看手機 等忙完打開訊息 客人早就預約別間店了",
+    howWeHelp:
+      "用 lurechat 把 Facebook 與 Instagram 的私訊留言集中到同一個收件匣 由 AI 協助分類並草擬回覆 同時搭配 Meimate 讓客人 24 小時用手機自己選時段 預約前自動提醒",
+    outcome: "尖峰時段與半夜都不漏接潛在客人 大幅減少來回喬時間的訊息負擔 降低爽約空窗 現場服務更專心",
+    solutions: [
+      { label: "lurechat 私訊 AI 客服", href: "/ai-tools/lurechat", kind: "tool" },
+      { label: "Meimate 24 小時線上預約", href: "/ai-tools/meimate", kind: "tool" },
+    ],
+    visual: "inbox",
+  },
+  {
+    id: "pain-search",
+    shortLabel: "網路上找不到你",
+    category: "搜尋與門面痛點",
+    titleLines: ["網路上找不到你", "附近客人先看到隔壁店"],
+    situation: "客人在 Google 搜尋你的店名 設計師名字或附近美業服務 滑下來不是找不到就是評論沒人管",
+    howWeHelp:
+      "透過網站製作替門店與個人設計師打造手機優先 附後台好更新並做好基礎 SEO 的品牌官網與設計師一頁式網站 搭配 lurebiz 集中維護 Google 商家檔案 貼文與評論回覆",
+    outcome: "不只依賴社群演算法 附近有需求的客人搜尋時找得到你 作品 價目 評論與預約方式一次看清楚",
+    solutions: [
+      { label: "網站製作與一頁式網站", href: "/services/web", kind: "service" },
+      { label: "lurebiz Google 商家管理", href: "/ai-tools/lurebiz", kind: "tool" },
+    ],
+    visual: "search",
+  },
+  {
+    id: "pain-ops",
+    shortLabel: "店務預約靠人工",
+    category: "店務與營運痛點",
+    titleLines: ["預約 結帳 抽成靠人工", "月底對帳總要忙到半夜"],
+    situation: "預約記在聊天室 結帳寫在紙本 設計師與助理抽成和商品庫存散在好幾份表格 每天收店還要花時間重算",
+    howWeHelp:
+      "導入專為美業打造的 BeautyOS 店務管理系統 整合打單結帳 收支 抽成薪資 報表分析 商品進銷存與店內活動 並搭配 Meimate 線上預約與設計師專屬後台",
+    outcome: "門店營收 庫存與每位夥伴的抽成清楚透明 收店不再手動對帳 老闆把精力留給服務品質與下一階段擴張",
+    solutions: [
+      { label: "BeautyOS 美業店務系統", href: "/ai-tools/beautyos", kind: "tool" },
+      { label: "Meimate 設計師行程與預約", href: "/ai-tools/meimate", kind: "tool" },
+    ],
+    visual: "ops",
+  },
+  {
+    id: "pain-social",
+    shortLabel: "IG 發了沒人約",
+    category: "社群與信任痛點",
+    titleLines: ["作品明明做得很好", "IG 發了卻沒人追蹤沒人約"],
+    situation: "現場客人滿意度很高 但社群版面零散 拍出來的畫面沒亮點 陌生人點進 IG 滑兩秒就關掉",
+    howWeHelp:
+      "交給社群經營代操 從帳號健檢與品牌定位開始 規劃每月貼文主題與文案 統一視覺設計 拍攝呈現手藝與店內氛圍的短影音並經營口碑討論",
+    outcome: "讓還沒進過店的客人先透過螢幕感受到你的專業與審美 穩定建立品牌信任 讓觀看自然轉換成私訊與預約",
+    solutions: [{ label: "社群經營代操", href: "/services/social", kind: "service" }],
+    visual: "social",
+  },
+  {
+    id: "pain-team",
+    shortLabel: "員工不會經營社群",
+    category: "團隊能力痛點",
+    titleLines: ["員工不會拍也不會發", "每次出內容都要等外包"],
+    situation: "設計師與門店夥伴想經營個人品牌與作品集 卻不知道怎麼構圖打光 怎麼規劃 IG 或怎麼用 AI 省時間",
+    howWeHelp:
+      "把我們在美業代操現場驗證過的方法整理成實戰訓練 針對行銷觀念 IG 經營 作品拍攝攝影與 AI 日常應用 帶你的團隊一步步學會自己操作",
+    outcome: "不必每一篇貼文都等外部排期 團隊自己就能拍出有質感的作品照與短影音 善用 AI 縮短準備時間 持續累積門店聲量",
+    solutions: [
+      { label: "行銷觀念", href: "/courses/marketing", kind: "course" },
+      { label: "IG 經營", href: "/courses/instagram", kind: "course" },
+      { label: "拍攝 攝影", href: "/courses/photography", kind: "course" },
+      { label: "AI 應用", href: "/courses/ai", kind: "course" },
+    ],
+    visual: "team",
+  },
+];
 
 /* ───────────── 服務實績／客戶案例（全部待填，不可捏造） ───────────── */
 export type CaseStudy = {
@@ -185,12 +358,14 @@ export type CaseStudy = {
   /** 還沒有圖片時，圖片位置顯示的待填說明 */
   imageTodo: string;
 };
+
 export const trackRecord = {
   stats: [
     { value: TODO("服務過的客戶 品牌 數"), label: "服務過的美業品牌" },
     { value: TODO("服務過的門店數"), label: "合作門店" },
   ],
 };
+
 export const caseStudies: CaseStudy[] = [1, 2, 3].map((n) => ({
   brand: TODO(`案例 ${n} 品牌名稱`),
   industry: TODO(`案例 ${n} 業態 例 美髮沙龍`),
@@ -220,34 +395,33 @@ export const pages: PageData[] = [
     kind: "service",
     slug: "ads",
     name: "廣告投放",
-    tagline: "Meta Google 廣告代操",
-    summary: "Meta 與 Google 官方認證夥伴 替你規劃受眾 素材與預算 目標是詢問與預約 不是點擊數",
-    seoTitle: "廣告代操｜Meta 廣告 Google 廣告投放",
+    tagline: "解決廣告燒錢沒預約",
+    summary: "替美業店家規劃 Meta 與 Google 受眾 素材與預算 目標對準詢問與到店預約 而不是虛高的點擊數",
+    seoTitle: "美業廣告代操｜解決 Meta 與 Google 廣告燒錢沒預約",
     seoDescription:
-      "LURE 吸引力提供 Meta Facebook Instagram 與 Google 廣告代操 官方認證夥伴團隊從受眾 素材 預算到私訊承接一起規劃 並用 luredash 追蹤每一筆預算的成效",
-    h1: "廣告代操｜4 件事 讓 Meta 與 Google 廣告預算花對地方",
-    lead:
-      "LURE 吸引力是 Meta Business Partner 與 Google Partner 我們替品牌規劃 Facebook Instagram 與 Google 廣告 從受眾 素材 預算到私訊承接一起看 讓每一筆預算都對得上詢問與預約",
+      "LURE 吸引力針對美髮 美容 美甲 美睫商家提供 Meta Facebook Instagram 與 Google 廣告代操 從受眾 素材 預算到私訊承接一起規劃 並用 luredash 追蹤每筆花費成效",
+    h1: "廣告投放代操｜別讓廣告預算白燒 把錢花在會預約的客人身上",
+    lead: "很多美業店家不是沒投廣告 而是投給不對的人或接不住私訊 LURE 吸引力替你規劃 Facebook Instagram 與 Google 廣告 從受眾 素材 預算到私訊承接一起檢視 讓預算對得上詢問與預約",
     items: [
-      { name: "Meta 廣告", description: "Facebook Instagram 廣告策略 受眾設定與素材測試 依淡旺季調整預算" },
-      { name: "Google 廣告與商家曝光", description: "搜尋廣告與 Google 商家檔案優化 讓附近有需求的人搜尋時看到你" },
-      { name: "私訊承接輔導", description: "廣告帶來的私訊要接得住才會成交 我們一起檢查回覆流程與話術" },
-      { name: "成效報告", description: "定期檢視花費 詢問與預約 用數字說清楚錢花在哪裡 帶來什麼" },
+      { name: "Meta 廣告規劃與優化", description: "針對附近美業客群設定 Facebook 與 Instagram 受眾 持續測試素材並依淡旺季調整預算" },
+      { name: "Google 搜尋與商家曝光", description: "搭配搜尋廣告與 Google 商家檔案優化 讓附近正在找服務的客人先看見你" },
+      { name: "私訊承接流程檢視", description: "廣告帶進詢問卻接不住就等於浪費 我們一起檢查回覆節奏與預約引導話術" },
+      { name: "透明成效回報", description: "定期檢視廣告花費 詢問量與預約表現 用清楚數字說出預算花在哪裡" },
     ],
     sections: [
       {
-        heading: "先找出符合 3 個條件的人 再決定錢花在哪",
-        body: "同一筆預算 投給 附近 近期有需求 對這項服務有興趣 的人 和泛泛地投給大眾 結果差很多 我們先釐清你的客人是誰 想要什麼 再決定平台 受眾與素材",
+        heading: "先鎖定附近真正有需求的客群 再決定預算花在哪",
+        body: "同樣一筆廣告費 投給附近近期想整理頭髮 做臉或美甲美睫的人 和漫無目的推給陌生大眾 結果完全不同 我們先釐清你的主力服務與客群輪廓 再規劃平台與素材",
       },
       {
-        heading: "用 luredash 1 個後台 看懂每一筆廣告預算",
-        body: "LURE 自研的 luredash 會整合 Meta 廣告帳戶數據 用 AI 協助監控成效與判讀受眾表現 你不用自己研究後台 也能知道每一筆預算帶來了什麼",
+        heading: "搭配 luredash 看懂每一筆廣告費帶來的詢問",
+        body: "結合 LURE 自研的 luredash 整合 Meta 廣告帳戶數據 由 AI 協助監控成效與判讀受眾表現 老闆不必天天研究複雜後台 也能掌握預算是否花在刀口上",
       },
     ],
     faqs: [
-      { q: "LURE 吸引力有哪些廣告平台認證", a: "LURE 吸引力是 Meta Business Partner 與 Google Partner 兩個平台的官方認證合作夥伴" },
-      { q: "廣告代操費用怎麼算", a: "依品牌規模 平台與目標而定 廣告預算與代操服務費分開計算 歡迎透過 LINE 告訴我們你的狀況 顧問會提供建議與報價" },
-      { q: "預算不多也可以投廣告嗎", a: "可以 預算有限時更需要精準 先鎖定最有機會成交的客群與服務 再依成效逐步調整" },
+      { q: "之前自己投過廣告卻沒什麼預約 可以怎麼改善", a: "多數情況出在受眾太寬 素材沒切中客人痛點 或私訊承接斷層 我們會先檢視過去投放紀錄與私訊流程 找出流失環節再重新調整" },
+      { q: "廣告代操費用怎麼計算", a: "依門店規模 投放平台與目標而定 廣告預算與代操服務費分開計算 歡迎透過 LINE 告訴我們現況 顧問會提供對應建議與報價" },
+      { q: "預算有限的個人設計師或小店也適合嗎", a: "適合 預算越有限越不能亂燒 先集中鎖定最容易成交的主力項目與周邊區域 依實際詢問成效再逐步放大" },
     ],
     sort: 1,
   },
@@ -255,34 +429,33 @@ export const pages: PageData[] = [
     kind: "service",
     slug: "social",
     name: "社群經營",
-    tagline: "IG Facebook 社群代操",
-    summary: "從帳號定位 貼文企劃 視覺設計到短影音 讓第一次看到你的人就想追蹤 想預約",
-    seoTitle: "社群代操｜IG Facebook 社群經營與短影音",
+    tagline: "解決 IG 發文沒起色",
+    summary: "從帳號健檢定位 貼文企劃 視覺設計到短影音 讓陌生客人滑進你的 IG 就想追蹤想預約",
+    seoTitle: "美業社群代操｜解決 IG Facebook 發文沒人預約與版面雜亂",
     seoDescription:
-      "LURE 吸引力社群代操 帳號健檢與定位 IG Facebook 貼文企劃 美編設計 短影音與口碑經營 用內容建立信任 帶動詢問與預約",
-    h1: "社群代操｜5 件事 把 IG 與 Facebook 經營成品牌",
-    lead:
-      "客人決定之前 一定會先看你的 IG LURE 吸引力從帳號定位開始 規劃貼文 設計視覺 拍攝短影音並經營口碑 讓品牌的專業被看見 被記住",
+      "LURE 吸引力針對美業店家提供社群代操 帳號健檢與定位 IG Facebook 貼文企劃 視覺設計 短影音拍攝與口碑經營 把好手藝轉成看得見的信任與預約",
+    h1: "社群經營代操｜作品很好卻沒人約 讓 IG 與 Facebook 替你累積信任",
+    lead: "美業客人決定預約前 幾乎都會先點進你的 IG 檢查作品與風格 LURE 吸引力從帳號定位切入 整合貼文企劃 視覺設計 短影音與口碑經營 讓好手藝不再被埋沒",
     items: [
-      { name: "帳號健檢與定位", description: "盤點現有帳號 找出目標客群與差異化 決定內容方向" },
-      { name: "貼文企劃與文案", description: "規劃每月主題 文案與發佈節奏 讓帳號持續有料" },
-      { name: "視覺設計", description: "貼文 Banner 海報與價目表設計 建立一致的品牌視覺" },
-      { name: "短影音", description: "店家介紹與個人品牌短影音 從腳本 拍攝到剪輯" },
-      { name: "口碑經營", description: "規劃論壇與社群上的討論內容 讓客人搜尋時看得到評價" },
+      { name: "帳號健檢與品牌定位", description: "盤點現有帳號為什麼留不住人 找出與附近同業的差異化與內容方向" },
+      { name: "貼文企劃與文案撰寫", description: "規劃每月主題 文案與發佈節奏 解決現場忙到沒空想發文的困擾" },
+      { name: "一致品牌視覺設計", description: "統一貼文 Banner 活動海報與價目表風格 讓客人第一眼就記住你" },
+      { name: "手藝與門店短影音", description: "從腳本 拍攝到剪輯 完整呈現設計師手藝 服務細節與空間氛圍" },
+      { name: "線上口碑討論經營", description: "規劃論壇與社群討論內容 讓客人在決定前搜尋時看得到真實好感" },
     ],
     sections: [
       {
-        heading: "先回答 3 個問題 再開始發文",
-        body: "每個帳號都從健檢與定位開始 你的客人是誰 和同業差在哪 作品要怎麼呈現 方向對了 每一篇貼文才會累積成品牌",
+        heading: "先解決帳號沒記憶點的問題 再談穩定發文",
+        body: "很多美業帳號天天發作品照 卻還是沒人詢問 原因在於缺少定位與差異化 我們先釐清你想吸引哪一種客人 再決定每篇貼文怎麼說故事",
       },
       {
-        heading: "用短影音 把手藝 環境 個性 3 件事拍給客人看",
-        body: "服務業是人的生意 用短影音呈現手藝 環境與個性 比單張圖片更容易建立信任 也更容易被推薦給新的潛在客人",
+        heading: "用短影音把現場手藝與環境直接拍給客人看",
+        body: "美業是高度仰賴信任的服務 透過短影音展現操作過程 環境細節與設計師個性 比單張靜態照片更容易消除陌生客的猶豫",
       },
     ],
     faqs: [
-      { q: "社群代操包含哪些內容", a: "依方案組合 可包含帳號健檢與定位 每月貼文企劃與設計 短影音與口碑經營 實際篇數與內容會依需求規劃" },
-      { q: "只想做短影音可以嗎", a: "可以 短影音 視覺設計都能單獨合作 也能和廣告投放搭配" },
+      { q: "社群代操一定要全包嗎 可以只做短影音或視覺嗎", a: "可以 依門店現階段最缺的環節彈性搭配 短影音 視覺設計或完整代操都能單獨規劃 也能與廣告投放配合" },
+      { q: "我們平常很忙 配合社群代操需要花很多時間嗎", a: "我們會在前期先對齊品牌風格與每月排程 盡量減少干擾現場服務的溝通成本 讓團隊專心顧好客人" },
     ],
     sort: 2,
   },
@@ -290,35 +463,34 @@ export const pages: PageData[] = [
     kind: "service",
     slug: "web",
     name: "網站製作",
-    tagline: "一頁式網站 品牌官網 SEO",
-    summary: "設計師一頁式網站 品牌官網與電商網站 手機優先 後台好改 並做好基礎 SEO",
-    seoTitle: "網站製作｜一頁式網站 品牌官網與 SEO",
+    tagline: "解決網路上找不到你",
+    summary: "替門店與個人設計師打造品牌官網與設計師一頁式網站 手機好逛 後台好改 並做好基礎 SEO",
+    seoTitle: "美業網站製作｜設計師一頁式網站 品牌官網與在地 SEO",
     seoDescription:
-      "LURE 吸引力網站製作 設計師一頁式網站 品牌官網 活動頁與電商網站 手機優先 後台可自行更新 並做好 SEO 讓客人搜尋時找得到你",
-    h1: "網站製作｜5 項服務 從一頁式網站到品牌官網",
-    lead:
-      "社群會改演算法 網站永遠是你的 LURE 吸引力製作一頁式網站 品牌官網與電商網站 把作品 服務 評價與預約放在一起 並做好 SEO 讓搜尋找得到",
+      "LURE 吸引力專為美業門店與設計師製作一頁式網站 品牌官網 活動頁與電商網站 手機優先 後台可自行更新 並做好基礎 SEO 讓附近客人搜尋找得到也約得到",
+    h1: "網站製作｜客人在網路上找不到你 打造搜得到也約得到的品牌門面",
+    lead: "社群貼文很快被洗掉 演算法說變就變 網站卻是永遠屬於你的門面 LURE 吸引力把作品 服務 價目 評價與預約收在同一個手機好逛的入口 並做好基礎 SEO",
     externalUrl: LANDING_URL,
     items: [
-      { name: "設計師一頁式網站", description: "為美髮 美容設計師打造的個人官網 附後台 可自行更新作品 服務與預約連結", href: LANDING_URL },
-      { name: "品牌官網", description: "介紹品牌 服務與門店資訊的正式網站 作為所有廣告與社群的落腳處" },
-      { name: "活動頁與一頁式銷售頁", description: "為廣告導流設計的單頁網站 專注一個行動 諮詢 預約或購買" },
-      { name: "電商網站", description: "販售商品 課程或票券的線上通路" },
-      { name: "SEO 與 Google 商家", description: "標題 結構化資料 在地關鍵字與 Google 商家串接 讓網站被搜尋到" },
+      { name: "設計師一頁式網站", description: "專為美髮 美容 美甲 美睫設計師打造 附後台可自行更新作品 價目與預約連結", href: LANDING_URL },
+      { name: "美業品牌官網", description: "完整呈現品牌理念 服務項目與門店資訊 承接所有廣告與搜尋流量" },
+      { name: "活動與導流單頁", description: "為廣告與檔期活動設計的單頁入口 聚焦諮詢 預約或購買行動" },
+      { name: "線上商品與票券電商", description: "讓髮品 保養品 課程或服務票券都能線上成交" },
+      { name: "基礎 SEO 與 Google 商家串接", description: "整理標題 結構化資料與在地關鍵字 讓搜尋地區與服務的客人找得到你" },
     ],
     sections: [
       {
-        heading: "網站做得到 貼文做不到的 3 件事",
-        body: "貼文會被洗下去 網站不會 網站能被 Google 收錄 客人搜尋你的名字或 地區＋服務 時更容易找到你 也能一次把服務 價格與預約方式說清楚",
+        heading: "解決貼文被洗掉 客人找不到價目與預約入口的困擾",
+        body: "客人點進社群常要滑很久才看得到服務與價格 網站能被 Google 收錄 搜尋店名或地區服務時更容易出現 也能一次把作品 服務與預約動線說清楚",
       },
       {
-        heading: "新作品 新價目 新連結 3 種更新自己就能改",
-        body: "網站附後台編輯 新作品 新價目 新的預約連結都能自行更新 版型以手機優先設計 因為大多數客人都在手機上看",
+        heading: "新作品 新價目 新預約連結 附後台自己隨時改",
+        body: "不必每次換一張作品或調一個價格都要找工程師 網站附後台可自行編輯 並以手機瀏覽為優先 符合大多數美業客人的使用習慣",
       },
     ],
     faqs: [
-      { q: "設計師一頁式網站在哪裡看", a: "可以到 landing.lure.com.tw 瀏覽設計師一頁式網站的介紹與方案 或透過 LINE 詢問" },
-      { q: "網站上線後可以自己修改嗎", a: "可以 網站附後台 常用的內容都能自行更新 不需要工程人員" },
+      { q: "設計師一頁式網站可以先看範例嗎", a: "可以前往 landing.lure.com.tw 瀏覽設計師一頁式網站介紹 或透過 LINE 請顧問依你的業態提供說明" },
+      { q: "網站上線後想更新作品和價目表會很麻煩嗎", a: "不會 網站都附帶好操作的後台 日常更換照片 文字與預約連結都能自己完成" },
     ],
     sort: 3,
   },
@@ -328,119 +500,142 @@ export const pages: PageData[] = [
     kind: "tool",
     slug: "luredash",
     name: "luredash",
-    tagline: "Meta 廣告 AI 分析平台",
-    summary: "整合 Meta 廣告帳戶數據 用 AI 監控成效 判讀受眾並提出優化建議",
-    seoTitle: "luredash｜Meta 廣告 AI 智能分析平台",
+    tagline: "解決廣告後台看不懂",
+    summary: "整合 Meta 廣告帳戶數據 由 AI 監控成效 判讀受眾並提出優化建議 不再盲目燒預算",
+    seoTitle: "luredash｜解決 Meta 廣告後台看不懂的 AI 分析平台",
     seoDescription:
-      "luredash 是 LURE 吸引力自研的 Meta 廣告 AI 智能平台 整合廣告帳戶數據 以 AI 監控成效 判讀受眾表現並提出優化建議 讓預算花在真正會成交的客人身上",
-    h1: "luredash｜4 個 AI 功能 一眼看懂 Meta 廣告成效",
-    lead:
-      "luredash 是 LURE 吸引力自研的 lure ai 工具之一 它整合 Meta 廣告帳戶數據 用 AI 監控成效 判讀受眾表現並提出優化建議 讓廣告預算花在真正會進店的客人身上",
+      "luredash 是 LURE 吸引力自研的 Meta 廣告 AI 分析工具 整合廣告數據 持續監控成效並判讀受眾與素材表現 幫美業店家看清每筆預算花得值不值",
+    h1: "luredash｜廣告後台數字看不懂 讓 AI 幫你盯緊每一筆預算",
+    lead: "美業老闆忙著顧店 很難每天打開複雜的廣告後台逐項檢查 luredash 把 Meta 廣告帳戶數據收攏到同一個畫面 由 AI 監控異常 判讀受眾並提示下一步調整方向",
     externalUrl: "https://luredash.lure.com.tw/",
     items: [
-      { name: "廣告數據整合", description: "把 Meta 廣告帳戶的數據集中在同一個畫面" },
-      { name: "AI 成效監控", description: "持續追蹤廣告表現 提醒需要注意的變化" },
-      { name: "受眾判讀", description: "協助判讀哪些受眾與素材表現較好" },
-      { name: "優化建議", description: "依數據提出下一步可以調整的方向" },
+      { name: "廣告數據集中整合", description: "把分散的 Meta 廣告帳戶指標整理到同一個易讀畫面" },
+      { name: "AI 成效異常監控", description: "持續追蹤花費與詢問表現 第一時間提醒需要注意的波動" },
+      { name: "受眾與素材判讀", description: "協助看清哪一組受眾與素材真的帶來較划算的詢問" },
+      { name: "具體優化方向建議", description: "依實際數據給出調整建議 減少憑感覺加減預算的風險" },
     ],
     sections: [
-      { heading: "luredash 最適合這 2 種團隊", body: "需要投放 Meta 廣告 但沒時間天天研究後台的品牌與店家 以及需要管理多個廣告帳戶的行銷團隊" },
+      {
+        heading: "適合沒時間研究後台 卻不想讓預算白白流掉的美業團隊",
+        body: "無論是自己投放 Meta 廣告的門店老闆 還是需要同時檢視多家分店廣告帳戶的品牌團隊 都能用更短時間看懂廣告到底有沒有發揮作用",
+      },
     ],
-    faqs: [{ q: "luredash 要怎麼開始使用", a: "可以前往 luredash.lure.com.tw 或透過 LINE 洽詢導入方式" }],
+    faqs: [{ q: "luredash 要怎麼開始導入使用", a: "可以直接前往 luredash.lure.com.tw 查看 或透過 LINE 告訴我們你的廣告帳戶現況 由顧問協助導入" }],
     sort: 11,
   },
   {
     kind: "tool",
     slug: "lurechat",
     name: "lurechat",
-    tagline: "FB IG 私訊 AI 客服",
-    summary: "收攏 Facebook Instagram 私訊與留言 AI 協助分類 草擬回覆與追蹤未處理訊息",
-    seoTitle: "lurechat｜Facebook Instagram 私訊 AI 客服平台",
+    tagline: "解決私訊回不完漏接",
+    summary: "集中收攏 Facebook 與 Instagram 私訊留言 由 AI 協助分類 草擬回覆並追蹤未處理詢問",
+    seoTitle: "lurechat｜解決 FB IG 私訊回不完漏接的 AI 客服平台",
     seoDescription:
-      "lurechat 是 LURE 吸引力自研的 Meta AI 客服管理平台 統一收攏 Facebook Instagram 私訊與留言 由 AI 協助分類 草擬回覆與追蹤未處理訊息 避免詢問流失",
-    h1: "lurechat｜4 個功能 讓 AI 幫你接住 FB 與 IG 私訊",
-    lead:
-      "廣告帶來詢問 沒人即時回就會流失 lurechat 把 Facebook Instagram 的私訊與留言集中在一起 由 AI 協助分類 草擬回覆並追蹤還沒處理的訊息",
+      "lurechat 是 LURE 吸引力自研的 Meta 私訊 AI 客服平台 統一管理 Facebook 與 Instagram 私訊留言 由 AI 分類 草擬回覆並追蹤未回覆訊息 避免美業客人流失",
+    h1: "lurechat｜一忙就漏回私訊 讓 AI 幫你接住每一個 FB 與 IG 詢問",
+    lead: "花錢打廣告好不容易帶來詢問 卻因為現場忙著操作沒即時回覆 客人轉頭就預約別家 lurechat 把 FB 與 IG 私訊留言集中管理 由 AI 分類 草擬回覆並提醒還沒處理的對話",
     externalUrl: "https://lurechat.zeabur.app/",
     items: [
-      { name: "訊息集中", description: "Facebook Instagram 私訊與留言在同一個收件匣處理" },
-      { name: "AI 分類", description: "自動整理訊息類型 先處理最重要的詢問" },
-      { name: "AI 草擬回覆", description: "依情境產生回覆草稿 由人確認後送出" },
-      { name: "未處理追蹤", description: "提醒還沒回覆的訊息 避免客人被晾著" },
+      { name: "FB IG 訊息集中處理", description: "私訊與貼文留言統一收進同一個收件匣 不用反覆切換帳號" },
+      { name: "AI 自動分類詢問", description: "先整理出預約 問價與常見問題 優先處理最有機會成交的客人" },
+      { name: "AI 草擬回覆內容", description: "依對話情境產生回覆草稿 確認後即可送出 大幅減少重複打字" },
+      { name: "未處理對話提醒", description: "標記還沒回覆的詢問 避免尖峰時段把客人晾在一旁" },
     ],
-    sections: [{ heading: "遇到這 3 種狀況 就交給 lurechat", body: "私訊量大 客服人力有限 或常在忙碌時漏回訊息的品牌與門店" }],
-    faqs: [{ q: "lurechat 會自動代替我回覆嗎", a: "lurechat 以協助為主 AI 會分類訊息並草擬回覆 實際送出方式可依你的流程設定 導入前顧問會一起確認" }],
+    sections: [
+      {
+        heading: "幫人手有限的美業門店接住每一波私訊高峰",
+        body: "當櫃檯人手吃緊 或設計師必須同時服務現場與回訊息時 lurechat 能幫你穩住回覆品質與速度 不讓辛苦帶進來的流量在私訊這一關流失",
+      },
+    ],
+    faqs: [
+      {
+        q: "lurechat 會不會亂回客人 造成溝通誤會",
+        a: "lurechat 以協助為主 AI 會先分類訊息並草擬回覆 實際送出規則可依門店流程設定 導入前顧問會與你一起確認",
+      },
+    ],
     sort: 12,
   },
   {
     kind: "tool",
     slug: "lurebiz",
     name: "lurebiz",
-    tagline: "Google 商家管理平台",
-    summary: "集中管理 Google 商家檔案 貼文與評論回覆 優化在地搜尋排名",
-    seoTitle: "lurebiz｜Google 商家檔案管理平台",
+    tagline: "解決在地搜尋找不到你",
+    summary: "集中管理 Google 商家檔案 活動貼文與顧客評論回覆 強化附近搜尋與地圖能見度",
+    seoTitle: "lurebiz｜解決附近搜尋找不到你的 Google 商家管理平台",
     seoDescription:
-      "lurebiz 是 LURE 吸引力自研的 Google 商家管理平台 集中管理商家檔案 貼文與評論回覆 優化在地搜尋 讓附近的客人搜尋時先看到你",
-    h1: "lurebiz｜4 個功能 把 Google 商家管理變簡單",
-    lead:
-      "附近的客人搜尋服務時 Google 商家是他們第一個看到的資訊 lurebiz 讓你集中管理商家檔案 貼文與評論回覆 把在地搜尋這件事做好",
+      "lurebiz 是 LURE 吸引力自研的 Google 商家管理平台 集中維護門店資訊 貼文與評論回覆 協助美業門店把握附近搜尋與 Google 地圖客源",
+    h1: "lurebiz｜附近客人先看到隔壁店 把 Google 商家與評論一次顧好",
+    lead: "附近的人在手機搜尋髮廊 美容 美甲或美睫時 Google 商家往往是他們第一個看到的門面 lurebiz 幫你集中維護檔案 更新貼文與回覆評論 不再放著評論生灰塵",
     externalUrl: "https://lurebiz.lure.com.tw/",
     items: [
-      { name: "商家檔案管理", description: "營業資訊 服務與照片集中維護" },
-      { name: "貼文發佈", description: "在 Google 商家上發佈最新消息與活動" },
-      { name: "評論回覆", description: "集中查看與回覆評論 經營線上口碑" },
-      { name: "在地搜尋優化", description: "協助提升在地搜尋與地圖上的曝光" },
+      { name: "門店檔案集中維護", description: "營業時間 服務項目與門店作品照片統一管理 避免資訊過期誤導客人" },
+      { name: "商家貼文定期發佈", description: "直接在 Google 商家更新檔期活動與最新消息 保持帳號活躍度" },
+      { name: "顧客評論集中回覆", description: "統一查看與回覆每則評論 讓潛在客人看見品牌的細心與口碑" },
+      { name: "在地搜尋曝光優化", description: "持續整理門店資訊與互動訊號 協助提升附近搜尋與地圖上的能見度" },
     ],
-    sections: [{ heading: "lurebiz 最適合這 2 種店家", body: "有實體門店 客人多來自附近區域的品牌 或需要同時管理多家分店商家檔案的團隊" }],
-    faqs: [{ q: "lurebiz 適合多家分店嗎", a: "lurebiz 的設計就是集中管理商家檔案 分店數量與權限設定可透過 LINE 洽詢" }],
+    sections: [
+      {
+        heading: "適合重視區域客源或擁有多家分店的美業品牌",
+        body: "實體門店的客人多數來自周邊生活圈 透過 lurebiz 穩定維護單店或多間分店的商家檔案與評論 讓附近有需求的人更容易先認識你",
+      },
+    ],
+    faqs: [{ q: "有多家分店的話 可以統一管理 Google 商家嗎", a: "可以 lurebiz 的核心就是集中管理門店檔案 分店數量與人員權限配置可透過 LINE 洽詢" }],
     sort: 13,
   },
   {
     kind: "tool",
     slug: "beautyos",
     name: "BeautyOS",
-    tagline: "美業店務管理系統",
-    summary: "結帳 收支 抽成薪資 報表 進銷存與行銷活動 整合在一套店務系統",
-    seoTitle: "BeautyOS｜美業店務管理系統 結帳 薪資 報表 庫存",
+    tagline: "解決店務與抽成靠人工",
+    summary: "把每日打單結帳 收支 設計師抽成薪資 營運報表 商品進銷存與店內活動整合在一套系統",
+    seoTitle: "BeautyOS｜解決美業結帳 抽成與對帳耗時的店務管理系統",
     seoDescription:
-      "BeautyOS 是 LURE 吸引力為美業打造的店務管理系統 每日打單結帳 收支管理 抽成與薪資 報表分析 商品進銷存與行銷活動 一套系統管好門店",
-    h1: "BeautyOS｜從結帳到庫存 5 件店務一套管好",
-    lead:
-      "門店每天的結帳 抽成 薪資 庫存和報表 不該散落在紙本與好幾份試算表裡 BeautyOS 把美業店務整合在一套系統 讓數字清楚 管理省力",
+      "BeautyOS 是 LURE 吸引力為美業打造的店務管理系統 解決紙本結帳 抽成難算 庫存混亂與月底熬夜對帳 讓門店營運數字清楚省力",
+    h1: "BeautyOS｜月底算抽成對帳忙到半夜 一套系統管好整間美業門店",
+    lead: "結帳寫在紙本 抽成規則散在試算表 商品庫存永遠對不起來 這些繁瑣行政最容易拖垮門店成長 BeautyOS 把美業店務收進同一套系統 讓每天收店與月底結算都清楚省力",
     externalUrl: null,
     items: [
-      { name: "打單結帳", description: "每日結帳與收支管理" },
-      { name: "抽成與薪資", description: "依店內規則設定抽成 薪資計算更清楚" },
-      { name: "報表分析", description: "營收與營運報表 看懂店裡的數字" },
-      { name: "進銷存", description: "商品進貨 銷售與庫存管理" },
-      { name: "行銷活動", description: "支援店內行銷與活動功能" },
+      { name: "現場打單結帳", description: "快速完成每日收銀與收支紀錄 告別手寫單據遺漏與算錯" },
+      { name: "抽成與薪資計算", description: "依門店制度設定設計師與助理抽成規則 薪資結算清楚透明" },
+      { name: "營運報表分析", description: "即時掌握門店營收結構與服務表現 不用月底才回頭拼湊數字" },
+      { name: "商品進銷存管理", description: "店販與店用耗材進貨 銷售與庫存同步紀錄 避免斷貨或囤積" },
+      { name: "店內行銷活動支援", description: "配合門店檔期與熟客活動需求 結帳與營運紀錄一次串起來" },
     ],
-    sections: [{ heading: "1 間店有多位設計師 BeautyOS 就是為你做的", body: "有多位設計師或美容師 需要處理抽成與薪資的美髮 美容門店" }],
-    faqs: [{ q: "BeautyOS 怎麼導入", a: "導入方式與費用依門店規模而定 請透過 LINE 洽詢 顧問會說明流程" }],
+    sections: [
+      {
+        heading: "只要店裡有多位設計師或美容師 就該把抽成與帳務交給系統",
+        body: "靠人工核對每筆服務抽成與產品銷售不只耗時 更容易引發內部認知落差 透過 BeautyOS 建立透明一致的帳務紀錄 老闆與團隊都安心",
+      },
+    ],
+    faqs: [{ q: "門店目前還在用紙本或試算表 導入 BeautyOS 會很困難嗎", a: "顧問會依門店現有的服務項目與抽成規則協助規劃導入步驟 歡迎透過 LINE 說明門店規模" }],
     sort: 14,
   },
   {
     kind: "tool",
     slug: "meimate",
     name: "Meimate",
-    tagline: "美業線上預約系統",
-    summary: "24 小時手機預約 自動提醒 客戶管理與設計師專屬後台",
-    seoTitle: "Meimate｜美業線上預約系統 手機預約 自動提醒",
+    tagline: "解決預約靠私訊與爽約",
+    summary: "讓客人 24 小時用手機自己預約 預約前自動提醒 搭配顧客紀錄 回訪推播與設計師專屬後台",
+    seoTitle: "Meimate｜解決美業私訊喬預約與爽約的 24 小時線上預約系統",
     seoDescription:
-      "Meimate 是 LURE 吸引力的美業線上預約系統 客人 24 小時用手機預約 系統自動提醒 搭配客戶關係管理 行銷推播與設計師專屬後台",
-    h1: "Meimate｜5 個功能 美業線上預約 24 小時不打烊",
-    lead:
-      "客人想預約時 不必等你回訊息 Meimate 讓客人 24 小時用手機預約 系統自動提醒 設計師也有自己的後台管理行程",
+      "Meimate 是 LURE 吸引力的美業線上預約系統 解決私訊來回喬時間 漏接半夜預約與顧客爽約 支援 24 小時手機預約 自動提醒 顧客管理與設計師專屬後台",
+    h1: "Meimate｜預約靠私訊喬半天還常被放鳥 讓客人 24 小時自己完成預約",
+    lead: "客人下班半夜才想預約 傳完訊息沒人回就忘記 白天又得一來一回確認時段 Meimate 讓客人 24 小時手機直接選空檔 系統於預約前自動提醒 設計師也能隨時掌握自己行程",
     externalUrl: null,
     items: [
-      { name: "24 小時手機預約", description: "客人隨時自己預約 減少私訊來回" },
-      { name: "自動提醒", description: "預約前自動提醒 降低爽約" },
-      { name: "客戶關係管理", description: "記錄客人資料與來店紀錄" },
-      { name: "行銷推播", description: "對既有客人發送活動與回訪訊息" },
-      { name: "設計師專屬後台", description: "每位設計師管理自己的行程" },
+      { name: "24 小時手機自助預約", description: "客人隨時查看可預約時段直接完成預訂 不再卡在私訊來回" },
+      { name: "預約前自動提醒", description: "系統於到店前自動通知 有效降低客人忘記時間造成的空窗爽約" },
+      { name: "客戶關係與來店紀錄", description: "整理客人基本資料與過往消費紀錄 熟客回訪更能給出貼心服務" },
+      { name: "既有顧客回訪推播", description: "針對熟客發送活動與保養提醒 把一次客養成穩定回頭客" },
+      { name: "設計師專屬行程後台", description: "每位設計師清楚管理自己的預約與排班 減少櫃檯反覆口頭確認" },
     ],
-    sections: [{ heading: "Meimate 適合這 2 種人 美業門店與個人設計師", body: "預約主要靠私訊或電話 常因回覆不及而流失客人的美業門店與個人設計師" }],
-    faqs: [{ q: "Meimate 可以和 LINE 一起用嗎", a: "Meimate 支援 LINE 生態圈的使用情境 實際串接方式請透過 LINE 洽詢" }],
+    sections: [
+      {
+        heading: "把重複喬時間的對話省下來 留給現場每一位客人",
+        body: "無論是多人美業門店還是獨立接案的個人設計師 只要預約還在靠人工接單與手寫行事曆 Meimate 都能幫你建立更順暢不漏接的預約體驗",
+      },
+    ],
+    faqs: [{ q: "Meimate 可以搭配我們原本在用的 LINE 一起運作嗎", a: "可以 Meimate 支援 LINE 生態圈常見的美業預約使用情境 實際串接細節歡迎透過 LINE 洽詢" }],
     sort: 15,
   },
 
@@ -449,118 +644,140 @@ export const pages: PageData[] = [
     kind: "course",
     slug: "marketing",
     name: "行銷觀念",
-    tagline: "從零建立行銷思維",
-    summary: "認識數位行銷的基本架構 客群 內容 廣告與轉換 知道每一步為什麼要做",
-    seoTitle: "行銷觀念課｜數位行銷入門與品牌經營基礎",
+    tagline: "解決做了很多行銷卻沒效",
+    summary: "幫美業店主與團隊釐清客群 內容 廣告與轉換邏輯 不再盲目跟風花冤枉錢",
+    seoTitle: "美業行銷觀念課｜解決花錢做行銷卻不知道哪裡出問題",
     seoDescription:
-      "LURE 吸引力行銷觀念課 從零認識數位行銷 學會定義客群 規劃內容 理解廣告與轉換 建立品牌經營的基本功",
-    h1: "行銷觀念課｜4 個單元 數位行銷從零開始",
-    lead: "工具會一直變 觀念不會 LURE 吸引力的行銷觀念課帶你從零認識數位行銷 知道客人從看見 詢問到成交 每一步該做什麼",
+      "LURE 吸引力行銷觀念課 針對美業創業者與門店團隊 建立客群 內容 廣告與成交轉換的完整邏輯 知道每一步為什麼做 避免預算與時間白白浪費",
+    h1: "行銷觀念課｜做了很多行銷卻沒效 先把找客到成交的邏輯一次理順",
+    lead: "平台規則與工具一直在變 但客人為什麼選擇你的底層邏輯不會變 這門課帶美業店主與團隊看懂從曝光 詢問到成交每一步卡在哪裡 不再盲目亂試",
     items: [
-      { name: "定義你的客群", description: "找出誰最可能成為你的客人 以及他們在意什麼" },
-      { name: "內容與品牌", description: "用內容建立信任 讓品牌被記住" },
-      { name: "廣告的角色", description: "了解廣告能做什麼 不能做什麼" },
-      { name: "從詢問到成交", description: "看懂轉換的每一個環節 找出流失在哪裡" },
+      { name: "精準定義門店客群", description: "搞清楚誰最願意為你的技術買單 以及他們做決定前最在意什麼" },
+      { name: "用內容建立品牌信任", description: "了解什麼樣的內容能讓人記住你 而不是發完就沉沒" },
+      { name: "看懂廣告該扮演的角色", description: "釐清廣告能放大什麼 不能補救什麼 避免預算丟進無底洞" },
+      { name: "拆解從詢問到成交的流失點", description: "檢視每一道轉換環節 找出客人為什麼問完就沒下文" },
     ],
-    sections: [{ heading: "這堂課適合 2 種人 剛起步的創業者與團隊", body: "剛開始經營品牌或門店 想先建立完整行銷觀念的創業者與團隊" }],
-    faqs: [{ q: "課程怎麼上 多少錢", a: "開課時間 形式與費用請透過 LINE 洽詢最新資訊" }],
+    sections: [
+      {
+        heading: "適合剛起步或想整頓行銷方向的美業創業者與門店主管",
+        body: "不管未來是自己執行還是交給團隊與外部夥伴 先具備正確的行銷判斷力 才能把每一分預算和人力花在真正有效的地方",
+      },
+    ],
+    faqs: [{ q: "開課時間與費用怎麼查詢", a: "每期開課時間 上課形式與費用會依安排公告 歡迎透過 LINE 洽詢最新場次資訊" }],
     sort: 21,
   },
   {
     kind: "course",
     slug: "instagram",
     name: "IG 經營",
-    tagline: "IG 版面與內容經營",
-    summary: "學會 Instagram 版面規劃 貼文與限動的經營方法 打造讓人想追蹤的帳號",
-    seoTitle: "IG 經營課｜Instagram 版面規劃與內容經營",
+    tagline: "解決員工不會經營社群",
+    summary: "帶設計師與門店夥伴學會版面規劃 貼文企劃 限動互動與預約導流 不再每天煩惱發什麼",
+    seoTitle: "美業 IG 經營課｜解決版面雜亂 員工不知道發什麼與留不住客人",
     seoDescription:
-      "LURE 吸引力 IG 經營課 學會 Instagram 視覺版面規劃 貼文與限時動態經營 內容企劃與互動技巧 打造讓人想追蹤 想預約的帳號",
-    h1: "IG 經營課｜4 個單元 學會 Instagram 版面與內容",
-    lead: "客人看你的 IG 就像走進你的店 IG 經營課帶你規劃版面 企劃內容 經營互動 讓帳號成為品牌最好的門面",
+      "LURE 吸引力 IG 經營課 專為美業設計師 店主與小編設計 學會視覺版面規劃 貼文企劃 限時動態互動與預約入口整理 把 IG 變成穩定帶客的品牌門面",
+    h1: "IG 經營課｜版面亂又不知道發什麼 讓設計師自己就能經營會帶客的 IG",
+    lead: "美業客人看你的 IG 就像先走進你的店 如果團隊總是靠靈感發文 版面風格不一致 就很難把陌生人變成預約 這門課帶你建立可長期運作的 IG 經營方法",
     items: [
-      { name: "版面規劃", description: "建立一致的視覺風格 讓作品牆一眼看出你是誰" },
-      { name: "內容企劃", description: "規劃貼文主題與節奏 不再每天煩惱要發什麼" },
-      { name: "限時動態與互動", description: "用限動與互動功能拉近和粉絲的距離" },
-      { name: "從追蹤到預約", description: "把個人檔案與連結設計成好預約的入口" },
+      { name: "品牌作品牆版面規劃", description: "建立一致的視覺節奏 讓新客點進主頁一眼辨識你的專業風格" },
+      { name: "可持續的內容企劃法", description: "整理美業日常就能取材的主題庫 解決每天想破頭不知道發什麼的困擾" },
+      { name: "限時動態與粉絲互動", description: "用日常限動拉近距離 讓潛在客人從默默觀望變得願意主動私訊" },
+      { name: "從追蹤走向預約的入口整理", description: "優化個人檔案 精選動態與預約連結 讓想預約的人一步到位" },
     ],
-    sections: [{ heading: "設計師 店主 小編 這 3 種人最適合", body: "自己經營 IG 的設計師 店主與小編" }],
-    faqs: [{ q: "完全沒經驗可以上嗎", a: "可以 課程從基礎開始 開課資訊請透過 LINE 洽詢" }],
+    sections: [
+      {
+        heading: "適合想自己把帳號做起來的設計師 店主與門店小編",
+        body: "不需要等到外包排期 只要掌握正確的版面與企劃方法 門店裡每一位設計師都能把日常作品累積成會帶客的個人品牌資產",
+      },
+    ],
+    faqs: [{ q: "團隊完全沒有社群經營經驗也聽得懂嗎", a: "可以 課程從實務基礎帶起 直接對應美業日常操作情境 最新場次請透過 LINE 洽詢" }],
     sort: 22,
   },
   {
     kind: "course",
     slug: "photography",
     name: "拍攝 攝影",
-    tagline: "商業拍攝與短影音",
-    summary: "構圖 打光到後製 再到短影音的腳本 拍攝與剪輯 用手機也能拍出質感",
-    seoTitle: "拍攝攝影課｜商業攝影 作品拍攝與短影音剪輯",
+    tagline: "解決作品拍不出質感",
+    summary: "從美業作品構圖 打光 修圖到短影音腳本與剪輯 用手機也能拍出讓人想預約的畫面",
+    seoTitle: "美業拍攝攝影課｜解決作品照拍不出質感與不會拍短影音",
     seoDescription:
-      "LURE 吸引力拍攝攝影課 學會商業攝影的構圖 打光與後製 以及短影音的腳本 拍攝與剪輯 拍出讓作品更有質感的照片與影片",
-    h1: "拍攝攝影課｜4 個單元 自己拍出好作品照與短影音",
-    lead: "好作品要被拍好才看得見 拍攝攝影課從構圖 打光到後製 再到短影音的腳本 拍攝與剪輯 教你拍出有質感的內容",
+      "LURE 吸引力拍攝攝影課 教美業設計師與門店團隊掌握作品構圖 打光 後製修圖與短影音腳本拍攝剪輯 用手機就能拍出展現手藝質感的照片與影片",
+    h1: "拍攝攝影課｜作品明明很美卻拍不出質感 用手機就能自己拍出好畫面",
+    lead: "好手藝如果拍得灰暗凌亂 客人在螢幕上就感受不到價值 與其每次等攝影師檔期 不如讓團隊學會構圖 打光 修圖與短影音實拍 在店裡隨時都能拍出高級感",
     items: [
-      { name: "構圖與打光", description: "掌握構圖與光線 讓作品的細節被看見" },
-      { name: "後製修圖", description: "基礎後製 讓照片風格一致" },
-      { name: "短影音腳本", description: "從想法到分鏡 規劃一支好看的短片" },
-      { name: "拍攝與剪輯", description: "用手機也能完成拍攝與剪輯" },
+      { name: "作品構圖與店內打光", description: "學會善用現場光線與角度 清楚呈現髮絲光澤 膚質細節或美甲層次" },
+      { name: "一致風格的基礎後製", description: "掌握乾淨自然的修圖方法 讓作品看起來真實有質感而不失真" },
+      { name: "美業短影音腳本與分鏡", description: "把服務過程與前後變化整理成吸引目光的短片結構" },
+      { name: "手機實拍與快速剪輯", description: "用隨手可得的手機就能完成拍攝與剪輯 下班不用再熬夜苦戰" },
     ],
-    sections: [{ heading: "設計師 店主 內容團隊 3 種人都用得上", body: "需要自己拍作品照 拍短影音的設計師 店主與內容團隊" }],
-    faqs: [{ q: "需要準備相機嗎", a: "不一定 多數內容可以用手機完成 開課資訊與器材建議請透過 LINE 洽詢" }],
+    sections: [
+      {
+        heading: "讓設計師與店內夥伴隨時都能記錄最漂亮的作品瞬間",
+        body: "美業作品完成當下就是最好的拍攝時機 學會這套實拍流程後 團隊不用依賴昂貴器材就能穩定產出高質感照片與短影音",
+      },
+    ],
+    faqs: [{ q: "一定要買專業單眼相機才能上課嗎", a: "不一定 多數日常作品照與短影音都能直接用手機完成 器材建議與開課資訊歡迎透過 LINE 洽詢" }],
     sort: 23,
   },
   {
     kind: "course",
     slug: "ai",
     name: "AI 應用",
-    tagline: "把 AI 用在日常行銷",
-    summary: "學會用 AI 協助文案 圖像 內容企劃與客服等日常工作 省下時間做更重要的事",
-    seoTitle: "AI 應用課｜AI 行銷文案 圖像與工作流程應用",
+    tagline: "解決文案發想太耗時",
+    summary: "把 AI 接進貼文文案 圖像素材 內容企劃與客服整理 幫人手有限的門店省下重複時間",
+    seoTitle: "美業 AI 應用課｜解決文案發想 改圖與日常流程耗時",
     seoDescription:
-      "LURE 吸引力 AI 應用課 學會用 AI 工具協助行銷文案 圖像製作 內容企劃與客服回覆 把重複的工作交給 AI 讓團隊專注在服務與創意",
-    h1: "AI 應用課｜4 個單元 把 AI 用在行銷與營運",
-    lead: "AI 不是取代你 而是幫你省下重複的時間 AI 應用課帶你把 AI 用在文案 圖像 內容企劃與客服等日常工作上",
+      "LURE 吸引力 AI 應用課 帶美業店主 行銷人員與門店團隊把 AI 用在貼文文案 圖像素材 內容企劃與客服流程 省下重複耗時工作 專注服務客人",
+    h1: "AI 應用課｜想用 AI 省時間卻不知從何開始 把 AI 真正用進美業日常",
+    lead: "美業團隊人力本來就精簡 下班還要硬擠文案 改圖與整理流程最容易疲乏 這門課不講空泛理論 直接帶你把 AI 接進文案 素材 企劃與客服工作流",
     items: [
-      { name: "AI 文案", description: "用 AI 協助發想與撰寫貼文 廣告文案" },
-      { name: "AI 圖像", description: "用 AI 協助製作與調整行銷素材" },
-      { name: "內容企劃", description: "讓 AI 幫你整理主題與排程想法" },
-      { name: "AI 客服與流程", description: "認識 AI 如何協助回覆訊息與整理流程" },
+      { name: "AI 貼文與廣告文案協作", description: "快速產出貼近品牌語氣的文案草稿 告別盯著空白螢幕發呆" },
+      { name: "AI 行銷圖像與素材調整", description: "善用 AI 工具加速日常活動圖卡與視覺輔助素材準備" },
+      { name: "AI 內容企劃與排程發想", description: "依季節與門店主打項目快速整理出整月發文方向" },
+      { name: "AI 客服話術與工作流程整理", description: "認識如何用 AI 輔助回覆常見詢問與梳理重複性行政流程" },
     ],
-    sections: [{ heading: "店主 行銷人員 團隊 3 種人都能馬上用", body: "想把 AI 實際用在工作上 但不知道從哪裡開始的店主 行銷人員與團隊" }],
-    faqs: [{ q: "需要會寫程式嗎", a: "不需要 課程以實際操作為主 開課資訊請透過 LINE 洽詢" }],
+    sections: [
+      {
+        heading: "專為想省下重複工時的店主 小編與門店團隊設計",
+        body: "AI 不是要取代美業人的溫度與手藝 而是把耗時的草稿整理與發想交給工具 讓團隊把時間留給現場服務與真正重要的品牌創意",
+      },
+    ],
+    faqs: [{ q: "完全沒有科技背景或不會寫程式也能學嗎", a: "可以 課程全程以美業日常會用到的實際操作為主 不需要寫程式 開課資訊歡迎透過 LINE 洽詢" }],
     sort: 24,
   },
 ];
 
-/** h1 裡的 {n} 會換成該類頁面的數量 */
 export type OverviewCopy = { seoTitle: string; seoDescription: string; h1: string; lead: string; faqs: Faq[] };
 
 export const overviews: Record<PageKind, OverviewCopy> = {
   service: {
-    seoTitle: "代操服務｜廣告投放 社群經營 網站製作",
-    seoDescription: "LURE 吸引力代操服務 Meta 與 Google 廣告投放 IG Facebook 社群經營 一頁式網站與品牌官網製作 一個團隊把流量變成業績",
-    h1: "LURE 代操服務｜廣告 社群 網站 {n} 種服務一次顧好",
-    lead: "廣告帶來流量 社群建立信任 網站把人留下來 LURE 吸引力把三件事接成一條線 讓每一個看見你的人都有下一步",
+    seoTitle: "美業代操服務｜解決廣告沒預約 社群沒起色與網路找不到",
+    seoDescription:
+      "LURE 吸引力專為美業商家提供廣告投放 社群經營與網站製作代操 解決沒時間做行銷 預算燒掉沒預約與網路找不到門面的痛點",
+    h1: "美業行銷代操｜解決找客沒預約 社群沒起色與網路找不到",
+    lead: "每天忙著顧現場與帶團隊 根本沒時間兼顧廣告 社群和網站 告訴我們你目前最卡關的那一段 由熟悉美業生意的團隊替你直接執行",
     faqs: [
-      { q: "可以只委託其中一項嗎", a: "可以 廣告投放 社群經營 網站製作都能單獨合作 也能依需求組合" },
-      { q: "合作流程是什麼", a: "先透過 LINE 或表單聊聊你的品牌與目標 顧問會提出建議與報價 確認後開始執行並定期回報成效" },
+      { q: "一定要全部一起委託嗎 可以只解決其中一個痛點嗎", a: "可以 廣告投放 社群經營與網站製作都能依你現在最急迫的問題單獨合作 也能在需要時逐步整合" },
+      { q: "合作流程會不會很複雜", a: "不會 先透過 LINE 或表單聊聊門店目前的瓶頸 顧問會先找出卡關點再提出對應建議與報價 確認後由專屬團隊執行並定期回報" },
     ],
   },
   tool: {
-    seoTitle: "LURE AI 工具｜luredash lurechat lurebiz BeautyOS Meimate",
-    seoDescription: "lure ai 是 LURE 吸引力自研的 AI 工具 luredash 廣告分析 lurechat AI 客服 lurebiz Google 商家管理 BeautyOS 店務系統 Meimate 預約系統",
-    h1: "LURE AI 工具｜{n} 個自研工具 把行銷與門店交給 AI",
-    lead: "lure ai 是 LURE 吸引力自己開發的工具 從廣告數據 私訊客服 Google 商家 到店務與預約 每一套都從門店真實的問題出發",
+    seoTitle: "LURE AI 工具｜解決私訊漏接 預約混亂與店務對帳耗時",
+    seoDescription:
+      "lure ai 是 LURE 吸引力從美業現場痛點出發開發的工具 包含 luredash 廣告分析 lurechat 私訊客服 lurebiz Google 商家 BeautyOS 店務與 Meimate 預約系統",
+    h1: "LURE AI 工具｜解決私訊漏接 預約混亂與月底熬夜對帳",
+    lead: "每一套 lure ai 工具都不是憑空發想 而是為了替美業門店解決最耗神的人工瑣事 從廣告監控 私訊回覆 Google 商家到結帳抽成與 24 小時預約 都能按需求導入",
     faqs: [
-      { q: "lure ai 是什麼", a: "lure ai 是 LURE 吸引力自研的工具系列 目前包含 luredash lurechat lurebiz BeautyOS 與 Meimate" },
-      { q: "可以只用其中一套嗎", a: "可以 每套工具都能單獨使用 顧問會依你的門店規模與需求建議合適的組合" },
+      { q: "lure ai 目前能幫門店解決哪些日常問題", a: "涵蓋 Meta 廣告成效判讀 luredash FB IG 私訊承接 lurechat Google 商家維護 lurebiz 店務結帳抽成 BeautyOS 與 24 小時線上預約 Meimate" },
+      { q: "可以先導入最急著解決的那一套嗎", a: "可以 每套工具都能單獨導入使用 顧問會依你的門店人數與目前最痛的環節給出合適建議" },
     ],
   },
   course: {
-    seoTitle: "行銷課程｜行銷觀念 IG 經營 拍攝攝影 AI 應用",
-    seoDescription: "LURE 吸引力實戰課程 行銷觀念 IG 經營 拍攝與攝影 AI 應用 把代操現場的做法教給你 讓團隊自己也做得出好內容",
-    h1: "LURE 實戰課程｜{n} 堂課 讓團隊自己做得到",
-    lead: "不是每件事都要外包 LURE 吸引力把代操現場的做法整理成課程 帶你的團隊學會行銷觀念 IG 經營 拍攝攝影與 AI 應用",
-    faqs: [{ q: "課程在哪裡上", a: "開課時間 地點與形式會依每期安排 請透過 LINE 洽詢最新資訊" }],
+    seoTitle: "美業實戰課程｜解決員工不會拍 不會發 每次都要等外包",
+    seoDescription:
+      "LURE 吸引力美業實戰課程 涵蓋行銷觀念 IG 經營 拍攝攝影與 AI 應用 把代操現場做法教給你的團隊 自己就能穩定產出會帶客的好內容",
+    h1: "美業實戰課程｜解決團隊不會拍 不會發 每次都要等外包",
+    lead: "不是每一篇貼文和每一張作品都要靠外包排期 我們把美業代操現場驗證過的方法整理成實戰訓練 讓設計師與夥伴自己就做得出來",
+    faqs: [{ q: "課程怎麼安排上課時間與形式", a: "每期開課時間 地點與上課方式會依規劃公告 歡迎透過 LINE 洽詢最新場次或門店團隊訓練需求" }],
   },
 };
 
@@ -568,21 +785,34 @@ export type FaqData = { page: string; question: string; answer: string; sort: nu
 export const faqs: FaqData[] = [
   {
     page: "home",
-    question: "LURE 吸引力是什麼樣的公司",
+    question: "我不確定門店現在最該先改哪一塊 可以先聊聊嗎",
     answer:
-      "LURE 吸引力 吸引力科技有限公司 提供廣告代操 社群經營與網站製作 自研 lure ai 工具 並開設行銷課程 我們是 Meta 與 Google 的官方認證合作夥伴",
+      "可以 很多美業老闆同時遇到客源 私訊與店務問題 先透過 LINE 或諮詢表單告訴我們目前狀況 顧問會先幫你抓出最先該處理的瓶頸 不會硬推不需要的項目",
     sort: 1,
   },
   {
     page: "home",
-    question: "lure ai 有哪些工具",
-    answer: "目前包含 luredash Meta 廣告 AI 分析 lurechat FB IG 私訊 AI 客服 lurebiz Google 商家管理 BeautyOS 美業店務系統 與 Meimate 線上預約系統",
+    question: "LURE 吸引力可以幫美業商家解決哪些問題",
+    answer:
+      "我們專注在美髮 美容 美甲 美睫等美業商家的成長與營運痛點 依你的卡關點提供廣告社群網站代操 luredash lurechat lurebiz BeautyOS Meimate 等 AI 工具 以及團隊實戰課程",
     sort: 2,
   },
-  { page: "home", question: "合作費用怎麼計算", answer: "依服務內容與規模報價 歡迎透過 LINE 或諮詢表單告訴我們你的狀況 顧問會提供建議", sort: 3 },
-  { page: "home", question: "要怎麼開始", answer: "加入 LURE 吸引力 LINE 官方帳號 或填寫網站上的諮詢表單 我們會在上班時間與你聯繫", sort: 4 },
+  {
+    page: "home",
+    question: "一定要代操 工具 課程全部一起買嗎",
+    answer:
+      "完全不用 你可以只針對當下最痛的一個問題開始 例如先解決私訊漏接 先調整廣告投放 或先幫團隊補強拍攝與 IG 經營能力",
+    sort: 3,
+  },
+  {
+    page: "home",
+    question: "諮詢跟報價流程怎麼進行",
+    answer:
+      "加入 LURE 吸引力 LINE 官方帳號或填寫網站諮詢表單 我們會在上班時間與你聯繫 先了解門店規模與目標 再提供對應做法與報價",
+    sort: 4,
+  },
 ];
 
 export const announcements = [
-  { text: "LURE 吸引力為 Meta 與 Google 官方認證合作夥伴 歡迎預約免費諮詢", href: LINE_URL, active: true, sort: 1 },
+  { text: "美業商家找客 私訊 預約或店務卡關嗎 歡迎預約 LURE 吸引力免費諮詢", href: LINE_URL, active: true, sort: 1 },
 ];

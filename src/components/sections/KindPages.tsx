@@ -11,11 +11,10 @@ import { DuoIcon, kindIcon, slugIcon } from "@/components/visual/Icons";
 import { ToolMock } from "@/components/visual/Mockups";
 import {
   cardHeadline,
-  countLabel,
-  kindCount,
   kindMeta,
   kindPain,
   overviews,
+  pagePainStories,
   pagePath,
   painQuestions,
   type PageData,
@@ -56,7 +55,7 @@ export async function OverviewPage({ kind }: { kind: PageKind }) {
         tag={`LURE 吸引力 ${kindMeta[kind].label}`}
         icon={kindIcon[kind]}
         ask={kindPain[kind]}
-        h1={o.h1.replace("{n}", String(pages.length))}
+        h1={o.h1}
         lead={o.lead}
       >
         <Breadcrumbs items={[{ name: kindMeta[kind].label, path: base }]} />
@@ -72,7 +71,7 @@ export async function OverviewPage({ kind }: { kind: PageKind }) {
         </ul>
       </section>
 
-      <FaqList faqs={o.faqs} title={`關於${sp(kindMeta[kind].label)} 你可能想問的 ${o.faqs.length} 件事`} />
+      <FaqList faqs={o.faqs} title={`關於${sp(kindMeta[kind].label)} 常見問題`} />
       <CtaCard lineUrl={brand.lineUrl} />
     </>
   );
@@ -108,13 +107,21 @@ export function PageCard({
       )}
 
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[13px] font-semibold text-muted">{p.name}</span>
+        <span className="text-[12px] font-bold text-lure">{p.tagline || p.name}</span>
         {p.kind !== "tool" && index !== undefined && !compact && (
-          <span className="text-[12px] font-bold tabular-nums text-lure">0{index + 1}</span>
+          <span className="text-[12px] font-bold tabular-nums text-muted">{p.name}</span>
         )}
       </div>
 
-      <H className={`mt-2 text-balance font-bold leading-snug tracking-tight text-ink ${compact ? "text-[19px]" : "text-[21px] md:text-[23px]"}`}>
+      {!compact && painQuestions[p.slug] && (
+        <p className="mt-2 text-[13px] font-medium text-muted">{painQuestions[p.slug]}</p>
+      )}
+
+      <H
+        className={`mt-2.5 text-balance font-bold leading-snug tracking-tight text-ink ${
+          compact ? "text-[18px]" : "text-[21px] md:text-[23px]"
+        }`}
+      >
         {cardHeadline(p)}
       </H>
       <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{p.summary}</p>
@@ -130,7 +137,7 @@ export function PageCard({
       )}
 
       <span className="mt-7 flex items-center justify-between border-t border-line pt-5 text-[14px] font-semibold text-ink">
-        了解{sp(p.name)}
+        了解{sp(p.name)}{sp("怎麼幫你", p.name)}
         <span className="arrow-cue">
           <Arrow />
         </span>
@@ -157,6 +164,7 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
   const path = pagePath(p);
   const meta = kindMeta[kind];
   const others = siblings.filter((s) => s.slug !== p.slug);
+  const story = pagePainStories[p.slug];
   const ld =
     kind === "tool"
       ? softwareLd({ name: p.name, description: p.seoDescription, path, url: p.externalUrl })
@@ -176,7 +184,7 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
         aside={
           <>
             <h2 className="text-[14px] font-bold text-ink">
-              <span className="text-lure">0{p.items.length}</span> 個{kindCount[kind].item}
+              <span className="text-lure">我們如何協助</span> 具體執行與重點
             </h2>
             <ol className="mt-6 divide-y divide-line">
               {p.items.map((it, idx) => (
@@ -212,7 +220,7 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
       <div className="container-x pt-10 md:pt-12">
         <div className="btn-row flex flex-wrap gap-3">
           <a href={brand.lineUrl} target="_blank" rel="noopener" className="btn btn-lure" data-magnetic="0.18">
-            {kind === "course" ? "詢問開課資訊" : kind === "tool" ? `詢問 ${p.name} 導入` : "LINE 預約諮詢"}
+            {kind === "course" ? "聊聊團隊訓練需求" : kind === "tool" ? `詢問 ${p.name} 導入` : "先聊聊門店現況"}
           </a>
           {p.externalUrl && (
             <a href={p.externalUrl} target="_blank" rel="noopener" className="btn btn-soft">
@@ -222,6 +230,26 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
           )}
         </div>
       </div>
+
+      {/* 痛點 → 解法 → 結果 三段式結構摘要 */}
+      {story && (
+        <section className="container-x pt-12 md:pt-16" aria-label="痛點與解決方式說明">
+          <dl className="grid divide-y divide-line border-y border-line md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div className="py-6 md:pr-8" data-reveal>
+              <dt className="text-[12px] font-bold text-muted">01 你遇到的狀況</dt>
+              <dd className="mt-2.5 text-[15px] font-semibold leading-relaxed text-ink">{story.situation}</dd>
+            </div>
+            <div className="py-6 md:px-8" data-reveal style={{ ["--d" as string]: "70ms" }}>
+              <dt className="text-[12px] font-bold text-lure">02 我們怎麼幫</dt>
+              <dd className="mt-2.5 text-[15px] leading-relaxed text-body">{story.howWeHelp}</dd>
+            </div>
+            <div className="py-6 md:pl-8" data-reveal style={{ ["--d" as string]: "140ms" }}>
+              <dt className="text-[12px] font-bold text-ink">03 你會得到什麼</dt>
+              <dd className="mt-2.5 text-[15px] leading-relaxed text-body">{story.outcome}</dd>
+            </div>
+          </dl>
+        </section>
+      )}
 
       {/* 視覺主展區：工具採曜石黑展演台，代操與課程採 4K 極簡建築攝影 */}
       {kind === "tool" && (
@@ -265,7 +293,7 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
                 data-reveal
                 style={{ ["--d" as string]: `${i * 80}ms` }}
               >
-                <p className="text-[12px] font-bold tabular-nums text-lure">重點 0{i + 1}</p>
+                <p className="text-[12px] font-bold tabular-nums text-lure">關鍵說明 0{i + 1}</p>
                 <h2 className="t-h3 mt-2.5">{s.heading}</h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-body">{s.body}</p>
               </article>
@@ -274,12 +302,12 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
         </section>
       )}
 
-      <FaqList faqs={p.faqs} title={`${p.name} 你可能想問的 ${p.faqs.length} 件事`} />
+      <FaqList faqs={p.faqs} title={`${p.name} 常見問題`} />
 
       {others.length > 0 && (
         <section className="container-x border-t border-line py-16 md:py-20" aria-labelledby="more-h">
           <h2 id="more-h" className="t-h3" data-reveal>
-            再看看其他 {countLabel(kind, others.length)}
+            也看看其他能幫上忙的{sp(meta.label)}
           </h2>
           <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((o, i) => (

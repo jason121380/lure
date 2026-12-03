@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Arrow, Ask, CtaCard, PageHead } from "@/components/ui";
 import { BrandStudioArt } from "@/components/visual/CourseArt";
 import { DuoIcon, kindIcon } from "@/components/visual/Icons";
-import { countLabel, kindMeta, overviews, POSITIONING, type PageKind } from "@/content/data";
+import { kindMeta, kindPain, overviews, POSITIONING, type PageKind } from "@/content/data";
 import { getContent } from "@/lib/content";
 import { ORG_ID } from "@/lib/jsonld";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
@@ -14,8 +13,8 @@ import { absoluteUrl, pageMetadata } from "@/lib/site";
 export const revalidate = 300;
 
 export const metadata: Metadata = pageMetadata({
-  title: "關於 LURE 吸引力｜吸引力科技有限公司與 lure ai",
-  description: `認識 LURE 吸引力 吸引力科技有限公司 ${POSITIONING} Meta Business Partner 與 Google Partner 提供廣告代操 自研 lure ai 工具並開設行銷課程 位於台北中山區`,
+  title: "關於 LURE 吸引力｜吸引力科技有限公司與美業數位轉型團隊",
+  description: `認識 LURE 吸引力 吸引力科技有限公司 ${POSITIONING} 針對美髮 美容 美甲 美睫店家痛點提供廣告社群網站代操 lure ai 工具與實戰課程 位於台北中山區`,
   path: "/about",
 });
 
@@ -23,10 +22,6 @@ export default async function AboutPage() {
   const c = await getContent();
   const b = c.brand;
   const kinds: PageKind[] = ["service", "tool", "course"];
-  const counts = Object.fromEntries(kinds.map((k) => [k, c.pages.filter((p) => p.kind === k).length])) as Record<
-    PageKind,
-    number
-  >;
 
   return (
     <>
@@ -41,8 +36,8 @@ export default async function AboutPage() {
       />
       <PageHead
         tag="LURE 吸引力 關於我們"
-        ask="客人有那麼多選擇 憑什麼選你"
-        h1="關於 LURE 吸引力｜專心做好 3 件事 讓品牌產生吸引力"
+        ask="找過一般行銷公司 卻覺得對方不懂美業現場的難處"
+        h1="關於 LURE 吸引力｜懂美業經營痛點 陪你把好手藝變成穩定預約"
         lead={`LURE 吸引力是${POSITIONING} ${b.description}`}
       >
         <Breadcrumbs items={[{ name: "關於 LURE", path: "/about" }]} />
@@ -60,15 +55,9 @@ export default async function AboutPage() {
           </div>
 
           <aside className="panel p-7 md:p-9" data-reveal>
-            <Image
-              src="/images/badge.webp"
-              alt="LURE 吸引力 Meta Business Partner 與 Google Partner 官方認證"
-              width={1957}
-              height={666}
-              sizes="(min-width: 1024px) 380px, 90vw"
-              className="w-full rounded-[12px]"
-            />
-            <dl className="mt-8 divide-y divide-line text-[15px]">
+            <p className="text-[12px] font-bold text-lure">公司資訊</p>
+            <h2 className="t-h3 mt-2">{b.legalName}</h2>
+            <dl className="mt-6 divide-y divide-line border-t border-line text-[15px]">
               {[
                 ["品牌", "LURE 吸引力 LURE lure ai"],
                 ["公司", b.legalName],
@@ -88,9 +77,9 @@ export default async function AboutPage() {
       </section>
 
       <section className="container-x border-t border-line py-16 md:py-24" aria-labelledby="what-h">
-        <Ask className="mb-3.5">行銷 工具 教學 難道要找三個團隊</Ask>
+        <Ask className="mb-3.5">行銷 工具 團隊訓練 難道要分頭找不同廠商磨合</Ask>
         <h2 id="what-h" className="t-h2">
-          我們專心做的 {kinds.length} 件事
+          依你現在最卡關的環節 對症提供協助
         </h2>
         <ul className="mt-10 grid gap-6 md:grid-cols-3">
           {kinds.map((k, i) => (
@@ -105,10 +94,11 @@ export default async function AboutPage() {
                   <DuoIcon icon={kindIcon[k]} />
                   <span className="text-[12px] font-bold tabular-nums text-lure">0{i + 1}</span>
                 </div>
-                <h3 className="t-h3 mt-6">{countLabel(k, counts[k])}</h3>
+                <p className="mt-5 text-[13px] font-semibold text-muted">{kindPain[k]}</p>
+                <h3 className="t-h3 mt-2">{kindMeta[k].label}</h3>
                 <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{overviews[k].lead}</p>
                 <span className="mt-7 flex items-center justify-between border-t border-line pt-5 text-[14px] font-semibold text-ink">
-                  探索{kindMeta[k].label}
+                  看{/^[A-Za-z]/.test(kindMeta[k].label) ? ` ${kindMeta[k].label}` : kindMeta[k].label}怎麼幫你
                   <span className="arrow-cue">
                     <Arrow />
                   </span>

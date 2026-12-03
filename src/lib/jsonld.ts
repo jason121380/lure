@@ -22,8 +22,8 @@ export function organizationLd(brand: Brand) {
     telephone: brand.phone,
     address: postalAddress(brand),
     sameAs: [brand.instagram, brand.lineUrl, "https://landing.lure.com.tw/"],
-    award: brand.partners,
-    knowsAbout: ["廣告代操", "Meta 廣告", "Google 廣告", "社群經營", "網站製作", "SEO", "AI 客服", "美業店務系統", "線上預約系統", "行銷課程"],
+    ...(brand.partners.length ? { award: brand.partners } : {}),
+    knowsAbout: ["美業行銷", "廣告代操", "Meta 廣告", "Google 廣告", "社群經營", "網站製作", "SEO", "AI 客服", "美業店務系統", "線上預約系統", "行銷課程"],
     contactPoint: {
       "@type": "ContactPoint",
       telephone: brand.phone,

@@ -18,18 +18,20 @@ export function Footer({ content }: { content: SiteContent }) {
                 <Logo light className="h-7 w-auto" />
               </Link>
               <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-[#a8a8a8]">
-                LURE 吸引力 吸引力科技有限公司 廣告代操 lure ai 自研工具與實戰課程
+                LURE 吸引力 吸引力科技有限公司 針對美業商家的客源 私訊 預約與店務痛點 提供代操 lure ai 工具與實戰課程
               </p>
-              <ul className="mt-6 flex flex-wrap gap-2" aria-label="官方認證夥伴">
-                {brand.partners.map((p) => (
-                  <li
-                    key={p}
-                    className="rounded-full border border-[#2a2a2a] bg-[#141414] px-3.5 py-1.5 text-[12px] font-medium text-[#d4d4d4]"
-                  >
-                    {p}
-                  </li>
-                ))}
-              </ul>
+              {brand.partners.length > 0 && (
+                <ul className="mt-6 flex flex-wrap gap-2" aria-label="合作夥伴">
+                  {brand.partners.map((p) => (
+                    <li
+                      key={p}
+                      className="rounded-full border border-[#2a2a2a] bg-[#141414] px-3.5 py-1.5 text-[12px] font-medium text-[#d4d4d4]"
+                    >
+                      {p}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </div>
 

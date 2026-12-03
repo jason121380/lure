@@ -4,15 +4,15 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CaseGrid, TrackStats } from "@/components/sections/Cases";
 import { CtaCard, PageHead } from "@/components/ui";
 import { DuoIcon } from "@/components/visual/Icons";
-import { casesHaveTodo, caseStudies, POSITIONING } from "@/content/data";
+import { casesHaveTodo, POSITIONING } from "@/content/data";
 import { getContent } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
 
 export const revalidate = 300;
 
 export const metadata: Metadata = pageMetadata({
-  title: "服務實績與客戶案例｜美業品牌數位轉型案例",
-  description: `LURE 吸引力 ${POSITIONING} 看美業品牌合作前卡在哪裡 我們做了什麼 改變了哪些數字`,
+  title: "服務實績與客戶案例｜美業品牌數位轉型紀錄",
+  description: `LURE 吸引力 ${POSITIONING} 看美業品牌合作前卡在哪裡 我們怎麼幫他們解決 實際改變了哪些數字`,
   path: "/cases",
   // 實績與案例還是 {{待填}} 佔位時不讓搜尋引擎收錄，填好真實資料後自動開放
   noindex: casesHaveTodo,
@@ -25,9 +25,9 @@ export default async function CasesPage() {
       <PageHead
         tag="LURE 吸引力 服務實績"
         icon={Trophy}
-        ask="說得再好聽 別人到底做出了什麼成績"
-        h1={`服務實績｜${caseStudies.length} 個美業品牌的改變 看看他們怎麼做到`}
-        lead="每個案例都寫清楚三件事 合作前卡在哪裡 我們做了什麼 改變了哪些數字"
+        ask="說得再好聽 別間美業門店到底做出了什麼改變"
+        h1="服務實績｜看美業品牌怎麼突破卡關"
+        lead="每個案例都寫清楚合作前卡在哪裡 我們用了哪些做法 實際改變了哪些數字"
       >
         <Breadcrumbs items={[{ name: "服務實績", path: "/cases" }]} />
       </PageHead>
@@ -44,7 +44,7 @@ export default async function CasesPage() {
         <CaseGrid />
       </section>
 
-      <CtaCard lineUrl={brand.lineUrl} ask="也想成為下一個案例" title="2 種方式找到我們 聊聊你的品牌" />
+      <CtaCard lineUrl={brand.lineUrl} ask="也想幫門店突破目前的卡關" />
     </>
   );
 }

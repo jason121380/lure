@@ -135,15 +135,15 @@ export function SectionHead({
 export function FaqList({
   faqs,
   title,
-  ask = "還有點猶豫 想先問清楚",
+  ask = "開始之前 還有點猶豫嗎",
 }: {
   faqs: { q: string; a: string }[];
   title?: string;
   ask?: string;
 }) {
   if (!faqs.length) return null;
-  title ??= `你可能想問的 ${faqs.length} 件事`;
-  const faqParts = title.split(/\s+(?=你可能想問的)/);
+  title ??= "開始前 你可能想問的事";
+  const faqParts = title.split(/\s+(?=你可能想問|常見問題)/);
   const faqLines: [string, string] | null =
     faqParts.length === 2 ? [faqParts[0], faqParts[1]] : null;
 
@@ -194,16 +194,16 @@ export function FaqList({
 
 export function CtaCard({
   lineUrl,
-  ask = "想改變 卻不知道從哪一步開始",
-  title = "2 種方式找到我們 聊聊品牌的下一步",
-  lead = "加入 LINE 或留下聯絡方式 顧問會在上班時間回覆你 諮詢不收費",
+  ask = "想改善現況 卻不確定該先解決哪一塊",
+  title = "先聊聊你現在最卡關的事 我們幫你找出第一步",
+  lead = "加入 LINE 或留下聯絡方式 顧問會先聽你的門店現況 再給對症建議 諮詢不收費",
 }: {
   lineUrl: string;
   ask?: string;
   title?: string;
   lead?: string;
 }) {
-  const ctaParts = title.split(/\s+(?=聊聊)/);
+  const ctaParts = title.split(/\s+(?=我們幫你|聊聊)/);
   const ctaLines: [string, string] | null =
     ctaParts.length === 2 ? [ctaParts[0], ctaParts[1]] : null;
 
