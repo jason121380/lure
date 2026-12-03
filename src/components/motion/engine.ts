@@ -4,7 +4,7 @@
  * 全站常駐（mountGlobal，只裝一次）
  * - 自訂游標：小點即時跟隨、外圈延遲跟隨；滑過連結／按鈕放大變色
  * - 橘色大光暈：在內容後方延遲跟隨游標；手機改跟手指（touchmove）或陀螺儀
- * - 泡泡光暈 [data-bubble]：滑鼠／手指輕推（靠近就被推開）＋景深視差＋捲動視差；陀螺儀只做景深
+ * - 大光暈 [data-bubble]：桌機輕微跟滑鼠、手機跟手指（陀螺儀做景深）＋捲動視差
  * - hero 文字 [data-depth] 的景深視差
  * - 站內連結點擊時標記 html.navd，讓 template 的換頁轉場只在換頁時播放
  *
@@ -115,26 +115,21 @@ export function mountGlobal() {
     if (dot) dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
     if (ring) ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
     glow.style.transform = `translate3d(${gx}px,${gy}px,0)`;
-    // 泡泡：景深＋捲動視差＋被指標推開
+    // 光暈：景深＋捲動視差＋輕微跟著指標（桌機滑鼠、手機手指）
     let bubbleMoving = false;
-    const push = pointer.source === "mouse" || pointer.source === "touch";
+    const follow = pointer.source === "mouse" || pointer.source === "touch";
     for (const b of bubbles) {
       if (!b.fixed && !heroVisible) continue;
-      const sy = b.fixed ? 0 : scrollY * (b.depth / 600); // 越「近」的泡泡捲動越快
+      const sy = b.fixed ? 0 : scrollY * (b.depth / 600); // 景深不同的光暈捲動速度不同
       let x = ax * b.depth * 1.2;
       let y = ay * b.depth * 1.2 + sy;
-      if (push) {
-        const cx = b.bx + x;
-        const cy = b.by - (b.fixed ? 0 : scrollY) + y;
-        const dx = cx - gx;
-        const dy = cy - gy;
-        const dist = Math.hypot(dx, dy) || 1;
-        const reach = b.r + 220;
-        if (dist < reach) {
-          const f = (1 - dist / reach) ** 2 * Math.min(90, 30 + b.r * 0.35);
-          x += (dx / dist) * f;
-          y += (dy / dist) * f;
-        }
+      if (follow) {
+        // 往指標方向挪一點點（上限 90px），大光暈不會被拉走
+        const cx = b.bx;
+        const cy = b.by - (b.fixed ? 0 : scrollY);
+        const k = fine ? 0.08 : 0.12;
+        x += Math.max(-90, Math.min(90, (gx - cx) * k));
+        y += Math.max(-90, Math.min(90, (gy - cy) * k));
       }
       b.ox = lerp(b.ox, x, 0.08);
       b.oy = lerp(b.oy, y, 0.08);

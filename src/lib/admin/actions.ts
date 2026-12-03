@@ -77,5 +77,7 @@ export async function listRows(tableKey: string) {
   const db = getDb();
   if (!t || !db) return [];
   const order = t.key === "leads" ? desc(t.table[t.orderBy]) : asc(t.table[t.orderBy]);
-  return db.select().from(t.table).orderBy(order).limit(500);
+  const rows = await db.select().from(t.table).orderBy(order).limit(500);
+  // `_` 開頭的設定是系統用的（例如 seed 同步指紋），後台不顯示
+  return t.key === "settings" ? rows.filter((r) => !String((r as { key?: string }).key).startsWith("_")) : rows;
 }

@@ -117,10 +117,10 @@ body {
 /* 強調字：純 LURE 橘 */
 .text-flow { color: var(--color-lure); }
 
-/* ---------- 泡泡光暈（取代條狀光帶與 Aurora） ----------
- * 外層 .bubble：engine 寫 translate（滑鼠輕推／手指／陀螺儀＋景深）
- * 內層 b：CSS 漂浮（translate）與呼吸（scale），分開屬性不互相覆蓋
- * 柔邊用 radial-gradient 做出高斯模糊的樣子；只在桌機對少數泡泡加真的 blur
+/* ---------- 大光暈（取代條狀光帶、Aurora 與小泡泡球） ----------
+ * 外層 .bubble：engine 寫 translate（桌機輕微跟滑鼠、手機跟手指／陀螺儀＋景深）
+ * 內層 b：CSS 漂移（translate）與呼吸（scale），分開屬性不互相覆蓋
+ * 極度模糊只靠 radial-gradient 多段漸淡（沒有邊緣、沒有高光），不用 filter: blur
  */
 .bubbles {
   position: absolute;
@@ -132,6 +132,11 @@ body {
   position: fixed;
   z-index: -1;
 }
+/* hero 的光暈在區塊底部淡出，不留一條裁切線 */
+.bubbles:not(.bubbles-fixed) {
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+}
 .bubble {
   position: absolute;
   aspect-ratio: 1;
@@ -142,31 +147,36 @@ body {
   width: 100%;
   height: 100%;
   border-radius: 999px;
-  opacity: var(--o, 0.8);
+  opacity: var(--o, 0.4);
+  --c: 255 122 64;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--c) / 0.9) 0%,
+    rgb(var(--c) / 0.72) 12%,
+    rgb(var(--c) / 0.52) 26%,
+    rgb(var(--c) / 0.33) 40%,
+    rgb(var(--c) / 0.18) 55%,
+    rgb(var(--c) / 0.08) 70%,
+    rgb(var(--c) / 0.025) 85%,
+    rgb(var(--c) / 0) 100%
+  );
 }
-.bubble-glow > b {
-  background: radial-gradient(closest-side, rgb(255 107 44 / 0.62), rgb(255 140 80 / 0.3) 42%, rgb(255 178 122 / 0.1) 70%, transparent 100%);
-}
-.bubble-ball > b {
-  background: radial-gradient(circle at 34% 30%, rgb(255 255 255 / 0.95) 0 5%, rgb(255 196 160 / 0.95) 15%, rgb(255 122 64 / 0.92) 44%, rgb(255 107 44 / 0.45) 62%, transparent 71%);
-}
+.glow-deep > b { --c: 255 107 44; }
+.glow-soft > b { --c: 255 154 92; }
 html.motion .bubble > b {
   will-change: translate, scale;
   animation:
-    bub-float var(--dur, 12s) var(--ease-drift) var(--delay, 0s) infinite alternate,
-    bub-breathe calc(var(--dur, 12s) * 0.55) var(--ease-drift) var(--delay, 0s) infinite alternate;
+    bub-float var(--dur, 26s) var(--ease-drift) var(--delay, 0s) infinite alternate,
+    bub-breathe calc(var(--dur, 26s) * 0.45) var(--ease-drift) var(--delay, 0s) infinite alternate;
 }
 @keyframes bub-float {
   0% { translate: 0 0; }
-  50% { translate: var(--fx, 14px) calc(var(--fy, -26px) * 0.6); }
-  100% { translate: calc(var(--fx, 14px) * -0.6) var(--fy, -26px); }
+  50% { translate: var(--fx, 40px) calc(var(--fy, -40px) * 0.6); }
+  100% { translate: calc(var(--fx, 40px) * -0.6) var(--fy, -40px); }
 }
 @keyframes bub-breathe {
-  from { scale: 0.92; }
-  to { scale: 1.08; }
-}
-@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
-  .bubble[data-blur] > b { filter: blur(var(--blur, 6px)); }
+  from { scale: 0.9; }
+  to { scale: 1.1; }
 }
 
 /* ---------- 元件 ---------- */

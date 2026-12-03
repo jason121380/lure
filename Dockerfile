@@ -17,5 +17,5 @@ WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 PORT=3000
 COPY --from=build /app ./
 EXPOSE 3000
-# 啟動前：migration → 空表才 seed → next start（監聽 $PORT）
+# 啟動前：migration → 內容同步（data.ts → DB，不覆蓋後台修改）→ next start（監聽 $PORT）
 CMD ["npm", "run", "start:prod"]
