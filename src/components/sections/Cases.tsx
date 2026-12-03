@@ -1,6 +1,5 @@
 /**
- * 服務實績與客戶案例（首頁與 /cases 共用）：
- * 內容完全來自 data.ts 的 trackRecord 與 caseStudies，嚴格保留現有 TODO(...) 佔位、絕不捏造任何數字或案例。
+ * 服務實績與客戶案例（保留全部 TODO(...) 佔位，不捏造任何數字或案例）
  */
 import Image from "next/image";
 import Link from "next/link";
@@ -14,12 +13,12 @@ export function TrackStats() {
       {trackRecord.stats.map((s, i) => (
         <div
           key={s.label}
-          className={`py-7 md:py-9 ${i === 0 ? "sm:pr-10" : "sm:pl-10"}`}
+          className={`py-6 md:py-8 ${i === 0 ? "sm:pr-10" : "sm:pl-10"}`}
           data-reveal
           style={{ ["--d" as string]: `${i * 80}ms` }}
         >
-          <dt className="text-[14px] font-medium text-muted">{s.label}</dt>
-          <dd className="mt-3 text-[26px] font-black leading-tight tracking-tight text-lure md:text-[32px]">
+          <dt className="text-[13px] font-bold tracking-[0.06em] text-muted">{s.label}</dt>
+          <dd className="mt-2.5 text-[24px] font-black leading-tight tracking-[0.04em] text-lure md:text-[30px]">
             <Fill text={s.value} />
           </dd>
         </div>
@@ -31,7 +30,7 @@ export function TrackStats() {
 export function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
   return (
     <article
-      className="panel panel-hover flex h-full flex-col overflow-hidden"
+      className="panel panel-hover group flex h-full flex-col overflow-hidden"
       data-spotlight
       data-tilt
     >
@@ -51,44 +50,44 @@ export function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
             <span className="grid h-10 w-10 place-items-center rounded-full border border-line bg-white text-muted">
               <ImageIcon className="h-4 w-4" strokeWidth={1.6} aria-hidden />
             </span>
-            <p className="max-w-[24em] text-[12px] leading-relaxed text-muted">
+            <p className="max-w-[22em] text-[12px] leading-relaxed text-muted">
               <Fill text={c.imageTodo} />
             </p>
           </div>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col p-6 md:p-7">
-        <p className="text-[12px] font-bold tabular-nums text-lure">案例 0{i + 1}</p>
-        <h3 className="mt-2 text-[20px] font-bold leading-snug tracking-tight text-ink">
+      <div className="flex flex-1 flex-col p-6">
+        <p className="text-[12px] font-extrabold tabular-nums tracking-[0.06em] text-lure">案例 0{i + 1}</p>
+        <h3 className="mt-2 text-[19px] font-bold leading-snug tracking-[0.06em] text-ink">
           <Fill text={c.brand} />
         </h3>
-        <p className="mt-1 text-[14px] text-muted">
+        <p className="mt-1 text-[13px] text-muted">
           <Fill text={c.industry} />
         </p>
 
-        <dl className="mt-5 space-y-3.5 border-t border-line pt-5 text-[14px]">
+        <dl className="mt-4 space-y-3 border-t border-line pt-4 text-[14px]">
           <div>
-            <dt className="font-bold text-ink">合作前痛點</dt>
-            <dd className="mt-1 text-body">
+            <dt className="text-[12px] font-bold tracking-[0.05em] text-ink">痛點</dt>
+            <dd className="mt-0.5 text-body">
               <Fill text={c.pain} />
             </dd>
           </div>
           <div>
-            <dt className="font-bold text-ink">我們做了什麼</dt>
-            <dd className="mt-1 text-body">
+            <dt className="text-[12px] font-bold tracking-[0.05em] text-ink">解法</dt>
+            <dd className="mt-0.5 text-body">
               <Fill text={c.did} />
             </dd>
           </div>
         </dl>
 
-        <dl className="mt-auto grid grid-cols-2 gap-2.5 pt-6">
+        <dl className="mt-auto grid grid-cols-2 gap-2.5 pt-5">
           {c.results.map((r, k) => (
-            <div key={k} className="flex flex-col-reverse rounded-[12px] bg-surface p-3.5">
-              <dt className="mt-1 text-[12px] text-muted">
+            <div key={k} className="flex flex-col-reverse rounded-[12px] bg-surface p-3">
+              <dt className="mt-1 text-[11px] text-muted">
                 <Fill text={r.label} />
               </dt>
-              <dd className="text-[18px] font-black leading-tight text-lure">
+              <dd className="text-[16px] font-black leading-tight text-lure">
                 <Fill text={r.value} />
               </dd>
             </div>
@@ -104,7 +103,7 @@ export function CaseGrid({ limit }: { limit?: number }) {
   return (
     <ul className="grid gap-5 md:grid-cols-3 md:gap-6">
       {list.map((c, i) => (
-        <li key={i} className="min-w-0" data-reveal style={{ ["--d" as string]: `${i * 80}ms` }}>
+        <li key={i} className="min-w-0" data-reveal="scale" style={{ ["--d" as string]: `${i * 90}ms` }}>
           <CaseCard c={c} i={i} />
         </li>
       ))}
@@ -114,7 +113,7 @@ export function CaseGrid({ limit }: { limit?: number }) {
 
 export function CasesMore() {
   return (
-    <div className="mt-9">
+    <div className="mt-8">
       <Link href="/cases" className="btn btn-soft btn-block-m">
         看全部案例 <Arrow />
       </Link>

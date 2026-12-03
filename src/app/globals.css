@@ -3,7 +3,8 @@
 /*
  * LURE 吸引力 4K 現代建築極簡設計系統
  * 配色原則：純白 #FFFFFF 為主舞台、深曜石黑 #0B0B0B 為建築對比框、LURE 橘 #FF6B2C 只給粗體大標、主按鈕與大光暈。
- * 禁用：淡橘、米色、橘色細框線、過度特效、blur 進場卡頓。
+ * 排版原則：全站中文標題加大字距（0.06em 至 0.1em），左右留白具呼吸感。
+ * 動效原則：全站僅動 transform 與 opacity（不用 filter: blur），iPhone 60fps 順暢並尊重 prefers-reduced-motion。
  */
 @theme {
   --color-cream: #ffffff;
@@ -31,12 +32,12 @@
   --font-sans: var(--font-stack);
 
   --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-drift: cubic-bezier(0.45, 0, 0.55, 1);
 }
 
 :root {
-  /* Latin 與數字用幾何現代字型，中文優先本機金萱 → Noto Sans TC */
   --font-stack: var(--font-latin), "jf-jinxuan-fresh2.2", "jf金萱", var(--font-noto), "PingFang TC", "Microsoft JhengHei", sans-serif;
   color-scheme: light;
   interpolate-size: allow-keywords;
@@ -65,10 +66,16 @@ body {
   font-family: var(--font-stack);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.72;
-  /* 全站不用標點改空格分隔：微幅加寬空格讓語意斷句清楚俐落 */
+  line-height: 1.7;
   word-spacing: 0.16em;
   background: var(--color-paper);
+}
+
+/* 所有標題一律保有左右呼吸感字距 */
+h1,
+h2,
+h3 {
+  letter-spacing: 0.06em;
 }
 
 ::selection {
@@ -94,13 +101,13 @@ body {
   padding-inline: clamp(20px, 4vw, 48px);
 }
 
-/* ---------- 頂部極細閱讀進度條 ---------- */
+/* ---------- 頂部閱讀進度條 ---------- */
 .scroll-rail {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
-  height: 2px;
+  height: 2.5px;
   z-index: 70;
   pointer-events: none;
   background: var(--color-lure);
@@ -109,7 +116,7 @@ body {
   will-change: transform;
 }
 
-/* ---------- 字體層級：大標一律粗體 LURE 橘 ---------- */
+/* ---------- 字體層級：大標粗體 LURE 橘＋寬裕左右字距（0.07em–0.1em） ---------- */
 .t-hero,
 .t-h1,
 .t-h2 {
@@ -120,29 +127,29 @@ body {
 }
 
 .t-hero {
-  font-size: clamp(2.35rem, 1.4rem + 3.45vw, 4.45rem);
-  line-height: 1.1;
-  letter-spacing: -0.04em;
+  font-size: clamp(2rem, 1.15rem + 2.85vw, 3.85rem);
+  line-height: 1.2;
+  letter-spacing: 0.09em;
 }
 
 .t-h1 {
-  font-size: clamp(2.05rem, 1.3rem + 2.8vw, 3.85rem);
-  line-height: 1.13;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.85rem, 1.12rem + 2.2vw, 3.35rem);
+  line-height: 1.22;
+  letter-spacing: 0.085em;
 }
 
 .t-h2 {
-  font-size: clamp(1.75rem, 1.15rem + 1.95vw, 2.85rem);
-  line-height: 1.18;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.55rem, 1.02rem + 1.55vw, 2.55rem);
+  line-height: 1.26;
+  letter-spacing: 0.08em;
   text-wrap: balance;
 }
 
 .t-h3 {
-  font-size: clamp(1.2rem, 1.08rem + 0.45vw, 1.45rem);
-  line-height: 1.36;
-  letter-spacing: -0.015em;
-  font-weight: 700;
+  font-size: clamp(1.125rem, 1.02rem + 0.42vw, 1.375rem);
+  line-height: 1.42;
+  letter-spacing: 0.07em;
+  font-weight: 800;
   color: var(--color-ink);
 }
 
@@ -151,8 +158,9 @@ body {
 }
 
 .t-lead {
-  font-size: clamp(1rem, 0.96rem + 0.25vw, 1.15rem);
-  line-height: 1.78;
+  font-size: clamp(0.975rem, 0.94rem + 0.22vw, 1.125rem);
+  line-height: 1.72;
+  letter-spacing: 0.03em;
   color: var(--color-body);
 }
 
@@ -160,22 +168,22 @@ body {
   color: #cccccc;
 }
 
-/* ---------- 反問痛點：白話開場（俐落純粹，無多餘圖示氣泡） ---------- */
+/* ---------- 反問痛點：白話短句開場 ---------- */
 .ask {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.2rem);
-  line-height: 1.5;
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.125rem);
+  line-height: 1.55;
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: 0.06em;
   color: var(--color-ink);
   max-width: 100%;
 }
 
 .ask::before {
   content: "";
-  width: 20px;
+  width: 22px;
   height: 2px;
   flex-shrink: 0;
   background: var(--color-lure);
@@ -185,20 +193,16 @@ body {
   color: #ffffff;
 }
 
-.ask-center {
-  justify-content: center;
-}
-
-/* ---------- 待填佔位（優雅的編輯標記，方便 grep 與辨識） ---------- */
+/* ---------- 待填佔位 ---------- */
 .todo {
   display: inline;
   padding: 0.08em 0.45em;
   border-radius: 4px;
   background: #f0f0f0;
   color: #555555;
-  font-size: 0.78em;
+  font-size: 0.76em;
   font-weight: 500;
-  letter-spacing: 0;
+  letter-spacing: 0.02em;
   vertical-align: 0.06em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -247,7 +251,6 @@ body {
   height: 100%;
   border-radius: 999px;
   opacity: var(--o, 0.28);
-  /* 12 段高斯曲線衰減：從核心柔和擴散至 0，視覺無邊界且零離屏 blur 負擔 */
   background: radial-gradient(
     closest-side,
     rgb(255 107 44 / 0.85) 0%,
@@ -282,11 +285,14 @@ html.motion .glow-bloom > i {
 .glow-stage[data-paused] .glow-bloom > i,
 html.page-hidden .glow-bloom > i,
 [data-marquee][data-paused] .marquee-track,
-html.page-hidden .marquee-track {
+html.page-hidden .marquee-track,
+html.page-hidden .float-slow,
+html.page-hidden .float-slow-alt,
+html.page-hidden .spark-pulse {
   animation-play-state: paused;
 }
 
-/* ---------- 桌機零延遲游標柔光（不隱藏系統游標，1:1 即時跟隨零延遲） ---------- */
+/* ---------- 桌機零延遲游標柔光（保留原生游標，1:1 即時跟隨） ---------- */
 .pointer-halo {
   position: fixed;
   left: 0;
@@ -300,7 +306,7 @@ html.page-hidden .marquee-track {
   opacity: 0;
   background: radial-gradient(
     closest-side,
-    rgb(255 107 44 / 0.085) 0%,
+    rgb(255 107 44 / 0.09) 0%,
     rgb(255 107 44 / 0.04) 36%,
     rgb(255 107 44 / 0.01) 68%,
     transparent 100%
@@ -335,7 +341,7 @@ html.page-hidden .marquee-track {
   box-shadow: 0 8px 24px -18px rgb(0 0 0 / 0.16);
 }
 
-/* ---------- 按鈕系統：橘底一律純白字，黑白乾淨俐落 ---------- */
+/* ---------- 按鈕系統：橘底一律純白字 ---------- */
 .btn {
   position: relative;
   isolation: isolate;
@@ -348,7 +354,8 @@ html.page-hidden .marquee-track {
   padding: 0 1.65rem;
   border-radius: 999px;
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -376,20 +383,19 @@ html.page-hidden .marquee-track {
 .btn-lure:active {
   background: var(--color-lure);
   color: #ffffff;
-  box-shadow: 0 20px 42px -12px rgb(255 107 44 / 0.82);
+  box-shadow: 0 22px 44px -10px rgb(255 107 44 / 0.85);
 }
 
-/* 純 GPU transform 柔光掃過（不動 left，60fps 順暢） */
 .btn-lure::after,
 .btn-ink::after {
   content: "";
   position: absolute;
   inset: 0;
-  width: 48%;
+  width: 50%;
   z-index: -1;
-  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.24), transparent);
+  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.28), transparent);
   transform: translate3d(-150%, 0, 0) skewX(-20deg);
-  transition: transform 0.75s var(--ease-expo);
+  transition: transform 0.72s var(--ease-expo);
   pointer-events: none;
 }
 
@@ -432,9 +438,10 @@ html.page-hidden .marquee-track {
   color: var(--color-obsidian);
 }
 
-/* ---------- 建築面板與卡片（克制圓角，黑白高對比，無橘框線） ---------- */
+/* ---------- 建築面板與卡片（含 GPU 斜向光澤掃過 sheen） ---------- */
 .panel {
   position: relative;
+  overflow: hidden;
   background: #ffffff;
   border: 1px solid var(--color-line);
   border-radius: 20px;
@@ -442,58 +449,57 @@ html.page-hidden .marquee-track {
 }
 
 .panel-hover:hover {
-  border-color: #c7c7c7;
-  box-shadow: 0 28px 60px -32px rgb(0 0 0 / 0.16);
+  border-color: #c2c2c2;
+  box-shadow: 0 30px 64px -30px rgb(0 0 0 / 0.18);
+}
+
+/* 光暈掃過效果（純 transform，零版面重排） */
+.panel-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  transform: translate3d(-160%, 0, 0) skewX(-18deg);
+  transition: transform 0.85s var(--ease-expo);
+  z-index: 2;
+}
+
+.panel-hover:hover::after {
+  transform: translate3d(340%, 0, 0) skewX(-18deg);
 }
 
 .panel-dark {
   position: relative;
+  overflow: hidden;
   background: var(--color-obsidian-soft);
   border: 1px solid var(--color-obsidian-line);
   border-radius: 20px;
   color: #ffffff;
 }
 
-/* 卡片即時聚光（零延遲跟隨游標） */
 [data-spotlight]::before {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgb(0 0 0 / 0.03), transparent 60%);
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgb(255 107 44 / 0.06), transparent 58%);
   opacity: 0;
-  transition: opacity 0.3s var(--ease-soft);
+  transition: opacity 0.28s var(--ease-soft);
+  z-index: 1;
 }
 
 .surface-dark [data-spotlight]::before {
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / 0.055), transparent 60%);
+  background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), rgb(255 107 44 / 0.11), transparent 60%);
 }
 
 [data-spotlight]:hover::before {
   opacity: 1;
 }
 
-/* ---------- 簡約標籤與箭頭 ---------- */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
-  border-radius: 999px;
-  border: 1px solid var(--color-line);
-  background: #ffffff;
-  padding: 0.32rem 0.85rem;
-  font-size: 0.8125rem;
-  color: var(--color-body);
-  transition: border-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft), background-color 0.25s var(--ease-soft);
-}
-
-a.chip:hover {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: #ffffff;
-}
-
+/* ---------- 圖示方框＋動態彈跳微互動 ---------- */
 .icon-frame {
   display: inline-grid;
   place-items: center;
@@ -504,12 +510,29 @@ a.chip:hover {
   border: 1px solid var(--color-line);
   background: #ffffff;
   color: var(--color-ink);
+  transition: transform 0.42s var(--ease-spring), background-color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft);
 }
 
 .icon-frame-sm {
   width: 36px;
   height: 36px;
   border-radius: 10px;
+}
+
+.icon-frame-accent {
+  border-color: var(--color-obsidian);
+  background: var(--color-obsidian);
+  color: #ffffff;
+}
+
+.icon-frame-lure {
+  border-color: var(--color-lure);
+  background: var(--color-lure);
+  color: #ffffff;
+}
+
+.group:hover .icon-frame {
+  transform: scale(1.1) rotate(-4deg);
 }
 
 .surface-dark .icon-frame {
@@ -527,13 +550,13 @@ a.chip:hover {
   border-radius: 999px;
   border: 1px solid var(--color-line);
   color: var(--color-ink);
-  transition: transform 0.35s var(--ease-expo), background-color 0.3s var(--ease-soft), border-color 0.3s var(--ease-soft), color 0.3s var(--ease-soft);
+  transition: transform 0.35s var(--ease-spring), background-color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft);
 }
 
 .group:hover .arrow-cue {
-  transform: translate3d(3px, 0, 0);
-  background: var(--color-ink);
-  border-color: var(--color-ink);
+  transform: translate3d(4px, 0, 0) scale(1.06);
+  background: var(--color-lure);
+  border-color: var(--color-lure);
   color: #ffffff;
 }
 
@@ -542,13 +565,30 @@ a.chip:hover {
   color: #ffffff;
 }
 
-.surface-dark .group:hover .arrow-cue {
-  background: var(--color-lure);
-  border-color: var(--color-lure);
-  color: #ffffff;
+/* ---------- 痛點三短標籤卡片（痛點 → 我們幫 → 得到） ---------- */
+.pill-trio {
+  display: grid;
+  gap: 0.75rem;
 }
 
-/* ---------- 產品介面示意（高質感深淺雙模，無傳統瀏覽器三色點） ---------- */
+.trio-row {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  border-radius: 14px;
+  border: 1px solid var(--color-line);
+  background: #ffffff;
+  padding: 0.85rem 1rem;
+  transition: transform 0.35s var(--ease-expo), border-color 0.25s var(--ease-soft), box-shadow 0.35s var(--ease-expo);
+}
+
+.trio-row:hover {
+  transform: translate3d(4px, 0, 0);
+  border-color: #c8c8c8;
+  box-shadow: 0 12px 28px -20px rgb(0 0 0 / 0.18);
+}
+
+/* ---------- 產品介面示意（內建純 GPU 柱狀成長與星芒律動） ---------- */
 .mock-shell {
   position: relative;
   overflow: hidden;
@@ -592,6 +632,58 @@ a.chip:hover {
   white-space: nowrap;
 }
 
+/* 儀表板長條圖進場成長（純 scaleY） */
+html.motion .bar-grow {
+  transform-origin: bottom center;
+  animation: bar-rise 0.85s var(--ease-expo) both;
+  animation-delay: var(--bd, 0ms);
+}
+
+@keyframes bar-rise {
+  from {
+    transform: scaleY(0.15);
+    opacity: 0.4;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+/* 首頁浮動卡片輕柔漂浮（純 translate3d） */
+html.motion .float-slow {
+  animation: float-y 7s var(--ease-drift) infinite alternate;
+}
+
+html.motion .float-slow-alt {
+  animation: float-y 8.4s var(--ease-drift) -2.5s infinite alternate;
+}
+
+@keyframes float-y {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+/* AI 星芒圖示呼吸脈動 */
+html.motion .spark-pulse {
+  animation: spark-breathe 3.2s var(--ease-drift) infinite alternate;
+}
+
+@keyframes spark-breathe {
+  from {
+    transform: scale(0.92) rotate(-6deg);
+    opacity: 0.78;
+  }
+  to {
+    transform: scale(1.12) rotate(8deg);
+    opacity: 1;
+  }
+}
+
 /* ---------- FAQ 極簡瑞士細線手風琴 ---------- */
 details.faq {
   border-top: 1px solid var(--color-line);
@@ -616,17 +708,17 @@ details.faq summary::-webkit-details-marker {
 }
 
 details.faq .faq-plus {
-  transition: transform 0.35s var(--ease-expo), background-color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft);
+  transition: transform 0.38s var(--ease-spring), background-color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft);
 }
 
 details.faq[open] .faq-plus {
   transform: rotate(45deg);
-  background: var(--color-obsidian);
-  border-color: var(--color-obsidian);
+  background: var(--color-lure);
+  border-color: var(--color-lure);
   color: #ffffff;
 }
 
-/* ---------- 動態跑馬燈（純黑白字體韻律，無毛邊空心描邊） ---------- */
+/* ---------- 動態跑馬燈 ---------- */
 .marquee {
   overflow: hidden;
   border-top: 1px solid var(--color-line);
@@ -640,7 +732,7 @@ details.faq[open] .faq-plus {
 }
 
 html.motion .marquee-track {
-  animation: marquee-scroll 46s linear infinite;
+  animation: marquee-scroll 42s linear infinite;
 }
 
 .marquee-row {
@@ -653,10 +745,10 @@ html.motion .marquee-track {
   display: inline-flex;
   align-items: center;
   gap: 1.5rem;
-  padding: 1.25rem 1.5rem 1.25rem 0;
-  font-size: clamp(1.35rem, 1.05rem + 1.3vw, 2.25rem);
+  padding: 1.2rem 1.5rem 1.2rem 0;
+  font-size: clamp(1.3rem, 1rem + 1.25vw, 2.1rem);
   font-weight: 800;
-  letter-spacing: -0.025em;
+  letter-spacing: 0.08em;
   white-space: nowrap;
   color: #c2c2c2;
   transition: color 0.35s var(--ease-soft);
@@ -684,23 +776,66 @@ html.motion .marquee-track {
   }
 }
 
-/* ---------- 捲動進場（只動 opacity 與 transform，絕不動 filter: blur，iPhone 全程 60fps） ---------- */
+/* ---------- Fancy 捲動進場系統（100% GPU transform + opacity，零 filter: blur） ---------- */
 html.motion [data-reveal] {
-  transition: opacity 0.72s var(--ease-expo), transform 0.72s var(--ease-expo);
+  transition: opacity 0.75s var(--ease-expo), transform 0.75s var(--ease-expo);
   transition-delay: var(--d, 0ms);
 }
 
 html.motion [data-reveal][data-pending] {
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
+  transform: translate3d(0, 32px, 0);
 }
 
 html.motion [data-reveal="scale"][data-pending] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0) scale(0.965);
+  transform: translate3d(0, 26px, 0) scale(0.94);
 }
 
-/* 首屏標題遮罩滑入（不動 opacity 保護 LCP，純 GPU transform） */
+html.motion [data-reveal="left"][data-pending] {
+  opacity: 0;
+  transform: translate3d(-32px, 0, 0);
+}
+
+html.motion [data-reveal="right"][data-pending] {
+  opacity: 0;
+  transform: translate3d(32px, 0, 0);
+}
+
+html.motion [data-reveal="pop"] {
+  transition: opacity 0.65s var(--ease-expo), transform 0.65s var(--ease-spring);
+  transition-delay: var(--d, 0ms);
+}
+
+html.motion [data-reveal="pop"][data-pending] {
+  opacity: 0;
+  transform: scale(0.76) rotate(-8deg);
+}
+
+/* 捲動觸發的標題遮罩揭露 */
+html.motion [data-reveal="mask"] .mask-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+html.motion [data-reveal="mask"] .mask-inner {
+  display: inline-block;
+  transition: transform 0.85s var(--ease-expo);
+  transition-delay: var(--ld, 0ms);
+}
+
+html.motion [data-reveal="mask"][data-pending] {
+  opacity: 1;
+  transform: none;
+}
+
+html.motion [data-reveal="mask"][data-pending] .mask-inner {
+  transform: translate3d(0, 115%, 0);
+}
+
+/* 首屏標題遮罩滑入（不動 opacity 保護 LCP） */
 .line-mask {
   display: block;
   overflow: clip;
@@ -713,24 +848,23 @@ html.motion [data-reveal="scale"][data-pending] {
 }
 
 html.motion .line-inner {
-  animation: line-rise 0.88s var(--ease-expo) both;
+  animation: line-rise 0.9s var(--ease-expo) both;
   animation-delay: var(--d, 0ms);
 }
 
 @keyframes line-rise {
   from {
-    transform: translate3d(0, 108%, 0);
+    transform: translate3d(0, 110%, 0);
   }
   to {
     transform: translate3d(0, 0, 0);
   }
 }
 
-/* 首屏其餘元素淡入上浮 */
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 18px, 0);
   }
   to {
     opacity: 1;
@@ -739,27 +873,27 @@ html.motion .line-inner {
 }
 
 html.motion .rise {
-  animation: rise 0.9s var(--ease-expo) both;
+  animation: rise 0.85s var(--ease-expo) both;
   animation-delay: var(--d, 0ms);
 }
 
-/* 工具切換面板轉場 */
-@keyframes panel-swap {
+/* 黏性捲動劇院＆工具切換面板轉場 */
+@keyframes stage-swap {
   from {
     opacity: 0;
-    transform: translate3d(0, 12px, 0);
+    transform: translate3d(0, 18px, 0) scale(0.97);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
 .swap-in {
-  animation: panel-swap 0.45s var(--ease-expo) both;
+  animation: stage-swap 0.52s var(--ease-expo) both;
 }
 
-/* 站內換頁轉場（純 opacity + transform，不卡頓、不擋首次載入 LCP） */
+/* 站內換頁轉場 */
 html.motion.navd .page-enter {
   animation: page-in 0.55s var(--ease-expo) both;
 }
@@ -775,14 +909,12 @@ html.motion.navd .page-enter {
   }
 }
 
-/* 卡片 3D 微傾陰影 */
 @media (hover: hover) and (pointer: fine) {
   [data-tilt] {
     will-change: transform;
   }
 }
 
-/* 隱藏工具水平標籤列捲軸（手機版工具切換用） */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -793,6 +925,9 @@ html.motion.navd .page-enter {
 
 /* ---------- 尊重 prefers-reduced-motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *,
   *::before,
   *::after {

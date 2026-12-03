@@ -17,8 +17,8 @@ export function Footer({ content }: { content: SiteContent }) {
               <Link href="/" aria-label="LURE 吸引力 首頁" className="inline-block">
                 <Logo light className="h-7 w-auto" />
               </Link>
-              <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-[#a8a8a8]">
-                LURE 吸引力 吸引力科技有限公司 針對美業商家的客源 私訊 預約與店務痛點 提供代操 lure ai 工具與實戰課程
+              <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-[#a8a8a8]">
+                LURE 吸引力 吸引力科技有限公司 專為美業解決客源 私訊 預約與店務痛點
               </p>
               {brand.partners.length > 0 && (
                 <ul className="mt-6 flex flex-wrap gap-2" aria-label="合作夥伴">

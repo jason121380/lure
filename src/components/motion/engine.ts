@@ -1,10 +1,9 @@
 /**
- * 輕量 60fps 互動引擎（動態 import，瀏覽器閒置載入，絕不擋 LCP；prefers-reduced-motion 停用）
+ * 輕量 60fps Fancy 互動引擎（動態 import，瀏覽器閒置載入，絕不擋 LCP；prefers-reduced-motion 停用）
  *
- * 設計重點：
- * 1. 零延遲滑鼠跟隨：保留原生精準游標，柔光與卡片聚光在 pointermove 事件內 1:1 即時更新，絕不拖尾延遲。
- * 2. iPhone 與行動裝置絕對順暢：僅保留 IntersectionObserver CSS 淡入與合成器 transform 動畫，不掛載多餘 rAF。
- * 3. 所有進場動畫只動 transform 與 opacity（不用 filter: blur），無版面重排。
+ * 1. 零延遲滑鼠跟隨：保留系統游標，柔光與卡片聚光在 pointermove 內 1:1 即時更新。
+ * 2. Fancy 捲動進場：錯落浮現、標題遮罩滑入、圖示彈性躍出、3D 傾斜微立體、捲動視差與進度條。
+ * 3. iPhone 60fps 順暢保證：全站僅動 transform／opacity，手機不掛載滑鼠與重度 rAF 迴圈。
  */
 import { animate, inView, scroll } from "motion";
 import { pointer } from "./pointer";
@@ -30,7 +29,6 @@ export function mountGlobal() {
   document.addEventListener("visibilitychange", onVis);
   onVis();
 
-  // 僅站內換頁才啟用 page-enter，首次進站不播以保護 LCP
   document.addEventListener(
     "click",
     (e) => {
@@ -42,16 +40,13 @@ export function mountGlobal() {
     { capture: true },
   );
 
-  // 頂部閱讀進度條（僅桌機與支援硬體合成時啟動）
-  if (fine) {
-    const rail = document.createElement("div");
-    rail.className = "scroll-rail";
-    rail.setAttribute("aria-hidden", "true");
-    document.body.append(rail);
-    scroll(animate(rail, { transform: ["scaleX(0)", "scaleX(1)"] }, { ease: "linear" }));
-  }
+  // 頂部閱讀進度條（硬體合成 scaleX，桌機與手機皆輕量順暢）
+  const rail = document.createElement("div");
+  rail.className = "scroll-rail";
+  rail.setAttribute("aria-hidden", "true");
+  document.body.append(rail);
+  scroll(animate(rail, { transform: ["scaleX(0)", "scaleX(1)"] }, { ease: "linear" }));
 
-  // 行動裝置不啟動滑鼠跟隨與游標柔光，確保 iPhone 60fps 零耗電
   if (!fine) return;
 
   const halo = document.createElement("div");
@@ -59,7 +54,7 @@ export function mountGlobal() {
   halo.setAttribute("aria-hidden", "true");
   document.body.append(halo);
 
-  // 1:1 即時跟隨（零延遲）：pointermove 同步更新柔光與景深，不經過多幀慢速拖尾
+  // 1:1 零延遲即時跟隨
   const onMove = (e: PointerEvent) => {
     if (e.pointerType !== "mouse") return;
     const nx = e.clientX / innerWidth - 0.5;
@@ -79,7 +74,7 @@ export function mountGlobal() {
       for (const b of bloomEls) {
         if (b.dataset.bloom === "hero") {
           const d = Number(b.dataset.depth) || 0;
-          b.style.transform = `translate3d(${(nx * d * 2.1).toFixed(1)}px, ${(ny * d * 2.1).toFixed(1)}px, 0)`;
+          b.style.transform = `translate3d(${(nx * d * 2.2).toFixed(1)}px, ${(ny * d * 2.2).toFixed(1)}px, 0)`;
         }
       }
     }
@@ -160,7 +155,7 @@ function reveals(root: Document) {
     queue.clear();
     batch.forEach((el, i) => {
       if (!el.style.getPropertyValue("--d")) {
-        el.style.setProperty("--d", `${Math.min(i, 4) * 65}ms`);
+        el.style.setProperty("--d", `${Math.min(i, 5) * 70}ms`);
       }
       el.removeAttribute("data-pending");
     });
@@ -175,7 +170,7 @@ function reveals(root: Document) {
       }
       if (queue.size && !flushing) flushing = requestAnimationFrame(flush);
     },
-    { rootMargin: "0px 0px -6% 0px", threshold: 0.01 },
+    { rootMargin: "0px 0px -5% 0px", threshold: 0.01 },
   );
 
   root.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
@@ -218,7 +213,7 @@ function parallax(root: Document) {
   root.querySelectorAll<HTMLElement>("[data-parallax]").forEach((el) => {
     const k = Number(el.dataset.parallax) || 0;
     if (!k) return;
-    const dist = Math.round(k * 260);
+    const dist = Math.round(k * 240);
     const anim = animate(
       el,
       { transform: [`translate3d(0,${-dist}px,0)`, `translate3d(0,${dist}px,0)`] },
@@ -250,7 +245,7 @@ function marquee(root: Document, fine: boolean) {
   const onScroll = () => {
     const dy = scrollY - lastY;
     lastY = scrollY;
-    boost = Math.max(-4, Math.min(4, boost + dy * 0.04));
+    boost = Math.max(-4.5, Math.min(4.5, boost + dy * 0.045));
     if (!raf) raf = requestAnimationFrame(apply);
   };
 
@@ -295,13 +290,13 @@ function magnetic(root: Document) {
   const offs: (() => void)[] = [];
   root.querySelectorAll<HTMLElement>("[data-magnetic]").forEach((el) => {
     if (el.closest(".admin")) return;
-    const k = Number(el.dataset.magnetic) || 0.22;
+    const k = Number(el.dataset.magnetic) || 0.24;
     const move = (e: PointerEvent) => {
       const r = el.getBoundingClientRect();
       const x = (e.clientX - r.left - r.width / 2) * k;
       const y = (e.clientY - r.top - r.height / 2) * k;
-      el.style.transitionDuration = "90ms";
-      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
+      el.style.transitionDuration = "80ms";
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(1.03)`;
     };
     const leave = () => {
       el.style.transitionDuration = "420ms";
@@ -329,13 +324,13 @@ function tilt(root: Document) {
     let lift = 0;
     let tl = 0;
     let raf = 0;
-    const MAX = 5;
+    const MAX = 6.5;
 
     const tick = () => {
-      cx = lerp(cx, tx, 0.32);
-      cy = lerp(cy, ty, 0.32);
-      lift = lerp(lift, tl, 0.32);
-      el.style.transform = `perspective(1100px) rotateX(${(-cy * MAX).toFixed(2)}deg) rotateY(${(cx * MAX).toFixed(2)}deg) translate3d(0, ${(-4 * lift).toFixed(2)}px, 0)`;
+      cx = lerp(cx, tx, 0.34);
+      cy = lerp(cy, ty, 0.34);
+      lift = lerp(lift, tl, 0.34);
+      el.style.transform = `perspective(1000px) rotateX(${(-cy * MAX).toFixed(2)}deg) rotateY(${(cx * MAX).toFixed(2)}deg) translate3d(0, ${(-6 * lift).toFixed(2)}px, 0) scale(${(1 + 0.012 * lift).toFixed(4)})`;
       if (Math.abs(cx - tx) + Math.abs(cy - ty) + Math.abs(lift - tl) > 0.002) {
         raf = requestAnimationFrame(tick);
       } else {
