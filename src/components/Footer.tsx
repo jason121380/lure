@@ -13,7 +13,7 @@ export function Footer({ content }: { content: SiteContent }) {
           <div>
             <Logo className="h-8 w-auto" />
             <p className="mt-5 max-w-sm text-[15px] text-muted">
-              LURE 吸引力（吸引力科技有限公司）：廣告代操、lure ai 自研工具與實戰課程。
+              LURE 吸引力 吸引力科技有限公司 廣告代操 lure ai 自研工具與實戰課程 
             </p>
             <ul className="mt-5 flex flex-wrap gap-2">
               {brand.partners.map((p) => (
@@ -56,7 +56,7 @@ export function Footer({ content }: { content: SiteContent }) {
         </div>
         <div className="dash-x dash-fade-x mt-12" />
         <div className="mt-6 flex flex-col gap-3 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {brand.legalName}｜統一編號 {brand.taxId}</p>
+          <p>© {new Date().getFullYear()} {brand.legalName} 統一編號 {brand.taxId}</p>
           <ul className="flex gap-5">
             <li><Link href="/cases" className="hover:text-ink">服務實績</Link></li>
             <li><Link href="/about" className="hover:text-ink">關於 LURE</Link></li>

@@ -4,6 +4,7 @@ import { cache } from "react";
 import { getDb, schema } from "@/db/client";
 import * as fallback from "@/content/data";
 import type { Brand, HomeCopy, PageData, PageKind } from "@/content/data";
+import { plain } from "@/lib/plain";
 
 export type SiteContent = {
   source: "database" | "fallback";
@@ -58,10 +59,25 @@ async function loadFromDb(): Promise<SiteContent | null> {
   };
 }
 
+/**
+ * 資料庫內容（可能是後台手動輸入的）一律去標點，跟原始碼的文案規則一致。
+ * 網址、Email、電話、slug 等欄位不動；h1 保留「｜」給 PageHead 切主副標。
+ */
+const RAW_KEY = /(url|href|email|phone|tel|slug|^kind$|^page$|image|src|logo|icon|^key$|^id$|taxid|createdat|updatedat)/i;
+function deepPlain<T>(v: T, key = ""): T {
+  if (typeof v === "string") return (RAW_KEY.test(key) ? v : plain(v, { keepBar: key === "h1" })) as T;
+  if (Array.isArray(v)) return v.map((x) => deepPlain(x, key)) as T;
+  if (v && typeof v === "object" && !(v instanceof Date)) {
+    return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deepPlain(x, k)])) as T;
+  }
+  return v;
+}
+
 /** 讀取整站內容（每次 render 只查一次）。DB 失敗一律退回靜態內容，build 不會因此失敗。 */
 export const getContent = cache(async (): Promise<SiteContent> => {
   try {
-    return (await loadFromDb()) ?? fallbackContent();
+    const db = await loadFromDb();
+    return db ? deepPlain(db) : fallbackContent();
   } catch (err) {
     console.warn("[content] database unavailable, using fallback content:", (err as Error).message);
     return fallbackContent();

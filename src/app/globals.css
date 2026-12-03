@@ -69,6 +69,8 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.7;
+  /* 全站不用標點、改用空白分隔：把空白加寬到約半個中文字，斷句才看得出來 */
+  word-spacing: 0.2em;
 }
 
 ::selection {

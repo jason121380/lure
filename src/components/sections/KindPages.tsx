@@ -32,7 +32,7 @@ export async function OverviewPage({ kind }: { kind: PageKind }) {
   return (
     <>
       <JsonLd data={itemListLd(pages.map((p) => ({ name: p.name, path: pagePath(p) })))} />
-      <PageHead tag={`LURE 吸引力 · ${kindMeta[kind].label}`} icon={kindIcon[kind]} ask={kindPain[kind]} h1={o.h1.replace("{n}", String(pages.length))} lead={o.lead}>
+      <PageHead tag={`LURE 吸引力 ${kindMeta[kind].label}`} icon={kindIcon[kind]} ask={kindPain[kind]} h1={o.h1.replace("{n}", String(pages.length))} lead={o.lead}>
         <Breadcrumbs items={[{ name: kindMeta[kind].label, path: base }]} />
       </PageHead>
       <section className="container-x pb-8" aria-label={`${kindMeta[kind].label}列表`}>
@@ -44,7 +44,7 @@ export async function OverviewPage({ kind }: { kind: PageKind }) {
           ))}
         </ul>
       </section>
-      <FaqList faqs={o.faqs} title={`關於${sp(kindMeta[kind].label)}，你可能想問的 ${o.faqs.length} 件事`} />
+      <FaqList faqs={o.faqs} title={`關於${sp(kindMeta[kind].label)} 你可能想問的 ${o.faqs.length} 件事`} />
       <CtaCard lineUrl={brand.lineUrl} />
     </>
   );
@@ -105,7 +105,7 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
     <>
       <JsonLd data={ld} />
       <PageHead
-        tag={`${meta.label} · ${p.tagline}`}
+        tag={`${meta.label} ${p.tagline}`}
         icon={slugIcon[p.slug] ?? kindIcon[kind]}
         ask={painQuestions[p.slug]}
         h1={p.h1}
@@ -176,7 +176,7 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
         </section>
       )}
 
-      <FaqList faqs={p.faqs} title={`${p.name}，你可能想問的 ${p.faqs.length} 件事`} />
+      <FaqList faqs={p.faqs} title={`${p.name} 你可能想問的 ${p.faqs.length} 件事`} />
 
       {others.length > 0 && (
         <section className="container-x pb-12" aria-labelledby="more-h">

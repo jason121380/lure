@@ -5,7 +5,7 @@
  */
 export function Marquee({ items }: { items: string[] }) {
   const row = (hidden?: boolean) => (
-    <ul className="marquee-row" aria-hidden={hidden || undefined} aria-label={hidden ? undefined : "LURE 吸引力的服務、工具與課程"}>
+    <ul className="marquee-row" aria-hidden={hidden || undefined} aria-label={hidden ? undefined : "LURE 吸引力的服務 工具與課程"}>
       {items.map((t) => (
         <li key={t} className="marquee-item">
           {t}

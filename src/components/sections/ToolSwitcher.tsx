@@ -44,7 +44,7 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
       </ul>
       <div className="card relative hidden overflow-hidden p-10 lg:block" aria-live="polite">
         <div key={t.slug} className="relative animate-[rise_1s_var(--ease-soft)_both]">
-          <p className="text-[13px] font-medium text-muted">{t.name}・{t.tagline}</p>
+          <p className="text-[13px] font-medium text-muted">{t.name} {t.tagline}</p>
           <p className="mt-2 text-[40px] font-bold leading-tight tracking-tight">{cardHeadline(t)}</p>
           <p className="mt-4 max-w-[30em] text-muted">{t.summary}</p>
           {/* 介面示意：每套工具各一張（HTML／CSS 做的，不是截圖） */}

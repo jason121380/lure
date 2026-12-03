@@ -59,10 +59,10 @@ function Ai() {
 }
 
 const ART: Record<string, { el: () => React.ReactElement; label: string }> = {
-  marketing: { el: Marketing, label: "行銷觀念課插圖：靶心與成長長條圖" },
-  instagram: { el: Instagram, label: "IG 經營課插圖：手機裡的九宮格版面" },
-  photography: { el: Photography, label: "拍攝攝影課插圖：相機與打光" },
-  ai: { el: Ai, label: "AI 應用課插圖：對話框與 AI 星芒" },
+  marketing: { el: Marketing, label: "行銷觀念課插圖 靶心與成長長條圖" },
+  instagram: { el: Instagram, label: "IG 經營課插圖 手機裡的九宮格版面" },
+  photography: { el: Photography, label: "拍攝攝影課插圖 相機與打光" },
+  ai: { el: Ai, label: "AI 應用課插圖 對話框與 AI 星芒" },
 };
 
 export function CourseArt({ slug, className = "" }: { slug: string; className?: string }) {

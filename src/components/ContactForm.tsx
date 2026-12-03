@@ -5,7 +5,7 @@ import { useActionState } from "react";
 import { submitLead, type LeadState } from "@/lib/leads";
 
 const interests = ["廣告投放", "社群經營", "網站製作", "luredash", "lurechat", "lurebiz", "BeautyOS", "Meimate", "課程"];
-const storeTypes = ["美業門店", "個人設計師", "零售／電商", "餐飲", "教育／課程", "企業品牌", "其他"];
+const storeTypes = ["美業門店", "個人設計師", "零售 電商", "餐飲", "教育 課程", "企業品牌", "其他"];
 
 const field = "mt-2 block w-full rounded-[18px] border border-line bg-white px-4 py-3 text-[16px] transition-[border-color,box-shadow] duration-500 focus:border-line-strong focus:shadow-[0_0_0_4px_rgb(0_0_0/0.06)] focus:outline-none";
 
@@ -67,7 +67,7 @@ export function ContactForm() {
         </select>
       </label>
       <fieldset className="sm:col-span-2">
-        <legend className="text-[14px] text-muted">想了解的服務（可複選）</legend>
+        <legend className="text-[14px] text-muted">想了解的服務 可複選 </legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {interests.map((i) => (
             <label key={i} className="cursor-pointer">
@@ -81,20 +81,20 @@ export function ContactForm() {
       </fieldset>
       <label className="text-[14px] text-muted sm:col-span-2">
         想先讓我們知道的事
-        <textarea name="message" rows={5} className={field} placeholder="例如：目前的狀況、想改善的地方、預算範圍" />
+        <textarea name="message" rows={5} className={field} placeholder="例如 目前的狀況 想改善的地方 預算範圍" />
       </label>
       <label className="flex items-start gap-3 text-[14px] text-muted sm:col-span-2">
         <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-[var(--color-lure)]" aria-describedby="consent-err" />
         <span>
           我同意 LURE 吸引力依
           <Link href="/privacy" className="mx-1 text-ink underline underline-offset-4">隱私權政策</Link>
-          使用以上資料與我聯繫。
+          使用以上資料與我聯繫 
           {err("consent")}
         </span>
       </label>
       <div className="flex flex-wrap items-center gap-5 sm:col-span-2">
         <button type="submit" disabled={pending} className="btn btn-lure disabled:opacity-60" data-magnetic="0.2">
-          {pending ? "送出中…" : "送出諮詢"}
+          {pending ? "送出中" : "送出諮詢"}
         </button>
         {state.message && (
           <p role="alert" className="text-[14px] text-lure-ink">

@@ -3,6 +3,7 @@ import { faqLd } from "@/lib/jsonld";
 import { JsonLd } from "./JsonLd";
 import { Split } from "./motion/Split";
 import { AskIcon, DuoIcon } from "./visual/Icons";
+import { plain } from "@/lib/plain";
 import type { LucideIcon } from "lucide-react";
 
 export function Arrow({ className = "" }: { className?: string }) {
@@ -69,9 +70,10 @@ export function PageHead({
             <p className="tag">{tag}</p>
           </div>
           {ask && <Ask className="rise mt-6">{ask}</Ask>}
-          <h1 className={`t-h1 split-in ${ask ? "mt-3" : "mt-6"} max-w-[16em] text-balance`} aria-label={h1}>
+          <h1 className={`t-h1 split-in ${ask ? "mt-3" : "mt-6"} max-w-[16em] text-balance`} aria-label={plain(h1)}>
             {(() => {
-              const [main, sub] = h1.split("｜");
+              // 「｜」只當主標與副標的切點，畫面上用換行與字級區隔，不顯示符號
+              const [main, sub] = h1.split("｜").map((t) => plain(t));
               return (
                 <span aria-hidden>
                   <span className="block"><Split text={main} /></span>
@@ -109,7 +111,7 @@ export function SectionHead({ title, lead, id, ask }: { title: string; lead?: st
   );
 }
 
-export function FaqList({ faqs, title, ask = "還有點猶豫，想先問清楚？" }: { faqs: { q: string; a: string }[]; title?: string; ask?: string }) {
+export function FaqList({ faqs, title, ask = "還有點猶豫 想先問清楚" }: { faqs: { q: string; a: string }[]; title?: string; ask?: string }) {
   if (!faqs.length) return null;
   title ??= `你可能想問的 ${faqs.length} 件事`;
   return (
@@ -120,7 +122,7 @@ export function FaqList({ faqs, title, ask = "還有點猶豫，想先問清楚�
           <Ask className="mb-3">{ask}</Ask>
           <h2 id="faq-h" className="t-h2" data-split>{title}</h2>
           <p className="mt-4 text-muted">
-            還有其他問題？<Link href="/contact" className="text-ink underline underline-offset-4">留下訊息</Link>，我們會回覆你。
+            還有其他問題 <Link href="/contact" className="text-ink underline underline-offset-4">留下訊息</Link> 我們會回覆你 
           </p>
         </div>
         <div className="space-y-3" data-reveal>
@@ -141,9 +143,9 @@ export function FaqList({ faqs, title, ask = "還有點猶豫，想先問清楚�
 
 export function CtaCard({
   lineUrl,
-  ask = "想改變，卻不知道從哪一步開始？",
-  title = "2 種方式找到我們，聊聊品牌的下一步",
-  lead = "加入 LINE 或留下聯絡方式，顧問會在上班時間回覆你。諮詢不收費。",
+  ask = "想改變 卻不知道從哪一步開始",
+  title = "2 種方式找到我們 聊聊品牌的下一步",
+  lead = "加入 LINE 或留下聯絡方式 顧問會在上班時間回覆你 諮詢不收費",
 }: {
   lineUrl: string;
   ask?: string;

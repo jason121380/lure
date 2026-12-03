@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { plain } from "./plain";
 
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://lure.com.tw").replace(/\/$/, "");
 export const SITE_NAME = "LURE 吸引力";
@@ -18,10 +19,13 @@ export function pageMetadata(opts: {
   keywords?: string[];
 }): Metadata {
   const url = absoluteUrl(opts.path);
-  const fullTitle = opts.absoluteTitle ? opts.title : `${opts.title}｜${SITE_NAME}`;
+  // 標題與描述不用標點：「｜」等一律換成空白（Jason 第十二點）
+  const title = plain(opts.title);
+  const description = plain(opts.description);
+  const fullTitle = opts.absoluteTitle ? title : `${title} ${SITE_NAME}`;
   return {
-    title: opts.absoluteTitle ? { absolute: opts.title } : opts.title,
-    description: opts.description,
+    title: opts.absoluteTitle ? { absolute: title } : title,
+    description,
     keywords: opts.keywords,
     alternates: { canonical: url, languages: { "zh-Hant-TW": url, "x-default": url } },
     openGraph: {
@@ -30,13 +34,13 @@ export function pageMetadata(opts: {
       url,
       siteName: SITE_NAME,
       title: fullTitle,
-      description: opts.description,
+      description,
       images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "LURE 吸引力 Meta Business Partner 與 Google Partner" }],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
-      description: opts.description,
+      description,
       images: [OG_IMAGE],
     },
     robots: opts.noindex ? { index: false, follow: false } : { index: true, follow: true },

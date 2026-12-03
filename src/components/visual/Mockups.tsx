@@ -14,7 +14,7 @@ function Frame({ title, icon: I, children, className = "" }: { title: string; ic
           <I className="h-3.5 w-3.5" strokeWidth={1.8} />
           {title}
         </span>
-        <span className="mock-note">介面示意・示範資料</span>
+        <span className="mock-note">介面示意 示範資料</span>
       </div>
       <div className="p-4 md:p-5">{children}</div>
     </div>
@@ -44,7 +44,7 @@ export function LuredashMock({ className }: { className?: string }) {
       </div>
       <p className="mt-3 flex items-start gap-2 text-[12px] leading-relaxed text-body">
         <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0 text-lure" strokeWidth={2} />
-        AI 建議：受眾 B 的詢問成本較低，可以把預算往這組移。
+        AI 建議 受眾 B 的詢問成本較低 可以把預算往這組移 
       </p>
     </Frame>
   );
@@ -54,12 +54,12 @@ export function LurechatMock({ className }: { className?: string }) {
   return (
     <Frame title="lurechat" icon={MessagesSquare} className={className}>
       <div className="space-y-2.5 text-[13px] leading-relaxed">
-        <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-chip px-3.5 py-2 text-ink">請問週六下午還能預約剪髮嗎？</p>
+        <p className="w-fit max-w-[85%] rounded-2xl rounded-bl-md bg-chip px-3.5 py-2 text-ink">請問週六下午還能預約剪髮嗎 </p>
         <div className="ml-auto w-fit max-w-[88%] rounded-2xl rounded-br-md bg-ink px-3.5 py-2 text-white">
           <span className="mb-1 flex items-center gap-1 text-[11px] text-[#ffb27a]">
             <Sparkles className="h-3 w-3" strokeWidth={2} /> AI 草擬回覆
           </span>
-          週六 14:00、16:30 還有空位，要幫你保留哪個時段呢？
+          週六 14:00 16:30 還有空位 要幫你保留哪個時段呢 
         </div>
         <div className="flex justify-end gap-2 pt-1 text-[12px]">
           <span className="rounded-full bg-chip px-3 py-1 text-body">修改</span>
@@ -105,10 +105,10 @@ export function LurebizMock({ className }: { className?: string }) {
         </div>
       </div>
       <div className="mt-4 space-y-2 text-[13px] leading-relaxed">
-        <p className="rounded-xl bg-chip px-3.5 py-2 text-ink">「設計師很細心，會先聊想要的感覺。」</p>
+        <p className="rounded-xl bg-chip px-3.5 py-2 text-ink"> 設計師很細心 會先聊想要的感覺 </p>
         <p className="rounded-xl bg-ink px-3.5 py-2 text-white">
           <span className="mb-1 flex items-center gap-1 text-[11px] text-[#ffb27a]"><Sparkles className="h-3 w-3" strokeWidth={2} /> AI 回覆草稿</span>
-          謝謝你的分享！很開心這次的造型你喜歡，下次見～
+          謝謝你的分享 很開心這次的造型你喜歡 下次見 
         </p>
       </div>
     </Frame>

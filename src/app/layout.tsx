@@ -16,7 +16,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: "LURE 吸引力",
-  title: { default: "LURE 吸引力｜廣告代操、lure ai 工具與行銷課程", template: "%s｜LURE 吸引力" },
+  title: { default: "LURE 吸引力 廣告代操 lure ai 工具與行銷課程", template: "%s LURE 吸引力" },
   authors: [{ name: "吸引力科技有限公司" }],
   creator: "LURE 吸引力",
   publisher: "吸引力科技有限公司",

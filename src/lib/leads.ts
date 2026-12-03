@@ -36,7 +36,7 @@ function limited(ip: string) {
 
 export async function submitLead(_prev: LeadState, form: FormData): Promise<LeadState> {
   // 蜜罐欄位：機器人才會填
-  if (form.get("company_website")) return { ok: true, message: "已收到，我們會盡快與你聯繫。" };
+  if (form.get("company_website")) return { ok: true, message: "已收到 我們會盡快與你聯繫" };
 
   const parsed = LeadSchema.safeParse({
     name: form.get("name"),
@@ -53,24 +53,24 @@ export async function submitLead(_prev: LeadState, form: FormData): Promise<Lead
   if (!parsed.success) {
     const errors: Record<string, string> = {};
     for (const issue of parsed.error.issues) errors[String(issue.path[0])] ??= issue.message;
-    return { ok: false, message: "有欄位需要修正，請確認後再送出。", errors };
+    return { ok: false, message: "有欄位需要修正 請確認後再送出", errors };
   }
 
   const h = await headers();
   const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
-  if (limited(ip)) return { ok: false, message: "送出次數太多，請稍後再試，或直接加 LINE 諮詢。" };
+  if (limited(ip)) return { ok: false, message: "送出次數太多 請稍後再試 或直接加 LINE 諮詢" };
 
   const db = getDb();
   if (!db) {
     console.warn("[lead] DATABASE_URL 未設定，諮詢未儲存：", parsed.data.name);
-    return { ok: false, message: "表單暫時無法儲存，請改用 LINE 或來電 02-2522-3061，我們會立即回覆。" };
+    return { ok: false, message: "表單暫時無法儲存 請改用 LINE 或來電 02-2522-3061 我們會立即回覆" };
   }
   try {
     const { consent: _c, email, ...rest } = parsed.data;
     await db.insert(schema.leads).values({ ...rest, email: email || null });
-    return { ok: true, message: "已收到你的諮詢，顧問會在上班時間（週一至週五 09:00–18:00）與你聯繫。" };
+    return { ok: true, message: "已收到你的諮詢 顧問會在上班時間 週一至週五 09:00 至 18:00 與你聯繫" };
   } catch (e) {
     console.error("[lead] insert failed", e);
-    return { ok: false, message: "表單暫時無法儲存，請改用 LINE 或來電 02-2522-3061，我們會立即回覆。" };
+    return { ok: false, message: "表單暫時無法儲存 請改用 LINE 或來電 02-2522-3061 我們會立即回覆" };
   }
 }
