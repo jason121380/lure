@@ -138,7 +138,7 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
         <Breadcrumbs items={[{ name: meta.label, path: meta.base }, { name: p.name, path }]} />
       </PageHead>
 
-      <div className="container-x -mt-6 flex flex-wrap gap-3 pb-16 md:-mt-12 md:pb-24">
+      <div className="btn-row container-x -mt-6 flex flex-wrap gap-3 pb-16 md:-mt-12 md:pb-24">
         <a href={brand.lineUrl} target="_blank" rel="noopener" className="btn btn-lure" data-magnetic>
           {kind === "course" ? "詢問開課資訊" : kind === "tool" ? `詢問 ${p.name} 導入` : "LINE 預約諮詢"}
         </a>

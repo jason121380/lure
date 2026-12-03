@@ -156,7 +156,7 @@ export function CtaCard({
         <Ask className="relative mb-3">{ask}</Ask>
         <h2 className="t-h2 relative mx-auto max-w-[16em]" data-split>{title}</h2>
         <p className="relative mx-auto mt-4 max-w-[32em] text-muted">{lead}</p>
-        <div className="relative mt-8 flex flex-wrap justify-center gap-3">
+        <div className="btn-row relative mt-8 flex flex-wrap justify-center gap-3">
           <a href={lineUrl} target="_blank" rel="noopener" className="btn btn-lure" data-magnetic>
             LINE 預約諮詢
           </a>

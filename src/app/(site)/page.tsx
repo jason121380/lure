@@ -67,7 +67,7 @@ export default async function HomePage() {
           <p className="t-lead rise mx-auto mt-7 max-w-[26em] text-balance !text-body" style={{ ["--d" as string]: "200ms" }} data-depth="5">
             <Fill text={c.home.lead} />
           </p>
-          <div className="rise mt-10 flex flex-wrap justify-center gap-3" style={{ ["--d" as string]: "350ms" }}>
+          <div className="btn-row rise mt-10 flex flex-wrap justify-center gap-3" style={{ ["--d" as string]: "350ms" }}>
             <a href={c.brand.lineUrl} target="_blank" rel="noopener" className="btn btn-lure" data-magnetic>
               預約免費諮詢
             </a>

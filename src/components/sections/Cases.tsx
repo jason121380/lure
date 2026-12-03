@@ -83,7 +83,7 @@ export function CaseGrid({ limit }: { limit?: number }) {
 
 export function CasesMore() {
   return (
-    <Link href="/cases" className="btn btn-soft mt-8">
+    <Link href="/cases" className="btn btn-soft btn-block-m mt-8">
       看全部案例 <Arrow />
     </Link>
   );

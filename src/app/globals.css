@@ -47,6 +47,16 @@
   interpolate-size: allow-keywords;
 }
 
+html,
+body {
+  /* 任何元素都不准把頁面撐寬（iOS Safari 會因此整頁縮小、右邊留白） */
+  overflow-x: hidden;
+  max-width: 100%;
+}
+@supports (overflow-x: clip) {
+  html,
+  body { overflow-x: clip; }
+}
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 110px;
@@ -76,7 +86,7 @@ body {
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
-  padding-inline: clamp(18px, 4vw, 40px);
+  padding-inline: clamp(20px, 4vw, 40px);
 }
 
 /* ---------- 字級 ---------- */
@@ -86,19 +96,20 @@ body {
 .t-h2 {
   color: var(--color-lure);
   font-weight: 900;
+  overflow-wrap: break-word;
 }
 .t-hero {
-  font-size: clamp(2.75rem, 1.6rem + 5vw, 6rem);
+  font-size: clamp(2.25rem, 1.2rem + 6vw, 6rem);
   line-height: 1.12;
   letter-spacing: -0.04em;
 }
 .t-h1 {
-  font-size: clamp(2.375rem, 1.6rem + 3.4vw, 4.5rem);
+  font-size: clamp(2rem, 1.3rem + 3.6vw, 4.5rem);
   line-height: 1.14;
   letter-spacing: -0.035em;
 }
 .t-h2 {
-  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+  font-size: clamp(1.75rem, 1.2rem + 2.8vw, 3.75rem);
   line-height: 1.16;
   letter-spacing: -0.03em;
 }
@@ -126,22 +137,27 @@ body {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  contain: strict;
   pointer-events: none;
 }
 .bubbles-fixed {
   position: fixed;
   z-index: -1;
 }
-/* hero 的光暈在區塊底部淡出，不留一條裁切線 */
-.bubbles:not(.bubbles-fixed) {
-  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
-  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+/* hero 的光暈在區塊底部淡出：用一層白色漸層蓋住，不用 mask-image（iOS 上 mask 會多一次離屏合成） */
+.bubbles:not(.bubbles-fixed)::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 28%;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0), #fff);
 }
 .bubble {
   position: absolute;
   aspect-ratio: 1;
-  will-change: translate;
 }
+/* engine 正在跟隨指標時才加 data-moving，停下就拿掉 */
+.bubble[data-moving] { will-change: translate; }
 .bubble > b {
   display: block;
   width: 100%;
@@ -164,20 +180,20 @@ body {
 .glow-deep > b { --c: 255 107 44; }
 .glow-soft > b { --c: 255 154 92; }
 html.motion .bubble > b {
-  will-change: translate, scale;
+  will-change: transform;
   animation:
-    bub-float var(--dur, 26s) var(--ease-drift) var(--delay, 0s) infinite alternate,
-    bub-breathe calc(var(--dur, 26s) * 0.45) var(--ease-drift) var(--delay, 0s) infinite alternate;
+    bub-drift var(--dur, 26s) var(--ease-drift) var(--delay, 0s) infinite alternate;
 }
-@keyframes bub-float {
-  0% { translate: 0 0; }
-  50% { translate: var(--fx, 40px) calc(var(--fy, -40px) * 0.6); }
-  100% { translate: calc(var(--fx, 40px) * -0.6) var(--fy, -40px); }
+@keyframes bub-drift {
+  0% { transform: translate3d(0, 0, 0) scale(0.92); }
+  50% { transform: translate3d(var(--fx, 40px), calc(var(--fy, -40px) * 0.6), 0) scale(1.08); }
+  100% { transform: translate3d(calc(var(--fx, 40px) * -0.6), var(--fy, -40px), 0) scale(0.96); }
 }
-@keyframes bub-breathe {
-  from { scale: 0.9; }
-  to { scale: 1.1; }
-}
+/* 畫面外或分頁在背景時暫停（engine 依 IntersectionObserver／visibilitychange 切換） */
+.bubbles[data-paused] .bubble > b,
+html.page-hidden .bubble > b,
+[data-marquee][data-paused] .marquee-track,
+html.page-hidden .marquee-track { animation-play-state: paused; }
 
 /* ---------- 元件 ---------- */
 /* 雙色圖示：黑灰線條＋右上一顆橘色重點 */
@@ -239,6 +255,7 @@ html.motion .bubble > b {
   letter-spacing: -0.01em;
   color: var(--color-ink);
 }
+.ask > span { text-wrap: balance; }
 .ask > svg { flex-shrink: 0; width: 1.05em; height: 1.05em; margin-top: 0.22em; color: var(--color-lure); }
 .text-center .ask, .ask.justify-center { justify-content: center; }
 /* {{待填:…}} 佔位：淺灰底標示，上線前要換掉 */
@@ -259,8 +276,12 @@ html.motion .bubble > b {
   background: rgb(255 255 255 / 0.92);
   border: 1px solid var(--color-line);
   box-shadow: 0 4px 18px rgb(0 0 0 / 0.04);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill-nav {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
 }
 
 .card {
@@ -432,6 +453,11 @@ html.motion [data-reveal][data-pending] {
   translate: 0 28px;
 }
 html.motion [data-reveal="scale"][data-pending] { scale: 0.92; }
+/* 手機：進場只做 opacity＋transform 淡入（engine 移除 data-pending 時由 transition 接手） */
+@media not ((hover: hover) and (pointer: fine)) {
+  html.motion [data-reveal] { transition: opacity 0.6s var(--ease-soft), transform 0.6s var(--ease-soft); }
+  html.motion [data-reveal][data-pending] { translate: none; scale: none; transform: translate3d(0, 20px, 0); }
+}
 
 /* 標題逐字：首屏（伺服器端切字）用 CSS 動畫，不動 opacity 以保護 LCP */
 .split-in .ch,
@@ -442,6 +468,14 @@ html.motion .split-in .ch {
 }
 @keyframes ch-in {
   from { transform: translate3d(0, 0.42em, 0) rotate(7deg); filter: blur(10px); }
+}
+/* 手機：不逐字（每個字一層合成太重），整塊淡入上浮 */
+@keyframes ch-in-lite {
+  from { transform: translate3d(0, 0.3em, 0); }
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  html.motion .split-in .ch { animation: none; }
+  html.motion .split-in { animation: ch-in-lite 0.9s var(--ease-soft) 0.1s both; }
 }
 
 /* ---------- 自訂游標＋橘色光暈 ---------- */
@@ -515,11 +549,10 @@ html.has-cursor :is(input[type="checkbox"], input[type="radio"], select) { curso
 .cursor-glow[data-state="link"] > i,
 .cursor-glow[data-state="cta"] > i { transform: scale(1.3); }
 .cursor-glow[data-state="card"] > i { transform: scale(1.15); }
-.cursor-glow[data-touch] > i {
-  width: 420px;
-  height: 420px;
-  margin: -210px 0 0 -210px;
-  opacity: 0.85;
+@media not ((hover: hover) and (pointer: fine)) {
+  .cursor-dot,
+  .cursor-ring,
+  .cursor-glow { display: none; }
 }
 
 /* ---------- 卡片 3D 傾斜：hover 只用陰影，不用框線 ---------- */
@@ -594,6 +627,13 @@ html.motion.navd .page-enter { animation: page-in 0.9s var(--ease-soft) 0.12s bo
 @keyframes page-in {
   from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.985); filter: blur(8px); }
 }
+@keyframes page-in-lite {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); }
+}
+@media not ((hover: hover) and (pointer: fine)) {
+  html.motion.navd .page-enter { animation-name: page-in-lite; animation-duration: 0.5s; }
+  html.motion.navd .page-wipe { display: none; }
+}
 
 /* 首屏入場：H1 不做透明度動畫（保護 LCP），其他元素慢慢浮現 */
 @keyframes rise {
@@ -611,4 +651,13 @@ html.motion .rise {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* ---------- 手機排版 ---------- */
+.mock { max-width: 100%; }
+.mock * { min-width: 0; }
+@media (max-width: 639px) {
+  .btn-row { flex-direction: column; align-items: stretch; }
+  .btn-row > .btn,
+  .btn-block-m { width: 100%; justify-content: center; }
 }
