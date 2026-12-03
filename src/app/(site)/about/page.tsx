@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Arrow, CtaCard, PageHead } from "@/components/ui";
-import { kindMeta, overviews, type PageKind } from "@/content/data";
+import { countLabel, kindMeta, overviews, type PageKind } from "@/content/data";
 import { getContent } from "@/lib/content";
 import { ORG_ID } from "@/lib/jsonld";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
@@ -22,10 +22,11 @@ export default async function AboutPage() {
   const c = await getContent();
   const b = c.brand;
   const kinds: PageKind[] = ["service", "tool", "course"];
+  const counts = Object.fromEntries(kinds.map((k) => [k, c.pages.filter((p) => p.kind === k).length])) as Record<PageKind, number>;
   return (
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@type": "AboutPage", url: absoluteUrl("/about"), about: { "@id": ORG_ID }, inLanguage: "zh-Hant-TW" }} />
-      <PageHead tag="LURE 吸引力 · 關於我們" h1="關於 LURE 吸引力｜讓品牌產生吸引力" lead={b.description}>
+      <PageHead tag="LURE 吸引力 · 關於我們" h1="關於 LURE 吸引力｜專心做好 3 件事，讓品牌產生吸引力" lead={b.description}>
         <Breadcrumbs items={[{ name: "關於 LURE", path: "/about" }]} />
       </PageHead>
       <section className="container-x grid gap-5 pb-16 lg:grid-cols-[1.4fr_1fr]">
@@ -54,12 +55,14 @@ export default async function AboutPage() {
         </aside>
       </section>
       <section className="container-x pb-12" aria-labelledby="what-h">
-        <h2 id="what-h" className="t-h2" data-split>我們做的三件事</h2>
+        <h2 id="what-h" className="t-h2" data-split>我們專心做的 {kinds.length} 件事</h2>
         <ul className="mt-8 grid gap-4 md:grid-cols-3 md:gap-5">
           {kinds.map((k, i) => (
             <li key={k} data-reveal style={{ ["--d" as string]: `${i * 100}ms` }}>
               <Link href={kindMeta[k].base} className="card group flex h-full flex-col p-8" data-spotlight data-tilt>
-                <h3 className="relative t-h3">{kindMeta[k].label}</h3>
+                <h3 className="relative t-h3">
+                  {countLabel(k, counts[k])}
+                </h3>
                 <p className="relative mt-3 flex-1 text-muted">{overviews[k].lead}</p>
                 <span className="relative mt-6 self-end"><span className="arrow-circle"><Arrow /></span></span>
               </Link>

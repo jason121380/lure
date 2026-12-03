@@ -7,7 +7,7 @@ import { submitLead, type LeadState } from "@/lib/leads";
 const interests = ["廣告投放", "社群經營", "網站製作", "luredash", "lurechat", "lurebiz", "BeautyOS", "Meimate", "課程"];
 const storeTypes = ["美業門店", "個人設計師", "零售／電商", "餐飲", "教育／課程", "企業品牌", "其他"];
 
-const field = "mt-2 block w-full rounded-[18px] border border-line-strong bg-white px-4 py-3 text-[16px] transition-colors duration-500 focus:border-lure focus:outline-none";
+const field = "mt-2 block w-full rounded-[18px] border border-line bg-white px-4 py-3 text-[16px] transition-[border-color,box-shadow] duration-500 focus:border-line-strong focus:shadow-[0_0_0_4px_rgb(0_0_0/0.06)] focus:outline-none";
 
 export function ContactForm() {
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, { ok: false, message: "" });
@@ -72,7 +72,7 @@ export function ContactForm() {
           {interests.map((i) => (
             <label key={i} className="cursor-pointer">
               <input type="checkbox" name="interests" value={i} className="peer sr-only" />
-              <span className="inline-block rounded-full border border-line-strong bg-white px-4 py-2 text-[14px] transition-colors duration-500 peer-checked:border-lure peer-checked:bg-lure peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-lure">
+              <span className="inline-block rounded-full border border-line bg-white px-4 py-2 text-[14px] transition-[background-color,color,box-shadow] duration-500 hover:shadow-[0_6px_16px_-6px_rgb(0_0_0/0.16)] peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-ink">
                 {i}
               </span>
             </label>

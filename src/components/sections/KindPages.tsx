@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { JsonLd } from "@/components/JsonLd";
 import { Arrow, CtaCard, FaqList, PageHead } from "@/components/ui";
-import { kindMeta, overviews, pagePath, type PageData, type PageKind } from "@/content/data";
+import { cardHeadline, countLabel, kindCount, kindMeta, overviews, pagePath, type PageData, type PageKind } from "@/content/data";
 import { getContent, getPage, getPages } from "@/lib/content";
 import { serviceLd, itemListLd, softwareLd, courseLd } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/site";
@@ -29,7 +29,7 @@ export async function OverviewPage({ kind }: { kind: PageKind }) {
   return (
     <>
       <JsonLd data={itemListLd(pages.map((p) => ({ name: p.name, path: pagePath(p) })))} />
-      <PageHead tag={`LURE 吸引力 · ${kindMeta[kind].label}`} h1={o.h1} lead={o.lead}>
+      <PageHead tag={`LURE 吸引力 · ${kindMeta[kind].label}`} h1={o.h1.replace("{n}", String(pages.length))} lead={o.lead}>
         <Breadcrumbs items={[{ name: kindMeta[kind].label, path: base }]} />
       </PageHead>
       <section className="container-x pb-8" aria-label={`${kindMeta[kind].label}列表`}>
@@ -41,7 +41,7 @@ export async function OverviewPage({ kind }: { kind: PageKind }) {
           ))}
         </ul>
       </section>
-      <FaqList faqs={o.faqs} />
+      <FaqList faqs={o.faqs} title={`關於${sp(kindMeta[kind].label)}，你可能想問的 ${o.faqs.length} 件事`} />
       <CtaCard lineUrl={brand.lineUrl} />
     </>
   );
@@ -50,8 +50,8 @@ export async function OverviewPage({ kind }: { kind: PageKind }) {
 export function PageCard({ p, compact = false, as: H = "h3" }: { p: PageData; compact?: boolean; as?: "h2" | "h3" }) {
   return (
     <Link href={pagePath(p)} className="card group flex h-full flex-col overflow-hidden p-7 md:p-8" data-spotlight data-tilt>
-      <span className="relative text-[13px] text-lure-ink">{p.tagline}</span>
-      <H className={`relative mt-2 font-bold tracking-tight ${compact ? "text-xl" : "text-2xl md:text-[28px]"}`}>{p.name}</H>
+      <span className="relative text-[13px] font-medium text-muted">{p.name}</span>
+      <H className={`relative mt-2 font-bold tracking-tight ${compact ? "text-xl" : "text-2xl md:text-[28px]"}`}>{cardHeadline(p)}</H>
       <p className="relative mt-3 flex-1 text-[15px] text-muted">{p.summary}</p>
       {!compact && (
         <ul className="relative mt-6 flex flex-wrap gap-2">
@@ -101,23 +101,28 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
         h1={p.h1}
         lead={p.lead}
         aside={
-          <ul className="space-y-6">
+          <>
+          <h2 className="text-[15px] font-bold text-ink">
+            <span className="text-lure">{p.items.length}</span> 個{kindCount[kind].item}
+          </h2>
+          <ul className="mt-6 space-y-6">
             {p.items.map((it) => (
               <li key={it.name} className="flex gap-4">
-                <span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-lure shadow-[0_0_0_5px_rgb(255_107_44/0.14)]" />
+                <span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full bg-ink" />
                 <div>
-                  <h2 className="font-medium text-ink">
+                  <h3 className="font-medium text-ink">
                     {it.href ? (
-                      <a href={it.href} rel="noopener" className="underline decoration-lure-3 underline-offset-4 hover:text-lure-ink">{it.name}</a>
+                      <a href={it.href} rel="noopener" className="underline decoration-line-strong underline-offset-4 hover:text-lure-ink">{it.name}</a>
                     ) : (
                       it.name
                     )}
-                  </h2>
+                  </h3>
                   <p className="mt-1 text-[15px] text-muted">{it.description}</p>
                 </div>
               </li>
             ))}
           </ul>
+          </>
         }
       >
         <Breadcrumbs items={[{ name: meta.label, path: meta.base }, { name: p.name, path }]} />
@@ -148,11 +153,11 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
         </section>
       )}
 
-      <FaqList faqs={p.faqs} title={`${p.name}${sp("常見問題", p.name)}`} />
+      <FaqList faqs={p.faqs} title={`${p.name}，你可能想問的 ${p.faqs.length} 件事`} />
 
       {others.length > 0 && (
         <section className="container-x pb-12" aria-labelledby="more-h">
-          <h2 id="more-h" className="t-h3" data-reveal>其他{sp(meta.label)}</h2>
+          <h2 id="more-h" className="t-h3" data-reveal>再看看其他 {countLabel(kind, others.length)}</h2>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {others.map((o) => (
               <li key={o.slug} data-reveal>

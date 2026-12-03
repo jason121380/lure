@@ -26,7 +26,7 @@ export function Header({ lineUrl }: { lineUrl: string }) {
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:pt-5">
       <div
         className={`pill-nav mx-auto flex h-[60px] max-w-[880px] items-center justify-between gap-4 rounded-full pl-5 pr-2 transition-[box-shadow,transform] duration-700 ${
-          scrolled ? "shadow-[0_10px_30px_rgb(255_107_44/0.10)]" : ""
+          scrolled ? "shadow-[0_10px_30px_rgb(0_0_0/0.06)]" : ""
         }`}
       >
         <Link href="/" className="shrink-0" aria-label="LURE 吸引力 首頁">

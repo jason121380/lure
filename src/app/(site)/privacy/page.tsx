@@ -23,14 +23,14 @@ export default async function PrivacyPage() {
   ];
   return (
     <>
-      <PageHead tag="LURE 吸引力 · 隱私權" h1="LURE 吸引力隱私權政策" lead={`${brand.legalName}（LURE 吸引力）重視你的個人資料。本頁說明網站蒐集哪些資料、如何使用與如何保護。`}>
+      <PageHead tag="LURE 吸引力 · 隱私權" h1={`LURE 吸引力隱私權政策｜${sections.length} 個重點，說清楚資料怎麼用`} lead={`${brand.legalName}（LURE 吸引力）重視你的個人資料。本頁說明網站蒐集哪些資料、如何使用與如何保護。`}>
         <Breadcrumbs items={[{ name: "隱私權政策", path: "/privacy" }]} />
       </PageHead>
       <section className="container-x pb-24">
         <div className="card max-w-3xl space-y-10 p-8 md:p-12">
-          {sections.map(([h, p]) => (
+          {sections.map(([h, p], i) => (
             <div key={h}>
-              <h2 className="t-h3">{h}</h2>
+              <h2 className="t-h3"><span className="text-lure">0{i + 1}</span> {h}</h2>
               <p className="mt-3 text-muted">{p}</p>
             </div>
           ))}

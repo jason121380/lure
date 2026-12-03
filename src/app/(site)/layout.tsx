@@ -1,7 +1,7 @@
-import { Aurora } from "@/components/Aurora";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { JsonLd } from "@/components/JsonLd";
+import { Bubbles } from "@/components/motion/Bubbles";
 import { MotionBoot } from "@/components/motion/MotionBoot";
 import { getContent } from "@/lib/content";
 import { localBusinessLd, organizationLd, websiteLd } from "@/lib/jsonld";
@@ -19,7 +19,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       >
         跳到主要內容
       </a>
-      <Aurora />
+      <Bubbles variant="ambient" />
       <Header lineUrl={content.brand.lineUrl} />
       <main id="main">{children}</main>
       <Footer content={content} />

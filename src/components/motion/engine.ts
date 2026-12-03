@@ -4,7 +4,8 @@
  * 全站常駐（mountGlobal，只裝一次）
  * - 自訂游標：小點即時跟隨、外圈延遲跟隨；滑過連結／按鈕放大變色
  * - 橘色大光暈：在內容後方延遲跟隨游標；手機改跟手指（touchmove）或陀螺儀
- * - 背景 Aurora 光團、hero 光帶（LightBand 讀 pointer）、hero 浮動元素的景深視差
+ * - 泡泡光暈 [data-bubble]：滑鼠／手指輕推（靠近就被推開）＋景深視差＋捲動視差；陀螺儀只做景深
+ * - hero 文字 [data-depth] 的景深視差
  * - 站內連結點擊時標記 html.navd，讓 template 的換頁轉場只在換頁時播放
  *
  * 每頁掃描（mount，換頁重跑）
@@ -32,6 +33,31 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
 let depthEls: HTMLElement[] = [];
 let heroVisible = true;
+
+/** 泡泡：base 是沒有位移時的中心（fixed：視窗座標；其他：頁面座標） */
+type Bubble = { el: HTMLElement; fixed: boolean; depth: number; bx: number; by: number; r: number; ox: number; oy: number };
+let bubbles: Bubble[] = [];
+const measureBubbles = (els: HTMLElement[]) =>
+  els
+    .filter((el) => el.offsetParent !== null || el.dataset.bubble === "fixed")
+    .map((el) => {
+      const prev = bubbles.find((b) => b.el === el);
+      const ox = prev?.ox ?? 0;
+      const oy = prev?.oy ?? 0;
+      const r = el.getBoundingClientRect();
+      const fixed = el.dataset.bubble === "fixed";
+      return {
+        el,
+        fixed,
+        depth: Number(el.dataset.depth) || 0,
+        bx: r.left + r.width / 2 - ox,
+        by: r.top + r.height / 2 - oy + (fixed ? 0 : scrollY),
+        r: r.width / 2,
+        ox,
+        oy,
+      };
+    });
+let remeasure: () => void = () => {};
 let wake: () => void = () => {};
 let globalMounted = false;
 
@@ -40,7 +66,6 @@ export function mountGlobal() {
   globalMounted = true;
   const fine = finePointer();
   const html = document.documentElement;
-  const aurora = document.querySelector<HTMLElement>(".aurora");
 
   const glow = document.createElement("div");
   glow.className = "cursor-glow";
@@ -67,7 +92,7 @@ export function mountGlobal() {
   let my = innerHeight / 2;
   let rx = mx, ry = my; // 外圈
   let gx = mx, gy = my; // 光暈
-  let ax = 0, ay = 0; // 景深／Aurora（-0.5..0.5）
+  let ax = 0, ay = 0; // 景深（-0.5..0.5）
   let raf = 0;
 
   const setTarget = (x: number, y: number, source: typeof pointer.source) => {
@@ -90,9 +115,31 @@ export function mountGlobal() {
     if (dot) dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
     if (ring) ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
     glow.style.transform = `translate3d(${gx}px,${gy}px,0)`;
-    if (aurora) {
-      aurora.style.setProperty("--px", ax.toFixed(4));
-      aurora.style.setProperty("--py", ay.toFixed(4));
+    // 泡泡：景深＋捲動視差＋被指標推開
+    let bubbleMoving = false;
+    const push = pointer.source === "mouse" || pointer.source === "touch";
+    for (const b of bubbles) {
+      if (!b.fixed && !heroVisible) continue;
+      const sy = b.fixed ? 0 : scrollY * (b.depth / 600); // 越「近」的泡泡捲動越快
+      let x = ax * b.depth * 1.2;
+      let y = ay * b.depth * 1.2 + sy;
+      if (push) {
+        const cx = b.bx + x;
+        const cy = b.by - (b.fixed ? 0 : scrollY) + y;
+        const dx = cx - gx;
+        const dy = cy - gy;
+        const dist = Math.hypot(dx, dy) || 1;
+        const reach = b.r + 220;
+        if (dist < reach) {
+          const f = (1 - dist / reach) ** 2 * Math.min(90, 30 + b.r * 0.35);
+          x += (dx / dist) * f;
+          y += (dy / dist) * f;
+        }
+      }
+      b.ox = lerp(b.ox, x, 0.08);
+      b.oy = lerp(b.oy, y, 0.08);
+      b.el.style.translate = `${b.ox.toFixed(2)}px ${b.oy.toFixed(2)}px`;
+      if (Math.abs(b.ox - x) + Math.abs(b.oy - y) > 0.15) bubbleMoving = true;
     }
     if (heroVisible) {
       for (const el of depthEls) {
@@ -101,6 +148,7 @@ export function mountGlobal() {
       }
     }
     const moving =
+      bubbleMoving ||
       Math.abs(rx - mx) + Math.abs(ry - my) > 0.2 ||
       Math.abs(gx - mx) + Math.abs(gy - my) > 0.2 ||
       Math.abs(ax - (pointer.tx - 0.5)) + Math.abs(ay - (pointer.ty - 0.5)) > 0.0005;
@@ -188,6 +236,16 @@ export function mountGlobal() {
   }
 
   document.addEventListener("visibilitychange", () => !document.hidden && wake());
+  addEventListener("scroll", () => wake(), { passive: true });
+  let rt = 0;
+  remeasure = () => {
+    bubbles = measureBubbles([...document.querySelectorAll<HTMLElement>("[data-bubble]")]);
+    wake();
+  };
+  addEventListener("resize", () => {
+    clearTimeout(rt);
+    rt = window.setTimeout(remeasure, 200);
+  });
 
   // 換頁轉場：點站內連結時才開啟（首次載入不播，保護 LCP）
   document.addEventListener(
@@ -221,7 +279,8 @@ const inViewport = (el: Element) => {
 };
 
 function hero(root: Document) {
-  depthEls = [...root.querySelectorAll<HTMLElement>("[data-depth]")];
+  depthEls = [...root.querySelectorAll<HTMLElement>("[data-depth]:not([data-bubble])")];
+  remeasure();
   const heroEl = root.querySelector("[data-hero]");
   heroVisible = true;
   wake();

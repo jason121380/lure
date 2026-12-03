@@ -32,7 +32,19 @@ export function PageHead({
           {children}
           <p className="tag rise mt-6" style={{ ["--d" as string]: "0ms" }}>{tag}</p>
           <h1 className="t-h1 split-in mt-6 max-w-[16em] text-balance" aria-label={h1}>
-            <span aria-hidden><Split text={h1} /></span>
+            {(() => {
+              const [main, sub] = h1.split("｜");
+              return (
+                <span aria-hidden>
+                  <span className="block"><Split text={main} /></span>
+                  {sub && (
+                    <span className="mt-3 block text-[0.56em] leading-[1.3] tracking-[-0.02em]">
+                      <Split text={sub} from={[...main.replace(/\s+/g, "")].length} />
+                    </span>
+                  )}
+                </span>
+              );
+            })()}
           </h1>
           <p className="t-lead rise mt-6 max-w-[34em]" style={{ ["--d" as string]: "150ms" }}>{lead}</p>
         </div>
@@ -56,8 +68,9 @@ export function SectionHead({ title, lead, id }: { title: string; lead?: string;
   );
 }
 
-export function FaqList({ faqs, title = "常見問題" }: { faqs: { q: string; a: string }[]; title?: string }) {
+export function FaqList({ faqs, title }: { faqs: { q: string; a: string }[]; title?: string }) {
   if (!faqs.length) return null;
+  title ??= `你可能想問的 ${faqs.length} 件事`;
   return (
     <section className="container-x py-16 md:py-24" aria-labelledby="faq-h">
       <JsonLd data={faqLd(faqs)} />
@@ -65,7 +78,7 @@ export function FaqList({ faqs, title = "常見問題" }: { faqs: { q: string; a
         <div data-reveal>
           <h2 id="faq-h" className="t-h2" data-split>{title}</h2>
           <p className="mt-4 text-muted">
-            還有其他問題？<Link href="/contact" className="text-lure-ink underline underline-offset-4">留下訊息</Link>，我們會回覆你。
+            還有其他問題？<Link href="/contact" className="text-ink underline underline-offset-4">留下訊息</Link>，我們會回覆你。
           </p>
         </div>
         <div className="space-y-3" data-reveal>
@@ -73,7 +86,7 @@ export function FaqList({ faqs, title = "常見問題" }: { faqs: { q: string; a
             <details key={f.q} className="faq card !rounded-[24px] px-6 py-1 md:px-7">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[17px] font-medium">
                 <h3>{f.q}</h3>
-                <span aria-hidden className="faq-plus grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line-strong text-lg leading-none">+</span>
+                <span aria-hidden className="faq-plus grid h-8 w-8 shrink-0 place-items-center rounded-full border border-line text-lg leading-none">+</span>
               </summary>
               <p className="pb-6 pr-10 text-muted">{f.a}</p>
             </details>
@@ -84,11 +97,10 @@ export function FaqList({ faqs, title = "常見問題" }: { faqs: { q: string; a
   );
 }
 
-export function CtaCard({ lineUrl, title = "聊聊你的品牌，找出下一步", lead = "加入 LINE 或留下聯絡方式，顧問會在上班時間回覆你。諮詢不收費。" }: { lineUrl: string; title?: string; lead?: string }) {
+export function CtaCard({ lineUrl, title = "2 種方式找到我們，聊聊品牌的下一步", lead = "加入 LINE 或留下聯絡方式，顧問會在上班時間回覆你。諮詢不收費。" }: { lineUrl: string; title?: string; lead?: string }) {
   return (
     <section className="container-x pb-20 pt-8 md:pb-28">
-      <div className="card beam relative overflow-hidden px-6 py-14 text-center md:px-16 md:py-20" data-reveal>
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-1/2 h-full [background:radial-gradient(50%_60%_at_50%_100%,#ffb27a88,transparent_70%)]" data-parallax="-0.2" />
+      <div className="card relative overflow-hidden px-6 py-14 text-center md:px-16 md:py-20" data-reveal>
         <h2 className="t-h2 relative mx-auto max-w-[16em]" data-split>{title}</h2>
         <p className="relative mx-auto mt-4 max-w-[32em] text-muted">{lead}</p>
         <div className="relative mt-8 flex flex-wrap justify-center gap-3">

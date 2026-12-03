@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { pagePath, type PageData } from "@/content/data";
+import { cardHeadline, pagePath, type PageData } from "@/content/data";
 import { Arrow } from "@/components/ui";
 
 /** 首頁 AI 工具：左側清單（滑過／聚焦就切換），右側大卡片顯示該工具 */
@@ -30,22 +30,21 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
               <span
                 aria-hidden
                 className={`h-2.5 w-2.5 shrink-0 rounded-full transition-[background-color,box-shadow] duration-500 ${
-                  idx === i ? "bg-lure shadow-[0_0_0_6px_rgb(255_107_44/0.15)]" : "bg-line-strong"
+                  idx === i ? "bg-ink shadow-[0_0_0_5px_rgb(17_17_17/0.08)]" : "bg-line-strong"
                 }`}
               />
             </Link>
           </li>
         ))}
       </ul>
-      <div className="card beam relative hidden overflow-hidden p-10 lg:block" aria-live="polite">
-        <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full [background:radial-gradient(closest-side,#ffb27a,transparent)] opacity-70" />
+      <div className="card relative hidden overflow-hidden p-10 lg:block" aria-live="polite">
         <div key={t.slug} className="relative animate-[rise_1s_var(--ease-soft)_both]">
-          <p className="text-[13px] text-lure-ink">{t.tagline}</p>
-          <p className="mt-2 text-[44px] font-bold leading-tight tracking-tight">{t.name}</p>
+          <p className="text-[13px] font-medium text-muted">{t.name}・{t.tagline}</p>
+          <p className="mt-2 text-[40px] font-bold leading-tight tracking-tight">{cardHeadline(t)}</p>
           <p className="mt-4 max-w-[30em] text-muted">{t.summary}</p>
           <ul className="mt-8 grid grid-cols-2 gap-3">
             {t.items.slice(0, 4).map((it) => (
-              <li key={it.name} className="rounded-[22px] border border-line bg-chip/70 p-4">
+              <li key={it.name} className="rounded-[22px] border border-line bg-chip p-4">
                 <span className="block font-medium">{it.name}</span>
                 <span className="mt-1 block text-[13px] text-muted">{it.description}</span>
               </li>
