@@ -2,8 +2,8 @@
  * 互動引擎（動態 import，瀏覽器閒置後才載入，不擋 LCP；prefers-reduced-motion 時整包不載入）
  *
  * 全站常駐（mountGlobal，只裝一次）
- * - 自訂游標：小點即時跟隨、外圈延遲跟隨；滑過連結／按鈕放大變色
- * - 橘色大光暈：在內容後方延遲跟隨游標；手機改跟手指（touchmove）或陀螺儀
+ * - 自訂游標：小點 1:1 即時（事件內直接設位置）、外圈與光暈輕微跟隨（約 50ms 追上）；滑過連結／按鈕放大變色
+ * - 橘色游標光暈：在內容後方輕微跟隨游標；手機改跟手指（touchmove）或陀螺儀
  * - 大光暈 [data-bubble]：桌機輕微跟滑鼠、手機跟手指（陀螺儀做景深）＋捲動視差
  * - hero 文字 [data-depth] 的景深視差
  * - 站內連結點擊時標記 html.navd，讓 template 的換頁轉場只在換頁時播放
@@ -104,15 +104,22 @@ export function mountGlobal() {
     wake();
   };
 
-  const tick = () => {
-    rx = lerp(rx, mx, 0.2);
-    ry = lerp(ry, my, 0.2);
-    gx = lerp(gx, mx, fine ? 0.07 : 0.09);
-    gy = lerp(gy, my, fine ? 0.07 : 0.09);
+  // 依實際經過時間換算追隨係數：60Hz、120Hz 螢幕追上的時間一樣
+  let last = 0;
+  const ease = (base: number, dt: number) => 1 - (1 - base) ** (dt / 16.67);
+  const tick = (now: number) => {
+    const dt = last ? Math.min(64, now - last) : 16.67;
+    last = now;
+    // 外圈、游標光暈：很輕微的跟隨，約 50ms 內追上（3 幀後只剩約 1 成距離）
+    const kr = ease(0.5, dt);
+    const kg = fine ? ease(0.45, dt) : ease(0.09, dt);
+    rx = lerp(rx, mx, kr);
+    ry = lerp(ry, my, kr);
+    gx = lerp(gx, mx, kg);
+    gy = lerp(gy, my, kg);
     ax = lerp(ax, pointer.tx - 0.5, 0.06);
     ay = lerp(ay, pointer.ty - 0.5, 0.06);
 
-    if (dot) dot.style.transform = `translate3d(${mx}px,${my}px,0)`;
     if (ring) ring.style.transform = `translate3d(${rx}px,${ry}px,0)`;
     glow.style.transform = `translate3d(${gx}px,${gy}px,0)`;
     // 光暈：景深＋捲動視差＋輕微跟著指標（桌機滑鼠、手機手指）
@@ -148,6 +155,7 @@ export function mountGlobal() {
       Math.abs(gx - mx) + Math.abs(gy - my) > 0.2 ||
       Math.abs(ax - (pointer.tx - 0.5)) + Math.abs(ay - (pointer.ty - 0.5)) > 0.0005;
     raf = moving && !document.hidden ? requestAnimationFrame(tick) : 0;
+    if (!raf) last = 0;
   };
   wake = () => {
     if (!raf) raf = requestAnimationFrame(tick);
@@ -165,6 +173,8 @@ export function mountGlobal() {
           ry = gy = e.clientY;
         }
         glow.dataset.on = ring!.dataset.on = dot!.dataset.on = "1";
+        // 小圓點 1:1 即時：在事件裡直接設 transform，不 lerp、不等下一幀
+        dot!.style.transform = `translate3d(${e.clientX}px,${e.clientY}px,0)`;
         setTarget(e.clientX, e.clientY, "mouse");
       },
       { passive: true },
