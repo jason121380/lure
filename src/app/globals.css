@@ -38,7 +38,7 @@
 }
 
 :root {
-  --font-stack: var(--font-latin), "jf-jinxuan-fresh2.2", "jf金萱", var(--font-noto), "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-stack: var(--font-latin), var(--font-noto), "PingFang TC", "Microsoft JhengHei", sans-serif;
   color-scheme: light;
   interpolate-size: allow-keywords;
 }

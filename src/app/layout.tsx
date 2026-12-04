@@ -4,7 +4,7 @@ import Script from "next/script";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-// Latin 與數字用幾何現代字型，中文保留金萱（本機優先）與 Noto Sans TC 可變字重
+// Latin 與數字用幾何現代字型，中文使用 Noto Sans TC（思源黑體）可變字重
 const latin = Plus_Jakarta_Sans({
   subsets: ["latin"],
   display: "swap",
