@@ -56,7 +56,7 @@ export function PageHead({
   const [main, sub] = h1.split("｜").map((t) => plain(t));
 
   return (
-    <section className="relative overflow-hidden border-b border-line bg-white">
+    <section className="hero-velvet hero-velvet-soft bg-velvet relative overflow-hidden border-b border-line">
       <Bubbles variant="ambient" />
       <div className="container-x relative z-10 pb-14 pt-28 md:pb-20 md:pt-36">
         {children && <div className="mb-7">{children}</div>}
@@ -142,7 +142,7 @@ export function SectionHead({
         <p
           data-reveal
           className={`max-w-[30em] text-[15px] leading-relaxed tracking-[0.03em] lg:justify-self-end ${
-            dark ? "text-[#b0b0b0]" : "text-muted"
+            dark ? "text-on-dark-muted" : "text-muted"
           }`}
         >
           {lead}
@@ -263,7 +263,7 @@ export function CtaCard({
                 </span>
               )}
             </h2>
-            <p className="mt-4 max-w-[30em] text-[15px] text-[#bdbdbd]">{lead}</p>
+            <p className="mt-4 max-w-[30em] text-[15px] text-on-dark-muted">{lead}</p>
           </div>
           <div className="btn-row flex flex-wrap gap-3 lg:justify-end">
             <a href={lineUrl} target="_blank" rel="noopener" className="btn btn-lure" data-magnetic="0.22">

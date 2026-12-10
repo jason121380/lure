@@ -213,7 +213,7 @@ export function PainTheater({ chapters }: { chapters: PainChapter[] }) {
                         href={s.href}
                         className="group inline-flex items-center gap-2 rounded-full border border-line-strong bg-white px-4 py-2 text-[13px] font-bold tracking-[0.04em] text-ink transition-colors duration-250 hover:border-obsidian hover:bg-obsidian hover:text-white"
                       >
-                        <span className="text-[11px] font-medium text-muted group-hover:text-[#bdbdbd]">
+                        <span className="text-[11px] font-medium text-muted group-hover:text-on-dark-muted">
                           {kindMeta[s.kind].label}
                         </span>
                         <span>{s.label}</span>

@@ -1,27 +1,49 @@
 @import "tailwindcss";
 
 /*
- * LURE 吸引力 4K 現代建築極簡設計系統
- * 配色原則：純白 #FFFFFF 為主舞台、深曜石黑 #0B0B0B 為建築對比框、LURE 橘 #FF6B2C 只給粗體大標、主按鈕與大光暈。
- * 排版原則：全站中文標題加大字距（0.06em 至 0.1em），左右留白具呼吸感。
+ * LURE 吸引力 Coral Velvet 設計系統
+ * 色票（只在這裡定義，元件一律吃變數）：
+ *   #FFF3E6 柔米白（淺底） #FFC6A8 柔蜜桃（過渡） #FF7B6B 珊瑚橘紅（主強調 僅用於光暈 漸層 大面積裝飾）
+ *   #B14E3C 深赤陶棕（大標 重點文字 主按鈕）
+ * 對比原則：淺底文字一律用深赤陶棕或更深的暖可可棕；珊瑚橘紅不當小字文字色。
+ * 深色展演區塊改為深赤陶／暖可可絲絨深底，搭配溫潤珊瑚光暈。
  * 動效原則：全站僅動 transform 與 opacity（不用 filter: blur），iPhone 60fps 順暢並尊重 prefers-reduced-motion。
  */
 @theme {
-  --color-cream: #ffffff;
-  --color-sand: #ffffff;
-  --color-paper: #ffffff;
-  --color-surface: #f5f5f5;
-  --color-chip: #f4f4f5;
-  --color-line: #e5e5e5;
-  --color-line-strong: #cccccc;
-  --color-obsidian: #0b0b0b;
-  --color-obsidian-soft: #141414;
-  --color-obsidian-line: #242424;
-  --color-ink: #0f0f0f;
-  --color-body: #333333;
-  --color-muted: #666666;
-  --color-lure: #ff6b2c;
-  --color-lure-ink: #0f0f0f;
+  /* 四色主色票 */
+  --color-cream: #fff3e6;
+  --color-peach: #ffc6a8;
+  --color-coral: #ff7b6b;
+  --color-terra: #b14e3c;
+
+  /* 暖色調中性色（取代原本的純白與灰階） */
+  --color-white: #fffaf5;
+  --color-sand: #fdebdc;
+  --color-paper: #fff3e6;
+  --color-surface: #fcebdd;
+  --color-chip: #fbe4d3;
+  --color-line: #f1d8c6;
+  --color-line-strong: #e4bda6;
+  --color-ink: #3a1c15;
+  --color-body: #5c3a30;
+  --color-muted: #7a4f43;
+
+  /* 深赤陶／暖可可絲絨深底 */
+  --color-obsidian: #2b1611;
+  --color-obsidian-soft: #3b2019;
+  --color-obsidian-line: #5b3427;
+  --color-velvet-raised: #44251d;
+  --color-velvet-deep: #24120e;
+  --color-on-dark: #fff3e6;
+  --color-on-dark-soft: #f6d9c8;
+  --color-on-dark-muted: #e8bfa9;
+  --color-on-dark-faint: #cf9f8c;
+  --color-on-dark-dim: #a87a6a;
+
+  /* 品牌強調：文字與主按鈕用深赤陶棕 */
+  --color-lure: #b14e3c;
+  --color-lure-ink: #3a1c15;
+
   /* 後台沿用色票 */
   --color-porcelain: #f5f5f5;
   --color-hairline: #e5e5e5;
@@ -41,6 +63,32 @@
   --font-stack: var(--font-latin), var(--font-noto), "PingFang TC", "Microsoft JhengHei", sans-serif;
   color-scheme: light;
   interpolate-size: allow-keywords;
+
+  /* 珊瑚色 RGB（給半透明光暈用） */
+  --coral-rgb: 255 123 107;
+  --peach-rgb: 255 198 168;
+  --terra-rgb: 177 78 60;
+  --cream-rgb: 255 243 230;
+  --cocoa-rgb: 43 22 17;
+
+  /* 絲絨對角流光：左下柔米白 → 柔蜜桃 → 珊瑚橘紅 → 右上深赤陶棕，中段一道柔和發光弧形脊線 */
+  --velvet-ridge: radial-gradient(130% 85% at 0% 100%, transparent 52%, rgb(255 236 222 / 0.5) 60%, rgb(255 243 230 / 0.22) 64%, transparent 72%);
+  --velvet-sweep: linear-gradient(
+    to top right,
+    #fff3e6 0%,
+    #ffe4d2 22%,
+    #ffc6a8 42%,
+    #ff9c86 60%,
+    #ff7b6b 72%,
+    #d8634f 86%,
+    #b14e3c 100%
+  );
+  --velvet: var(--velvet-ridge), var(--velvet-sweep);
+
+  /* 深色絲絨：暖可可 → 深赤陶，帶一道珊瑚弧光 */
+  --velvet-dark-ridge: radial-gradient(130% 90% at 0% 100%, transparent 54%, rgb(var(--coral-rgb) / 0.16) 62%, rgb(var(--peach-rgb) / 0.06) 66%, transparent 74%);
+  --velvet-dark-sweep: linear-gradient(to top right, #24120e 0%, #2b1611 34%, #44221a 62%, #6e2f23 84%, #8e3d2e 100%);
+  --velvet-dark: var(--velvet-dark-ridge), var(--velvet-dark-sweep);
 }
 
 html,
@@ -79,8 +127,8 @@ h3 {
 }
 
 ::selection {
-  background: var(--color-obsidian);
-  color: #ffffff;
+  background: var(--color-terra);
+  color: var(--color-cream);
 }
 
 :focus-visible {
@@ -90,7 +138,77 @@ h3 {
 }
 
 .surface-dark :focus-visible {
-  outline-color: #ffffff;
+  outline-color: var(--color-on-dark);
+}
+
+/* ---------- 絲絨漸層底 ---------- */
+.bg-velvet {
+  background-color: var(--color-peach);
+  background-image: var(--velvet);
+}
+
+.surface-dark.bg-obsidian,
+.bg-velvet-dark {
+  background-color: var(--color-obsidian);
+  background-image: var(--velvet-dark);
+}
+
+/* 首屏絲絨：文字側鋪柔米白霧面，右上保留深赤陶流光，兼顧閱讀對比 */
+.hero-velvet {
+  isolation: isolate;
+}
+
+.hero-velvet::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgb(var(--cream-rgb) / 0.88) 0%,
+    rgb(var(--cream-rgb) / 0.8) 42%,
+    rgb(var(--cream-rgb) / 0.3) 100%
+  );
+}
+
+.hero-velvet-soft::before {
+  background: linear-gradient(180deg, rgb(var(--cream-rgb) / 0.88) 0%, rgb(var(--cream-rgb) / 0.7) 100%);
+}
+
+@media (min-width: 1024px) {
+  .hero-velvet::before {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--cream-rgb) / 0.94) 0%,
+      rgb(var(--cream-rgb) / 0.86) 36%,
+      rgb(var(--cream-rgb) / 0.35) 60%,
+      rgb(var(--cream-rgb) / 0) 78%
+    );
+  }
+
+  .hero-velvet-soft::before {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--cream-rgb) / 0.92) 0%,
+      rgb(var(--cream-rgb) / 0.8) 48%,
+      rgb(var(--cream-rgb) / 0.2) 82%,
+      rgb(var(--cream-rgb) / 0) 100%
+    );
+  }
+}
+
+.hero-velvet > .glow-stage {
+  z-index: 0;
+  opacity: 0.6;
+}
+
+/* 深底上的強調文字改用柔蜜桃，確保對比 */
+.surface-dark .text-lure {
+  color: var(--color-peach);
+}
+.surface-dark .bg-lure {
+  background-color: var(--color-coral);
 }
 
 /* ---------- 網格容器 ---------- */
@@ -110,13 +228,13 @@ h3 {
   height: 2.5px;
   z-index: 70;
   pointer-events: none;
-  background: var(--color-lure);
+  background: linear-gradient(90deg, var(--color-peach), var(--color-coral), var(--color-terra));
   transform-origin: 0 50%;
   transform: scaleX(0);
   will-change: transform;
 }
 
-/* ---------- 字體層級：大標粗體 LURE 橘＋寬裕左右字距（0.07em–0.1em） ---------- */
+/* ---------- 字體層級：大標粗體深赤陶棕＋寬裕左右字距（0.07em–0.1em） ---------- */
 .t-hero,
 .t-h1,
 .t-h2 {
@@ -153,8 +271,13 @@ h3 {
   color: var(--color-ink);
 }
 
+.surface-dark .t-h1,
+.surface-dark .t-h2 {
+  color: var(--color-on-dark);
+}
+
 .surface-dark .t-h3 {
-  color: #ffffff;
+  color: var(--color-on-dark);
 }
 
 .t-lead {
@@ -165,7 +288,7 @@ h3 {
 }
 
 .surface-dark .t-lead {
-  color: #cccccc;
+  color: var(--color-on-dark-muted);
 }
 
 /* ---------- 反問痛點：白話短句開場 ---------- */
@@ -186,11 +309,15 @@ h3 {
   width: 22px;
   height: 2px;
   flex-shrink: 0;
-  background: var(--color-lure);
+  background: linear-gradient(90deg, var(--color-coral), var(--color-terra));
 }
 
 .surface-dark .ask {
-  color: #ffffff;
+  color: var(--color-on-dark);
+}
+
+.surface-dark .ask::before {
+  background: linear-gradient(90deg, var(--color-peach), var(--color-coral));
 }
 
 /* ---------- 待填佔位 ---------- */
@@ -198,8 +325,8 @@ h3 {
   display: inline;
   padding: 0.08em 0.45em;
   border-radius: 4px;
-  background: #f0f0f0;
-  color: #555555;
+  background: var(--color-chip);
+  color: var(--color-muted);
   font-size: 0.76em;
   font-weight: 500;
   letter-spacing: 0.02em;
@@ -209,11 +336,11 @@ h3 {
 }
 
 .surface-dark .todo {
-  background: #202020;
-  color: #b5b5b5;
+  background: var(--color-velvet-raised);
+  color: var(--color-on-dark-muted);
 }
 
-/* ---------- 首頁大光暈（極致柔和擴散，無線條、無尖銳泡泡、無 filter: blur） ---------- */
+/* ---------- 珊瑚絲絨大光暈（極致柔和擴散，無線條、無尖銳泡泡、無 filter: blur） ---------- */
 .glow-stage {
   position: absolute;
   inset: 0;
@@ -228,11 +355,11 @@ h3 {
   position: absolute;
   inset: auto 0 0 0;
   height: 24%;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0), #ffffff);
+  background: linear-gradient(180deg, rgb(var(--cream-rgb) / 0), var(--glow-fade, transparent));
 }
 
 .glow-stage-dark::after {
-  background: linear-gradient(180deg, rgb(11 11 11 / 0), #0b0b0b);
+  background: none;
 }
 
 .glow-bloom {
@@ -253,16 +380,20 @@ h3 {
   opacity: var(--o, 0.28);
   background: radial-gradient(
     closest-side,
-    rgb(255 107 44 / 0.85) 0%,
-    rgb(255 107 44 / 0.68) 10%,
-    rgb(255 107 44 / 0.5) 21%,
-    rgb(255 107 44 / 0.34) 33%,
-    rgb(255 107 44 / 0.21) 46%,
-    rgb(255 107 44 / 0.12) 59%,
-    rgb(255 107 44 / 0.055) 72%,
-    rgb(255 107 44 / 0.018) 85%,
-    rgb(255 107 44 / 0) 100%
+    rgb(var(--bloom-rgb, var(--coral-rgb)) / 0.85) 0%,
+    rgb(var(--bloom-rgb, var(--coral-rgb)) / 0.68) 10%,
+    rgb(var(--bloom-rgb, var(--coral-rgb)) / 0.5) 21%,
+    rgb(var(--bloom-rgb, var(--coral-rgb)) / 0.34) 33%,
+    rgb(var(--bloom-rgb, var(--coral-rgb)) / 0.21) 46%,
+    rgb(var(--bloom-rgb, var(--coral-rgb)) / 0.12) 59%,
+    rgb(var(--bloom-rgb, var(--coral-rgb)) / 0.055) 72%,
+    rgb(var(--bloom-rgb, var(--coral-rgb)) / 0.018) 85%,
+    rgb(var(--bloom-rgb, var(--coral-rgb)) / 0) 100%
   );
+}
+
+.glow-bloom:nth-child(even) > i {
+  --bloom-rgb: var(--peach-rgb);
 }
 
 html.motion .glow-bloom > i {
@@ -306,9 +437,9 @@ html.page-hidden .spark-pulse {
   opacity: 0;
   background: radial-gradient(
     closest-side,
-    rgb(255 107 44 / 0.09) 0%,
-    rgb(255 107 44 / 0.04) 36%,
-    rgb(255 107 44 / 0.01) 68%,
+    rgb(var(--coral-rgb) / 0.12) 0%,
+    rgb(var(--coral-rgb) / 0.05) 36%,
+    rgb(var(--coral-rgb) / 0.014) 68%,
     transparent 100%
   );
   transition: opacity 0.35s var(--ease-soft);
@@ -325,23 +456,23 @@ html.page-hidden .spark-pulse {
   }
 }
 
-/* ---------- 導覽列（一律純白實色底，捲動絕不透出背後內容） ---------- */
+/* ---------- 導覽列（一律暖白實色底，捲動絕不透出背後內容） ---------- */
 .site-header {
   position: fixed;
   inset: 0 0 auto 0;
   z-index: 60;
-  background: #ffffff;
-  border-bottom: 1px solid #f0f0f0;
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-line);
   transition: border-color 0.25s var(--ease-soft), box-shadow 0.25s var(--ease-soft);
 }
 
 .site-header[data-scrolled] {
-  background: #ffffff;
-  border-bottom-color: var(--color-line);
-  box-shadow: 0 8px 24px -18px rgb(0 0 0 / 0.16);
+  background: var(--color-white);
+  border-bottom-color: var(--color-line-strong);
+  box-shadow: 0 8px 24px -18px rgb(var(--terra-rgb) / 0.3);
 }
 
-/* ---------- 按鈕系統：橘底一律純白字 ---------- */
+/* ---------- 按鈕系統：深赤陶珊瑚漸層底＋暖白字（白字對深赤陶對比 5:1 以上） ---------- */
 .btn {
   position: relative;
   isolation: isolate;
@@ -373,17 +504,17 @@ html.page-hidden .spark-pulse {
 }
 
 .btn-lure {
-  background: var(--color-lure);
-  color: #ffffff;
-  box-shadow: 0 14px 32px -12px rgb(255 107 44 / 0.65);
+  background-color: var(--color-terra);
+  background-image: linear-gradient(120deg, #c4573f 0%, var(--color-terra) 55%, #9c4333 100%);
+  color: var(--color-white);
+  box-shadow: 0 14px 32px -12px rgb(var(--coral-rgb) / 0.7), inset 0 1px 0 rgb(var(--peach-rgb) / 0.35);
 }
 
 .btn-lure:hover,
 .btn-lure:focus-visible,
 .btn-lure:active {
-  background: var(--color-lure);
-  color: #ffffff;
-  box-shadow: 0 22px 44px -10px rgb(255 107 44 / 0.85);
+  color: var(--color-white);
+  box-shadow: 0 22px 44px -10px rgb(var(--coral-rgb) / 0.9), inset 0 1px 0 rgb(var(--peach-rgb) / 0.45);
 }
 
 .btn-lure::after,
@@ -393,7 +524,7 @@ html.page-hidden .spark-pulse {
   inset: 0;
   width: 50%;
   z-index: -1;
-  background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.28), transparent);
+  background: linear-gradient(100deg, transparent, rgb(var(--cream-rgb) / 0.3), transparent);
   transform: translate3d(-150%, 0, 0) skewX(-20deg);
   transition: transform 0.72s var(--ease-expo);
   pointer-events: none;
@@ -406,51 +537,51 @@ html.page-hidden .spark-pulse {
 
 .btn-ink {
   background: var(--color-obsidian);
-  color: #ffffff;
+  color: var(--color-on-dark);
 }
 
 .btn-ink:hover {
-  background: #222222;
-  color: #ffffff;
+  background: var(--color-velvet-raised);
+  color: var(--color-on-dark);
 }
 
 .btn-soft {
-  background: #ffffff;
+  background: rgb(255 250 245 / 0.78);
   border: 1px solid var(--color-line-strong);
   color: var(--color-ink);
 }
 
 .btn-soft:hover {
-  border-color: var(--color-ink);
-  background: var(--color-ink);
-  color: #ffffff;
+  border-color: var(--color-terra);
+  background: var(--color-terra);
+  color: var(--color-white);
 }
 
 .btn-dark-outline {
-  background: transparent;
-  border: 1px solid rgb(255 255 255 / 0.26);
-  color: #ffffff;
+  background: rgb(var(--cream-rgb) / 0.04);
+  border: 1px solid rgb(var(--peach-rgb) / 0.34);
+  color: var(--color-on-dark);
 }
 
 .btn-dark-outline:hover {
-  border-color: #ffffff;
-  background: #ffffff;
-  color: var(--color-obsidian);
+  border-color: var(--color-cream);
+  background: var(--color-cream);
+  color: var(--color-terra);
 }
 
-/* ---------- 建築面板與卡片（含 GPU 斜向光澤掃過 sheen） ---------- */
+/* ---------- 柔霧暖白卡片（暖白微透底＋細緻淡邊框，含 GPU 斜向光澤掃過 sheen） ---------- */
 .panel {
   position: relative;
   overflow: hidden;
-  background: #ffffff;
-  border: 1px solid var(--color-line);
+  background: rgb(255 250 245 / 0.82);
+  border: 1px solid rgb(var(--terra-rgb) / 0.14);
   border-radius: 20px;
   transition: border-color 0.35s var(--ease-soft), box-shadow 0.4s var(--ease-expo), transform 0.4s var(--ease-expo);
 }
 
 .panel-hover:hover {
-  border-color: #c2c2c2;
-  box-shadow: 0 30px 64px -30px rgb(0 0 0 / 0.18);
+  border-color: rgb(var(--terra-rgb) / 0.3);
+  box-shadow: 0 30px 64px -30px rgb(var(--terra-rgb) / 0.32);
 }
 
 /* 光暈掃過效果（純 transform，零版面重排） */
@@ -460,7 +591,7 @@ html.page-hidden .spark-pulse {
   inset: 0;
   width: 45%;
   pointer-events: none;
-  background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  background: linear-gradient(105deg, transparent, rgb(255 250 245 / 0.6), transparent);
   transform: translate3d(-160%, 0, 0) skewX(-18deg);
   transition: transform 0.85s var(--ease-expo);
   z-index: 2;
@@ -473,10 +604,10 @@ html.page-hidden .spark-pulse {
 .panel-dark {
   position: relative;
   overflow: hidden;
-  background: var(--color-obsidian-soft);
-  border: 1px solid var(--color-obsidian-line);
+  background: rgb(var(--cream-rgb) / 0.05);
+  border: 1px solid rgb(var(--peach-rgb) / 0.16);
   border-radius: 20px;
-  color: #ffffff;
+  color: var(--color-on-dark);
 }
 
 [data-spotlight]::before {
@@ -485,14 +616,14 @@ html.page-hidden .spark-pulse {
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgb(255 107 44 / 0.06), transparent 58%);
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--coral-rgb) / 0.1), transparent 58%);
   opacity: 0;
   transition: opacity 0.28s var(--ease-soft);
   z-index: 1;
 }
 
 .surface-dark [data-spotlight]::before {
-  background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), rgb(255 107 44 / 0.11), transparent 60%);
+  background: radial-gradient(440px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--coral-rgb) / 0.16), transparent 60%);
 }
 
 [data-spotlight]:hover::before {
@@ -508,8 +639,8 @@ html.page-hidden .spark-pulse {
   height: 44px;
   border-radius: 12px;
   border: 1px solid var(--color-line);
-  background: #ffffff;
-  color: var(--color-ink);
+  background: var(--color-white);
+  color: var(--color-terra);
   transition: transform 0.42s var(--ease-spring), background-color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft);
 }
 
@@ -522,13 +653,13 @@ html.page-hidden .spark-pulse {
 .icon-frame-accent {
   border-color: var(--color-obsidian);
   background: var(--color-obsidian);
-  color: #ffffff;
+  color: var(--color-on-dark);
 }
 
 .icon-frame-lure {
-  border-color: var(--color-lure);
-  background: var(--color-lure);
-  color: #ffffff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--color-coral), var(--color-terra));
+  color: var(--color-white);
 }
 
 .group:hover .icon-frame {
@@ -537,8 +668,14 @@ html.page-hidden .spark-pulse {
 
 .surface-dark .icon-frame {
   border-color: var(--color-obsidian-line);
-  background: #171717;
-  color: #ffffff;
+  background: var(--color-velvet-raised);
+  color: var(--color-on-dark);
+}
+
+.surface-dark .icon-frame-lure {
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--color-coral), var(--color-terra));
+  color: var(--color-white);
 }
 
 .arrow-cue {
@@ -555,14 +692,14 @@ html.page-hidden .spark-pulse {
 
 .group:hover .arrow-cue {
   transform: translate3d(4px, 0, 0) scale(1.06);
-  background: var(--color-lure);
-  border-color: var(--color-lure);
-  color: #ffffff;
+  background: var(--color-terra);
+  border-color: var(--color-terra);
+  color: var(--color-white);
 }
 
 .surface-dark .arrow-cue {
   border-color: var(--color-obsidian-line);
-  color: #ffffff;
+  color: var(--color-on-dark);
 }
 
 /* ---------- 痛點三短標籤卡片（痛點 → 我們幫 → 得到） ---------- */
@@ -576,16 +713,16 @@ html.page-hidden .spark-pulse {
   align-items: center;
   gap: 0.875rem;
   border-radius: 14px;
-  border: 1px solid var(--color-line);
-  background: #ffffff;
+  border: 1px solid rgb(var(--terra-rgb) / 0.12);
+  background: rgb(255 250 245 / 0.8);
   padding: 0.85rem 1rem;
   transition: transform 0.35s var(--ease-expo), border-color 0.25s var(--ease-soft), box-shadow 0.35s var(--ease-expo);
 }
 
 .trio-row:hover {
   transform: translate3d(4px, 0, 0);
-  border-color: #c8c8c8;
-  box-shadow: 0 12px 28px -20px rgb(0 0 0 / 0.18);
+  border-color: rgb(var(--terra-rgb) / 0.28);
+  box-shadow: 0 12px 28px -20px rgb(var(--terra-rgb) / 0.35);
 }
 
 /* ---------- 產品介面示意（內建純 GPU 柱狀成長與星芒律動） ---------- */
@@ -593,9 +730,9 @@ html.page-hidden .spark-pulse {
   position: relative;
   overflow: hidden;
   border-radius: 18px;
-  border: 1px solid var(--color-line);
-  background: #ffffff;
-  box-shadow: 0 32px 72px -34px rgb(0 0 0 / 0.22), 0 2px 10px rgb(0 0 0 / 0.04);
+  border: 1px solid rgb(var(--terra-rgb) / 0.14);
+  background: var(--color-white);
+  box-shadow: 0 32px 72px -34px rgb(var(--terra-rgb) / 0.38), 0 2px 10px rgb(var(--terra-rgb) / 0.06);
   text-align: left;
   max-width: 100%;
 }
@@ -605,10 +742,10 @@ html.page-hidden .spark-pulse {
 }
 
 .mock-shell-dark {
-  border-color: #262626;
-  background: #121212;
-  color: #ffffff;
-  box-shadow: 0 40px 90px -36px rgb(0 0 0 / 0.85), inset 0 1px 0 rgb(255 255 255 / 0.06);
+  border-color: var(--color-obsidian-line);
+  background: var(--color-velvet-deep);
+  color: var(--color-on-dark);
+  box-shadow: 0 40px 90px -36px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(var(--peach-rgb) / 0.1);
 }
 
 .mock-head {
@@ -618,17 +755,17 @@ html.page-hidden .spark-pulse {
   gap: 12px;
   padding: 12px 16px;
   border-bottom: 1px solid var(--color-line);
-  background: #fafafa;
+  background: var(--color-surface);
 }
 
 .mock-shell-dark .mock-head {
-  border-bottom-color: #242424;
-  background: #181818;
+  border-bottom-color: var(--color-obsidian-line);
+  background: var(--color-obsidian-soft);
 }
 
 .mock-note {
   font-size: 11px;
-  color: #8a8a8a;
+  color: var(--color-muted);
   white-space: nowrap;
 }
 
@@ -713,9 +850,9 @@ details.faq .faq-plus {
 
 details.faq[open] .faq-plus {
   transform: rotate(45deg);
-  background: var(--color-lure);
-  border-color: var(--color-lure);
-  color: #ffffff;
+  background: var(--color-terra);
+  border-color: var(--color-terra);
+  color: var(--color-white);
 }
 
 /* ---------- 動態跑馬燈 ---------- */
@@ -750,12 +887,12 @@ html.motion .marquee-track {
   font-weight: 800;
   letter-spacing: 0.08em;
   white-space: nowrap;
-  color: #c2c2c2;
+  color: var(--color-line-strong);
   transition: color 0.35s var(--ease-soft);
 }
 
 .marquee-item:nth-child(3n + 1) {
-  color: var(--color-ink);
+  color: var(--color-terra);
 }
 
 .marquee-item::after {

@@ -17,7 +17,7 @@ export function Footer({ content }: { content: SiteContent }) {
               <Link href="/" aria-label="LURE 吸引力 首頁" className="inline-block">
                 <Logo light className="h-7 w-auto" />
               </Link>
-              <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-[#a8a8a8]">
+              <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-on-dark-faint">
                 LURE 吸引力 吸引力科技有限公司 專為美業解決客源 私訊 預約與店務痛點
               </p>
               {brand.partners.length > 0 && (
@@ -25,7 +25,7 @@ export function Footer({ content }: { content: SiteContent }) {
                   {brand.partners.map((p) => (
                     <li
                       key={p}
-                      className="rounded-full border border-[#2a2a2a] bg-[#141414] px-3.5 py-1.5 text-[12px] font-medium text-[#d4d4d4]"
+                      className="rounded-full border border-obsidian-line bg-obsidian-soft px-3.5 py-1.5 text-[12px] font-medium text-on-dark-soft"
                     >
                       {p}
                     </li>
@@ -43,7 +43,7 @@ export function Footer({ content }: { content: SiteContent }) {
                     {kindMeta[k].label}
                   </Link>
                 </h2>
-                <ul className="mt-4 space-y-2.5 text-[14px] text-[#9e9e9e]">
+                <ul className="mt-4 space-y-2.5 text-[14px] text-on-dark-faint">
                   {pages
                     .filter((p) => p.kind === k)
                     .map((p) => (
@@ -59,7 +59,7 @@ export function Footer({ content }: { content: SiteContent }) {
 
             <div>
               <h2 className="text-[13px] font-bold text-white">聯絡資訊</h2>
-              <address className="mt-4 space-y-2.5 text-[14px] not-italic text-[#9e9e9e]">
+              <address className="mt-4 space-y-2.5 text-[14px] not-italic text-on-dark-faint">
                 <p className="leading-relaxed">{brand.address.full}</p>
                 <p>
                   <a href={`tel:${brand.phone.replace(/-/g, "")}`} className="transition-colors hover:text-white">
@@ -90,8 +90,8 @@ export function Footer({ content }: { content: SiteContent }) {
           </div>
         </div>
 
-        <div className="mt-16 border-t border-[#222222] pt-8">
-          <div className="flex flex-col gap-4 text-[13px] text-[#858585] sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-16 border-t border-obsidian-line pt-8">
+          <div className="flex flex-col gap-4 text-[13px] text-on-dark-faint sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} {brand.legalName} 統一編號 {brand.taxId}</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               <li>

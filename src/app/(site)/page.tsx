@@ -61,7 +61,7 @@ export default async function HomePage() {
   return (
     <>
       {/* ---------- 首屏：精簡短句＋寬字距大標＋浮動產品介面 ---------- */}
-      <section className="relative overflow-hidden bg-white" data-hero>
+      <section className="hero-velvet bg-velvet relative overflow-hidden" data-hero>
         <Bubbles variant="hero" />
         <div className="container-x relative z-10 pb-14 pt-28 md:pb-20 md:pt-36">
           <div className="grid items-center gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">

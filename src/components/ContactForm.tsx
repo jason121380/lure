@@ -9,7 +9,7 @@ const interests = ["廣告投放", "社群經營", "網站製作", "luredash", "
 const storeTypes = ["美業門店", "個人設計師", "零售 電商", "餐飲", "教育 課程", "企業品牌", "其他"];
 
 const field =
-  "mt-2 block w-full rounded-[12px] border border-line bg-white px-4 py-3 text-[16px] text-ink placeholder:text-[#9c9c9c] transition-[border-color,box-shadow] duration-250 focus:border-ink focus:shadow-[0_0_0_3px_rgb(15_15_15/0.08)] focus:outline-none";
+  "mt-2 block w-full rounded-[12px] border border-line bg-white px-4 py-3 text-[16px] text-ink placeholder:text-muted/70 transition-[border-color,box-shadow] duration-250 focus:border-terra focus:shadow-[0_0_0_3px_rgb(177_78_60/0.16)] focus:outline-none";
 
 export function ContactForm() {
   const [state, action, pending] = useActionState<LeadState, FormData>(submitLead, { ok: false, message: "" });

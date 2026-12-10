@@ -50,7 +50,7 @@ export default async function ContactPage() {
               <div className="relative z-10">
                 <DuoIcon icon={MessageCircle} size="sm" tone="lure" />
                 <h2 className="t-h3 mt-4">加入 LINE 官方帳號</h2>
-                <p className="mt-2 text-[14px] text-[#bdbdbd]">直接傳訊息 顧問一對一免費回覆</p>
+                <p className="mt-2 text-[14px] text-on-dark-muted">直接傳訊息 顧問一對一免費回覆</p>
                 <a href={brand.lineUrl} target="_blank" rel="noopener" className="btn btn-lure mt-6" data-magnetic="0.2">
                   加 LINE 免費諮詢
                 </a>

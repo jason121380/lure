@@ -37,7 +37,7 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
               className={`shrink-0 rounded-full px-4 py-2.5 text-[14px] font-bold tracking-[0.04em] transition-colors duration-250 ${
                 active
                   ? "bg-lure text-white"
-                  : "border border-[#2b2b2b] bg-[#161616] text-[#c7c7c7] hover:text-white"
+                  : "border border-obsidian-line bg-obsidian-soft text-on-dark-muted hover:text-white"
               }`}
             >
               {tool.name}
@@ -48,7 +48,7 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
 
       {/* 桌機左側精準切換清單 */}
       <div className="hidden lg:block" role="tablist" aria-label="LURE AI 工具列表">
-        <ul className="divide-y divide-[#222222] border-y border-[#222222]">
+        <ul className="divide-y divide-obsidian-line border-y border-obsidian-line">
           {tools.map((tool, idx) => {
             const active = idx === i;
             return (
@@ -61,7 +61,7 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
                   onMouseEnter={() => setI(idx)}
                   onFocus={() => setI(idx)}
                   className={`group relative flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition-colors duration-250 ${
-                    active ? "bg-[#161616]" : "hover:bg-[#121212]"
+                    active ? "bg-obsidian-soft" : "hover:bg-velvet-deep"
                   }`}
                 >
                   <span
@@ -74,25 +74,25 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
                     <DuoIcon icon={slugIcon[tool.slug] ?? kindIcon.tool} size="sm" tone={active ? "lure" : "default"} />
                     <span className="min-w-0">
                       <span className="flex items-baseline gap-2.5">
-                        <span className={`text-[12px] font-bold tabular-nums ${active ? "text-lure" : "text-[#6e6e6e]"}`}>
+                        <span className={`text-[12px] font-bold tabular-nums ${active ? "text-lure" : "text-on-dark-dim"}`}>
                           0{idx + 1}
                         </span>
                         <span
                           className={`text-[18px] font-extrabold tracking-[0.05em] ${
-                            active ? "text-white" : "text-[#b8b8b8] group-hover:text-white"
+                            active ? "text-white" : "text-on-dark-muted group-hover:text-white"
                           }`}
                         >
                           {tool.name}
                         </span>
                       </span>
-                      <span className="mt-0.5 block truncate text-[13px] tracking-[0.03em] text-[#8a8a8a]">
+                      <span className="mt-0.5 block truncate text-[13px] tracking-[0.03em] text-on-dark-faint">
                         {tool.tagline}
                       </span>
                     </span>
                   </span>
                   <Arrow
                     className={`transition-transform duration-300 ${
-                      active ? "translate-x-1 text-lure" : "text-[#555555] group-hover:text-white"
+                      active ? "translate-x-1 text-lure" : "text-on-dark-dim group-hover:text-white"
                     }`}
                   />
                 </button>
@@ -106,7 +106,7 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
       <div className="panel-dark min-w-0 overflow-hidden p-6 sm:p-8 lg:p-10" aria-live="polite" data-spotlight>
         <div key={t.slug} className="swap-in">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[13px] font-bold tracking-[0.05em] text-[#9a9a9a]">
+            <p className="text-[13px] font-bold tracking-[0.05em] text-on-dark-faint">
               <span className="text-lure">0{i + 1}</span> {t.name} {t.tagline}
             </p>
             {t.externalUrl && (
@@ -114,7 +114,7 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
                 href={t.externalUrl}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center gap-1 text-[13px] font-medium text-[#b5b5b5] transition-colors hover:text-white"
+                className="inline-flex items-center gap-1 text-[13px] font-medium text-on-dark-muted transition-colors hover:text-white"
               >
                 {t.externalUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}
                 <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
@@ -125,13 +125,13 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
           <h3 className="mt-3 text-[24px] font-extrabold leading-snug tracking-[0.07em] text-white sm:text-[30px]">
             {cardHeadline(t)}
           </h3>
-          <p className="mt-2.5 max-w-[34em] text-[15px] text-[#b5b5b5]">{t.summary}</p>
+          <p className="mt-2.5 max-w-[34em] text-[15px] text-on-dark-muted">{t.summary}</p>
 
           <ul className="mt-5 flex flex-wrap gap-2">
             {t.items.map((it) => (
               <li
                 key={it.name}
-                className="rounded-full border border-[#2a2a2a] bg-[#191919] px-3.5 py-1 text-[12px] font-semibold tracking-[0.04em] text-[#dcdcdc]"
+                className="rounded-full border border-obsidian-line bg-obsidian-soft px-3.5 py-1 text-[12px] font-semibold tracking-[0.04em] text-on-dark-soft"
               >
                 {it.name}
               </li>
