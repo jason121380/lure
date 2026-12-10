@@ -64,7 +64,7 @@ export default async function AboutPage() {
                   style={{ ["--d" as string]: `${i * 80}ms` }}
                 >
                   <DuoIcon icon={brandPillarIcons[i]} size="sm" tone={i === 1 ? "lure" : "default"} />
-                  <h2 className="mt-3 text-[15px] font-normal tracking-[0.06em] text-ink">{v.t}</h2>
+                  <h2 className="mt-3 text-[15px] font-medium tracking-[0.06em] text-ink">{v.t}</h2>
                   <p className="mt-1 text-[13px] text-muted">{v.d}</p>
                 </li>
               ))}

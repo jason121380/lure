@@ -122,7 +122,7 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
             )}
           </div>
 
-          <h3 className="mt-3 text-[24px] font-light leading-snug tracking-[0.07em] text-white sm:text-[30px]">
+          <h3 className="mt-3 text-[24px] font-medium leading-snug tracking-[0.07em] text-white sm:text-[30px]">
             {cardHeadline(t)}
           </h3>
           <p className="mt-2.5 max-w-[34em] text-[15px] text-on-dark-muted">{t.summary}</p>

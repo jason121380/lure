@@ -7,7 +7,7 @@
  *   #B14E3C 深赤陶棕（大標 重點文字 主按鈕）
  * 對比原則：淺底文字一律用深赤陶棕或更深的暖可可棕；珊瑚橘紅不當小字文字色。
  * 深色展演區塊改為深赤陶／暖可可絲絨深底，搭配溫潤珊瑚光暈。
- * 輕盈原則：大標 300、卡片標題與副標 400、標籤按鈕 500，全站不使用 600 以上字重；邊框細淡、陰影柔散、留白舒展。
+ * 輕盈原則：H1 H2 與區塊 H3 標題 500、卡片標題與副標 400、標籤按鈕 500，全站不使用 600 以上字重；邊框細淡、陰影柔散、留白舒展。
  * 動效原則：全站僅動 transform 與 opacity（不用 filter: blur），iPhone 60fps 順暢並尊重 prefers-reduced-motion。
  */
 @theme {
@@ -251,7 +251,7 @@ h3 {
 .t-h1,
 .t-h2 {
   color: var(--color-lure);
-  font-weight: 300;
+  font-weight: 500;
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -279,7 +279,7 @@ h3 {
   font-size: clamp(1.125rem, 1.02rem + 0.42vw, 1.375rem);
   line-height: 1.42;
   letter-spacing: 0.07em;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-ink);
 }
 

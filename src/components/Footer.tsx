@@ -38,7 +38,7 @@ export function Footer({ content }: { content: SiteContent }) {
           <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
             {kinds.map((k) => (
               <nav key={k} aria-label={kindMeta[k].label}>
-                <h2 className="text-[13px] font-normal text-white">
+                <h2 className="text-[13px] font-medium text-white">
                   <Link href={kindMeta[k].base} className="transition-colors hover:text-lure">
                     {kindMeta[k].label}
                   </Link>
@@ -58,7 +58,7 @@ export function Footer({ content }: { content: SiteContent }) {
             ))}
 
             <div>
-              <h2 className="text-[13px] font-normal text-white">聯絡資訊</h2>
+              <h2 className="text-[13px] font-medium text-white">聯絡資訊</h2>
               <address className="mt-4 space-y-2.5 text-[14px] not-italic text-on-dark-faint">
                 <p className="leading-relaxed">{brand.address.full}</p>
                 <p>

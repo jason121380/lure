@@ -113,7 +113,7 @@ export function PageCard({
       </div>
 
       <H
-        className={`mt-2.5 text-balance font-normal leading-snug tracking-[0.07em] text-ink ${
+        className={`mt-2.5 text-balance font-medium leading-snug tracking-[0.07em] text-ink ${
           compact ? "text-[17px]" : "text-[20px] md:text-[21px]"
         }`}
       >
@@ -179,7 +179,7 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
         lead={p.lead}
         aside={
           <>
-            <h2 className="text-[13px] font-normal tracking-[0.06em] text-ink">
+            <h2 className="text-[13px] font-medium tracking-[0.06em] text-ink">
               <span className="text-lure">具體協助</span> 執行重點
             </h2>
             <ol className="mt-5 divide-y divide-line">

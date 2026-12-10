@@ -70,7 +70,7 @@ export function PageHead({
             <h1 className={`t-h1 ${ask ? "mt-3.5" : "mt-5"} max-w-[18em]`} aria-label={plain(h1)}>
               <SplitLine delay={40}>{main}</SplitLine>
               {sub && (
-                <SplitLine delay={120} className="mt-3 text-[0.58em] font-light leading-[1.35] tracking-[0.08em]">
+                <SplitLine delay={120} className="mt-3 text-[0.58em] font-medium leading-[1.35] tracking-[0.08em]">
                   {sub}
                 </SplitLine>
               )}
