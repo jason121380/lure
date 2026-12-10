@@ -1,8 +1,8 @@
-import { OverviewPage, overviewMetadata } from "@/components/sections/KindPages";
+import { OverviewView, overviewMetadata } from "@/components/stone/KindViews";
 
 export const revalidate = 300;
 export const metadata = overviewMetadata("tool");
 
 export default function Page() {
-  return <OverviewPage kind="tool" />;
+  return <OverviewView kind="tool" />;
 }

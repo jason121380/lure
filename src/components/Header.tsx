@@ -3,124 +3,83 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { mainNav } from "@/lib/site";
-import { Logo } from "./Logo";
 
-export function Header({ lineUrl }: { lineUrl: string }) {
+/**
+ * 建築頁首：左 LURE 字標 中導覽 右「預約諮詢」細線連結。
+ * 手機改為「選單」按鈕＋全螢幕石灰紙面板，每列至少 64px 高，好點好讀。
+ */
+export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => setOpen(false), [pathname]);
+
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 2);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     return () => {
-      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
     };
   }, [open]);
 
+  const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
   return (
-    <header className="site-header" data-scrolled={scrolled || open ? "" : undefined}>
-      <div className="container-x flex h-[72px] items-center justify-between gap-6 md:h-[80px]">
-        <Link href="/" className="shrink-0 py-2" aria-label="LURE 吸引力 首頁">
-          <Logo className="h-[22px] w-auto md:h-[25px]" />
+    <header className="site-header">
+      <div className="g12">
+        <Link href="/" className="wordmark col-span-6 inline-flex min-h-11 items-center text-[21px] md:col-span-3 md:text-[24px]" aria-label="LURE 吸引力 首頁">
+          LURE
         </Link>
 
-        <nav aria-label="主選單" className="hidden items-center gap-1 md:flex">
-          {mainNav.map((n) => {
-            const active = pathname === n.href || pathname?.startsWith(`${n.href}/`);
-            return (
-              <Link
-                key={n.href}
-                href={n.href}
-                aria-current={active ? "page" : undefined}
-                className={`relative px-4 py-2 text-[15px] font-medium transition-colors duration-250 ${
-                  active ? "text-ink" : "text-muted hover:text-ink"
-                }`}
-              >
-                {n.label}
-                {active && (
-                  <span aria-hidden className="absolute inset-x-4 bottom-0.5 h-[2px] bg-lure" />
-                )}
-              </Link>
-            );
-          })}
+        <nav aria-label="主要導覽" className="col-span-6 hidden items-center gap-[clamp(20px,2.6vw,44px)] min-[861px]:col-start-5 min-[861px]:flex min-[861px]:col-span-6">
+          {mainNav.map((n) => (
+            <Link key={n.href} href={n.href} className="nav-link" aria-current={isActive(n.href) ? "page" : undefined}>
+              {n.label}
+            </Link>
+          ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <a
-            href={lineUrl}
-            target="_blank"
-            rel="noopener"
-            className="btn btn-lure btn-sm"
-            data-magnetic="0.16"
-          >
-            預約免費諮詢
-          </a>
+        <div className="col-span-6 flex items-center justify-end gap-6 min-[861px]:col-span-2">
+          <Link href="/contact" className="line-link hidden min-[861px]:inline-flex" aria-current={isActive("/contact") ? "page" : undefined}>
+            預約諮詢
+            <i aria-hidden />
+          </Link>
           <button
             type="button"
-            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-white text-ink md:hidden"
+            className="menu-btn min-[861px]:hidden"
             aria-expanded={open}
-            aria-controls="mobile-nav"
-            aria-label={open ? "關閉選單" : "開啟選單"}
+            aria-controls="menu-panel"
             onClick={() => setOpen((v) => !v)}
           >
-            <span className="relative block h-3 w-[18px]">
-              <span
-                className={`absolute left-0 h-[1.5px] w-full bg-ink transition-transform duration-300 ${
-                  open ? "top-[5px] rotate-45" : "top-0"
-                }`}
-              />
-              <span
-                className={`absolute left-0 h-[1.5px] w-full bg-ink transition-transform duration-300 ${
-                  open ? "top-[5px] -rotate-45" : "top-[10px]"
-                }`}
-              />
-            </span>
+            {open ? "關閉" : "選單"}
+            <span className="bars" aria-hidden />
           </button>
         </div>
       </div>
 
-      {/* 行動版全寬選單抽屜 */}
-      <div
-        id="mobile-nav"
-        className={`border-b border-line bg-white transition-[opacity,transform,visibility] duration-300 md:hidden ${
-          open ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-2 opacity-0"
-        }`}
-        style={{ display: open ? "block" : "none" }}
-      >
-        <nav aria-label="行動版選單" className="container-x pb-8 pt-2">
-          <ul className="divide-y divide-line">
-            {[...mainNav, { href: "/contact", label: "聯絡我們" }].map((n, idx) => {
-              const active = pathname === n.href || pathname?.startsWith(`${n.href}/`);
-              return (
-                <li key={n.href}>
-                  <Link
-                    href={n.href}
-                    className={`flex items-center justify-between py-4 text-[18px] font-normal ${
-                      active ? "text-lure" : "text-ink"
-                    }`}
-                  >
-                    <span className="flex items-baseline gap-3">
-                      <span className="text-[12px] font-medium tabular-nums text-muted">0{idx + 1}</span>
-                      {n.label}
-                    </span>
-                    <ArrowUpRight aria-hidden className="h-4 w-4 text-muted" strokeWidth={1.8} />
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-          <a href={lineUrl} target="_blank" rel="noopener" className="btn btn-lure mt-6 w-full">
-            LINE 預約免費諮詢
-          </a>
+      <div id="menu-panel" className="menu-panel min-[861px]:hidden" data-open={open ? "" : undefined} aria-hidden={!open} inert={!open}>
+        <nav aria-label="手機導覽">
+          {mainNav.map((n, i) => (
+            <Link key={n.href} href={n.href} className="menu-item hover-ar" aria-current={isActive(n.href) ? "page" : undefined}>
+              <span className="num text-[15px] text-stone">0{i + 1}</span>
+              <span className="f-serif text-[24px] tracking-[0.1em]">{n.label}</span>
+              <span className="ar" aria-hidden>
+                →
+              </span>
+            </Link>
+          ))}
+          <Link href="/contact" className="menu-item hover-ar">
+            <span className="num text-[15px] text-stone">0{mainNav.length + 1}</span>
+            <span className="f-serif text-[24px] tracking-[0.1em]">預約諮詢</span>
+            <span className="ar" aria-hidden>
+              →
+            </span>
+          </Link>
         </nav>
       </div>
     </header>

@@ -1,6 +1,6 @@
 /**
- * 換頁轉場：僅站內換頁觸發（html.navd），首次載入不播放以保護 LCP。
+ * 換頁容器：方向 A 不做整頁轉場，進場由各區塊的捲動淡入負責。
  */
 export default function SiteTemplate({ children }: { children: React.ReactNode }) {
-  return <div className="page-enter">{children}</div>;
+  return <>{children}</>;
 }

@@ -35,7 +35,7 @@ export function pageMetadata(opts: {
       siteName: SITE_NAME,
       title: fullTitle,
       description,
-      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "LURE 吸引力 美業成長與 AI 營運夥伴" }],
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: "LURE 吸引力 台灣美業品牌行銷與 AI 系統" }],
     },
     twitter: {
       card: "summary_large_image",
@@ -48,9 +48,9 @@ export function pageMetadata(opts: {
 }
 
 export const mainNav = [
-  { href: "/services", label: "代操服務" },
-  { href: "/ai-tools", label: "AI 工具" },
-  { href: "/courses", label: "課程" },
-  { href: "/cases", label: "實績" },
-  { href: "/about", label: "關於" },
+  { href: "/services", label: "品牌代操", en: "Brand Operation" },
+  { href: "/ai-tools", label: "AI 系統", en: "AI Systems" },
+  { href: "/courses", label: "美業學院", en: "Academy" },
+  { href: "/cases", label: "實績", en: "Works" },
+  { href: "/about", label: "關於", en: "About" },
 ];

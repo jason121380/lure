@@ -1,49 +1,67 @@
 import type { Metadata } from "next";
-import { Trophy } from "lucide-react";
-import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { CaseGrid, TrackStats } from "@/components/sections/Cases";
-import { CtaCard, PageHead } from "@/components/ui";
-import { DuoIcon } from "@/components/visual/Icons";
-import { casesHaveTodo, POSITIONING } from "@/content/data";
+import Link from "next/link";
+import { Consult, Idx, PageHero } from "@/components/stone";
+import { caseStudies, casesHaveTodo, kindMeta } from "@/content/data";
+import { pillars } from "@/content/pillars";
 import { getContent } from "@/lib/content";
 import { pageMetadata } from "@/lib/site";
 
 export const revalidate = 300;
 
+/** 只公開經品牌同意且可查證的案例；整理完成前此頁不進索引 */
+const ready = caseStudies.length > 0 && !casesHaveTodo;
+
 export const metadata: Metadata = pageMetadata({
-  title: "服務實績與客戶案例｜美業品牌數位轉型紀錄",
-  description: `LURE 吸引力 ${POSITIONING} 看美業品牌突破卡關的痛點 解法與真實數字`,
+  title: "實績｜LURE 吸引力合作案例",
+  description: "LURE 吸引力的合作案例 只公開經品牌同意且可以查證的內容 目前案例正在整理中",
   path: "/cases",
-  noindex: casesHaveTodo,
+  noindex: !ready,
 });
 
 export default async function CasesPage() {
   const { brand } = await getContent();
   return (
     <>
-      <PageHead
-        tag="LURE 吸引力 服務實績"
-        icon={Trophy}
-        ask="別間美業門店到底做出了什麼改變"
-        h1="服務實績｜看美業品牌突破卡關"
-        lead="清楚紀錄合作前痛點 執行做法與前後數字變化"
-      >
-        <Breadcrumbs items={[{ name: "服務實績", path: "/cases" }]} />
-      </PageHead>
+      <PageHero
+        idx={<Idx>Works</Idx>}
+        title="實績｜案例整理中"
+        lead="我們只公開經過品牌同意 而且可以被查證的合作內容 整理完成之後會陸續放在這裡"
+        leadLabel="關於這一頁"
+        crumbs={[{ name: "實績", path: "/cases" }]}
+      />
 
-      <section className="container-x py-12 md:py-16" aria-label="服務實績">
-        <div className="mb-6 flex items-center gap-3" data-reveal>
-          <DuoIcon icon={Trophy} size="sm" tone="lure" />
-          <h2 className="t-h3">合作至今</h2>
+      <section aria-labelledby="cases-h">
+        <div className="g12 gap-y-8 py-[clamp(64px,10vh,120px)]">
+          <div className="col-span-12 min-[861px]:col-span-5">
+            <p className="lab rv">在那之前</p>
+            <h2 id="cases-h" className="t-h2 rv mt-5">
+              <span className="block">當面說明</span>
+              <span className="block">比數字更清楚</span>
+            </h2>
+            <p className="t-body rv mt-6 max-w-[28em]">
+              想了解相近業態的合作方式 歡迎預約諮詢 顧問會依你的門店情況 說明我們會怎麼規劃與執行
+            </p>
+          </div>
+          <ul className="link-rows rv col-span-12 min-[861px]:col-span-6 min-[861px]:col-start-7">
+            {pillars.map((pl) => (
+              <li key={pl.kind}>
+                <Link href={kindMeta[pl.kind].base} className="link-row">
+                  <span className="num text-[16px] text-stone">{pl.n}</span>
+                  <span>
+                    <span className="f-serif text-[20px] tracking-[0.08em]">{pl.title}</span>
+                    <span className="ml-3 text-[13px] tracking-[0.06em] text-stone">{pl.short}</span>
+                  </span>
+                  <span className="ar" aria-hidden>
+                    →
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
-        <TrackStats />
       </section>
 
-      <section className="container-x pb-14" aria-label="客戶案例">
-        <CaseGrid />
-      </section>
-
-      <CtaCard lineUrl={brand.lineUrl} ask="也想幫門店突破目前的卡關" />
+      <Consult lineUrl={brand.lineUrl} tone="sand" />
     </>
   );
 }

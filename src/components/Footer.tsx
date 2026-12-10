@@ -1,113 +1,79 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { kindMeta, pagePath, type PageKind } from "@/content/data";
+import { kindMeta, pagePath } from "@/content/data";
+import { pillars } from "@/content/pillars";
 import type { SiteContent } from "@/lib/content";
-import { Logo } from "./Logo";
 
+/** 建築頁尾：砂岩底 12 欄 細結構線分隔 */
 export function Footer({ content }: { content: SiteContent }) {
   const { brand, pages } = content;
-  const kinds: PageKind[] = ["service", "tool", "course"];
-
+  const year = new Date().getFullYear();
   return (
-    <footer className="surface-dark bg-obsidian text-white">
-      <div className="container-x pb-10 pt-16 md:pb-12 md:pt-24">
-        <div className="grid gap-14 lg:grid-cols-[1.25fr_2fr] lg:gap-20">
-          <div className="flex flex-col justify-between">
-            <div>
-              <Link href="/" aria-label="LURE 吸引力 首頁" className="inline-block">
-                <Logo light className="h-7 w-auto" />
-              </Link>
-              <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-on-dark-faint">
-                LURE 吸引力 吸引力科技有限公司 專為美業解決客源 私訊 預約與店務痛點
-              </p>
-              {brand.partners.length > 0 && (
-                <ul className="mt-6 flex flex-wrap gap-2" aria-label="合作夥伴">
-                  {brand.partners.map((p) => (
-                    <li
-                      key={p}
-                      className="rounded-full border border-obsidian-line bg-obsidian-soft px-3.5 py-1.5 text-[12px] font-medium text-on-dark-soft"
-                    >
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-4">
-            {kinds.map((k) => (
-              <nav key={k} aria-label={kindMeta[k].label}>
-                <h2 className="text-[13px] font-medium text-white">
-                  <Link href={kindMeta[k].base} className="transition-colors hover:text-lure">
-                    {kindMeta[k].label}
-                  </Link>
-                </h2>
-                <ul className="mt-4 space-y-2.5 text-[14px] text-on-dark-faint">
-                  {pages
-                    .filter((p) => p.kind === k)
-                    .map((p) => (
-                      <li key={p.slug}>
-                        <Link href={pagePath(p)} className="transition-colors hover:text-white">
-                          {p.name}
-                        </Link>
-                      </li>
-                    ))}
-                </ul>
-              </nav>
-            ))}
-
-            <div>
-              <h2 className="text-[13px] font-medium text-white">聯絡資訊</h2>
-              <address className="mt-4 space-y-2.5 text-[14px] not-italic text-on-dark-faint">
-                <p className="leading-relaxed">{brand.address.full}</p>
-                <p>
-                  <a href={`tel:${brand.phone.replace(/-/g, "")}`} className="transition-colors hover:text-white">
-                    {brand.phone}
-                  </a>
-                </p>
-                <p>{brand.hours.label}</p>
-                <p className="flex flex-wrap gap-4 pt-1">
-                  <a
-                    href={brand.lineUrl}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex items-center gap-1 text-white transition-colors hover:text-lure"
-                  >
-                    LINE <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
-                  </a>
-                  <a
-                    href={brand.instagram}
-                    target="_blank"
-                    rel="noopener"
-                    className="inline-flex items-center gap-1 text-white transition-colors hover:text-lure"
-                  >
-                    Instagram <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.8} />
-                  </a>
-                </p>
-              </address>
-            </div>
-          </div>
+    <footer className="bg-sand-sec border-t border-line">
+      <div className="g12 gap-y-12 pb-12 pt-[clamp(56px,9vh,104px)]">
+        <div className="col-span-12 lg:col-span-4">
+          <Link href="/" className="wordmark inline-flex min-h-11 items-center text-[24px]" aria-label="LURE 吸引力 首頁">
+            LURE
+          </Link>
+          <p className="mt-6 max-w-[22em] text-[14px] leading-[2] tracking-[0.06em] text-stone">
+            {brand.name} {brand.slogan}
+          </p>
         </div>
 
-        <div className="mt-16 border-t border-obsidian-line pt-8">
-          <div className="flex flex-col gap-4 text-[13px] text-on-dark-faint sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} {brand.legalName} 統一編號 {brand.taxId}</p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              <li>
-                <Link href="/cases" className="transition-colors hover:text-white">服務實績</Link>
-              </li>
-              <li>
-                <Link href="/about" className="transition-colors hover:text-white">關於 LURE</Link>
-              </li>
-              <li>
-                <Link href="/contact" className="transition-colors hover:text-white">聯絡我們</Link>
-              </li>
-              <li>
-                <Link href="/privacy" className="transition-colors hover:text-white">隱私權政策</Link>
-              </li>
+        {pillars.map((pl) => (
+          <div key={pl.kind} className="col-span-6 md:col-span-4 lg:col-span-2">
+            <h2 className="flex items-baseline gap-3 text-[13px] font-normal tracking-[0.14em] text-ink">
+              <span className="num text-[15px] text-stone">{pl.n}</span>
+              <Link href={kindMeta[pl.kind].base} className="u-link">
+                {pl.title}
+              </Link>
+            </h2>
+            <ul className="mt-4 space-y-1 text-[14px] tracking-[0.04em] text-stone">
+              {pages
+                .filter((p) => p.kind === pl.kind)
+                .map((p) => (
+                  <li key={p.slug}>
+                    <Link href={pagePath(p)} className="inline-flex min-h-9 items-center transition-colors duration-300 hover:text-ink">
+                      {p.name}
+                    </Link>
+                  </li>
+                ))}
             </ul>
           </div>
+        ))}
+
+        <div className="col-span-12 md:col-span-12 lg:col-span-2">
+          <h2 className="text-[13px] font-normal tracking-[0.14em] text-ink">聯絡</h2>
+          <address className="mt-4 space-y-2 text-[14px] not-italic leading-[1.9] tracking-[0.04em] text-stone">
+            <p>{brand.address.full}</p>
+            <p>
+              <a href={`tel:${brand.phone.replace(/-/g, "")}`} className="num text-[16px] text-ink">
+                {brand.phone}
+              </a>
+            </p>
+            <p>{brand.hours.label}</p>
+            <p className="flex flex-wrap gap-x-5">
+              <a href={brand.lineUrl} target="_blank" rel="noopener" className="u-link inline-flex min-h-9 items-center text-ink">
+                LINE
+              </a>
+              <a href={brand.instagram} target="_blank" rel="noopener" className="u-link inline-flex min-h-9 items-center text-ink">
+                Instagram
+              </a>
+            </p>
+          </address>
+        </div>
+      </div>
+
+      <div className="border-t border-line">
+        <div className="g12 py-8 text-[12px] tracking-[0.14em] text-stone">
+          <p className="col-span-12 md:col-span-7">
+            {brand.name} {brand.legalName} 統一編號 <span className="num text-[14px]">{brand.taxId}</span>
+          </p>
+          <p className="col-span-12 mt-3 flex flex-wrap gap-x-6 md:col-span-5 md:mt-0 md:justify-end">
+            <Link href="/cases" className="hover:text-ink">實績</Link>
+            <Link href="/about" className="hover:text-ink">關於</Link>
+            <Link href="/privacy" className="hover:text-ink">隱私權政策</Link>
+            <span className="num text-[14px]">© {year} LURE</span>
+          </p>
         </div>
       </div>
     </footer>

@@ -1,4 +1,4 @@
-import { DetailPage, detailMetadata, detailParams } from "@/components/sections/KindPages";
+import { DetailView, detailMetadata, detailParams } from "@/components/stone/KindViews";
 
 export const revalidate = 300;
 export const dynamicParams = true;
@@ -12,5 +12,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
-  return <DetailPage kind="tool" slug={(await params).slug} />;
+  return <DetailView kind="tool" slug={(await params).slug} />;
 }
