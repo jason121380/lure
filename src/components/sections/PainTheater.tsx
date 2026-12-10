@@ -50,7 +50,7 @@ function StageVisual({ visual }: { visual: PainChapter["visual"] }) {
             ].map(([k, v]) => (
               <li key={k} className="rounded-xl border border-line bg-surface px-3 py-3.5">
                 <CheckCircle2 className="mx-auto h-4 w-4 text-lure" strokeWidth={2} />
-                <p className="mt-2 text-[12px] font-bold text-ink">{k}</p>
+                <p className="mt-2 text-[12px] font-medium text-ink">{k}</p>
                 <p className="mt-0.5 text-[11px] text-muted">{v}</p>
               </li>
             ))}
@@ -71,7 +71,7 @@ function StageVisual({ visual }: { visual: PainChapter["visual"] }) {
               return (
                 <li key={x.t} className="rounded-xl border border-line bg-surface px-3 py-3.5">
                   <I className="mx-auto h-4 w-4 text-lure" strokeWidth={1.9} />
-                  <p className="mt-2 text-[12px] font-bold text-ink">{x.t}</p>
+                  <p className="mt-2 text-[12px] font-medium text-ink">{x.t}</p>
                 </li>
               );
             })}
@@ -93,7 +93,7 @@ function StageVisual({ visual }: { visual: PainChapter["visual"] }) {
               className="group block overflow-hidden rounded-[16px] border border-line bg-white p-2.5 transition-transform duration-300 hover:-translate-y-1"
             >
               <CourseArt slug={c.slug} sizes="(min-width: 1024px) 20vw, 46vw" />
-              <p className="mt-2.5 flex items-center justify-between px-1 text-[13px] font-bold tracking-[0.06em] text-ink">
+              <p className="mt-2.5 flex items-center justify-between px-1 text-[13px] font-medium tracking-[0.06em] text-ink">
                 {c.label}
                 <Arrow className="h-3.5 w-3.5 text-lure" />
               </p>
@@ -164,10 +164,10 @@ export function PainTheater({ chapters }: { chapters: PainChapter[] }) {
                   />
 
                   <div className="flex items-center gap-3">
-                    <span className="text-[13px] font-black tabular-nums tracking-[0.08em] text-lure">
+                    <span className="text-[13px] font-medium tabular-nums tracking-[0.08em] text-lure">
                       0{idx + 1}
                     </span>
-                    <span className="text-[13px] font-bold tracking-[0.06em] text-muted">{ch.category}</span>
+                    <span className="text-[13px] font-medium tracking-[0.06em] text-muted">{ch.category}</span>
                   </div>
 
                   <h2 className="t-h2 mt-3">
@@ -180,22 +180,22 @@ export function PainTheater({ chapters }: { chapters: PainChapter[] }) {
                     <li className="trio-row group" data-reveal="left" style={{ ["--d" as string]: "0ms" }}>
                       <DuoIcon icon={icons.pain} size="sm" />
                       <div className="min-w-0">
-                        <span className="block text-[11px] font-bold tracking-[0.06em] text-muted">你遇到的狀況</span>
-                        <span className="block text-[15px] font-bold tracking-[0.05em] text-ink">{ch.situation}</span>
+                        <span className="block text-[11px] font-medium tracking-[0.06em] text-muted">你遇到的狀況</span>
+                        <span className="block text-[15px] font-normal tracking-[0.05em] text-ink">{ch.situation}</span>
                       </div>
                     </li>
                     <li className="trio-row group" data-reveal="left" style={{ ["--d" as string]: "70ms" }}>
                       <DuoIcon icon={icons.help} size="sm" tone="lure" />
                       <div className="min-w-0">
-                        <span className="block text-[11px] font-bold tracking-[0.06em] text-lure">我們怎麼幫</span>
-                        <span className="block text-[15px] font-bold tracking-[0.05em] text-ink">{ch.howWeHelp}</span>
+                        <span className="block text-[11px] font-medium tracking-[0.06em] text-lure">我們怎麼幫</span>
+                        <span className="block text-[15px] font-normal tracking-[0.05em] text-ink">{ch.howWeHelp}</span>
                       </div>
                     </li>
                     <li className="trio-row group" data-reveal="left" style={{ ["--d" as string]: "140ms" }}>
                       <DuoIcon icon={icons.gain} size="sm" tone="ink" />
                       <div className="min-w-0">
-                        <span className="block text-[11px] font-bold tracking-[0.06em] text-ink">你會得到什麼</span>
-                        <span className="block text-[15px] font-bold tracking-[0.05em] text-ink">{ch.outcome}</span>
+                        <span className="block text-[11px] font-medium tracking-[0.06em] text-ink">你會得到什麼</span>
+                        <span className="block text-[15px] font-normal tracking-[0.05em] text-ink">{ch.outcome}</span>
                       </div>
                     </li>
                   </ul>
@@ -211,9 +211,9 @@ export function PainTheater({ chapters }: { chapters: PainChapter[] }) {
                       <Link
                         key={s.href}
                         href={s.href}
-                        className="group inline-flex items-center gap-2 rounded-full border border-line-strong bg-white px-4 py-2 text-[13px] font-bold tracking-[0.04em] text-ink transition-colors duration-250 hover:border-obsidian hover:bg-obsidian hover:text-white"
+                        className="group inline-flex items-center gap-2 rounded-full border border-line-strong bg-white px-4 py-2 text-[13px] font-medium tracking-[0.04em] text-ink transition-colors duration-250 hover:border-peach hover:bg-peach/45 hover:text-ink"
                       >
-                        <span className="text-[11px] font-medium text-muted group-hover:text-on-dark-muted">
+                        <span className="text-[11px] font-medium text-muted group-hover:text-body">
                           {kindMeta[s.kind].label}
                         </span>
                         <span>{s.label}</span>
@@ -230,7 +230,7 @@ export function PainTheater({ chapters }: { chapters: PainChapter[] }) {
           <div className="hidden lg:sticky lg:top-28 lg:block">
             <div className="panel p-6 md:p-7" data-spotlight>
               <div className="mb-5 flex items-center justify-between gap-3 border-b border-line pb-4">
-                <div className="flex items-center gap-2 text-[13px] font-bold tracking-[0.06em] text-ink">
+                <div className="flex items-center gap-2 text-[13px] font-medium tracking-[0.06em] text-ink">
                   <Sparkles className="spark-pulse h-4 w-4 text-lure" strokeWidth={2} />
                   <span>{current.shortLabel}</span>
                 </div>
@@ -246,10 +246,10 @@ export function PainTheater({ chapters }: { chapters: PainChapter[] }) {
                         setActive(idx);
                         refs.current[idx]?.scrollIntoView({ behavior: "smooth", block: "center" });
                       }}
-                      className={`h-7 rounded-full px-2.5 text-[11px] font-extrabold tabular-nums transition-colors duration-250 ${
+                      className={`h-7 rounded-full px-2.5 text-[11px] font-medium tabular-nums transition-colors duration-250 ${
                         idx === active
                           ? "bg-lure text-white"
-                          : "bg-surface text-muted hover:bg-obsidian hover:text-white"
+                          : "bg-surface text-muted hover:bg-peach/60 hover:text-ink"
                       }`}
                     >
                       0{idx + 1}

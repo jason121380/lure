@@ -5,13 +5,16 @@ import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 // Latin 與數字用幾何現代字型，中文使用 Noto Sans TC（思源黑體）可變字重
+// 兩者都明確載入可變字重（Noto 100–900、Jakarta 200–800），全站實際用到 300 400 500，不會退回合成粗體
 const latin = Plus_Jakarta_Sans({
+  weight: "variable",
   subsets: ["latin"],
   display: "swap",
   variable: "--font-latin",
 });
 
 const noto = Noto_Sans_TC({
+  weight: "variable",
   display: "swap",
   preload: false,
   variable: "--font-noto",

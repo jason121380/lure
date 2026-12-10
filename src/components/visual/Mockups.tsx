@@ -47,7 +47,7 @@ function Frame({
             <I className="h-3.5 w-3.5" strokeWidth={1.85} />
           </span>
           <div className="leading-tight">
-            <p className={`text-[13px] font-bold tracking-[0.03em] ${isDark ? "text-white" : "text-ink"}`}>
+            <p className={`text-[13px] font-medium tracking-[0.03em] ${isDark ? "text-white" : "text-ink"}`}>
               {title}
             </p>
             {subtitle && (
@@ -85,7 +85,7 @@ export function LuredashMock({ className = "", theme = "light" }: { className?: 
           <div key={m.k} className={`rounded-xl px-3 py-2.5 ${isDark ? "bg-obsidian-soft" : "bg-surface"}`}>
             <p className={`text-[11px] ${isDark ? "text-on-dark-faint" : "text-muted"}`}>{m.k}</p>
             <p
-              className={`mt-1 text-[14px] font-extrabold tabular-nums sm:text-[16px] ${
+              className={`mt-1 text-[14px] font-normal tabular-nums sm:text-[16px] ${
                 m.accent ? "text-lure" : isDark ? "text-white" : "text-ink"
               }`}
             >
@@ -98,7 +98,7 @@ export function LuredashMock({ className = "", theme = "light" }: { className?: 
       <div className={`mt-3.5 rounded-xl p-3.5 ${isDark ? "bg-obsidian-soft" : "bg-surface"}`}>
         <div className="mb-3 flex items-center justify-between text-[11px]">
           <span className={isDark ? "text-on-dark-faint" : "text-muted"}>近 7 日詢問趨勢</span>
-          <span className="inline-flex items-center gap-1 font-bold text-lure">
+          <span className="inline-flex items-center gap-1 font-medium text-lure">
             <TrendingUp className="h-3 w-3" strokeWidth={2.2} /> 受眾 B 最佳
           </span>
         </div>
@@ -107,13 +107,13 @@ export function LuredashMock({ className = "", theme = "light" }: { className?: 
             <div key={b.d} className="flex h-full flex-1 flex-col items-center justify-end gap-1.5">
               <span
                 className={`bar-grow w-full rounded-[6px] ${
-                  b.active ? "bg-lure" : isDark ? "bg-obsidian-line" : "bg-line-strong"
+                  b.active ? "bar-accent" : isDark ? "bg-obsidian-line" : "bg-line-strong"
                 }`}
                 style={{ height: `${b.h}%`, ["--bd" as string]: `${idx * 65}ms` }}
               />
               <span
                 className={`text-[10px] ${
-                  b.active ? "font-bold text-lure" : isDark ? "text-on-dark-dim" : "text-muted"
+                  b.active ? "font-medium text-lure" : isDark ? "text-on-dark-dim" : "text-muted"
                 }`}
               >
                 {b.d}
@@ -125,7 +125,7 @@ export function LuredashMock({ className = "", theme = "light" }: { className?: 
 
       <div
         className={`mt-3.5 flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-[12px] ${
-          isDark ? "bg-velvet-raised text-on-dark-soft" : "bg-obsidian text-on-dark"
+          isDark ? "bg-velvet-raised text-on-dark-soft" : "mist-accent text-ink"
         }`}
       >
         <Sparkles className="spark-pulse h-3.5 w-3.5 shrink-0 text-lure" strokeWidth={2} />
@@ -154,10 +154,10 @@ export function LurechatMock({
       className={className}
     >
       <div className="mb-3 flex items-center justify-between text-[11px]">
-        <span className={`rounded-full px-2.5 py-0.5 font-semibold ${isDark ? "bg-velvet-raised text-on-dark-soft" : "bg-surface text-ink"}`}>
+        <span className={`rounded-full px-2.5 py-0.5 font-medium ${isDark ? "bg-velvet-raised text-on-dark-soft" : "bg-surface text-ink"}`}>
           IG 私訊
         </span>
-        <span className="font-semibold text-lure">AI 分類 預約詢問</span>
+        <span className="font-medium text-lure">AI 分類 預約詢問</span>
       </div>
 
       <div className="space-y-2.5 text-[13px] leading-relaxed">
@@ -170,10 +170,10 @@ export function LurechatMock({
         </p>
         <div
           className={`ml-auto w-fit max-w-[90%] rounded-2xl rounded-br-sm px-3.5 py-2 ${
-            isDark ? "bg-white text-ink" : "bg-obsidian text-white"
+            isDark ? "bg-white text-ink" : "mist-accent text-ink"
           }`}
         >
-          <span className="mb-1 flex items-center gap-1 text-[11px] font-bold text-lure">
+          <span className="mb-1 flex items-center gap-1 text-[11px] font-medium text-lure">
             <Sparkles className="spark-pulse h-3 w-3" strokeWidth={2} /> AI 草擬回覆
           </span>
           週六 14:00 16:30 有空位 幫你保留哪段呢
@@ -182,7 +182,7 @@ export function LurechatMock({
           <span className={`rounded-full px-3 py-1 font-medium ${isDark ? "bg-velvet-raised text-on-dark-muted" : "bg-surface text-body"}`}>
             微調
           </span>
-          <span className="rounded-full bg-lure px-3.5 py-1 font-semibold text-white">送出</span>
+          <span className="rounded-full bg-lure px-3.5 py-1 font-medium text-white">送出</span>
         </div>
       </div>
     </Frame>
@@ -199,14 +199,14 @@ export function LurebizMock({ className = "", theme = "light" }: { className?: s
             <MapPin className="h-5 w-5" strokeWidth={1.7} />
           </span>
           <div>
-            <p className={`text-[14px] font-bold ${isDark ? "text-white" : "text-ink"}`}>你的美業品牌</p>
+            <p className={`text-[14px] font-medium ${isDark ? "text-white" : "text-ink"}`}>你的美業品牌</p>
             <div className="mt-0.5 flex items-center gap-1.5">
               <span className="flex items-center gap-0.5 text-lure">
                 {[0, 1, 2, 3, 4].map((i) => (
                   <Star key={i} className="h-3 w-3 fill-current" strokeWidth={0} />
                 ))}
               </span>
-              <span className={`text-[12px] font-bold tabular-nums ${isDark ? "text-on-dark-soft" : "text-ink"}`}>4.9</span>
+              <span className={`text-[12px] font-medium tabular-nums ${isDark ? "text-on-dark-soft" : "text-ink"}`}>4.9</span>
             </div>
           </div>
         </div>
@@ -219,8 +219,8 @@ export function LurebizMock({ className = "", theme = "light" }: { className?: s
         <p className={`rounded-xl px-3.5 py-2 ${isDark ? "bg-obsidian-soft text-on-dark-soft" : "bg-surface text-ink"}`}>
           設計師細心 會先確認整理習慣
         </p>
-        <div className={`rounded-xl px-3.5 py-2 ${isDark ? "bg-white text-ink" : "bg-obsidian text-white"}`}>
-          <span className="mb-1 flex items-center gap-1 text-[11px] font-bold text-lure">
+        <div className={`rounded-xl px-3.5 py-2 ${isDark ? "bg-white text-ink" : "mist-accent text-ink"}`}>
+          <span className="mb-1 flex items-center gap-1 text-[11px] font-medium text-lure">
             <Sparkles className="spark-pulse h-3 w-3" strokeWidth={2} /> AI 評論回覆草稿
           </span>
           謝謝分享 很開心這次造型你喜歡
@@ -253,7 +253,7 @@ export function BeautyosMock({ className = "", theme = "light" }: { className?: 
             <tr key={r.item} className={`border-b last:border-0 ${isDark ? "border-obsidian-line" : "border-line"}`}>
               <td className={`py-2 font-medium ${isDark ? "text-white" : "text-ink"}`}>{r.item}</td>
               <td className={`py-2 ${isDark ? "text-on-dark-faint" : "text-muted"}`}>{r.staff}</td>
-              <td className={`py-2 text-right font-semibold ${isDark ? "text-white" : "text-ink"}`}>NT$ {r.amount}</td>
+              <td className={`py-2 text-right font-medium ${isDark ? "text-white" : "text-ink"}`}>NT$ {r.amount}</td>
             </tr>
           ))}
         </tbody>
@@ -262,9 +262,9 @@ export function BeautyosMock({ className = "", theme = "light" }: { className?: 
       <div className={`mt-3 flex items-center justify-between rounded-xl px-3.5 py-2.5 text-[13px] ${isDark ? "bg-obsidian-soft" : "bg-surface"}`}>
         <div>
           <p className={`text-[11px] ${isDark ? "text-on-dark-faint" : "text-muted"}`}>抽成自動核算</p>
-          <p className={`font-bold tabular-nums ${isDark ? "text-white" : "text-ink"}`}>合計 NT$ 4,600</p>
+          <p className={`font-medium tabular-nums ${isDark ? "text-white" : "text-ink"}`}>合計 NT$ 4,600</p>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-lure px-3 py-1 text-[12px] font-semibold text-white">
+        <span className="inline-flex items-center gap-1 rounded-full bg-lure px-3 py-1 text-[12px] font-medium text-white">
           <Check className="h-3 w-3" strokeWidth={2.5} /> 已入帳
         </span>
       </div>
@@ -304,11 +304,11 @@ export function MeimateMock({
         {days.map((d, i) => (
           <span
             key={d}
-            className={`rounded-lg py-1.5 font-semibold ${
+            className={`rounded-lg py-1.5 font-medium ${
               i === 5
                 ? isDark
                   ? "bg-white text-ink"
-                  : "bg-obsidian text-white"
+                  : "mist-accent text-lure"
                 : isDark
                   ? "bg-obsidian-soft text-on-dark-faint"
                   : "bg-surface text-body"
@@ -323,7 +323,7 @@ export function MeimateMock({
         {slots.map((s) => (
           <span
             key={s.t}
-            className={`rounded-lg py-2 text-center font-semibold ${
+            className={`rounded-lg py-2 text-center font-medium ${
               s.state === "selected"
                 ? "bg-lure text-white"
                 : s.state === "full"

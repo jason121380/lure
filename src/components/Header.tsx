@@ -104,12 +104,12 @@ export function Header({ lineUrl }: { lineUrl: string }) {
                 <li key={n.href}>
                   <Link
                     href={n.href}
-                    className={`flex items-center justify-between py-4 text-[18px] font-bold ${
+                    className={`flex items-center justify-between py-4 text-[18px] font-normal ${
                       active ? "text-lure" : "text-ink"
                     }`}
                   >
                     <span className="flex items-baseline gap-3">
-                      <span className="text-[12px] font-semibold tabular-nums text-muted">0{idx + 1}</span>
+                      <span className="text-[12px] font-medium tabular-nums text-muted">0{idx + 1}</span>
                       {n.label}
                     </span>
                     <ArrowUpRight aria-hidden className="h-4 w-4 text-muted" strokeWidth={1.8} />

@@ -67,7 +67,7 @@ export default async function HomePage() {
           <div className="grid items-center gap-10 lg:grid-cols-[1.06fr_0.94fr] lg:gap-14">
             <div className="min-w-0">
               <div
-                className="rise flex flex-col gap-1 text-[13px] font-bold tracking-[0.06em] text-muted sm:flex-row sm:items-center sm:gap-4"
+                className="rise flex flex-col gap-1 text-[13px] font-medium tracking-[0.06em] text-muted sm:flex-row sm:items-center sm:gap-4"
                 style={{ ["--d" as string]: "0ms" }}
               >
                 <span className="text-ink">{c.home.tag}</span>
@@ -130,11 +130,11 @@ export default async function HomePage() {
                   >
                     <div className="flex items-center justify-between">
                       <DuoIcon icon={NavIcon} size="sm" />
-                      <span className="text-[12px] font-black tabular-nums tracking-[0.06em] text-lure">
+                      <span className="text-[12px] font-medium tabular-nums tracking-[0.06em] text-lure">
                         0{i + 1}
                       </span>
                     </div>
-                    <span className="text-[14px] font-bold tracking-[0.06em] text-ink transition-colors group-hover:text-lure">
+                    <span className="text-[14px] font-medium tracking-[0.06em] text-ink transition-colors group-hover:text-lure">
                       {ch.shortLabel}
                     </span>
                   </a>
@@ -198,7 +198,7 @@ export default async function HomePage() {
                   style={{ ["--d" as string]: `${i * 80}ms` }}
                 >
                   <DuoIcon icon={brandPillarIcons[i]} size="sm" tone={i === 1 ? "lure" : "default"} />
-                  <h3 className="mt-3 text-[15px] font-bold tracking-[0.06em] text-ink">{h.t}</h3>
+                  <h3 className="mt-3 text-[15px] font-normal tracking-[0.06em] text-ink">{h.t}</h3>
                   <p className="mt-1 text-[13px] text-muted">{h.d}</p>
                 </li>
               ))}
@@ -207,7 +207,7 @@ export default async function HomePage() {
             <div className="mt-7" data-reveal>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 text-[14px] font-bold tracking-[0.05em] text-ink underline decoration-line-strong underline-offset-4 transition-[gap,text-decoration-color] duration-300 hover:gap-3 hover:decoration-ink"
+                className="inline-flex items-center gap-2 text-[14px] font-medium tracking-[0.05em] text-ink underline decoration-line-strong underline-offset-4 transition-[gap,text-decoration-color] duration-300 hover:gap-3 hover:decoration-ink"
               >
                 認識 LURE 吸引力 <Arrow />
               </Link>
@@ -264,12 +264,12 @@ export default async function HomePage() {
                 style={{ ["--d" as string]: `${i * 80}ms` }}
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[28px] font-black leading-none tabular-nums tracking-[0.06em] text-lure">
+                  <span className="text-[28px] font-light leading-none tabular-nums tracking-[0.06em] text-lure">
                     0{i + 1}
                   </span>
                   <DuoIcon icon={stepIcons[i]} size="sm" tone={i === 0 ? "lure" : "default"} />
                 </div>
-                <h3 className="mt-5 text-[18px] font-bold tracking-[0.07em] text-ink">{s.t}</h3>
+                <h3 className="mt-5 text-[18px] font-normal tracking-[0.07em] text-ink">{s.t}</h3>
                 <p className="mt-2 text-[14px] text-muted">{s.d}</p>
               </li>
             ))}

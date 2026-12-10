@@ -17,8 +17,8 @@ export function TrackStats() {
           data-reveal
           style={{ ["--d" as string]: `${i * 80}ms` }}
         >
-          <dt className="text-[13px] font-bold tracking-[0.06em] text-muted">{s.label}</dt>
-          <dd className="mt-2.5 text-[24px] font-black leading-tight tracking-[0.04em] text-lure md:text-[30px]">
+          <dt className="text-[13px] font-medium tracking-[0.06em] text-muted">{s.label}</dt>
+          <dd className="mt-2.5 text-[24px] font-light leading-tight tracking-[0.04em] text-lure md:text-[30px]">
             <Fill text={s.value} />
           </dd>
         </div>
@@ -58,8 +58,8 @@ export function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
       </div>
 
       <div className="flex flex-1 flex-col p-6">
-        <p className="text-[12px] font-extrabold tabular-nums tracking-[0.06em] text-lure">案例 0{i + 1}</p>
-        <h3 className="mt-2 text-[19px] font-bold leading-snug tracking-[0.06em] text-ink">
+        <p className="text-[12px] font-medium tabular-nums tracking-[0.06em] text-lure">案例 0{i + 1}</p>
+        <h3 className="mt-2 text-[19px] font-normal leading-snug tracking-[0.06em] text-ink">
           <Fill text={c.brand} />
         </h3>
         <p className="mt-1 text-[13px] text-muted">
@@ -68,13 +68,13 @@ export function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
 
         <dl className="mt-4 space-y-3 border-t border-line pt-4 text-[14px]">
           <div>
-            <dt className="text-[12px] font-bold tracking-[0.05em] text-ink">痛點</dt>
+            <dt className="text-[12px] font-medium tracking-[0.05em] text-ink">痛點</dt>
             <dd className="mt-0.5 text-body">
               <Fill text={c.pain} />
             </dd>
           </div>
           <div>
-            <dt className="text-[12px] font-bold tracking-[0.05em] text-ink">解法</dt>
+            <dt className="text-[12px] font-medium tracking-[0.05em] text-ink">解法</dt>
             <dd className="mt-0.5 text-body">
               <Fill text={c.did} />
             </dd>
@@ -87,7 +87,7 @@ export function CaseCard({ c, i }: { c: CaseStudy; i: number }) {
               <dt className="mt-1 text-[11px] text-muted">
                 <Fill text={r.label} />
               </dt>
-              <dd className="text-[16px] font-black leading-tight text-lure">
+              <dd className="text-[16px] font-normal leading-tight text-lure">
                 <Fill text={r.value} />
               </dd>
             </div>

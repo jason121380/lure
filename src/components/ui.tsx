@@ -64,13 +64,13 @@ export function PageHead({
           <div className="min-w-0">
             <div className="rise flex items-center gap-3" style={{ ["--d" as string]: "0ms" }}>
               {icon && <DuoIcon icon={icon} size="sm" />}
-              <p className="text-[13px] font-bold tracking-[0.06em] text-muted">{tag}</p>
+              <p className="text-[13px] font-medium tracking-[0.06em] text-muted">{tag}</p>
             </div>
             {ask && <Ask className="rise mt-5">{ask}</Ask>}
             <h1 className={`t-h1 ${ask ? "mt-3.5" : "mt-5"} max-w-[18em]`} aria-label={plain(h1)}>
               <SplitLine delay={40}>{main}</SplitLine>
               {sub && (
-                <SplitLine delay={120} className="mt-3 text-[0.58em] font-extrabold leading-[1.35] tracking-[0.08em]">
+                <SplitLine delay={120} className="mt-3 text-[0.58em] font-light leading-[1.35] tracking-[0.08em]">
                   {sub}
                 </SplitLine>
               )}
@@ -193,7 +193,7 @@ export function FaqList({
           </h2>
           <p className="mt-4 text-[14px] text-muted">
             還有其他問題{" "}
-            <Link href="/contact" className="font-semibold text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink">
+            <Link href="/contact" className="font-medium text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:decoration-ink">
               留下訊息
             </Link>{" "}
             顧問會回覆你
@@ -202,7 +202,7 @@ export function FaqList({
         <div data-reveal>
           {faqs.map((f) => (
             <details key={f.q} className="faq">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[16px] font-bold tracking-[0.05em] text-ink transition-colors hover:text-lure md:text-[17px]">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-[16px] font-normal tracking-[0.05em] text-ink transition-colors hover:text-lure md:text-[17px]">
                 <h3>{f.q}</h3>
                 <span
                   aria-hidden

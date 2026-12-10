@@ -7,6 +7,7 @@
  *   #B14E3C 深赤陶棕（大標 重點文字 主按鈕）
  * 對比原則：淺底文字一律用深赤陶棕或更深的暖可可棕；珊瑚橘紅不當小字文字色。
  * 深色展演區塊改為深赤陶／暖可可絲絨深底，搭配溫潤珊瑚光暈。
+ * 輕盈原則：大標 300、卡片標題與副標 400、標籤按鈕 500，全站不使用 600 以上字重；邊框細淡、陰影柔散、留白舒展。
  * 動效原則：全站僅動 transform 與 opacity（不用 filter: blur），iPhone 60fps 順暢並尊重 prefers-reduced-motion。
  */
 @theme {
@@ -22,23 +23,23 @@
   --color-paper: #fff3e6;
   --color-surface: #fcebdd;
   --color-chip: #fbe4d3;
-  --color-line: #f1d8c6;
-  --color-line-strong: #e4bda6;
-  --color-ink: #3a1c15;
-  --color-body: #5c3a30;
+  --color-line: #f5e3d6;
+  --color-line-strong: #ecccb8;
+  --color-ink: #4a271e;
+  --color-body: #64433a;
   --color-muted: #7a4f43;
 
   /* 深赤陶／暖可可絲絨深底 */
-  --color-obsidian: #2b1611;
-  --color-obsidian-soft: #3b2019;
-  --color-obsidian-line: #5b3427;
-  --color-velvet-raised: #44251d;
-  --color-velvet-deep: #24120e;
+  --color-obsidian: #4a2a21;
+  --color-obsidian-soft: #573228;
+  --color-obsidian-line: #7a4a3b;
+  --color-velvet-raised: #613a2f;
+  --color-velvet-deep: #42251d;
   --color-on-dark: #fff3e6;
   --color-on-dark-soft: #f6d9c8;
   --color-on-dark-muted: #e8bfa9;
   --color-on-dark-faint: #cf9f8c;
-  --color-on-dark-dim: #a87a6a;
+  --color-on-dark-dim: #c49483;
 
   /* 品牌強調：文字與主按鈕用深赤陶棕 */
   --color-lure: #b14e3c;
@@ -72,22 +73,22 @@
   --cocoa-rgb: 43 22 17;
 
   /* 絲絨對角流光：左下柔米白 → 柔蜜桃 → 珊瑚橘紅 → 右上深赤陶棕，中段一道柔和發光弧形脊線 */
-  --velvet-ridge: radial-gradient(130% 85% at 0% 100%, transparent 52%, rgb(255 236 222 / 0.5) 60%, rgb(255 243 230 / 0.22) 64%, transparent 72%);
+  --velvet-ridge: radial-gradient(130% 85% at 0% 100%, transparent 50%, rgb(255 243 230 / 0.6) 59%, rgb(255 243 230 / 0.28) 64%, transparent 73%);
   --velvet-sweep: linear-gradient(
     to top right,
     #fff3e6 0%,
-    #ffe4d2 22%,
-    #ffc6a8 42%,
-    #ff9c86 60%,
-    #ff7b6b 72%,
-    #d8634f 86%,
-    #b14e3c 100%
+    #ffeadb 24%,
+    #ffd5bd 44%,
+    #ffc6a8 58%,
+    #ffa08c 76%,
+    #ff8a77 88%,
+    #e8705c 100%
   );
   --velvet: var(--velvet-ridge), var(--velvet-sweep);
 
   /* 深色絲絨：暖可可 → 深赤陶，帶一道珊瑚弧光 */
-  --velvet-dark-ridge: radial-gradient(130% 90% at 0% 100%, transparent 54%, rgb(var(--coral-rgb) / 0.16) 62%, rgb(var(--peach-rgb) / 0.06) 66%, transparent 74%);
-  --velvet-dark-sweep: linear-gradient(to top right, #24120e 0%, #2b1611 34%, #44221a 62%, #6e2f23 84%, #8e3d2e 100%);
+  --velvet-dark-ridge: radial-gradient(130% 90% at 0% 100%, transparent 52%, rgb(var(--peach-rgb) / 0.2) 61%, rgb(var(--peach-rgb) / 0.08) 66%, transparent 75%);
+  --velvet-dark-sweep: linear-gradient(to top right, #42251d 0%, #4f2c23 30%, #693629 56%, #8c4535 80%, #ad5a45 100%);
   --velvet-dark: var(--velvet-dark-ridge), var(--velvet-dark-sweep);
 }
 
@@ -114,7 +115,8 @@ body {
   font-family: var(--font-stack);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  line-height: 1.7;
+  font-weight: 400;
+  line-height: 1.8;
   word-spacing: 0.16em;
   background: var(--color-paper);
 }
@@ -180,9 +182,9 @@ h3 {
   .hero-velvet::before {
     background: linear-gradient(
       90deg,
-      rgb(var(--cream-rgb) / 0.94) 0%,
-      rgb(var(--cream-rgb) / 0.86) 36%,
-      rgb(var(--cream-rgb) / 0.35) 60%,
+      rgb(var(--cream-rgb) / 0.9) 0%,
+      rgb(var(--cream-rgb) / 0.76) 36%,
+      rgb(var(--cream-rgb) / 0.25) 60%,
       rgb(var(--cream-rgb) / 0) 78%
     );
   }
@@ -201,6 +203,16 @@ h3 {
 .hero-velvet > .glow-stage {
   z-index: 0;
   opacity: 0.6;
+}
+
+/* 輕盈暖霧強調底（取代 mockup 內的深黑條與深黑對話框） */
+.mist-accent {
+  background: linear-gradient(135deg, rgb(var(--peach-rgb) / 0.55), rgb(var(--coral-rgb) / 0.16));
+  border: 1px solid rgb(var(--terra-rgb) / 0.08);
+}
+
+.bar-accent {
+  background: linear-gradient(180deg, var(--color-coral), rgb(var(--coral-rgb) / 0.55));
 }
 
 /* 深底上的強調文字改用柔蜜桃，確保對比 */
@@ -239,7 +251,7 @@ h3 {
 .t-h1,
 .t-h2 {
   color: var(--color-lure);
-  font-weight: 900;
+  font-weight: 300;
   overflow-wrap: break-word;
   min-width: 0;
 }
@@ -267,7 +279,7 @@ h3 {
   font-size: clamp(1.125rem, 1.02rem + 0.42vw, 1.375rem);
   line-height: 1.42;
   letter-spacing: 0.07em;
-  font-weight: 800;
+  font-weight: 400;
   color: var(--color-ink);
 }
 
@@ -282,8 +294,9 @@ h3 {
 
 .t-lead {
   font-size: clamp(0.975rem, 0.94rem + 0.22vw, 1.125rem);
-  line-height: 1.72;
-  letter-spacing: 0.03em;
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
   color: var(--color-body);
 }
 
@@ -297,8 +310,8 @@ h3 {
   align-items: center;
   gap: 0.75rem;
   font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.125rem);
-  line-height: 1.55;
-  font-weight: 700;
+  line-height: 1.6;
+  font-weight: 400;
   letter-spacing: 0.06em;
   color: var(--color-ink);
   max-width: 100%;
@@ -328,7 +341,7 @@ h3 {
   background: var(--color-chip);
   color: var(--color-muted);
   font-size: 0.76em;
-  font-weight: 500;
+  font-weight: 400;
   letter-spacing: 0.02em;
   vertical-align: 0.06em;
   -webkit-box-decoration-break: clone;
@@ -468,8 +481,8 @@ html.page-hidden .spark-pulse {
 
 .site-header[data-scrolled] {
   background: var(--color-white);
-  border-bottom-color: var(--color-line-strong);
-  box-shadow: 0 8px 24px -18px rgb(var(--terra-rgb) / 0.3);
+  border-bottom-color: var(--color-line);
+  box-shadow: 0 10px 30px -22px rgb(var(--coral-rgb) / 0.35);
 }
 
 /* ---------- 按鈕系統：深赤陶珊瑚漸層底＋暖白字（白字對深赤陶對比 5:1 以上） ---------- */
@@ -485,8 +498,8 @@ html.page-hidden .spark-pulse {
   padding: 0 1.65rem;
   border-radius: 999px;
   font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -505,16 +518,16 @@ html.page-hidden .spark-pulse {
 
 .btn-lure {
   background-color: var(--color-terra);
-  background-image: linear-gradient(120deg, #c4573f 0%, var(--color-terra) 55%, #9c4333 100%);
+  background-image: linear-gradient(120deg, #c8604b 0%, #bd5743 50%, var(--color-terra) 100%);
   color: var(--color-white);
-  box-shadow: 0 14px 32px -12px rgb(var(--coral-rgb) / 0.7), inset 0 1px 0 rgb(var(--peach-rgb) / 0.35);
+  box-shadow: 0 12px 30px -16px rgb(var(--coral-rgb) / 0.55), inset 0 1px 0 rgb(var(--peach-rgb) / 0.4);
 }
 
 .btn-lure:hover,
 .btn-lure:focus-visible,
 .btn-lure:active {
   color: var(--color-white);
-  box-shadow: 0 22px 44px -10px rgb(var(--coral-rgb) / 0.9), inset 0 1px 0 rgb(var(--peach-rgb) / 0.45);
+  box-shadow: 0 18px 40px -16px rgb(var(--coral-rgb) / 0.7), inset 0 1px 0 rgb(var(--peach-rgb) / 0.5);
 }
 
 .btn-lure::after,
@@ -546,8 +559,8 @@ html.page-hidden .spark-pulse {
 }
 
 .btn-soft {
-  background: rgb(255 250 245 / 0.78);
-  border: 1px solid var(--color-line-strong);
+  background: rgb(255 250 245 / 0.6);
+  border: 1px solid rgb(var(--terra-rgb) / 0.18);
   color: var(--color-ink);
 }
 
@@ -573,15 +586,15 @@ html.page-hidden .spark-pulse {
 .panel {
   position: relative;
   overflow: hidden;
-  background: rgb(255 250 245 / 0.82);
-  border: 1px solid rgb(var(--terra-rgb) / 0.14);
+  background: rgb(255 250 245 / 0.7);
+  border: 1px solid rgb(var(--terra-rgb) / 0.08);
   border-radius: 20px;
   transition: border-color 0.35s var(--ease-soft), box-shadow 0.4s var(--ease-expo), transform 0.4s var(--ease-expo);
 }
 
 .panel-hover:hover {
-  border-color: rgb(var(--terra-rgb) / 0.3);
-  box-shadow: 0 30px 64px -30px rgb(var(--terra-rgb) / 0.32);
+  border-color: rgb(var(--terra-rgb) / 0.16);
+  box-shadow: 0 30px 70px -36px rgb(var(--coral-rgb) / 0.32);
 }
 
 /* 光暈掃過效果（純 transform，零版面重排） */
@@ -638,8 +651,8 @@ html.page-hidden .spark-pulse {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  border: 1px solid var(--color-line);
-  background: var(--color-white);
+  border: 1px solid rgb(var(--terra-rgb) / 0.1);
+  background: rgb(255 250 245 / 0.8);
   color: var(--color-terra);
   transition: transform 0.42s var(--ease-spring), background-color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft), color 0.25s var(--ease-soft);
 }
@@ -651,14 +664,14 @@ html.page-hidden .spark-pulse {
 }
 
 .icon-frame-accent {
-  border-color: var(--color-obsidian);
-  background: var(--color-obsidian);
-  color: var(--color-on-dark);
+  border-color: rgb(var(--terra-rgb) / 0.12);
+  background: rgb(var(--peach-rgb) / 0.5);
+  color: var(--color-terra);
 }
 
 .icon-frame-lure {
   border-color: transparent;
-  background: linear-gradient(135deg, var(--color-coral), var(--color-terra));
+  background: linear-gradient(135deg, var(--color-peach), var(--color-coral));
   color: var(--color-white);
 }
 
@@ -674,7 +687,7 @@ html.page-hidden .spark-pulse {
 
 .surface-dark .icon-frame-lure {
   border-color: transparent;
-  background: linear-gradient(135deg, var(--color-coral), var(--color-terra));
+  background: linear-gradient(135deg, var(--color-peach), var(--color-coral));
   color: var(--color-white);
 }
 
@@ -713,16 +726,16 @@ html.page-hidden .spark-pulse {
   align-items: center;
   gap: 0.875rem;
   border-radius: 14px;
-  border: 1px solid rgb(var(--terra-rgb) / 0.12);
-  background: rgb(255 250 245 / 0.8);
+  border: 1px solid rgb(var(--terra-rgb) / 0.07);
+  background: rgb(255 250 245 / 0.66);
   padding: 0.85rem 1rem;
   transition: transform 0.35s var(--ease-expo), border-color 0.25s var(--ease-soft), box-shadow 0.35s var(--ease-expo);
 }
 
 .trio-row:hover {
   transform: translate3d(4px, 0, 0);
-  border-color: rgb(var(--terra-rgb) / 0.28);
-  box-shadow: 0 12px 28px -20px rgb(var(--terra-rgb) / 0.35);
+  border-color: rgb(var(--terra-rgb) / 0.14);
+  box-shadow: 0 14px 34px -24px rgb(var(--coral-rgb) / 0.35);
 }
 
 /* ---------- 產品介面示意（內建純 GPU 柱狀成長與星芒律動） ---------- */
@@ -730,9 +743,9 @@ html.page-hidden .spark-pulse {
   position: relative;
   overflow: hidden;
   border-radius: 18px;
-  border: 1px solid rgb(var(--terra-rgb) / 0.14);
-  background: var(--color-white);
-  box-shadow: 0 32px 72px -34px rgb(var(--terra-rgb) / 0.38), 0 2px 10px rgb(var(--terra-rgb) / 0.06);
+  border: 1px solid rgb(var(--terra-rgb) / 0.08);
+  background: rgb(255 250 245 / 0.86);
+  box-shadow: 0 34px 80px -40px rgb(var(--coral-rgb) / 0.4), 0 2px 12px rgb(var(--terra-rgb) / 0.04);
   text-align: left;
   max-width: 100%;
 }
@@ -745,7 +758,7 @@ html.page-hidden .spark-pulse {
   border-color: var(--color-obsidian-line);
   background: var(--color-velvet-deep);
   color: var(--color-on-dark);
-  box-shadow: 0 40px 90px -36px rgb(0 0 0 / 0.7), inset 0 1px 0 rgb(var(--peach-rgb) / 0.1);
+  box-shadow: 0 40px 90px -40px rgb(var(--cocoa-rgb) / 0.55), inset 0 1px 0 rgb(var(--peach-rgb) / 0.12);
 }
 
 .mock-head {
@@ -755,7 +768,7 @@ html.page-hidden .spark-pulse {
   gap: 12px;
   padding: 12px 16px;
   border-bottom: 1px solid var(--color-line);
-  background: var(--color-surface);
+  background: rgb(var(--cream-rgb) / 0.7);
 }
 
 .mock-shell-dark .mock-head {
@@ -884,8 +897,8 @@ html.motion .marquee-track {
   gap: 1.5rem;
   padding: 1.2rem 1.5rem 1.2rem 0;
   font-size: clamp(1.3rem, 1rem + 1.25vw, 2.1rem);
-  font-weight: 800;
-  letter-spacing: 0.08em;
+  font-weight: 300;
+  letter-spacing: 0.1em;
   white-space: nowrap;
   color: var(--color-line-strong);
   transition: color 0.35s var(--ease-soft);

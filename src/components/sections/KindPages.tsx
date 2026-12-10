@@ -100,20 +100,20 @@ export function PageCard({
         <div className="mb-4 flex items-center justify-between">
           <DuoIcon icon={slugIcon[p.slug] ?? kindIcon[p.kind]} />
           {index !== undefined && (
-            <span className="text-[12px] font-black tabular-nums tracking-[0.06em] text-lure">0{index + 1}</span>
+            <span className="text-[12px] font-medium tabular-nums tracking-[0.06em] text-lure">0{index + 1}</span>
           )}
         </div>
       )}
 
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[12px] font-bold tracking-[0.05em] text-lure">{p.tagline || p.name}</span>
+        <span className="text-[12px] font-medium tracking-[0.05em] text-lure">{p.tagline || p.name}</span>
         {p.kind !== "tool" && index !== undefined && !compact && (
-          <span className="text-[12px] font-bold tracking-[0.04em] text-muted">{p.name}</span>
+          <span className="text-[12px] font-medium tracking-[0.04em] text-muted">{p.name}</span>
         )}
       </div>
 
       <H
-        className={`mt-2.5 text-balance font-extrabold leading-snug tracking-[0.07em] text-ink ${
+        className={`mt-2.5 text-balance font-normal leading-snug tracking-[0.07em] text-ink ${
           compact ? "text-[17px]" : "text-[20px] md:text-[21px]"
         }`}
       >
@@ -124,14 +124,14 @@ export function PageCard({
       {!compact && (
         <ul className="mt-4 flex flex-wrap gap-1.5">
           {p.items.slice(0, 3).map((it) => (
-            <li key={it.name} className="rounded-full bg-surface px-3 py-1 text-[12px] font-semibold text-body">
+            <li key={it.name} className="rounded-full bg-surface px-3 py-1 text-[12px] font-medium text-body">
               {it.name}
             </li>
           ))}
         </ul>
       )}
 
-      <span className="mt-6 flex items-center justify-between border-t border-line pt-4 text-[13px] font-bold tracking-[0.05em] text-ink">
+      <span className="mt-6 flex items-center justify-between border-t border-line pt-4 text-[13px] font-medium tracking-[0.05em] text-ink">
         了解{sp(p.name)}{sp("怎麼幫你", p.name)}
         <span className="arrow-cue">
           <Arrow />
@@ -179,7 +179,7 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
         lead={p.lead}
         aside={
           <>
-            <h2 className="text-[13px] font-extrabold tracking-[0.06em] text-ink">
+            <h2 className="text-[13px] font-normal tracking-[0.06em] text-ink">
               <span className="text-lure">具體協助</span> 執行重點
             </h2>
             <ol className="mt-5 divide-y divide-line">
@@ -189,7 +189,7 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
                   <li key={it.name} className="group flex items-start gap-3.5 py-3.5 first:pt-0 last:pb-0">
                     <DuoIcon icon={ItemIcon} size="sm" />
                     <div className="min-w-0">
-                      <h3 className="text-[15px] font-bold tracking-[0.06em] text-ink">
+                      <h3 className="text-[15px] font-normal tracking-[0.06em] text-ink">
                         {it.href ? (
                           <a
                             href={it.href}
@@ -237,22 +237,22 @@ export async function DetailPage({ kind, slug }: { kind: PageKind; slug: string 
             <li className="trio-row group" data-reveal="scale" style={{ ["--d" as string]: "0ms" }}>
               <DuoIcon icon={trioDefaultIcons.situation} size="sm" />
               <div className="min-w-0">
-                <span className="block text-[11px] font-bold tracking-[0.06em] text-muted">你遇到的狀況</span>
-                <span className="block text-[16px] font-bold tracking-[0.05em] text-ink">{story.situation}</span>
+                <span className="block text-[11px] font-medium tracking-[0.06em] text-muted">你遇到的狀況</span>
+                <span className="block text-[16px] font-normal tracking-[0.05em] text-ink">{story.situation}</span>
               </div>
             </li>
             <li className="trio-row group" data-reveal="scale" style={{ ["--d" as string]: "80ms" }}>
               <DuoIcon icon={trioDefaultIcons.howWeHelp} size="sm" tone="lure" />
               <div className="min-w-0">
-                <span className="block text-[11px] font-bold tracking-[0.06em] text-lure">我們怎麼幫</span>
-                <span className="block text-[16px] font-bold tracking-[0.05em] text-ink">{story.howWeHelp}</span>
+                <span className="block text-[11px] font-medium tracking-[0.06em] text-lure">我們怎麼幫</span>
+                <span className="block text-[16px] font-normal tracking-[0.05em] text-ink">{story.howWeHelp}</span>
               </div>
             </li>
             <li className="trio-row group" data-reveal="scale" style={{ ["--d" as string]: "160ms" }}>
               <DuoIcon icon={trioDefaultIcons.outcome} size="sm" tone="ink" />
               <div className="min-w-0">
-                <span className="block text-[11px] font-bold tracking-[0.06em] text-ink">你會得到什麼</span>
-                <span className="block text-[16px] font-bold tracking-[0.05em] text-ink">{story.outcome}</span>
+                <span className="block text-[11px] font-medium tracking-[0.06em] text-ink">你會得到什麼</span>
+                <span className="block text-[16px] font-normal tracking-[0.05em] text-ink">{story.outcome}</span>
               </div>
             </li>
           </ul>

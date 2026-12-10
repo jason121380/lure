@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function NotFound() {
   return (
     <section className="container-x pb-24 pt-36 md:pt-48">
-      <p className="text-[6rem] font-black leading-none tabular-nums tracking-[0.06em] text-lure md:text-[9rem]">404</p>
+      <p className="text-[6rem] font-light leading-none tabular-nums tracking-[0.06em] text-lure md:text-[9rem]">404</p>
       <h1 className="t-h2 mt-6">
         <span className="block">這一頁走丟了</span>
         <span className="block">換個入口看我們怎麼幫美業</span>

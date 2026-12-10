@@ -45,13 +45,13 @@ export function Stats({ items }: { items: { n: number; unit: string; label: stri
               <dt className="text-[13px] font-medium text-muted">{s.label}</dt>
               <dd className="mt-2 flex items-baseline gap-1.5">
                 <span
-                  className="text-[40px] font-black leading-none tracking-tight text-lure tabular-nums md:text-[52px]"
+                  className="text-[40px] font-light leading-none tracking-tight text-lure tabular-nums md:text-[52px]"
                   data-count={s.n}
                   data-pad="2"
                 >
                   {s.n < 10 ? `0${s.n}` : s.n}
                 </span>
-                <span className="text-[16px] font-bold text-ink">{s.unit}</span>
+                <span className="text-[16px] font-normal text-ink">{s.unit}</span>
               </dd>
             </div>
           ))}

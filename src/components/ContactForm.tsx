@@ -102,7 +102,7 @@ export function ContactForm() {
         <input type="checkbox" name="consent" className="mt-1 h-4 w-4 accent-[var(--color-lure)]" aria-describedby="consent-err" />
         <span>
           我同意 LURE 吸引力依
-          <Link href="/privacy" className="mx-1 font-semibold text-ink underline underline-offset-4">
+          <Link href="/privacy" className="mx-1 font-medium text-ink underline underline-offset-4">
             隱私權政策
           </Link>
           使用以上資料與我聯繫

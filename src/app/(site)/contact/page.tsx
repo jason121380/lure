@@ -38,7 +38,7 @@ export default async function ContactPage() {
         <div className="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:items-start">
           <div className="panel p-7 md:p-10" data-reveal>
             <h2 className="t-h3 mb-7 flex items-baseline gap-2.5">
-              <span className="text-[14px] font-black tabular-nums text-lure">01</span>
+              <span className="text-[14px] font-medium tabular-nums text-lure">01</span>
               填寫諮詢表單
             </h2>
             <ContactForm />
@@ -61,17 +61,17 @@ export default async function ContactPage() {
               <div className="flex items-start gap-3 pb-4">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-lure" strokeWidth={1.8} />
                 <div>
-                  <span className="block text-[11px] font-bold tracking-[0.06em] text-muted">地址</span>
+                  <span className="block text-[11px] font-medium tracking-[0.06em] text-muted">地址</span>
                   <p className="mt-1 text-ink">{brand.address.full}</p>
                 </div>
               </div>
               <div className="flex items-start gap-3 py-4">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-lure" strokeWidth={1.8} />
                 <div>
-                  <span className="block text-[11px] font-bold tracking-[0.06em] text-muted">電話</span>
+                  <span className="block text-[11px] font-medium tracking-[0.06em] text-muted">電話</span>
                   <a
                     href={`tel:${brand.phone.replace(/-/g, "")}`}
-                    className="mt-1 inline-block font-semibold tabular-nums text-ink underline decoration-line-strong underline-offset-4"
+                    className="mt-1 inline-block font-medium tabular-nums text-ink underline decoration-line-strong underline-offset-4"
                   >
                     {brand.phone}
                   </a>
@@ -80,7 +80,7 @@ export default async function ContactPage() {
               <div className="flex items-start gap-3 pt-4">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-lure" strokeWidth={1.8} />
                 <div>
-                  <span className="block text-[11px] font-bold tracking-[0.06em] text-muted">營業時間</span>
+                  <span className="block text-[11px] font-medium tracking-[0.06em] text-muted">營業時間</span>
                   <p className="mt-1 text-ink">{brand.hours.label}</p>
                 </div>
               </div>

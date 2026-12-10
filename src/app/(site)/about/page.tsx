@@ -64,7 +64,7 @@ export default async function AboutPage() {
                   style={{ ["--d" as string]: `${i * 80}ms` }}
                 >
                   <DuoIcon icon={brandPillarIcons[i]} size="sm" tone={i === 1 ? "lure" : "default"} />
-                  <h2 className="mt-3 text-[15px] font-bold tracking-[0.06em] text-ink">{v.t}</h2>
+                  <h2 className="mt-3 text-[15px] font-normal tracking-[0.06em] text-ink">{v.t}</h2>
                   <p className="mt-1 text-[13px] text-muted">{v.d}</p>
                 </li>
               ))}
@@ -75,14 +75,14 @@ export default async function AboutPage() {
             <div className="flex items-center gap-3">
               <DuoIcon icon={Building2} size="sm" tone="ink" />
               <div>
-                <p className="text-[11px] font-bold tracking-[0.06em] text-lure">公司資訊</p>
+                <p className="text-[11px] font-medium tracking-[0.06em] text-lure">公司資訊</p>
                 <h2 className="t-h3">{b.legalName}</h2>
               </div>
             </div>
             <dl className="mt-6 divide-y divide-line border-t border-line text-[14px]">
               <div className="flex items-center gap-3 py-3.5">
                 <span className="w-16 shrink-0 font-medium text-muted">品牌</span>
-                <dd className="font-semibold text-ink">LURE 吸引力 lure ai</dd>
+                <dd className="font-medium text-ink">LURE 吸引力 lure ai</dd>
               </div>
               <div className="flex items-center gap-3 py-3.5">
                 <span className="w-16 shrink-0 font-medium text-muted">統編</span>
@@ -125,12 +125,12 @@ export default async function AboutPage() {
               >
                 <div className="flex items-center justify-between">
                   <DuoIcon icon={kindIcon[k]} />
-                  <span className="text-[12px] font-black tabular-nums tracking-[0.06em] text-lure">0{i + 1}</span>
+                  <span className="text-[12px] font-medium tabular-nums tracking-[0.06em] text-lure">0{i + 1}</span>
                 </div>
-                <p className="mt-4 text-[13px] font-semibold text-muted">{kindPain[k]}</p>
+                <p className="mt-4 text-[13px] font-medium text-muted">{kindPain[k]}</p>
                 <h3 className="t-h3 mt-2">{kindMeta[k].label}</h3>
                 <p className="mt-2 flex-1 text-[14px] text-muted">{overviews[k].lead}</p>
-                <span className="mt-6 flex items-center justify-between border-t border-line pt-4 text-[13px] font-bold tracking-[0.05em] text-ink">
+                <span className="mt-6 flex items-center justify-between border-t border-line pt-4 text-[13px] font-medium tracking-[0.05em] text-ink">
                   看{/^[A-Za-z]/.test(kindMeta[k].label) ? ` ${kindMeta[k].label}` : kindMeta[k].label}怎麼幫你
                   <span className="arrow-cue">
                     <Arrow />

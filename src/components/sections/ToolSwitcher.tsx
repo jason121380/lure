@@ -34,7 +34,7 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
               role="tab"
               aria-selected={active}
               onClick={() => setI(idx)}
-              className={`shrink-0 rounded-full px-4 py-2.5 text-[14px] font-bold tracking-[0.04em] transition-colors duration-250 ${
+              className={`shrink-0 rounded-full px-4 py-2.5 text-[14px] font-medium tracking-[0.04em] transition-colors duration-250 ${
                 active
                   ? "bg-lure text-white"
                   : "border border-obsidian-line bg-obsidian-soft text-on-dark-muted hover:text-white"
@@ -74,11 +74,11 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
                     <DuoIcon icon={slugIcon[tool.slug] ?? kindIcon.tool} size="sm" tone={active ? "lure" : "default"} />
                     <span className="min-w-0">
                       <span className="flex items-baseline gap-2.5">
-                        <span className={`text-[12px] font-bold tabular-nums ${active ? "text-lure" : "text-on-dark-dim"}`}>
+                        <span className={`text-[12px] font-medium tabular-nums ${active ? "text-lure" : "text-on-dark-dim"}`}>
                           0{idx + 1}
                         </span>
                         <span
-                          className={`text-[18px] font-extrabold tracking-[0.05em] ${
+                          className={`text-[18px] font-normal tracking-[0.05em] ${
                             active ? "text-white" : "text-on-dark-muted group-hover:text-white"
                           }`}
                         >
@@ -106,7 +106,7 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
       <div className="panel-dark min-w-0 overflow-hidden p-6 sm:p-8 lg:p-10" aria-live="polite" data-spotlight>
         <div key={t.slug} className="swap-in">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="text-[13px] font-bold tracking-[0.05em] text-on-dark-faint">
+            <p className="text-[13px] font-medium tracking-[0.05em] text-on-dark-faint">
               <span className="text-lure">0{i + 1}</span> {t.name} {t.tagline}
             </p>
             {t.externalUrl && (
@@ -122,7 +122,7 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
             )}
           </div>
 
-          <h3 className="mt-3 text-[24px] font-extrabold leading-snug tracking-[0.07em] text-white sm:text-[30px]">
+          <h3 className="mt-3 text-[24px] font-light leading-snug tracking-[0.07em] text-white sm:text-[30px]">
             {cardHeadline(t)}
           </h3>
           <p className="mt-2.5 max-w-[34em] text-[15px] text-on-dark-muted">{t.summary}</p>
@@ -131,7 +131,7 @@ export function ToolSwitcher({ tools }: { tools: PageData[] }) {
             {t.items.map((it) => (
               <li
                 key={it.name}
-                className="rounded-full border border-obsidian-line bg-obsidian-soft px-3.5 py-1 text-[12px] font-semibold tracking-[0.04em] text-on-dark-soft"
+                className="rounded-full border border-obsidian-line bg-obsidian-soft px-3.5 py-1 text-[12px] font-medium tracking-[0.04em] text-on-dark-soft"
               >
                 {it.name}
               </li>
