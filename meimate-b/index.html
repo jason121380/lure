@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#fafaf9">
+  <title>Meimate 設計師端｜今日預約、排休與顧客紀錄｜lure.ai</title>
+  <meta name="description" content="Meimate 設計師端 讓你在手機上查看今天的行程、處理待審預約，還能在客人到店前，翻出上次的服務紀錄。">
+  <link rel="icon" href="../lure-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../lure-symbol.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/type/dm-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/type/tc-400-1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/type/tc-700-1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/type/fonts.css">
+  <link rel="stylesheet" href="../assets/components.css">
+<script defer src="../assets/components.js"></script>
+<link rel="stylesheet" href="../assets/landing.css">
+  <link rel="stylesheet" href="../assets/systems.css">
+  <script defer src="../assets/landing.js"></script>
+</head>
+<body id="top" data-product="meimate-b">
+  <a class="skip" href="#content">跳至主要內容</a>
+  <header class="site-header">
+  <a href="../" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" src="../lure-ai.svg" width="1280" height="360" alt="lure.ai"></a>
+  <nav id="nav" aria-label="頁內導覽">
+    <a href="#home">今日概覽</a>
+    <a href="#calendar">預約與排休</a>
+    <a href="#customer">顧客紀錄</a>
+    <a href="#related">相關系統</a>
+    <a href="#faq">常見問題</a>
+  </nav>
+  <div class="bar-actions">
+    <a class="line-link" href="https://designer.lure.com.tw/#/login" target="_blank" rel="noopener" aria-label="登入 Meimate 設計師端">登入</a>
+    <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">LINE 諮詢</a>
+    <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="開啟選單"><span></span><span></span></button>
+  </div>
+  <div id="progress" aria-hidden="true"></div>
+</header>
+
+  <main id="content">
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow"><b class="meimate-type">Meimate<i aria-hidden="true"></i></b><span>設計師端</span></div>
+      <div class="headline">
+        <h1 id="hero-title"><span>接完這位客人，</span><span>下一位幾點到<span class="period">？</span></span></h1>
+        <p class="hero-intro"><strong>Meimate 設計師端</strong> 讓你在手機上查看今天的行程、處理待審預約，還能在客人到店前，翻出上次的服務紀錄。</p>
+        <div class="actions">
+          <a class="pill" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢</a>
+          <a class="pill outline" href="https://designer.lure.com.tw/#/login" target="_blank" rel="noopener">設計師登入</a>
+        </div>
+      </div>
+      <p class="proof"><span>分享個人預約連結，讓顧客自行挑選時段。</span></p>
+      <figure class="hero-art work-area">
+        <div class="light" aria-hidden="true"><div></div><div></div></div>
+        <div class="handsets">
+          <div class="frame phone"><img src="shots/home.svg" width="780" height="1688" alt="今日重點｜下一位顧客、今日預約與待審查筆數" loading="eager" fetchpriority="high"></div>
+          <div class="frame phone"><img src="shots/calendar.svg" width="780" height="1688" alt="行事曆｜休假、已確認及待審查時段" loading="eager"></div>
+        </div>
+        <figcaption><span>產品介面示意｜模擬資料</span></figcaption>
+      </figure>
+    </section>
+
+    <nav class="paths" aria-label="從常見需求找功能">
+      <a href="#home">
+        <span class="topic">今日概覽<i class="arrow diag" aria-hidden="true"></i></span>
+        <strong>哪幾筆還沒確認？</strong>
+        <p>查看下一位顧客與待審查筆數。</p>
+      </a>
+      <a href="#calendar">
+        <span class="topic">預約與排休<i class="arrow diag" aria-hidden="true"></i></span>
+        <strong>下午還能接一位嗎？</strong>
+        <p>在同一張行事曆查看服務和休假。</p>
+      </a>
+      <a href="#customer">
+        <span class="topic">顧客紀錄<i class="arrow diag" aria-hidden="true"></i></span>
+        <strong>上次做了哪種護髮？</strong>
+        <p>回看髮質、服務內容與消費紀錄。</p>
+      </a>
+    </nav>
+
+    <section class="feature swap" id="home" aria-labelledby="home-title">
+      <div class="lead">
+        <p class="kicker">今日概覽</p>
+        <h2 id="home-title">開始工作前，<br>先看今天的安排。</h2>
+        <p>打開首頁，先看下一位客人幾點到、預約什麼服務。再檢查還有幾筆預約等你確認。</p>
+      </div>
+      <figure>
+        <div class="handsets">
+          <div class="frame phone"><img src="shots/home.svg" width="780" height="1688" alt="今日重點｜下一位顧客、今日預約與待審查筆數" loading="lazy" decoding="async"></div>
+        </div>
+        <figcaption><span>今日重點｜下一位顧客、今日預約與待審查筆數</span></figcaption>
+      </figure>
+      <div class="tail">
+        <ul class="points">
+          <li>查看今日預約筆數、待審查筆數與業績。</li>
+          <li>從快捷入口找到個人預約連結，分享給客人。</li>
+          <li>依接客方式設定預約是否需要審核。</li>
+        </ul>
+        <div class="actions">
+          <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">詢問預約設定<i class="arrow ext" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="calendar" aria-labelledby="calendar-title">
+      <div class="lead">
+        <p class="kicker">預約與排休</p>
+        <h2 id="calendar-title">要留給自己的時間，<br>也排進行事曆。</h2>
+        <p>午休、開會或排休時，先在行事曆安排好時間。接到臨時預約時，就能對照目前行程，找出適合的空檔。</p>
+      </div>
+      <figure>
+        <div class="handsets">
+          <div class="frame phone"><img src="shots/calendar.svg" width="780" height="1688" alt="行事曆｜休假、已確認及待審查時段" loading="lazy" decoding="async"></div>
+        </div>
+        <figcaption><span>行事曆｜休假、已確認及待審查時段</span></figcaption>
+      </figure>
+      <div class="tail">
+        <ul class="points">
+          <li>點選日期，查看當天的服務時段與預約狀態。</li>
+          <li>新增預約時選擇顧客、服務項目與時段。</li>
+          <li>打開預約明細，確認服務時長、同行人數和備註。</li>
+        </ul>
+        <div class="actions">
+          <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">詢問排程方式<i class="arrow ext" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature swap" id="customer" aria-labelledby="customer-title">
+      <div class="lead">
+        <p class="kicker">顧客紀錄</p>
+        <h2 id="customer-title">客人想跟上次一樣，<br>先看服務紀錄。</h2>
+        <p>接待熟客時，從顧客資料查看髮質紀錄、上次的服務與消費日期，再和客人確認這次要保留或調整的地方。</p>
+      </div>
+      <figure>
+        <div class="handsets">
+          <div class="frame phone"><img src="shots/customer.svg" width="780" height="1688" alt="顧客資料｜髮質、消費紀錄與折價券" loading="lazy" decoding="async"></div>
+        </div>
+        <figcaption><span>顧客資料｜髮質、消費紀錄與折價券</span></figcaption>
+      </figure>
+      <div class="tail">
+        <ul class="points">
+          <li>依生日、消費區間或服務設計師篩選顧客。</li>
+          <li>回顧過去的服務項目與金額，接續上次的討論。</li>
+          <li>查看儲值紀錄與折價券，方便說明可用的優惠。</li>
+        </ul>
+        <div class="actions">
+          <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">詢問顧客管理<i class="arrow ext" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="related" aria-labelledby="related-title">
+      <div>
+        <p class="kicker">店務及預約系統</p>
+        <h2 id="related-title">換個角色，<br>看看預約怎麼進行。</h2>
+      </div>
+      <dl class="rows">
+        <div><dt>櫃檯與店長</dt><dd><a href="../beautyos/">BeautyOS</a><br>管理全店預約、收款和每日結帳。</dd></div>
+        <div><dt>顧客</dt><dd><a href="../meimate-c/">Meimate 顧客端</a><br>看作品、選服務和時段，送出後再查預約進度。</dd></div>
+      </dl>
+    </section>
+
+    <section class="faq ruled" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="kicker">關於 Meimate 設計師端</p>
+        <h2 id="faq-title">常見問題</h2>
+      </div>
+      <div class="answers">
+        <details open>
+          <summary>怎麼讓客人直接預約我？</summary>
+          <p>在首頁開啟「我的預約連結」，把連結分享給客人。客人可從門市開放的服務和時段中選擇。</p>
+        </details>
+        <details>
+          <summary>可以先看過預約再決定是否接單嗎？</summary>
+          <p>可以。開啟「預約需要審核」後，顧客送出的預約要等你確認才成立。記得查看首頁的待審查筆數。</p>
+        </details>
+        <details>
+          <summary>服務時間和價格在哪裡調整？</summary>
+          <p>從價目表管理你提供的服務項目。可依類別整理、調整順序，或將暫停提供的項目下架。</p>
+        </details>
+        <details>
+          <summary>客人要用哪個入口？</summary>
+          <p>請分享你的個人預約連結。已經有會員帳號的客人，也可以在 <a href="../meimate-c/">Meimate 顧客端</a> 查看預約紀錄。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing ruled" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow"><b class="meimate-type">Meimate<i aria-hidden="true"></i></b><span>設計師端</span></p>
+      <h2 id="contact-title">想讓客人自己選時段？</h2>
+      <p>告訴我們你的服務項目、每次需要的時間，以及哪些預約想先確認。我們會和你討論適合的設定與使用方式。</p>
+      <div class="actions">
+        <a class="pill" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢</a>
+        <a class="pill outline" href="https://designer.lure.com.tw/#/login" target="_blank" rel="noopener">設計師登入</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div><a href="../" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" width="1280" height="360" src="../lure-ai.svg" alt="lure.ai"></a><p>吸引力 AI 數位科技</p><p>美業的 AI 夥伴</p><address>台北市中山區南京東路二段53號2樓<br><a href="tel:+886225223061">02-2522-3061</a></address></div>
+      <div><b>AI 工具</b><a href="../luredash/">luredash</a><a href="../lurebiz/">lurebiz</a><a href="../lurechat/">lurechat</a><a href="../lurebot/">lurebot</a></div>
+      <div>
+        <b>店務及預約系統</b>
+        <a href="../beautyos/">BeautyOS</a>
+        <a href="../meimate-b/" aria-current="page">Meimate 設計師端</a>
+        <a href="../meimate-c/">Meimate 顧客端</a>
+      </div>
+      <div>
+        <b>開始使用</b>
+        <a href="https://designer.lure.com.tw/#/login" target="_blank" rel="noopener">設計師登入</a>
+        <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢</a>
+        <a href="../#marketing">數位行銷</a>
+        <a href="../blog/">知識庫</a>
+      </div>
+    </div>
+    <div class="footer-end"><span>© 2027 吸引力科技 90897371</span><a href="#top">回到頂部 ↑</a></div>
+  </footer>
+
+  <nav class="dock" aria-label="快速行動">
+    <a class="pill outline" href="https://designer.lure.com.tw/#/login" target="_blank" rel="noopener">設計師登入</a>
+    <a class="pill" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢</a>
+  </nav>
+
+  <dialog id="preview" data-caption="｜模擬資料" aria-labelledby="preview-title">
+    <div class="preview-bar">
+      <span id="preview-title"></span>
+      <button type="button" aria-label="關閉放大畫面">關閉</button>
+    </div>
+    <div class="preview-shot"></div>
+  </dialog>
+</body>
+</html>

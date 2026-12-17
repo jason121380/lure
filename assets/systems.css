@@ -1,0 +1,5 @@
+/* Store and appointment pages use the standard landing layout. */
+.eyebrow b.meimate-type{font-size:clamp(22px,2.2vw,33px);letter-spacing:-.055em;line-height:1.1;color:var(--ink)}
+.meimate-type i{display:inline-block;width:.23em;height:.23em;margin-left:.07em;background:var(--accent);border-radius:50%}
+.hero-art>.frame.browser{max-width:1040px;margin-inline:auto}
+@media(max-width:590px){.eyebrow b.meimate-type{font-size:clamp(20px,5.75vw,24px)}}

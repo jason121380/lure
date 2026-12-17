@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#fafaf9">
+  <title>BeautyOS｜門市預約、櫃檯結帳與每日對帳｜lure.ai</title>
+  <meta name="description" content="BeautyOS 把門市預約、服務明細和收款放在一起。櫃檯接待時查空檔，結帳時核對品項，打烊前看清楚今天該收多少現金。">
+  <link rel="icon" href="../lure-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../lure-symbol.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/type/dm-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/type/tc-400-1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../assets/type/tc-700-1.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../assets/type/fonts.css">
+  <link rel="stylesheet" href="../assets/components.css">
+<script defer src="../assets/components.js"></script>
+<link rel="stylesheet" href="../assets/landing.css">
+  <link rel="stylesheet" href="../assets/systems.css">
+  <script defer src="../assets/landing.js"></script>
+</head>
+<body id="top" data-product="beautyos">
+  <a class="skip" href="#content">跳至主要內容</a>
+  <header class="site-header">
+  <a href="../" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" src="../lure-ai.svg" width="1280" height="360" alt="lure.ai"></a>
+  <nav id="nav" aria-label="頁內導覽">
+    <a href="#dashboard">單日預約</a>
+    <a href="#order">櫃檯結帳</a>
+    <a href="#daily">每日結帳</a>
+    <a href="#related">相關系統</a>
+    <a href="#faq">常見問題</a>
+  </nav>
+  <div class="bar-actions">
+    <a class="line-link" href="https://bos.lure.com.tw/order/create" target="_blank" rel="noopener" aria-label="登入 BeautyOS">登入</a>
+    <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">LINE 諮詢</a>
+    <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="開啟選單"><span></span><span></span></button>
+  </div>
+  <div id="progress" aria-hidden="true"></div>
+</header>
+
+  <main id="content">
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow"><img class="product-wordmark" src="../assets/beautyos.svg" width="1981" height="411" alt="BeautyOS"><span>店務管理系統</span></div>
+      <div class="headline">
+        <h1 id="hero-title"><span>客人都走了，</span><span>還在核對帳單<span class="period">？</span></span></h1>
+        <p class="hero-intro"><strong>BeautyOS</strong> 把門市預約、服務明細和收款放在一起。櫃檯接待時查空檔，結帳時核對品項，打烊前看清楚今天該收多少現金。</p>
+        <div class="actions">
+          <a class="pill" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢</a>
+          <a class="pill outline" href="https://bos.lure.com.tw/order/create" target="_blank" rel="noopener">店家登入</a>
+        </div>
+      </div>
+      <p class="proof"><span>服務與店販商品可以開在同一張帳單。</span></p>
+      <figure class="hero-art work-area">
+        <div class="light" aria-hidden="true"><div></div><div></div></div>
+          <div class="frame browser"><img src="shots/dashboard.svg" width="1440" height="900" alt="單日預約表｜設計師、服務時段與狀態" loading="eager" fetchpriority="high"></div>
+        <figcaption><span>產品介面示意｜模擬資料</span></figcaption>
+      </figure>
+    </section>
+
+    <nav class="paths" aria-label="從常見需求找功能">
+      <a href="#dashboard">
+        <span class="topic">單日預約<i class="arrow diag" aria-hidden="true"></i></span>
+        <strong>哪位設計師還有空？</strong>
+        <p>依時間和人員查看當天的預約。</p>
+      </a>
+      <a href="#order">
+        <span class="topic">櫃檯結帳<i class="arrow diag" aria-hidden="true"></i></span>
+        <strong>臨時加購該怎麼算？</strong>
+        <p>服務和商品分項列出，合併結帳。</p>
+      </a>
+      <a href="#daily">
+        <span class="topic">每日結帳<i class="arrow diag" aria-hidden="true"></i></span>
+        <strong>抽屜裡的現金對嗎？</strong>
+        <p>從當日收款明細查現金應收。</p>
+      </a>
+    </nav>
+
+    <section class="feature swap" id="dashboard" aria-labelledby="dashboard-title">
+      <div class="lead">
+        <p class="kicker">單日預約</p>
+        <h2 id="dashboard-title">客人臨時想來，<br>先查誰能接。</h2>
+        <p>客人想約下午三點。打開單日預約表，橫向看每位設計師的安排，再沿著時間軸找出足夠的服務時間。</p>
+      </div>
+      <figure>
+          <div class="frame browser"><img src="shots/dashboard.svg" width="1440" height="900" alt="單日預約表｜設計師、服務時段與狀態" loading="lazy" decoding="async"></div>
+        <figcaption><span>單日預約表｜設計師、服務時段與狀態</span></figcaption>
+      </figure>
+      <div class="tail">
+        <ul class="points">
+          <li>依日期查看預約，分辨已完成、預約成功與待審核的筆數。</li>
+          <li>從行程看顧客姓名、服務項目和起訖時間。</li>
+          <li>確認設計師有空後，直接新增預約。</li>
+        </ul>
+        <div class="actions">
+          <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">詢問預約管理<i class="arrow ext" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="order" aria-labelledby="order-title">
+      <div class="lead">
+        <p class="kicker">櫃檯結帳</p>
+        <h2 id="order-title">做完護髮，<br>客人想加購護髮乳。</h2>
+        <p>深層護髮 1,600 元，再加一瓶 600 元的護髮乳。把商品放進原本的帳單，櫃檯就能跟客人核對明細，一次收取 2,200 元。</p>
+      </div>
+      <figure>
+          <div class="frame browser"><img src="shots/order.svg" width="1440" height="900" alt="打帳單｜項目、數量、單價與應收金額" loading="lazy" decoding="async"></div>
+        <figcaption><span>打帳單｜項目、數量、單價與應收金額</span></figcaption>
+      </figure>
+      <div class="tail">
+        <ul class="points">
+          <li>選擇顧客和服務人員，加入服務或店販商品。</li>
+          <li>核對付款方式、實收金額與找零。</li>
+          <li>客人還沒決定要不要加購，可以先掛單，稍後再結帳。</li>
+        </ul>
+        <div class="actions">
+          <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">詢問結帳流程<i class="arrow ext" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature swap" id="daily" aria-labelledby="daily-title">
+      <div class="lead">
+        <p class="kicker">每日結帳</p>
+        <h2 id="daily-title">打烊前，<br>先把現金對清楚。</h2>
+        <p>今天的業績是 25,000 元，其中 8,000 元用其他方式支付。打開每日結帳，對照「營業現金應收」的 17,000 元清點現金。</p>
+      </div>
+      <figure>
+          <div class="frame browser"><img src="shots/daily.svg" width="1440" height="900" alt="每日結帳｜收款明細、現金應收與日結紀錄" loading="lazy" decoding="async"></div>
+        <figcaption><span>每日結帳｜收款明細、現金應收與日結紀錄</span></figcaption>
+      </figure>
+      <div class="tail">
+        <ul class="points">
+          <li>分別查看服務收入、店販收入和其他付款方式。</li>
+          <li>核對入金使用、點數折抵與現金應收金額。</li>
+          <li>查看未結掛單，完成日結後可回查過去的紀錄。</li>
+        </ul>
+        <div class="actions">
+          <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">詢問每日對帳<i class="arrow ext" aria-hidden="true"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="related" aria-labelledby="related-title">
+      <div>
+        <p class="kicker">店務及預約系統</p>
+        <h2 id="related-title">換個角色，<br>看看預約怎麼進行。</h2>
+      </div>
+      <dl class="rows">
+        <div><dt>設計師</dt><dd><a href="../meimate-b/">Meimate 設計師端</a><br>查行程、審核預約，找回熟客上次的服務紀錄。</dd></div>
+        <div><dt>顧客</dt><dd><a href="../meimate-c/">Meimate 顧客端</a><br>看作品、選服務和時段，送出後再查預約進度。</dd></div>
+      </dl>
+    </section>
+
+    <section class="faq ruled" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="kicker">關於 BeautyOS</p>
+        <h2 id="faq-title">常見問題</h2>
+      </div>
+      <div class="answers">
+        <details open>
+          <summary>設計師和櫃檯都要用同一個畫面嗎？</summary>
+          <p>櫃檯可使用 BeautyOS 查看全店預約與處理收款。設計師可用 <a href="../meimate-b/">Meimate 設計師端</a> 查看自己的行程與顧客紀錄。</p>
+        </details>
+        <details>
+          <summary>客人還在做服務，可以先開單嗎？</summary>
+          <p>可以先登記服務項目並掛單。服務結束後，從掛單管理找到帳單，再補上加購項目、確認金額與結帳。</p>
+        </details>
+        <details>
+          <summary>當日業績和現金為什麼會不同？</summary>
+          <p>部分消費可能使用其他付款方式、入金或點數折抵。清點現金時，請對照每日結帳中的「營業現金應收」。</p>
+        </details>
+        <details>
+          <summary>門市想導入 BeautyOS，要提供什麼？</summary>
+          <p>可先提供門市數量、人員規模、目前的預約與結帳方式。團隊會依需求說明適合的功能、開通方式和費用。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing ruled" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow"><img class="product-wordmark" src="../assets/beautyos.svg" width="1981" height="411" alt="BeautyOS"><span>LINE 諮詢</span></p>
+      <h2 id="contact-title">想把哪一步變簡單？</h2>
+      <p>是櫃檯查空檔、尖峰時段結帳，還是打烊後對帳？告訴我們店裡最常卡住的地方，一起看適合的店務流程。</p>
+      <div class="actions">
+        <a class="pill" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢</a>
+        <a class="pill outline" href="https://bos.lure.com.tw/order/create" target="_blank" rel="noopener">店家登入</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div><a href="../" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" width="1280" height="360" src="../lure-ai.svg" alt="lure.ai"></a><p>吸引力 AI 數位科技</p><p>美業的 AI 夥伴</p><address>台北市中山區南京東路二段53號2樓<br><a href="tel:+886225223061">02-2522-3061</a></address></div>
+      <div><b>AI 工具</b><a href="../luredash/">luredash</a><a href="../lurebiz/">lurebiz</a><a href="../lurechat/">lurechat</a><a href="../lurebot/">lurebot</a></div>
+      <div>
+        <b>店務及預約系統</b>
+        <a href="../beautyos/" aria-current="page">BeautyOS</a>
+        <a href="../meimate-b/">Meimate 設計師端</a>
+        <a href="../meimate-c/">Meimate 顧客端</a>
+      </div>
+      <div>
+        <b>開始使用</b>
+        <a href="https://bos.lure.com.tw/order/create" target="_blank" rel="noopener">店家登入</a>
+        <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢</a>
+        <a href="../#marketing">數位行銷</a>
+        <a href="../blog/">知識庫</a>
+      </div>
+    </div>
+    <div class="footer-end"><span>© 2027 吸引力科技 90897371</span><a href="#top">回到頂部 ↑</a></div>
+  </footer>
+
+  <nav class="dock" aria-label="快速行動">
+    <a class="pill outline" href="https://bos.lure.com.tw/order/create" target="_blank" rel="noopener">店家登入</a>
+    <a class="pill" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢</a>
+  </nav>
+
+  <dialog id="preview" data-caption="｜模擬資料" aria-labelledby="preview-title">
+    <div class="preview-bar">
+      <span id="preview-title"></span>
+      <button type="button" aria-label="關閉放大畫面">關閉</button>
+    </div>
+    <div class="preview-shot"></div>
+  </dialog>
+</body>
+</html>

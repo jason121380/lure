@@ -1,8 +1,8 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const products=[
-[1,'BOS 3.0','BeautyOS+ 店家管理後台','bos.lure.com.tw/order/create'],
-[1,'Meimate 3.0 - Designer','設計師端｜管理美業預約','designer.lure.com.tw/#/login'],
-[1,'Meimate 3.0 - Customer','客戶端｜線上預約美業服務','customer.lure.com.tw/'],
+[1,'BeautyOS','BOS 3.0 店務與結帳管理','bos.lure.com.tw/order/create'],
+[1,'Meimate 設計師端','行事曆與顧客紀錄','designer.lure.com.tw/#/login'],
+[1,'Meimate 顧客端','線上預約與會員紀錄','customer.lure.com.tw/'],
 [2,'lurechat','Messenger 廣告私訊與 AI 回覆建議','lurechat.zeabur.app/'],
 [2,'lurebot','LINE 官方帳號群組管理與 AI 自動化','lurebot.lure.com.tw/'],
 [2,'lureline','LINE 官方帳號選單更換','lureline.lure.com.tw/'],
@@ -30,8 +30,9 @@ const featured=[
 ];
 const icon=d=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 const arrow='<svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>';
-const landingPages = new Set(featured.map(product => product.name));
-const introPage = name => name + '/';
+const systemPages = {'BeautyOS':'beautyos','Meimate 設計師端':'meimate-b','Meimate 顧客端':'meimate-c'};
+const landingPages = new Set([...featured.map(product => product.name), ...Object.keys(systemPages)]);
+const introPage = name => (systemPages[name] || name) + '/';
 // Backlinks to the former homepage card now open the full product page.
 if (location.hash === '#lurebiz') location.replace(introPage('lurebiz') + location.search);
 const getUrl=name=>'https://'+products.find(row=>row[1]===name)[3];
@@ -275,7 +276,7 @@ const previews=[
   `<div class="flow"><div>LINE 官方帳號 <span>預約流程</span></div>
     ${['收到群組提問','AI 辨識預約需求','依設定詢問時段'].map(s=>`<p>${icon('M4 12l5 5 11-11')}${s}</p>`).join('')}</div>`
 ];
-$('.featured').innerHTML=featured.map((f,i)=>`<article id="${f.name}">
+$('.featured').innerHTML=featured.map((f,i)=>`<article id="${f.name}" data-product="${f.name}">
   <a class="product-title" href="${introPage(f.name)}"><h3>${wordmark(i)}</h3></a>
   <h4>${f.question}</h4><p>${f.desc}</p>
   <div class="product-actions"><button aria-label="詢問 ${f.name} 月費">詢問月費</button><a class="card-link" href="${introPage(f.name)}" aria-label="了解 ${f.name} 功能">看功能</a><a href="${getUrl(f.name)}" target="_blank" rel="noopener" aria-label="開啟 ${f.name}">開啟平台 ${arrow}</a></div>
@@ -297,6 +298,8 @@ $('.filters').innerHTML=categories.map(n=>'<button>'+n+'</button>').join('');
 function filter(i){all('.filters button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));let delay=0;$('select').innerHTML='<option value="">請幫我推薦工具</option>';all('.list a').forEach((a,k)=>{a.hidden=!!i&&products[k][0]!==i;if(!a.hidden){a.style.setProperty('--lag',Math.min(delay++*.035,.18)+'s');$('select').add(new Option(products[k][1]))}})}
 all('.filters button').forEach((b,i)=>b.onclick=()=>filter(i));filter(0);
 const inquiryTypes={
+  systems:{title:'洽詢店務及預約系統',labels:Object.keys(systemPages),message:choices=>
+    '您好，我想了解'+(choices.length?choices.join('、'):'店務及預約系統')+'。請問適合我們門市的使用方式、費用及導入流程？'},
   tools:{title:'詢問訂閱月費',labels:featured.map(f=>f.name),message:choices=>{
     if(!choices.length)return '您好，我想找適合門市的美業 AI 工具。可以依照我的需求推薦工具，並說明月費和開通方式嗎？';
     const product=choices.length===1?featured.find(f=>f.name===choices[0]):null;
@@ -324,7 +327,7 @@ function inquire(type,initial=[]){
   slots.replaceChildren();
   slots.dataset.kind=type;
   const hint=document.createElement('p');
-  hint.textContent={tools:'選擇想了解的工具，可複選。',marketing:'需要哪些服務？可複選。',ads:'想在哪個平台投放？可複選。',web:'想製作或調整哪些項目？可複選。',social:'想比較哪些方案？可複選。',content:'想把哪些工作交給我們？可複選。',designer:'想先改善哪些項目？可複選。'}[type];
+  hint.textContent={systems:'選擇想了解的系統，可複選。',tools:'選擇想了解的工具，可複選。',marketing:'需要哪些服務？可複選。',ads:'想在哪個平台投放？可複選。',web:'想製作或調整哪些項目？可複選。',social:'想比較哪些方案？可複選。',content:'想把哪些工作交給我們？可複選。',designer:'想先改善哪些項目？可複選。'}[type];
   slots.append(hint);
   function refresh(){
     $('#brief').textContent=cfg.message([...selected]);
@@ -348,7 +351,10 @@ function inquire(type,initial=[]){
 $('dialog').addEventListener('close',()=>restartClock());
 all('[data-intent]').forEach(b=>b.onclick=()=>inquire(b.dataset.intent,b.dataset.plan?[b.dataset.plan]:[]));
 all('.product-actions button').forEach((b,i)=>b.onclick=()=>inquire('tools',[featured[i].name]));
-$('#inquiry').onclick=()=>inquire('tools',$('.catalog select').value?[$('.catalog select').value]:[]);
+$('#inquiry').onclick=()=>{
+  const name=$('.catalog select').value;
+  inquire(systemPages[name]?'systems':'tools',name?[name]:[]);
+};
 $('#close').onclick=()=>$('dialog').close();$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#brief').textContent);$('#status').textContent='已複製，請開啟 LINE 貼上並送出。'}catch{$('#status').textContent='請手動選取上方文字，複製到 LINE。'}};
 const fields=[['私訊數',0,500,100,1,' 則'],['到店率',0,100,20,1,'%'],['平均客單價',100,10000,2000,100,' 元']];
 fields.forEach(([name,min,max,value,step])=>$('#inputs').insertAdjacentHTML('beforeend',
@@ -439,6 +445,14 @@ function stage(selector,type,stagger=0,groups=3){
 }
 stage('.footer-main>div','rise',.04);
 stage('#film','zoom');
+stage('#partners','rise');
+stage('.system-card','rise',.075);
+stage('.web-group','rise',.06);
+stage('#systems .actions','rise');
+const pikkiLogo=$('.pikki-link img');
+function showPartnerLogo(){if(pikkiLogo.naturalWidth>0)pikkiLogo.parentElement.classList.add('loaded')}
+pikkiLogo.addEventListener('load',showPartnerLogo);
+showPartnerLogo();
 stage('.intro>small,.intro>h2,.intro>p,.intro>button','rise',.065,4);
 stage('#marketing .services>div','rise',.07);
 stage('.social-plans article','rise',.08);

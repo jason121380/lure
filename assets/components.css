@@ -196,12 +196,25 @@ body[data-product] .eyebrow img.product-wordmark{height:clamp(22px,1.85vw,30px);
 @media(max-width:590px){body[data-product] .eyebrow img.product-wordmark{height:clamp(18px,5.15vw,22px)}}
 
 /* A single product palette for the homepage, story and detail pages. */
-:is([data-product="luredash"],[data-mark="luredash"]){--accent:#f76210;--tint:#fff5eb;--glow:#ffad715e}
-:is([data-product="lurechat"],[data-mark="lurechat"]){--accent:#3168df;--tint:#eff5ff;--glow:#76b1ff57}
-:is([data-product="lurebot"],[data-mark="lurebot"]){--accent:#0a9e83;--tint:#eafaf4;--glow:#50d8ac47}
-:is([data-product="lurebiz"],[data-mark="lurebiz"]){--accent:#8254de;--tint:#f6f0ff;--glow:#ad82fb4d}
+:is([data-product="luredash"],[data-mark="luredash"]){--accent:#f76210;--tint:#fff8f2;--glow:#ffad7126}
+:is([data-product="lurechat"],[data-mark="lurechat"]){--accent:#3168df;--tint:#f4f8ff;--glow:#76b1ff24}
+:is([data-product="lurebot"],[data-mark="lurebot"]){--accent:#0a9e83;--tint:#f1fbf7;--glow:#50d8ac21}
+:is([data-product="lurebiz"],[data-mark="lurebiz"]){--accent:#8254de;--tint:#f9f6ff;--glow:#ad82fb21}
 [data-product]{--orange:var(--accent)}
 .work-area[data-product] .light>div::before,.hero-art .light>div::before{background:radial-gradient(ellipse closest-side,var(--glow),transparent)}
 .work-area[data-product] .light>div+div::before,.hero-art .light>div+div::before{background:radial-gradient(ellipse closest-side,var(--glow),transparent);opacity:.78}
 body[data-product] .site-header.frost .outline:hover{background:var(--tint);border-color:var(--accent)}
 body[data-product] :focus-visible,body[data-product] #consult-message:focus{outline-color:var(--accent)}
+
+
+[data-product="beautyos"]{--accent:#ff640e;--tint:#fff8f2;--glow:#ffad712b}
+[data-product="meimate-b"]{--accent:#3268d9;--tint:#f4f8ff;--glow:#76b1ff27}
+[data-product="meimate-c"]{--accent:#07876e;--tint:#f1fbf7;--glow:#50d8ac25}
+.footer-end{gap:12px;flex-wrap:wrap}
+.footer-end a{white-space:nowrap}
+.footer-main.extended{grid-template-columns:1.5fr .8fr 1fr 1.15fr .9fr}
+@media(max-width:960px){
+  .footer-main.extended{grid-template-columns:repeat(4,1fr)}
+  .extended>div:first-child{grid-column:1/-1}
+}
+@media(max-width:640px){.footer-main.extended{grid-template-columns:1fr 1fr;row-gap:30px}}

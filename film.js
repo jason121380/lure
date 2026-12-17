@@ -12,7 +12,7 @@
     luredash:'facebook.svg', lurechat:'messenger.svg',
     lurebot:'line-oa.png', lurebiz:'google-business.png'
   };
-  const lockup = (id,name) => `<img class="platform-mark" src="assets/platforms/${channels[name]}" width="96" height="96" alt="">${wordmark(id)}`;
+  const mark = name => `<img class="platform-mark" src="assets/platforms/${channels[name]}" width="96" height="96" alt="">`;
   const icon = path => '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="'+path+'"/></svg>';
   const play = icon('M6 4Q6 2.4 7.5 3.3L21 11Q22.5 12 21 13L7.5 20.7Q6 21.6 6 20Z');
   const pause = icon('M5 4h5v16H5zM14 4h5v16h-5z');
@@ -20,7 +20,7 @@
   film.setAttribute('role','group');
   film.setAttribute('aria-label','門市故事，20 秒動畫情境示範');
   film.innerHTML = `
-    <div class="film-cover" aria-hidden="true">${scenes.map(([id,name])=>'<div>'+lockup(id,name)+'</div>').join('')}</div>
+    <div class="film-cover" aria-hidden="true">${scenes.map(([id])=>'<div>'+wordmark(id)+'</div>').join('')}</div>
     <div class="film-stage" aria-live="polite"></div>
     <div class="film-controls">
       <button type="button" class="film-toggle">${play}<span>播放門市故事</span><time>0:20</time></button>
@@ -40,8 +40,8 @@
       const [id,name,label,headline,caption] = scenes[index];
       film.dataset.product = name;
       stage.innerHTML = `<div class="film-shot">
-        <div class="film-art" aria-hidden="true">${lockup(id,name)}</div>
-        <div class="film-text"><div class="film-label"><b>${name}</b>${label}</div>
+        <div class="film-art" aria-hidden="true">${wordmark(id)}</div>
+        <div class="film-text"><div class="film-label"><b>${name}</b><span>${mark(name)}${label}</span></div>
         <div class="film-head">${headline}</div><div class="film-caption">${caption}</div></div></div>`;
       current = index;
       marks.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
