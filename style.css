@@ -289,10 +289,13 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 .client-controls button{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:var(--body)}
 .client-controls button:hover{background:#00000009;color:var(--ink)}
 .client-controls .ico{width:16px;height:16px}
-.client-logos{display:flex;flex:1;min-width:0;list-style:none;padding:0;margin:0;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;mix-blend-mode:multiply}
+.client-logos{display:flex;flex:1;min-width:0;list-style:none;padding:0;margin:0;overflow-x:auto;scrollbar-width:none;mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .client-logos::-webkit-scrollbar{display:none}
-.client-logos li{flex:0 0 calc(100% / 6);scroll-snap-align:start}
-.client-logos img{width:100%;height:auto;display:block}
+.client-logos li{flex:0 0 calc(100% / 6)}
+.client-logos img{width:100%;height:auto;display:block;filter:grayscale(1);opacity:.42;transition:opacity .25s}
+.client-logos img:hover{opacity:.78}
+#clients-title{white-space:nowrap}
+#clients-title strong{color:var(--ink);font-size:1.22em;letter-spacing:-.04em}
 @media(max-width:1150px){.client-logos li{flex-basis:25%}}
 @media(max-width:850px){.client-logos li{flex-basis:33.333333%}}
 @media(max-width:700px){

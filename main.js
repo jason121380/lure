@@ -1,18 +1,15 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const products=[
-[1,'BeautyOS','BOS 3.0 店務與結帳管理','bos.lure.com.tw/order/create'],
-[1,'Meimate 設計師端','行事曆與顧客紀錄','designer.lure.com.tw/#/login'],
-[1,'Meimate 顧客端','線上預約與會員紀錄','customer.lure.com.tw/'],
-[2,'lurechat','Messenger 廣告私訊與 AI 回覆建議','lurechat.zeabur.app/'],
-[2,'lurebot','LINE 官方帳號群組管理與 AI 自動化','lurebot.lure.com.tw/'],
-[2,'lureline','LINE 官方帳號選單更換','lureline.lure.com.tw/'],
-[3,'luredash','Meta 廣告管理與 AI 投放建議','luredash.lure.com.tw/'],
-[3,'lurebiz','Google 商家管理、即時查看評論與 AI 回覆','lurebiz.lure.com.tw/'],
-[3,'designer_web','設計師一頁式網站','#one-page'],
-[4,'lurevid','圖片與影片生成','lurevid.lure.com.tw/'],
-[4,'luremusic','音樂與配樂創作','luremusic.lure.com.tw/'],
-[5,'lurefin','外案回報管理','lurefin.lure.com.tw/'],
-[5,'luresign','線上合約簽署','luresign.lure.com.tw/']];
+[1,'lurechat','Messenger 廣告私訊與 AI 回覆建議','lurechat.zeabur.app/'],
+[1,'lurebot','LINE 官方帳號群組管理與 AI 自動化','lurebot.lure.com.tw/'],
+[1,'lureline','LINE 官方帳號選單更換','lureline.lure.com.tw/'],
+[2,'luredash','Meta 廣告管理與 AI 投放建議','luredash.lure.com.tw/'],
+[2,'lurebiz','Google 商家管理、即時查看評論與 AI 回覆','lurebiz.lure.com.tw/'],
+[2,'designer_web','設計師一頁式網站','#one-page'],
+[3,'lurevid','圖片與影片生成','lurevid.lure.com.tw/'],
+[3,'luremusic','音樂與配樂創作','luremusic.lure.com.tw/'],
+[4,'lurefin','外案回報管理','lurefin.lure.com.tw/'],
+[4,'luresign','線上合約簽署','luresign.lure.com.tw/']];
 
 const featured=[
   {name:'luredash',title:'Meta 廣告管理',question:'廣告自己投，成效不好該怎麼調？',
@@ -91,7 +88,7 @@ showcase.innerHTML=`
       ${featured.map((f,i)=>`<a href="${introPage(f.name)}">${wordmark(i)}</a>`).join('')}
     </div>
     <div class="threads">${cases.map((c,i)=>`<button aria-controls="example-${i}"><span>${c.job}<small>${c.shortcut}</small></span></button>`).join('')}</div>
-    <a class="browse" href="#catalog">${icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}全部 13 款工具</a>
+    <a class="browse" href="#catalog">${icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}全部 ${products.length} 款工具</a>
   </aside>
   <div class="conversation">
     <div class="chat-head">
@@ -287,7 +284,7 @@ products.sort((a,b)=>{
   const priority=p=>featureOrder.includes(p[1])?featureOrder.indexOf(p[1]):featureOrder.length;
   return priority(a)-priority(b);
 });
-const categories=['全部 13','預約與店務','私訊與群組','廣告與商家','影音製作','回報與簽約'];
+const categories=['全部 '+products.length,'私訊與群組','廣告與商家','影音製作','回報與簽約'];
 $('.list').innerHTML=products.map(([,name,description,url])=>{
   const internal=landingPages.has(name) || url.startsWith("#");
   const href=url.startsWith('#') ? url : internal ? introPage(name) : 'https://'+url;
@@ -452,32 +449,46 @@ stage('#systems .actions','rise');
 function setupClients(){
   const list=$('.client-logos');
   const [prev,play,next]=all('.client-controls button');
-  let direction=1, stopped=false, visible=false, hovering=false, timer;
-  function move(step){
-    const end=list.scrollWidth-list.clientWidth;
-    if(list.scrollLeft>=end-1 && step>0)step=-1;
-    if(list.scrollLeft<=1 && step<0)step=1;
-    direction=step;
-    list.scrollBy({left:step*list.firstElementChild.getBoundingClientRect().width,behavior:reduced.matches?'instant':'smooth'});
-    update();
+  let direction=1, stopped=false, visible=false, hovering=false, frame, last, position;
+  const limit=()=>list.scrollWidth-list.clientWidth;
+  function tick(time){
+    position+=direction*Math.min(time-last,64)*.022;
+    last=time;
+    const end=limit();
+    if(position>=end || position<=0){
+      position=Math.max(0,Math.min(end,position));
+      direction=position===0?1:-1;
+    }
+    list.scrollLeft=position;
+    frame=requestAnimationFrame(tick);
   }
   function update(){
-    clearTimeout(timer);
+    cancelAnimationFrame(frame);
     play.hidden=!motion;
     play.setAttribute('aria-label',stopped?'開始輪播':'暫停輪播');
     play.querySelector('path').setAttribute('d',stopped?'M6 4l13 8-13 8Z':'M8 5v14M16 5v14');
-    prev.disabled=list.scrollLeft<=1;
-    next.disabled=list.scrollLeft>=list.scrollWidth-list.clientWidth-1;
-    if(visible && !hovering && !stopped && motion && !document.hidden)
-      timer=setTimeout(()=>move(direction),3000);
+    if(visible && !hovering && !stopped && motion && !document.hidden){
+      position=list.scrollLeft;
+      last=performance.now();
+      frame=requestAnimationFrame(tick);
+    }
+  }
+  function stop(){stopped=true;update()}
+  function move(step){
+    stop();
+    direction=step;
+    let target=list.scrollLeft+step*list.firstElementChild.getBoundingClientRect().width;
+    if(step<0 && list.scrollLeft<=1)target=limit();
+    if(step>0 && list.scrollLeft>=limit()-1)target=0;
+    list.scrollTo({left:target,behavior:reduced.matches?'instant':'smooth'});
   }
   prev.onclick=()=>move(-1);
   next.onclick=()=>move(1);
   play.onclick=()=>{stopped=!stopped;update()};
-  list.addEventListener('scroll',update,{passive:true});
   list.onmouseenter=()=>{hovering=true;update()};
   list.onmouseleave=()=>{hovering=false;update()};
-  list.ontouchstart=list.onfocus=()=>{stopped=true;update()};
+  list.ontouchstart=list.onfocus=stop;
+  list.addEventListener('wheel',e=>{if(e.deltaX)stop()},{passive:true});
   new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(list);
   new ResizeObserver(update).observe(list);
   document.addEventListener('visibilitychange',update);
