@@ -42,8 +42,11 @@ function inquire(type,initial=[],origin=document.activeElement){
   const selected=new Set(initial);
   const slots=$('#ask-options');
   const dialog=slots?.closest('dialog');
+  const source=origin?.closest('[data-source]')?.dataset.source || origin?.closest('section[id]')?.id || 'inquiry';
+  // consult.js adds the page, button and ad the inquiry came from. The visitor sees it in the draft.
+  const compose=items=>cfg.message(items)+(window.lureLine?.reference(source) || '');
   if (!dialog || typeof dialog.showModal !== 'function') {
-    window.open(window.lureLine?.prefill(cfg.message(initial)) || 'https://lin.ee/DGhde7E','_blank','noopener,noreferrer');
+    window.open(window.lureLine?.prefill(compose(initial)) || 'https://lin.ee/DGhde7E','_blank','noopener,noreferrer');
     return;
   }
   const launch=dialog.querySelector('.dialog-actions a');
@@ -67,7 +70,7 @@ function inquire(type,initial=[],origin=document.activeElement){
   hint.textContent=cfg.hint || {systems:'選擇想了解的系統，可複選。',tools:'選擇想了解的工具，可複選。',marketing:'需要哪些服務？可複選。',ads:'想在哪個平台投放？可複選。',web:'想製作或調整哪些項目？可複選。',social:'想比較哪些方案？可複選。',content:'想把哪些工作交給我們？可複選。',designer:'想先改善哪些項目？可複選。'}[type];
   slots.append(hint);
   function refresh(){
-    $('#brief').textContent=cfg.message([...selected]);
+    $('#brief').textContent=compose([...selected]);
     $('#status').textContent=window.lureLine ? '開啟 LINE 後確認訊息再送出' : '複製訊息後，請開啟 LINE 貼上並送出。';
     if (!window.lureLine) return;
     launch.href=window.lureLine.prefill($('#brief').textContent);
@@ -76,7 +79,7 @@ function inquire(type,initial=[],origin=document.activeElement){
     const meta={
       product:tools && labels ? labels : type,
       plan:tools ? 'none' : labels,
-      source:origin?.closest('[data-source]')?.dataset.source || origin?.closest('section[id]')?.id || 'inquiry'
+      source
     };
     [launch,backup].forEach(el=>window.lureLine.labelLink(el,meta));
   }
