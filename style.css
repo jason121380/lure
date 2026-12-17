@@ -22,7 +22,7 @@ p{color:var(--body);text-wrap:pretty}
 svg{display:block}
 .ico{height:18px;width:18px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .mascot{width:1em;height:1em;display:block;overflow:visible;flex:none}
-/* Only the featured marks move. Small repeats in the conversation stay still. */
+/* Move the selected product and the large illustrations. Keep inline icons still. */
 .demo-tabs button:is([aria-pressed=true],:focus-visible),.product-title,#film .film-art,#film .film-cover{--l-loop:3.6s ease-in-out infinite}
 @media(hover:hover){
   .demo-tabs button:hover,.threads button:hover{--l-loop:3.6s ease-in-out infinite}
@@ -30,58 +30,68 @@ svg{display:block}
 .mascot-1{--l-delay:.24s}
 .mascot-2{--l-delay:.48s}
 .mascot-3{--l-delay:.72s}
-.mascot .l-body{transform-origin:42px 81px;animation:l-nod var(--l-loop);animation-delay:var(--l-delay,0s)}
-.mascot .l-eyes{animation:l-blink var(--l-loop)}
-.mascot-1 .l-eyes,.mascot-2 .l-eyes{animation-delay:var(--l-delay)}
+.mascot .l-body{transform-origin:43px 86px;animation:l-hop var(--l-loop);animation-delay:var(--l-delay,0s)}
+.mascot .l-eyes{animation:l-blink var(--l-loop);animation-delay:var(--l-delay,0s)}
 .mascot-3 .l-eyes{animation:l-scan var(--l-loop)}
-.mascot .l-column{transform-origin:0 54px;animation:l-grow var(--l-loop)}
-.mascot .l-star{transform-origin:75px 29px;animation:l-rating var(--l-loop)}
+.mascot .l-trend{transform-origin:74px 34px;animation:l-rise var(--l-loop)}
+.mascot .l-bloom{transform-origin:14px 14px;animation:l-flower var(--l-loop)}
+.mascot .l-star{transform-origin:75px 31px;animation:l-rating var(--l-loop)}
 .mascot .l-dot{animation:l-type var(--l-loop)}
 .mascot .l-mid{animation-delay:.13s}
 .mascot .l-late{animation-delay:.26s}
-.mascot .l-aerial{transform-origin:40px 20px;animation:l-listen var(--l-loop)}
-.mascot .l-beacon{transform-origin:48px 8px;animation:l-ping var(--l-loop)}
-@keyframes l-nod{
-  0%,5%,38%,100%{transform:none}
-  12%{transform:scale(1.03,.95) rotate(-2deg)}
-  22%{transform:translateY(-2px) rotate(3deg)}
-  30%{transform:rotate(-1deg)}
+.mascot .l-aerial{transform-origin:32px 19px;animation:l-listen var(--l-loop)}
+.mascot .l-beacon{transform-origin:32px 8px;animation:l-ping var(--l-loop)}
+.mascot .l-status{transform-origin:76px 75px;animation:l-status var(--l-loop)}
+@keyframes l-hop{
+  0%,4%,38%,100%{transform:none}
+  12%{transform:scale(1.04,.94) rotate(-3deg)}
+  21%{transform:translateY(-4px) rotate(3deg)}
+  29%{transform:scale(1.01,.985) rotate(-1deg)}
 }
 @keyframes l-blink{
-  0%,51%,57%,100%{transform:scaleY(1)}
-  54%{transform:scaleY(.1)}
+  0%,47%,53%,100%{transform:none}
+  50%{transform:scaleY(.12)}
 }
-@keyframes l-grow{
-  0%,38%,100%{transform:scaleY(1)}
-  11%{transform:scaleY(.38)}
-  27%{transform:scaleY(1.15)}
+@keyframes l-rise{
+  0%,43%,100%{transform:none}
+  12%{transform:translateX(-2px) translateY(4px) scale(.84)}
+  23%{transform:translateX(1px) translateY(-10px) scale(1.05)}
+  33%{transform:translateY(1px)}
+}
+@keyframes l-flower{
+  0%,9%{transform:rotate(0deg)}
+  41%,100%{transform:rotate(72deg)}
 }
 @keyframes l-rating{
-  0%,55%,100%{transform:none}
-  12%{transform:translateY(5px) rotate(-16deg) scale(.77)}
-  27%{transform:translateY(-5px) rotate(16deg) scale(1.06)}
-  41%{transform:rotate(-5deg)}
+  0%,52%,100%{transform:none}
+  11%{transform:translateY(6px) rotate(-12deg) scale(.8)}
+  26%{transform:translateY(-7px) rotate(16deg) scale(1.04)}
+  39%{transform:rotate(-4deg)}
 }
 @keyframes l-type{
-  0%,6%,27%,34%,55%,100%{transform:none}
-  16%,44%{transform:translateY(-12px)}
+  0%,5%,27%,34%,56%,100%{transform:none}
+  16%,45%{transform:translateY(-11px)}
 }
 @keyframes l-listen{
-  0%,53%,100%{transform:none}
-  12%{transform:rotate(-28deg)}
-  24%{transform:translateY(-3px) rotate(15deg)}
-  35%{transform:rotate(-10deg)}
-  45%{transform:rotate(4deg)}
+  0%,52%,100%{transform:none}
+  11%{transform:rotate(-24deg)}
+  22%{transform:rotate(19deg)}
+  33%{transform:rotate(-11deg)}
+  42%{transform:rotate(6deg)}
 }
 @keyframes l-ping{
-  0%,13%,40%,100%{transform:scale(1);fill:#50cafa}
-  25%{transform:scale(1.27);fill:#7aeaff}
+  0%,11%,38%,100%{transform:none;fill:#53ceff}
+  24%{transform:scale(1.21);fill:#7aeaff}
+}
+@keyframes l-status{
+  0%,11%,37%,64%,100%{transform:none}
+  24%,51%{transform:scale(.35)}
 }
 @keyframes l-scan{
-  0%,41%,61%,67%,100%{transform:none}
-  13%{transform:translateX(-3px)}
-  29%{transform:translateX(3px)}
-  64%{transform:scaleY(.1)}
+  0%,43%,60%,66%,100%{transform:none}
+  11%{transform:translateX(-2px)}
+  28%{transform:translateX(2px)}
+  63%{transform:scaleY(.12)}
 }
 @keyframes rise{from{transform:translateY(15px);opacity:0}}
 @keyframes arrive{from{transform:translateY(25px) scale(.986);opacity:0}}

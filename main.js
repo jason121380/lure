@@ -31,39 +31,55 @@ const featured=[
 const icon=d=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 const arrow='<svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>';
 const getUrl=name=>'https://'+products.find(row=>row[1]===name)[3];
-// Shared, ID-free artwork for the carousel, conversation, cards and film.
+// Each silhouette shares the upright l and near-black ink of the lure.ai wordmark.
 const lMarks = [
-  // Dash — rising columns.
-  `<path fill="#ff7417" d="M20 18C22 9 28 5 37 6l9 1c8 1 12 7 10 15l-8 38h30c9 0 14 6 12 15-2 10-8 14-17 14H23C11 89 4 81 7 69Z"/>
-   <g transform="skewX(-12)" fill="#ff7417">
-     <rect class="l-column" x="66" y="33" width="12" height="21" rx="6" fill="#ffa447"/>
-     <rect class="l-column l-late" x="83" y="16" width="12" height="38" rx="6"/>
+  // Dash — a swept quiff and a rising trend.
+  `<path fill="#ff801e" d="M7 31C7 16 16 8 30 8c8 0 13-2 17-5 2-1 4 0 4 3 0 6-2 10-6 13 5 4 6 9 6 16v21q0 3 3 3h24c9 0 14 6 14 15S86 89 77 89H25C14 89 7 82 7 71Z"/>
+   <path fill="#ffb347" d="M16 15C23 6 33 11 47 3c2-1 3-.4 4 1-7 10-20 14-35 11Z"/>
+   <g class="l-trend">
+     <path d="m60 44 10-10 6 5 12-15m-12 0h12v12" fill="none" stroke="#ff801e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
    </g>`,
-  // Biz — a hand lifting a review star.
-  `<path fill="#13b493" d="M19 20C21 10 27 6 36 6c12 0 20 7 18 19l-7 32c-1 4 1 6 5 6 10 0 17-7 25-7 10 0 15 9 11 18-6 13-23 16-44 16H30C10 90 3 79 8 61Z"/>
-   <g transform="translate(10 5) scale(.9)"><path class="l-star" fill="#ffb317" d="M74 11c2-3.7 6-3.2 7.2.7l2.5 8 8 2.5c3.8 1.2 4.2 5 .9 7.6l-6.8 5 .1 8.2c0 4.1-3.7 5.5-7 3.1L72 41.5 64 44c-4 1.2-6.3-1.8-5-5.5l2.5-7.7-4.9-6.9c-2.4-3.5-.5-6.8 3.6-6.7l8.3.3Z"/></g>`,
-  // Chat — a speech tail and three typing dots.
-  `<path fill="#8b5cf6" d="M19 20C21 10 28 6 38 7l6 1c9 1 14 7 12 16l-8 31h29c10 0 15 6 13 14-2 9-8 14-19 14H55L41 94c-3 2-6 1-6-3v-8H24C10 83 4 76 7 63Z"/>
-   <circle class="l-dot" fill="#b69bff" cx="62.5" cy="41" r="5"/>
-   <circle class="l-dot l-mid" fill="#a17bff" cx="75.5" cy="41" r="5"/>
-   <circle class="l-dot l-late" fill="#8b5cf6" cx="88.5" cy="41" r="5"/>`,
-  // Bot — a scanning visor and a spring-loaded antenna.
-  `<g class="l-aerial">
-     <path d="M39 24 48 8" stroke="#337ff3" stroke-width="5" stroke-linecap="round"/>
-     <circle class="l-beacon" cx="48" cy="8" r="6.7" fill="#50cafa"/>
+  // Biz — a salon flower and a review star.
+  `<path fill="#28c3a2" d="M8 31C8 17 17 8 30 8s22 9 22 23v25q0 4 4 4c9 0 16-6 23-6 10 0 15 9 11 18-5 13-22 17-41 17H30C15 89 8 81 8 66Z"/>
+   <g class="l-bloom" fill="#ffe699">
+     <circle cx="14" cy="7" r="5.7"/><circle cx="20.7" cy="11.8" r="5.7"/><circle cx="18.1" cy="19.7" r="5.7"/><circle cx="9.9" cy="19.7" r="5.7"/><circle cx="7.3" cy="11.8" r="5.7"/>
+     <circle cx="14" cy="14" r="4" fill="#ffa819"/>
    </g>
-   <path fill="#337ff3" d="M15 29q2-11 14-11h20c9 0 13 6 11 15l-6 27h25c9 0 13 5 11 14l-1 4q-2 11-14 11H19C9 89 4 83 6 73Z"/>
-   <path fill="#143f9f" d="M21 39c1-7 5-10 12-10h11c6 0 10 4 8 11l-1 5c-1 6-5 9-11 9H28c-6 0-10-4-8-11Z"/>`
+   <path class="l-star" fill="#ffb421" d="M74 15c2-4 5-3.5 6.5.5l2.5 7.7 7.6 2.2c4 1 4.5 4.5.9 7l-6.4 4.7.1 7.9c0 4-3.5 5.5-6.8 3.1L72 43.5 64.5 46c-4 1.3-6.3-1.5-5-5.3l2.5-7.1-4.9-6.7c-2.4-3.5-.5-6.8 3.6-6.7l8.1.2Z"/>`,
+  // Chat — cat ears, a reply tail and typing dots.
+  `<path fill="#996bfa" d="M7 33 8 11q.5-8 7-4l10 7q5-1 10 0l10-7q7-4 7 4v41q0 3 3 3h22c9 0 15 5 15 14S86 83 77 83H58L45 93c-3 2-6 1-6-3v-7H26C14 83 7 76 7 64Z"/>
+   <path fill="#d3b8ff" d="M13 13.5 20 18l-7 4zm34 0L40 18l7 4Z"/>
+   <circle class="l-dot" fill="#b192ff" cx="62" cy="39" r="5"/>
+   <circle class="l-dot l-mid" fill="#a37cff" cx="75" cy="39" r="5"/>
+   <circle class="l-dot l-late" fill="#8955f1" cx="88" cy="39" r="5"/>`,
+  // Bot — a square headset, receiver and two status lights.
+  `<g class="l-aerial">
+     <path d="M32 23V8" stroke="#337ff3" stroke-width="5"/>
+     <circle class="l-beacon" cx="32" cy="8" r="6.5" fill="#53ceff"/>
+   </g>
+   <rect x="1" y="31" width="62" height="17" rx="6" fill="#2363cc"/>
+   <path fill="#438efe" d="M7 32q0-14 14-14h22q14 0 14 14v25q0 3 3 3h18q13 0 13 13v3q0 13-13 13H22Q7 89 7 74Z"/>
+   <rect x="12" y="25" width="40" height="29" rx="11" fill="#e9fbff"/>
+   <g fill="#a1f6ff"><rect x="62" y="72" width="6" height="6" rx="1.5"/><rect class="l-status" x="73" y="72" width="6" height="6" rx="1.5"/></g>`
+];
+const smiles=[
+  '<path d="M-4.5 6Q0 13 4.5 6" stroke="#231f20" stroke-width="2.6" stroke-linecap="round" fill="none"/>',
+  '<path d="M-4 6q4 4.6 8 0" stroke="#231f20" stroke-width="2.5" stroke-linecap="round" fill="none"/>',
+  '<path d="M-6 6q3 5 6 .5 3 4.5 6-.5" stroke="#231f20" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
+  '<path d="M-4.5 6h9c0 6-9 6-9 0Z"/>'
 ];
 function mascot(index){
-  const bot=index===3;
-  const eye='<rect x="-3.5" y="-9" width="7" height="18" rx="3.5" transform="rotate(16)"/>';
-  const face=bot?'translate(36 41.5) scale(.87 .76)':'translate(34 33)';
+  const eye='<circle r="5.2"/><circle fill="white" cx="-1.6" cy="-1.7" r="1.65"/>';
+  const face=['29 35','30 35','30 35','32 37'][index];
   return `<svg class="mascot mascot-${index}" viewBox="0 0 96 96" aria-hidden="true">
     <g class="l-body">${lMarks[index]}
-      <g transform="${face}" fill="white"><g class="l-eyes">
-        <g transform="translate(-7 0)">${eye}</g><g transform="translate(7 0)">${eye}</g>
-      </g></g>
+      <g transform="translate(${face})" fill="#231f20">
+        <g fill="${['#ff5949','#ffacae','#ffb5e7','#ffafbf'][index]}">
+          <ellipse cx="-14" cy="7.4" rx="4" ry="2.3"/><ellipse cx="14" cy="7.4" rx="4" ry="2.3"/>
+        </g>
+        <g class="l-eyes"><g transform="translate(-9.4 0)">${eye}</g><g transform="translate(9.4 0)">${eye}</g></g>
+        <g transform="translate(0 1.4)">${smiles[index]}</g>
+      </g>
     </g>
   </svg>`;
 }
@@ -469,9 +485,6 @@ function setMotion(){
   if(!motion&&!paused&&!reduced.matches)root.classList.add('resumed');
   motion=!(paused||reduced.matches);
   root.classList.toggle('still',!motion);
-  const logo=$('header .logo');
-  const logoFile='lure-ai.svg';
-  if(logo.getAttribute('src')!==logoFile)logo.src=logoFile;
   toggle.hidden=reduced.matches;
   if(!motion)slides.forEach(el=>{el.classList.remove('staging');el.getAnimations().forEach(a=>a.cancel())});
   restartClock();
