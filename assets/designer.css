@@ -1,0 +1,126 @@
+/* One-to-one coaching */
+.coaching .coach-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  font-size: 15px;
+}
+.coach-price strong {
+  color: var(--ink);
+  font-size: clamp(25px, 2vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -.035em;
+}
+.coach-price a {
+  margin-left: 16px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.coaching .port-reply p:nth-of-type(even) {
+  margin-left: auto;
+  background: var(--ink);
+  color: white;
+  border-radius: 16px 16px 3px;
+}
+.coaching .port-reply small { font-size: 12px; margin: 18px 0 0; }
+.coaching .port-caption { flex-wrap: wrap; }
+.coaching .port-caption span { color: var(--accent); font-weight: 700; }
+.coach-heading, .coach-fees {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+.coach-heading { align-items: end; }
+.coach-heading > p { max-width: 30em; font-size: clamp(16px, 1.28vw, 21px); }
+.coach-work {
+  list-style: none;
+  margin-top: clamp(30px, 4vw, 64px);
+  padding: 0;
+}
+.coach-work li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1.6fr);
+  gap: 6%;
+  padding: clamp(25px, 2.6vw, 40px) 0;
+  border-top: 1px solid var(--line);
+}
+.coach-work li:last-child { padding-bottom: 0; }
+.coach-work span, .coach-work h4, .coach-timing dt {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.coach-work h4 { color: var(--sub); }
+.coach-work h3, .coach-timing h3, .coach-fees h3 {
+  font-size: clamp(19px, 1.52vw, 24px);
+  line-height: 1.45;
+}
+.coach-timing > div { display: grid; grid-template-columns: 5em 1fr; gap: 10px; }
+.coach-timing > div + div { margin-top: 25px; padding-top: 25px; border-top: 1px solid var(--line); }
+.coach-timing dt { padding-top: 2px; }
+.coach-timing h3 + p, .coach-fees h3 + p { margin-top: 8px; }
+.coach-fees {
+  background: var(--pane);
+  border-radius: var(--edge);
+  padding: clamp(30px, 3.8vw, 64px);
+  align-items: center;
+}
+.coach-fees h2 { font-size: clamp(31px, 3.2vw, 50px); }
+.coach-fees h2 + p { margin-top: 18px; }
+.coach-fees p + h3 { margin-top: 28px; }
+.coach-fees strong { color: var(--ink); }
+.coach-fees .port-link { margin-top: 12px; }
+.coach-gifts {
+  background: white;
+  border-radius: 16px;
+  padding: clamp(20px, 2.4vw, 38px);
+}
+.coach-gifts h3 { margin-bottom: 22px; }
+.coach-gifts h4 { line-height: 1.55; font-size: 17px; }
+.coach-gifts .port-steps li { gap: 13px; }
+.coach-gifts .port-steps li + li { padding-top: 17px; margin-top: 17px; }
+.coach-gifts .port-steps p { font-size: 15px; margin-top: 5px; }
+.coach-gifts .port-steps li > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: var(--accent);
+  background: #fff0e3;
+  border-radius: 50%;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  font-weight: 700;
+  font-size: 13px;
+}
+@media (max-width: 1080px) {
+  .coach-work li, .coach-fees, .coach-heading { column-gap: 4%; }
+  .coach-fees { padding: 28px; }
+}
+@media (max-width: 850px) {
+  .coach-heading, .coach-fees { grid-template-columns: 1fr; gap: 20px; }
+  .coach-work li { grid-template-columns: 1fr 1.25fr; gap: 16px 6%; }
+  .coach-work h3 { grid-column: 1 / -1; }
+  .coach-work span { display: inline; margin-right: 12px; }
+  .coach-work h4 { margin-bottom: 5px; }
+}
+@media (max-width: 620px) {
+  .coach-work li { grid-template-columns: 1fr; }
+  .coach-work h4 { color: var(--ink); }
+  .coach-timing > div { grid-template-columns: 1fr; gap: 0; }
+  .coach-fees { padding: 25px 16px 16px; }
+  .coach-fees > div:first-child { padding: 0 6px; }
+  .coach-gifts { padding: 20px 15px; }
+  .coach-gifts .port-steps li { gap: 9px; }
+  .coaching .port-reply p { max-width: 95%; }
+}
+@media (max-width: 380px) {
+  .coach-price a { margin: 8px 0 0; width: 100%; }
+}

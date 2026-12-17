@@ -20,7 +20,7 @@
     <section id="lulu-panel" aria-label="Lulu 諮詢" hidden>
       <div class="lulu-head">
         ${mascot}
-        <h2>嗨！我是 Lulu<br>今天想了解什麼呢？</h2>
+        <h2>嗨！我是 Lulu，<br>今天想了解什麼呢？</h2>
         <button type="button" class="lulu-close" aria-label="關閉諮詢選單">${close}</button>
       </div>
       <div class="lulu-list" data-source="lulu">

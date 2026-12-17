@@ -7,12 +7,12 @@
   const prefill = text => 'https://line.me/R/oaMessage/%40622mpcjb/?' + encodeURIComponent(text.trim());
   const names = {
     luredash:'luredash', lurechat:'lurechat', lurebiz:'lurebiz', lurebot:'lurebot',
-    beautyos:'BeautyOS', 'meimate-store':'meimate 門市端', 'meimate-b':'meimate 設計師端', 'meimate-c':'meimate 顧客端',
+    beautyos:'meimate 門市端', 'meimate-store':'meimate 門市端', 'meimate-b':'meimate 設計師端', 'meimate-c':'meimate 顧客端',
     marketing:'數位行銷', social:'社群經營', ads:'廣告代操', web:'網站製作', seo:'網站內容與 SEO',
     designer:'設計師一對一陪跑', audit:'美業健檢', systems:'店務及預約系統', security:'資料安全',
     lurevid:'lurevid', luremusic:'luremusic', lureline:'lureline', luresign:'luresign'
   };
-  const plans = {essential:'Essential', growth:'Growth', business:'Business',
+  const plans = {business:'Business',
     starter:'Starter', pro:'Pro', enterprise:'Enterprise'};
   const route = location.pathname.replace(/\/index\.html$|\/$/, '').split('/').pop();
   const page = document.body.dataset.product || (Object.hasOwn(names,route) ? route : '');

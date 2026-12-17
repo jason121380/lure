@@ -169,3 +169,13 @@
 @media (max-width:990px) {
   .prices #luredash td .pill {padding-inline:9px;font-size:13px}
 }
+
+.meimate-rates{grid-template-columns:repeat(2,minmax(0,1fr))}
+.meimate-rates article{padding:clamp(20px,2.6vw,36px)}
+.rate-calc:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:10px;width:100%;margin:auto 0 22px;border-top:1px solid var(--line);padding-top:20px}
+.rate-calc label{font-size:15px}
+.rate-calc input{font:inherit;font-size:16px;min-height:44px;width:85px;padding:6px 10px;border-radius:12px;border:1px solid #d4d4d4;color:var(--ink);background:white}
+.rate-calc output{margin-left:auto;font-size:17px;font-weight:700;overflow-wrap:anywhere}
+.rate-calc [aria-invalid=true]+output{color:#a52239;font-size:14px}
+.rate-detail{align-self:center;display:flex;gap:22px;flex-wrap:wrap}
+@media(max-width:740px){.meimate-rates{grid-template-columns:1fr}}

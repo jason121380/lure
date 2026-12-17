@@ -1,6 +1,26 @@
 (() => {
   const page = document.querySelector('.prices');
   const money = amount => 'NT$' + amount.toLocaleString('zh-TW');
+  page.querySelectorAll('.meimate-rates article').forEach(card => {
+    const rate = Number(card.querySelector('[data-monthly]').dataset.monthly);
+    const input = card.querySelector('input');
+    const output = card.querySelector('output');
+    const inquiry = card.querySelector('[data-consult]');
+    const unit = card.dataset.product === 'meimate-store' ? ' 家門市' : ' 位設計師';
+    function estimate() {
+      const count = input.valueAsNumber;
+      const valid = Number.isSafeInteger(count * rate) && Number.isInteger(count) && count >= 1;
+      input.setAttribute('aria-invalid', String(!valid));
+      output.value = valid ? '每月 ' + money(count * rate) : '請輸入正整數';
+      inquiry.dataset.message = valid
+        ? '您好，我想了解 ' + inquiry.dataset.planLabel + '。' + count + unit + '，試算月費為 ' + money(count * rate) + '，請問如何開通？'
+        : '';
+    }
+    card.querySelector('.rate-calc').hidden = false;
+    input.addEventListener('input', estimate);
+    estimate();
+  });
+
   const tier = page.querySelector('#social-tier');
   const spend = page.querySelector('#ad-spend');
   const monthlyRates = page.querySelectorAll('#social table [data-monthly]');
