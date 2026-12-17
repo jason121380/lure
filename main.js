@@ -33,50 +33,66 @@ const arrow='<svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path
 const landingPages = new Set(['luredash','lurechat','lurebot']);
 const introPage = name => landingPages.has(name) ? name+'/' : '#'+name;
 const getUrl=name=>'https://'+products.find(row=>row[1]===name)[3];
-// Reuse the exact u outline from the lure.ai wordmark, centred at (48,48).
-const uOutline="M113 115C113 97 119 91 137 91H150C168 91 174 97 174 115V211C174 246 189 264 218 264S262 246 262 211V115C262 97 268 91 286 91H299C317 91 323 97 323 115V211C323 278 284 317 218 317S113 278 113 211Z";
-const uArtwork=[
-  ['#f76210','<path class="u-trend" d="M39 35 57 17M39.8 16.5H54Q57.5 16.5 57.5 20V34.5" stroke="#f76210" fill="none" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>'],
-  ['#0a9e83','<path class="u-star" d="M46.3 12.5C46.8 10.5 49.2 10.5 49.7 12.5C51.7 19.9 54 22.2 60.9 24.2C63.1 24.8 63.1 27.2 60.9 27.8C54 29.8 51.7 32.1 49.7 39.5C49.2 41.5 46.8 41.5 46.3 39.5C44.3 32.1 42 29.8 35.1 27.8C32.9 27.2 32.9 24.8 35.1 24.2C42 22.2 44.3 19.9 46.3 12.5Z"/>'],
-  ['#8254de','<path class="u-quote" d="M46.6 21.4C46.6 29 43.6 34.8 37.7 37.4C34.6 38.6 32.5 35 35.2 32.7C37.4 30.8 38.7 29 39.3 26.7C36 26 34.3 24 34.3 21C34.3 17.2 36.9 14.6 40.4 14.6C44 14.6 46.6 17.2 46.6 21.4Z"/><path class="u-quote u-late" d="M61.6 21.4C61.6 29 58.6 34.8 52.7 37.4C49.6 38.6 47.5 35 50.2 32.7C52.4 30.8 53.7 29 54.3 26.7C51 26 49.3 24 49.3 21C49.3 17.2 51.9 14.6 55.4 14.6C59 14.6 61.6 17.2 61.6 21.4Z"/>'],
-  ['#3168df','<g class="u-orbit"><path d="M45.6 15.4A10.9 10.9 0 1 0 58.7 28.4" stroke="#3168df" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="56.1" cy="17.9" r="4.25"/></g>']
+// Colour, letter outline, face origin and animated detail for each product.
+const productMarks=[
+  {
+    color:'#f76210', face:[20.5,42],
+    body:'M7 18C7 9 11 5 20 5H43C72 5 90 21 90 48S72 91 43 91H20C11 91 7 87 7 78ZM34 28V68H43C56 68 64 61 64 48S56 28 43 28Z',
+    detail:'<g transform="translate(47.5 48)"><path class="mark-trend" d="M-7 7 6.5-6.5M-6.7-7H4.3Q7-7 7-4.3V6.7" stroke="#f76210" fill="none" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/></g>'
+  },
+  {
+    color:'#0a9e83', face:[17.5,44],
+    body:'M91 53V70C91 78 88 82 82 85C74 89 62 92 50 92C21 92 5 75 5 48C5 21 23 4 51 4C65 4 76 8 83 15C88 20 88 25 83 30L80 33C76 37 72 37 66 33C62 30 57 28 50 28C38 28 30 36 30 48C30 62 37 71 52 71C58 71 63 70 68 67V61H60C54 61 51 58 51 52V50C51 44 54 41 60 41H80C88 41 91 44 91 53Z',
+    detail:'<g transform="translate(40.5 48) scale(.82)"><path class="mark-star" d="M-1.4-8.3Q0-12 1.4-8.3Q2.8-2.9 7.6-1.5Q11.6 0 7.6 1.5Q2.8 2.9 1.4 8.3Q0 12-1.4 8.3Q-2.8 2.9-7.6 1.5Q-11.6 0-7.6-1.5Q-2.8-2.9-1.4-8.3Z"/></g>'
+  },
+  {
+    color:'#8254de', face:[16.2,43],
+    body:'M4 80V19C4 9 8 5 18 5H21C28 5 32 8 35 14L48 40L61 14C64 8 68 5 75 5H78C88 5 92 9 92 19V80C92 88 89 91 81 91H79C71 91 68 88 68 80V49L58 67C56 71 53 73 48 73S40 71 38 67L28 49V80C28 88 25 91 17 91H15C7 91 4 88 4 80Z',
+    detail:'<g transform="translate(48 14.3) scale(.82)"><path class="mark-quote" d="M-1-3Q-1 4-7 7C-9 8-11 5-9 3L-7 1.2C-12-.1-11-7.7-5.5-7.7Q-1-7.7-1-3Z"/><path class="mark-quote mark-late" d="M10-3Q10 4 4 7C2 8 0 5 2 3L4 1.2C-1-.1 0-7.7 5.5-7.7Q10-7.7 10-3Z"/></g>'
+  },
+  {
+    color:'#3168df', face:[23,40],
+    body:'M9 16C9 8 12 5 20 5H26C34 5 37 8 37 16V56C37 63 40 66 47 66H78C86 66 89 69 89 77V80C89 88 86 91 78 91H34C17 91 9 83 9 66Z',
+    detail:'<g transform="translate(66 35)"><g class="mark-orbit"><path d="M-3.5-15A15.4 15.4 0 1 0 15 3.5" stroke="#3168df" stroke-width="7.6" stroke-linecap="round" fill="none"/><circle cx="11.5" cy="-11.5" r="6.1"/></g></g>'
+  }
 ];
 function mascot(index){
-  const [color,accent]=uArtwork[index];
+  const {color,body,face,detail}=productMarks[index];
   return `<svg aria-hidden="true" class="mascot mascot-${index}" viewBox="0 0 96 96">
     <g fill="${color}">
-      <path transform="translate(48 48) scale(.38) translate(-218 -204)" d="${uOutline}"/>
-      <g transform="translate(0 6)">${accent}</g>
-      <g transform="translate(48 80)"><g class="u-eyes" fill="white">
-        <circle cx="-5.6" r="2.8"/><circle cx="5.6" r="2.8"/>
-      </g></g>
+      <path d="${body}" fill-rule="evenodd"/>
+      ${detail}
+      <g transform="translate(${face.join(' ')})">
+        <g class="mark-eyes" fill="#fff"><circle cx="-5.4" r="3.05"/><circle cx="5.4" r="3.05"/></g>
+        <path d="M-3.2 6.2C-1.8 9 1.8 9 3.2 6.2" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round"/>
+      </g>
     </g>
   </svg>`;
 }
 const cases=[
   {job:'Meta 廣告',shortcut:'這週的私訊成本變高了',time:'09:30',
-   lead:'店長早安！這週霧棕染髮廣告的每則私訊成本是 NT$86，比上週多了 NT$12。',
+   lead:'店長早安！這週 Meta 廣告的每則私訊成本是 NT$86，比上週多了 NT$12。',
    request:'先不加預算，可以怎麼調整？',
-   reply:'先測試作品照。用一樣的預算，分別投放染後近照和染前染後對照圖。',
+   reply:'保留原本的預算，分成兩組。試試一張作品照、一張服務流程圖。',
    other:'怎麼知道該留哪一張？',answer:'先比較兩張圖各帶來多少有效私訊，再對照預約和到店紀錄。把預算留給到店成本較低的那一張。',
    label:'Meta 廣告成效',result:'每則私訊成本'},
   {job:'Google 評論',shortcut:'收到一則新的五星評論',time:'11:05',
-   lead:'Google 商家有一則新評論。「第一次染霧棕，顏色好自然！設計師還教我怎麼吹整。」',
+   lead:'Google 商家有一則新評論。「第一次來就很安心，店員把每個步驟都講得好清楚！」',
    request:'想回得親切一點，可以怎麼寫？',
-   reply:'提到客人喜歡的髮色和吹整細節，回覆會更像你。',
-   other:'改成設計師的口吻',answer:'「好開心你喜歡這次的霧棕色！回家試試今天教你的吹法，有哪裡卡住，隨時傳訊息問我。」',
-   label:'Google 評論回覆草稿',result:'謝謝你喜歡這次的霧棕色！回家試試今天的吹整方法，有問題歡迎再來問我們。'},
-  {job:'Messenger 私訊',shortcut:'客人問霧棕色要不要漂',time:'13:45',
-   lead:'染髮廣告有新私訊。「想染照片裡的霧棕色，要漂嗎？大概要多少錢？」',
-   request:'還沒看到她的頭髮，先問什麼好？',
-   reply:'先問髮長和染髮紀錄，才能估算費用。',
-   other:'客人說上次染過黑色',answer:'「謝謝你先告訴我！之前染過黑色，會影響這次上色。可以先傳一張自然光下的髮色照嗎？是否要漂，我們看過現場髮況再確認。」',
-   label:'Messenger 回覆建議',result:'方便傳一張自然光下的髮色照，告訴我上次染髮的時間嗎？我先幫你評估費用和適合的髮色。'},
+   reply:'客人特別提到說明清楚，可以從這個細節回覆。',
+   other:'改成店長的口吻',answer:'「謝謝你第一次來就願意分享！我會把這段話帶給今天接待你的同事。」',
+   label:'Google 評論回覆草稿',result:'很開心我們的說明讓你第一次來就覺得安心。還有想了解的細節，隨時都可以問我們！'},
+  {job:'Messenger 私訊',shortcut:'客人想知道體驗費用',time:'13:45',
+   lead:'廣告有新私訊。「請問第一次體驗多少錢？兩個人一起去可以嗎？」',
+   request:'報價前，先問什麼好？',
+   reply:'先確認想體驗的項目和門市，再提供對應的價目表。',
+   other:'兩個人想同一時段',answer:'「你們希望哪一天、幾點到店呢？我先幫你確認有沒有兩個人一起體驗的時段。」',
+   label:'Messenger 回覆建議',result:'你們想在哪間門市體驗哪個項目呢？我幫你確認兩人的費用和可預約時段。'},
   {job:'LINE 群組',shortcut:'群組裡有人想預約週六',time:'16:20',
-   lead:'LINE 群組收到提問。「想約週六染髮，要怎麼預約？」',
+   lead:'LINE 群組收到提問。「週六還有空嗎？想約兩個人。」',
    request:'可以先幫我問清楚時段嗎？',
    reply:'依照你設定的預約流程，先詢問時段，再由門市確認空檔。',
-   other:'如果客人有指定設計師呢？',answer:'可以在流程裡多問一句「有指定的設計師嗎？」再由門市核對班表，確認可預約的時間。',
+   other:'有多間分店怎麼問？',answer:'可以在流程裡多問一句「想預約哪一間分店呢？」再由門市核對班表，確認可預約的時間。',
    label:'LINE 群組自動回覆示例',result:'週六上午或下午，哪個時段比較方便呢？我們會幫你查看可預約的時間。'}
 ];
 const chart=`<svg viewBox="0 0 210 42" class="cost-chart" preserveAspectRatio="none" aria-hidden="true">
@@ -278,16 +294,16 @@ new IntersectionObserver(([entry])=>{
 },{threshold:[0,.25]}).observe(showcase);
 const previews=[
   `<div class="mini-report"><div>每則私訊成本 <span>近 7 天</span></div><div class="cost"><span><b>NT$86</b>比上週多 NT$12</span>${chart}</div></div>
-    <div class="mini-note">${mascot(0)}<div><b>AI 投放建議</b><p>先保持預算，測試兩張不同的作品照。</p></div></div>`,
-  `<div class="mini-report"><div>Google 商家 <span class="stars" aria-label="五星">★★★★★</span></div><p>霧棕色好自然，回家也很好整理！</p></div>
-    <div class="mini-note">${mascot(1)}<div><b>AI 回覆草稿</b><p>謝謝你喜歡霧棕色！很開心你回家也能輕鬆整理。</p></div></div>`,
-  `<div class="inbox"><div>Messenger · 染髮廣告</div><span>請問這個髮色需要漂嗎？</span></div>
-    <div class="mini-note">${mascot(2)}<div><b>AI 建議先確認髮況</b><p>方便傳張現在的髮色照，讓我看看底色嗎？</p></div></div>`,
+    <div class="mini-note">${mascot(0)}<div><b>AI 投放建議</b><p>維持預算，測試作品照和服務流程圖。</p></div></div>`,
+  `<div class="mini-report"><div>Google 商家 <span class="stars" aria-label="五星">★★★★★</span></div><p>第一次來，店員說明得很清楚！</p></div>
+    <div class="mini-note">${mascot(1)}<div><b>AI 回覆草稿</b><p>很開心我們的說明讓你第一次來就覺得安心！</p></div></div>`,
+  `<div class="inbox"><div>Messenger · 體驗廣告</div><span>請問兩個人體驗多少錢？</span></div>
+    <div class="mini-note">${mascot(2)}<div><b>AI 建議先確認需求</b><p>想在哪間門市體驗哪個項目呢？</p></div></div>`,
   `<div class="flow"><div>LINE 官方帳號 <span>預約流程</span></div>
     ${['收到群組提問','AI 辨識預約需求','依設定詢問時段'].map(s=>`<p>${icon('M4 12l5 5 11-11')}${s}</p>`).join('')}</div>`
 ];
 $('.featured').innerHTML=featured.map((f,i)=>`<article id="${f.name}">
-  <div class="product-title"><h3>${f.name}</h3>${mascot(i)}</div>
+  <a class="product-title" href="${landingPages.has(f.name) ? introPage(f.name) : getUrl(f.name)}" ${landingPages.has(f.name) ? '' : 'target="_blank" rel="noopener"'}><h3>${f.name}</h3>${mascot(i)}</a>
   <h4>${f.question}</h4><p>${f.desc}</p>
   <div class="product-actions"><button aria-label="詢問 ${f.name} 月費">詢問月費</button>${!landingPages.has(f.name) ? '' : '<a class="card-link" href="'+introPage(f.name)+'" aria-label="了解 '+f.name+' 功能">看功能</a>'}<a href="${getUrl(f.name)}" target="_blank" rel="noopener" aria-label="開啟 ${f.name}">開啟平台 ${arrow}</a></div>
   <div class="mini-app" aria-hidden="true">${previews[i]}</div>
@@ -309,16 +325,16 @@ function filter(i){all('.filters button').forEach((b,k)=>b.setAttribute('aria-pr
 all('.filters button').forEach((b,i)=>b.onclick=()=>filter(i));filter(0);
 const lessons=[
   {topic:'社群貼文',
-    prompt:'你是髮型設計師。請用第一人稱寫一則 80 字內的 IG 貼文。顧客想讓深色頭髮有變化，又不想太高調。這次選了霧棕色。語氣自然，最後邀請讀者傳照片諮詢。不要自行加入價格或保證效果。',
-    draft:'想換個髮色，又怕太高調？這次我幫客人選了霧棕，保留深髮的沉穩，多一點柔和的棕色。想知道自己適合哪種棕？傳張現在的髮色照給我聊聊。',
-    check:'比對作品實際髮色，確認文字符合設計師平常的口吻，也確認照片已取得顧客同意再發布。'},
+    prompt:'你是美甲師。請用第一人稱寫一則 80 字內的 IG 貼文。顧客想讓指尖有變化，又不想太高調。這次選了細線法式美甲。語氣自然，最後邀請讀者傳照片諮詢。不要自行加入價格或保證效果。',
+    draft:'想讓指尖有點變化，又怕太高調？這次我用細細的白線勾勒指尖，搭配透粉底色。想試試看法式美甲嗎？傳張指甲照給我聊聊。',
+    check:'核對作品的款式和顏色，確認文字符合美甲師平常的口吻，也確認照片已取得顧客同意再發布。'},
   {topic:'私訊問價',
-    prompt:'客人問「染照片裡的霧棕色要多少錢？」請用親切的繁體中文回覆，先問髮長與染髮紀錄。說明需看現場髮況才能確認是否要漂髮。不要自行報價或安排時段。',
-    draft:'您好！方便告訴我頭髮現在多長、最近一次染髮是什麼時候嗎？我先幫您估費用。需不需要漂髮，還要看過現場髮況才能確認。',
+    prompt:'客人問「做照片裡的法式美甲要多少錢？」請用親切的繁體中文回覆，先問是否需要卸甲與延甲。說明要確認款式和服務項目才能估價。不要自行報價或安排時段。',
+    draft:'您好！請問您需要卸甲或延甲嗎？也想跟您確認，是要做照片裡的細線法式款嗎？確認款式和服務項目後，我再幫您估價。',
     check:'對照店內收費標準，確認加價條件。客人回覆後再說明價格，並提供確實可約的時段。'},
   {topic:'評論回覆',
-    prompt:'Google 商家收到評論「髮型很喜歡，但預約後還是等了半小時。」請用店長的口吻寫一段公開回覆。謝謝客人、為等候致歉，邀請對方私下聯絡，不揭露個資，也不承諾補償。',
-    draft:'謝謝您喜歡這次的髮型。已經預約卻還要多等半小時，耽誤您的時間，真的很抱歉。方便的話，請私訊我們當天的預約時段，讓我了解是哪個環節讓您久等了。',
+    prompt:'Google 商家收到評論「很喜歡這次的美甲，但預約後還是等了半小時。」請用店長的口吻寫一段公開回覆。謝謝客人、為等候致歉，邀請對方私下聯絡，不揭露個資，也不承諾補償。',
+    draft:'謝謝您喜歡這次的美甲。已經預約卻還要多等半小時，耽誤您的時間，真的很抱歉。方便的話，請私訊我們當天的預約時段，讓我了解是哪個環節讓您久等了。',
     check:'確認回覆有提到顧客在意的等候問題。勿在公開評論中提及顧客姓名、電話或預約資料。'}
 ];
 const lessonButtons=all('.lesson-options button');
@@ -398,37 +414,16 @@ $('.money').textContent='NT$ '+Math.round(n*k).toLocaleString();$('#extra').text
 const inputs=all('input');$('#inputs').oninput=update;update()
 
 
-const root=document.documentElement, header=$('header'),menu=$('#menu'),nav=$('nav'),toggle=$('#pause');
-function menuOpen(open) {
-  menu.setAttribute('aria-expanded',String(open));
-  menu.setAttribute('aria-label', open?'關閉選單':'開啟選單');
-  nav.classList.toggle('open',open);
-}
-menu.onclick=()=>menuOpen(!nav.classList.contains('open'));
-document.addEventListener('click',e=>{if(!menu.contains(e.target))menuOpen(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){menuOpen(false);menu.focus()}});
-
+const root=document.documentElement,toggle=$('#pause');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)'),narrow=matchMedia('(max-width:850px)');
 let paused=false, motion=!reduced.matches, pending=0, mx=0, my=0, x=0, y=0;
-const progress=$('#progress');
-const steps=all('nav a[href^="#"]')
-  .map(link=>({link,section:document.getElementById(link.hash.slice(1))}))
-  .filter(step=>step.section);
 const scenes=all('.light').map(art=>({art,items:[...art.children].map((el,k)=>({el,k,dy:+el.dataset.shift,dx:+el.dataset.side}))}));
 const bound=(n,a,b)=>Math.max(a,Math.min(b,n));
-let active=-1;
+
 function render(){
   pending=0;
-  const h=innerHeight,st=scrollY,limit=Math.max(1,root.scrollHeight-h);
-  const pos=steps.map(s=>s.section.getBoundingClientRect().top);
+  const h=innerHeight,st=scrollY;
   const rects=scenes.map(s=>s.art.getBoundingClientRect());
-  const now=pos.reduce((n,top,k)=>top<Math.min(245,h*.38)?k:n,-1);
-  if(now!==active){
-    active=now;
-    steps.forEach(({link},i)=>{if(i===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});
-  }
-  header.classList.toggle('frost',st>6);
-  progress.style.transform='scaleX('+bound(st/limit,0,1)+')';
   if(!motion)return;
   const phase=bound(st/Math.max(h*.44,240),0,1);
   root.style.setProperty('--view-scale',String(1+.014*phase));

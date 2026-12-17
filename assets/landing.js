@@ -1,27 +1,26 @@
 (() => {
-  const progress = document.querySelector('#progress');
-  let queued = false;
-  function paintProgress() {
-    const length = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = length > 0 ? Math.min(1, Math.max(0, window.scrollY / length)) : 0;
-    progress.style.transform = 'scaleX(' + ratio + ')';
-    queued = false;
-  }
-  function update() {
-    if (!queued) requestAnimationFrame(paintProgress);
-    queued = true;
-  }
-  window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  window.addEventListener('load', update);
-  update();
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const entered = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue;
-      target.classList.add('arrived');
-      entered.unobserve(target);
-    }
-  }, {rootMargin:'0px 0px -14px'});
-  document.querySelectorAll('main > :not(.hero), .plan').forEach(el => entered.observe(el));
+  const root=document.documentElement;
+  const view = document.getElementById('preview');
+  if (typeof view.showModal !== 'function') return;
+  view.querySelector('button').addEventListener('click', () => view.close());
+  view.addEventListener('click', e => {
+    if (e.target === view) view.close();
+  });
+  document.querySelectorAll('.frame img').forEach(img => {
+    const link = document.createElement('a');
+    link.href = '#preview';
+    link.className = 'zoom-link';
+    link.setAttribute('aria-label', '放大檢視：' + img.alt);
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const copy = img.cloneNode();
+      copy.loading = 'lazy';
+      view.querySelector('.preview-shot').replaceChildren(copy);
+      view.querySelector('#preview-title').textContent = img.alt;
+      view.showModal();
+    });
+    img.after(link);
+  });
+  root.classList.add('with-zoom');
 })();

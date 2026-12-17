@@ -3,10 +3,10 @@
   const film = document.getElementById('film');
   if (!film || typeof mascot !== 'function') return;
   const scenes = [
-    [0,'luredash','Meta 廣告','想主打霧棕染髮，<br>哪張照片更吸睛？','AI 建議用相同預算測試兩張作品照，比較每則私訊的成本。'],
-    [2,'lurechat','Messenger 私訊','「這個髮色要漂嗎？<br>大概多少錢？」','AI 建議回覆「可以傳張現在的髮色照嗎？我先看看底色和髮長。」'],
-    [3,'lurebot','LINE 群組','「週六下午，<br>還能約染髮嗎？」','依設定自動回覆「想約幾點、做什麼項目呢？請稍候，讓設計師確認空檔。」'],
-    [1,'lurebiz','Google 商家評論','「顏色好自然，<br>同事都問我在哪染！」','AI 回覆草稿「謝謝你喜歡這次的霧棕色！期待下次再見。」']
+    [0,'luredash','Meta 廣告','想主打法式美甲，<br>哪張照片更吸睛？','AI 建議用相同預算測試兩張作品照，比較每則私訊的成本。'],
+    [2,'lurechat','Messenger 私訊','「這款要卸甲嗎？<br>大概多少錢？」','AI 建議回覆「方便傳張現在的指甲照嗎？我先幫你評估卸甲費用。」'],
+    [3,'lurebot','LINE 群組','「週六下午，<br>還能約美甲嗎？」','依設定自動回覆「想約幾點、做哪一款呢？請稍候，讓門市確認空檔。」'],
+    [1,'lurebiz','Google 商家評論','「線條好細緻，<br>同事都問我在哪做！」','AI 回覆草稿「謝謝你喜歡這次的法式美甲！期待下次再見。」']
   ];
   const icon = path => '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="'+path+'"/></svg>';
   const play = icon('M6 4Q6 2.4 7.5 3.3L21 11Q22.5 12 21 13L7.5 20.7Q6 21.6 6 20Z');

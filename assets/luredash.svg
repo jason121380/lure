@@ -1,35 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-6 -6 108 108" role="img" aria-label="luredash" class="mascot mascot-0">
 <title>luredash</title>
 <style>
-.mascot{--u-loop:4s ease-in-out infinite}
-.mascot-1{--u-delay:.28s}
-.mascot-2{--u-delay:.56s}
-.mascot-3{--u-delay:.84s}
-.mascot .u-eyes{animation:u-blink var(--u-loop);animation-delay:var(--u-delay,0s)}
-.mascot .u-trend{transform-origin:48px 26px;animation:u-rise var(--u-loop)}
-.mascot .u-star{transform-origin:48px 26px;animation:u-star var(--u-loop)}
-.mascot .u-quote{animation:u-reply var(--u-loop)}
-.mascot .u-late{animation-delay:.16s}
-.mascot .u-orbit{transform-origin:48px 26px;animation:u-orbit var(--u-loop)}
-@keyframes u-blink{
+.mascot{--mark-loop:4s ease-in-out infinite}
+.mascot-1{--mark-delay:.28s}
+.mascot-2{--mark-delay:.56s}
+.mascot-3{--mark-delay:.84s}
+.mascot .mark-eyes{animation:mark-blink var(--mark-loop);animation-delay:var(--mark-delay,0s)}
+.mascot .mark-trend{transform-origin:0 0;animation:mark-rise var(--mark-loop)}
+.mascot .mark-star{transform-origin:0 0;animation:mark-star var(--mark-loop)}
+.mascot .mark-quote{animation:mark-reply var(--mark-loop)}
+.mascot .mark-late{animation-delay:.16s}
+.mascot .mark-orbit{transform-origin:0 0;animation:mark-orbit var(--mark-loop)}
+@keyframes mark-blink{
   0%,54%,59%,100%{transform:none}
   56.5%{transform:scaleY(.14)}
 }
-@keyframes u-rise{
+@keyframes mark-rise{
   0%,52%,100%{transform:none}
   12%{transform:translateX(-2px) translateY(3px) scale(.82)}
-  29%{transform:translateX(1.5px) translateY(-6px)}
+  29%{transform:translateX(1px) translateY(-3px)}
 }
-@keyframes u-star{
+@keyframes mark-star{
   0%{transform:none}
   20%{transform:rotate(45deg) scale(.68)}
   43%,100%{transform:rotate(90deg)}
 }
-@keyframes u-reply{
+@keyframes mark-reply{
   0%,40%,100%{transform:none}
-  18%{transform:translateY(-6px)}
+  18%{transform:translateY(-3px)}
 }
-@keyframes u-orbit{
+@keyframes mark-orbit{
   0%{transform:none}
   19%{transform:rotate(140deg) scale(.88)}
   53%,100%{transform:rotate(360deg)}
@@ -38,10 +38,11 @@
 </style>
 
     <g fill="#f76210">
-      <path transform="translate(48 48) scale(.38) translate(-218 -204)" d="M113 115C113 97 119 91 137 91H150C168 91 174 97 174 115V211C174 246 189 264 218 264S262 246 262 211V115C262 97 268 91 286 91H299C317 91 323 97 323 115V211C323 278 284 317 218 317S113 278 113 211Z"/>
-      <g transform="translate(0 6)"><path class="u-trend" d="M39 35 57 17M39.8 16.5H54Q57.5 16.5 57.5 20V34.5" stroke="#f76210" fill="none" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/></g>
-      <g transform="translate(48 80)"><g class="u-eyes" fill="white">
-        <circle cx="-5.6" r="2.8"/><circle cx="5.6" r="2.8"/>
-      </g></g>
+      <path d="M7 18C7 9 11 5 20 5H43C72 5 90 21 90 48S72 91 43 91H20C11 91 7 87 7 78ZM34 28V68H43C56 68 64 61 64 48S56 28 43 28Z" fill-rule="evenodd"/>
+      <g transform="translate(47.5 48)"><path class="mark-trend" d="M-7 7 6.5-6.5M-6.7-7H4.3Q7-7 7-4.3V6.7" stroke="#f76210" fill="none" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <g transform="translate(20.5 42)">
+        <g class="mark-eyes" fill="#fff"><circle cx="-5.4" r="3.05"/><circle cx="5.4" r="3.05"/></g>
+        <path d="M-3.2 6.2C-1.8 9 1.8 9 3.2 6.2" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round"/>
+      </g>
     </g>
   </svg>

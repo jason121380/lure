@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-6 -6 108 108" role="img" aria-label="lurebiz" class="mascot mascot-1">
+<title>lurebiz</title>
+<style>
+.mascot{--mark-loop:4s ease-in-out infinite}
+.mascot-1{--mark-delay:.28s}
+.mascot-2{--mark-delay:.56s}
+.mascot-3{--mark-delay:.84s}
+.mascot .mark-eyes{animation:mark-blink var(--mark-loop);animation-delay:var(--mark-delay,0s)}
+.mascot .mark-trend{transform-origin:0 0;animation:mark-rise var(--mark-loop)}
+.mascot .mark-star{transform-origin:0 0;animation:mark-star var(--mark-loop)}
+.mascot .mark-quote{animation:mark-reply var(--mark-loop)}
+.mascot .mark-late{animation-delay:.16s}
+.mascot .mark-orbit{transform-origin:0 0;animation:mark-orbit var(--mark-loop)}
+@keyframes mark-blink{
+  0%,54%,59%,100%{transform:none}
+  56.5%{transform:scaleY(.14)}
+}
+@keyframes mark-rise{
+  0%,52%,100%{transform:none}
+  12%{transform:translateX(-2px) translateY(3px) scale(.82)}
+  29%{transform:translateX(1px) translateY(-3px)}
+}
+@keyframes mark-star{
+  0%{transform:none}
+  20%{transform:rotate(45deg) scale(.68)}
+  43%,100%{transform:rotate(90deg)}
+}
+@keyframes mark-reply{
+  0%,40%,100%{transform:none}
+  18%{transform:translateY(-3px)}
+}
+@keyframes mark-orbit{
+  0%{transform:none}
+  19%{transform:rotate(140deg) scale(.88)}
+  53%,100%{transform:rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){.mascot *{animation:none!important}}
+</style>
+
+    <g fill="#0a9e83">
+      <path d="M91 53V70C91 78 88 82 82 85C74 89 62 92 50 92C21 92 5 75 5 48C5 21 23 4 51 4C65 4 76 8 83 15C88 20 88 25 83 30L80 33C76 37 72 37 66 33C62 30 57 28 50 28C38 28 30 36 30 48C30 62 37 71 52 71C58 71 63 70 68 67V61H60C54 61 51 58 51 52V50C51 44 54 41 60 41H80C88 41 91 44 91 53Z" fill-rule="evenodd"/>
+      <g transform="translate(40.5 48) scale(.82)"><path class="mark-star" d="M-1.4-8.3Q0-12 1.4-8.3Q2.8-2.9 7.6-1.5Q11.6 0 7.6 1.5Q2.8 2.9 1.4 8.3Q0 12-1.4 8.3Q-2.8 2.9-7.6 1.5Q-11.6 0-7.6-1.5Q-2.8-2.9-1.4-8.3Z"/></g>
+      <g transform="translate(17.5 44)">
+        <g class="mark-eyes" fill="#fff"><circle cx="-5.4" r="3.05"/><circle cx="5.4" r="3.05"/></g>
+        <path d="M-3.2 6.2C-1.8 9 1.8 9 3.2 6.2" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round"/>
+      </g>
+    </g>
+  </svg>

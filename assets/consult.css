@@ -1,105 +1,31 @@
 :root:has(#consult[open]){overflow:hidden}
-#consult{
-  --accent:#ff640e;
-  position:fixed;
-  inset:0;
-  width:min(470px,calc(100% - 28px));
-  max-width:none;
-  max-height:calc(100vh - 32px);
-  max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  margin:auto;
-  padding:0;
-  overflow:auto;
-  overscroll-behavior:contain;
-  background:var(--paper,#fafaf9);
-  border:0;
-  border-radius:28px;
-  color:var(--ink,#101010);
-  box-shadow:0 24px 100px #20100429,0 4px 16px #2010040d;
-}
-#consult::backdrop{
-  background:#1716135e;
-  -webkit-backdrop-filter:blur(7px);
-  backdrop-filter:blur(7px);
-}
-.consult-panel{position:relative;padding:clamp(20px,6vw,34px) clamp(20px,6vw,34px) 21px}
-.consult-close{
-  position:absolute;
-  right:14px;
-  top:14px;
-  display:grid;
-  place-items:center;
-  width:44px;
-  height:44px;
-  border-radius:50%;
-  background:#eeedea;
-}
-.consult-brand{
-  display:flex;
-  align-items:center;
-  gap:9px;
-  color:inherit;
-  font-size:19px;
-  font-weight:600;
-  letter-spacing:-.05em;
-}
-.consult-brand::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
-#consult-title{margin:19px 0 8px;font-size:clamp(26px,6vw,32px);font-weight:600;letter-spacing:-.035em}
-#consult-guide{font-size:15px}
+.consult-brand{font-size:14px;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+#consult-guide{margin-top:10px;font-size:15px}
 #consult label{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  margin:22px 0 8px;
+  margin:20px 0 8px;
   font-size:14px;
   font-weight:500;
 }
-#consult label span{color:#676763;font-size:13px;font-weight:400}
+#consult label span{color:var(--body);font-size:13px;font-weight:400}
 #consult-message{
   display:block;
   width:100%;
-  min-height:104px;
+  min-height:110px;
+  margin-bottom:20px;
   padding:14px 16px;
-  border:1px solid #deded9;
-  border-radius:16px;
-  background:#fff;
-  color:inherit;
+  border:0;
+  border-radius:14px;
+  background:var(--pane);
+  color:var(--ink);
   font:inherit;
   font-size:16px;
-  line-height:1.55;
+  line-height:1.7;
   resize:vertical;
 }
 #consult-message:focus{outline:2px solid #b64600;outline-offset:2px}
-.consult-buttons{display:grid;grid-template-columns:1fr 1.06fr;gap:10px;margin-top:20px}
-.consult-buttons>*{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:7px;
-  min-height:49px;
-  border-radius:100px;
-  background:var(--accent);
-  color:#101010;
-  font-size:15px;
-  font-weight:600;
-  line-height:1.35;
-  transition:background .2s,transform .2s var(--ease);
-}
-.consult-copy{background:transparent;border:1px solid #d4d4cf}
 .consult-copy:disabled{cursor:default;opacity:.45}
-.consult-status{min-height:1.6em;margin-top:12px;text-align:center;font-size:13px;line-height:1.6}
-@media(hover:hover){
-  .consult-close:hover,.consult-copy:enabled:hover{background:#e8e7e3}
-  .consult-buttons a:hover{background:#ff7a30}
-}
-@media(max-width:365px){
-  .consult-buttons{gap:7px}
-  .consult-buttons>*{gap:4px;font-size:14px}
-  #consult-guide{font-size:14px}
-}
-@media(prefers-reduced-motion:no-preference){
-  #consult[open]{animation:consult-in .3s var(--ease)}
-  @keyframes consult-in{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-  .consult-buttons>*:active{transform:scale(.975)}
-}
+.consult-status{min-height:1.65em;margin-top:12px;font-size:14px}
 @media print{#consult{display:none!important}}
