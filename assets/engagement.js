@@ -127,6 +127,7 @@
       position();
     }, {rootMargin:'180px 0px'});
     document.querySelectorAll('main .pill,main [data-trial],main [data-consult],.footer-end a,.dock .pill,' +
+      '.visit-flow,.port-art,.casebook-tools a,.casebook-links a,.managed-list a,' +
       '#tryout-hint,#showcase .control,#showcase .demo-tabs,.wf-title,.wf-alert,.wf-stars,.chat-actions,.tryout button,.tryout textarea,.tryout label,.entry input').forEach(el=>monitor.observe(el));
     // Also follow the horizontally scrollable plan comparison tables.
     document.addEventListener('scroll',queuePosition,{passive:true,capture:true});

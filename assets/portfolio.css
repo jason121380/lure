@@ -154,3 +154,12 @@ body[data-product] { --accent: #b64600; --tint: #fff8f2 }
   .port-note { margin-top: 24px }
   .port-link { font-size: 14px }
 }
+
+/* The working example is the illustration. */
+#hero .port-art p { animation:none }
+.port-caption { flex-wrap:wrap;row-gap:4px }
+.port-bars i { transform-origin:left;background:#e6e6e2 }
+.port-reply p:nth-of-type(odd),.port-search div + div { background:var(--surface) }
+@media (max-width:600px) {
+  .portfolio .pill { min-height:48px }
+}

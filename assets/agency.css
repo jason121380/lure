@@ -124,3 +124,50 @@
  #marketing .services ul{font-size:14px}
  #marketing .services>div{grid-template-columns:28px 1fr}
 }
+
+/* Track each step from the initial impression through an in-store visit. */
+.agency-lead {
+  display:grid;
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+  gap:6%;
+  align-items:center;
+}
+.agency-lead .actions { margin-top:26px }
+#marketing .agency-lead p { font-size:clamp(16px,1.25vw,20px);margin-top:22px }
+.visit-flow {
+  --step-gap:clamp(20px,2.1vw,32px);
+  list-style:none;
+  margin:0;
+  padding:clamp(26px,3.2vw,48px);
+  background:var(--surface-soft);
+  border-radius:var(--radius-lg);
+}
+.visit-flow li { position:relative;display:flex;align-items:center;gap:clamp(18px,1.8vw,26px) }
+.visit-flow li+li { margin-top:var(--step-gap) }
+.visit-flow li+li::before {
+  content:"";
+  position:absolute;
+  left:23px;
+  bottom:calc(100% + 1px);
+  height:calc(var(--step-gap) - 2px);
+  border-left:2px dotted #c8c8c4;
+}
+.visit-flow svg {
+  width:48px;height:48px;padding:8px;flex:none;
+  stroke:var(--ink);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round;
+}
+.visit-flow .signal { stroke:var(--brand);stroke-width:2.6 }
+.visit-flow b { display:block;font-size:clamp(18px,1.4vw,21px);line-height:1.4 }
+.visit-flow span { display:block;color:var(--body);font-size:clamp(15px,1.1vw,17px);line-height:1.6;margin-top:3px;text-wrap:pretty }
+#marketing #designer::before { content:none }
+@media (max-width:850px) {
+  .agency-lead { grid-template-columns:minmax(0,1fr);gap:26px }
+  #marketing .agency-lead p,.agency-lead .actions { margin-top:16px }
+  .visit-flow { border-radius:var(--radius-md);padding:24px 16px }
+  .visit-flow li { gap:12px }
+}
+@media (max-width:374px) {
+  .visit-flow svg { width:38px;padding:5px }
+  .visit-flow li+li::before { left:18px }
+  .visit-flow li { gap:8px }
+}

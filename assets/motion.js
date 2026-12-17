@@ -10,11 +10,15 @@
   const paused = () => reduced.matches || root.classList.contains('still');
   function enter(el, index = 0) {
     if (paused()) return;
-    const anim = el.animate(
-      [{opacity:.35, translate:'0 16px'}, {opacity:1, translate:'0 0'}],
-      {id:'lure-enter', duration:revealTime, delay:Math.min(index,3)*52, fill:'backwards',
-        easing:easeOut}
-    );
+    const bar = el.matches('.port-bars i');
+    const step = el.matches('.visit-flow li, .port-reply p');
+    const frames = bar
+      ? [{scale:'0 1'}, {scale:'1 1'}]
+      : [{opacity:.35, translate:step ? '0 8px' : '0 16px'}, {opacity:1, translate:'0 0'}];
+    const delay = step || bar ? index * 160 : Math.min(index,3) * 52;
+    const anim = el.animate(frames, {
+      id:'lure-enter', duration:revealTime, delay, fill:'backwards', easing:easeOut
+    });
     active.add(anim);
     anim.onfinish = anim.oncancel = () => active.delete(anim);
   }
@@ -25,12 +29,18 @@
       observer.unobserve(target);
       const parent = target.parentElement;
       const n = counts.get(parent) || 0;
-      enter(target,n);
+      if (target.matches('.port-bars')) {
+        target.querySelectorAll('i').forEach((bar,i) => enter(bar,i));
+      } else {
+        enter(target,n);
+      }
       counts.set(parent,n+1);
     }
   }, {rootMargin:'0px 0px -12px'});
   const parts = [
-    '.site-header .brand', 'main h1:not(#hero h1:has(>span))', '.studio-photo',
+    '.site-header .brand', 'main h1:not(#hero h1:has(>span))', '.visit-flow li',
+    '.port-bars', '.port-reply p', '.port-map a', '.port-rates dl>div', '.port-search>div+div',
+    '.port-search>strong', '.port-search>p',
     'main section:not(#hero) > .intro', '.headline h2', '.wall-title',
     '.home-paths>a', '.managed-list a', '.system-card', '.casebook-heading',
     '.casebook-links a', '#solutions>summary', '.tryout', '.role-switch [role=tab]',
