@@ -1,35 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-6 -6 108 108" role="img" aria-label="lurebot" class="mascot mascot-3">
 <title>lurebot</title>
 <style>
-.mascot{--l-loop:4s ease-in-out infinite}
-.mascot-1{--l-delay:.28s}
-.mascot-2{--l-delay:.56s}
-.mascot-3{--l-delay:.84s}
-.mascot .l-eyes{animation:l-blink var(--l-loop);animation-delay:var(--l-delay,0s)}
-.mascot .l-trend{transform-origin:68px 36px;animation:l-rise var(--l-loop)}
-.mascot .l-star{transform-origin:69px 35px;animation:l-star var(--l-loop)}
-.mascot .l-quote{animation:l-reply var(--l-loop)}
-.mascot .l-late{animation-delay:.16s}
-.mascot .l-orbit{transform-origin:69px 35px;animation:l-orbit var(--l-loop)}
-@keyframes l-blink{
+.mascot{--u-loop:4s ease-in-out infinite}
+.mascot-1{--u-delay:.28s}
+.mascot-2{--u-delay:.56s}
+.mascot-3{--u-delay:.84s}
+.mascot .u-eyes{animation:u-blink var(--u-loop);animation-delay:var(--u-delay,0s)}
+.mascot .u-trend{transform-origin:48px 26px;animation:u-rise var(--u-loop)}
+.mascot .u-star{transform-origin:48px 26px;animation:u-star var(--u-loop)}
+.mascot .u-quote{animation:u-reply var(--u-loop)}
+.mascot .u-late{animation-delay:.16s}
+.mascot .u-orbit{transform-origin:48px 26px;animation:u-orbit var(--u-loop)}
+@keyframes u-blink{
   0%,54%,59%,100%{transform:none}
   56.5%{transform:scaleY(.14)}
 }
-@keyframes l-rise{
+@keyframes u-rise{
   0%,52%,100%{transform:none}
-  12%{transform:translateX(-4px) translateY(3px) scale(.82)}
-  29%{transform:translateX(2px) translateY(-8px)}
+  12%{transform:translateX(-2px) translateY(3px) scale(.82)}
+  29%{transform:translateX(1.5px) translateY(-6px)}
 }
-@keyframes l-star{
+@keyframes u-star{
   0%{transform:none}
   20%{transform:rotate(45deg) scale(.68)}
   43%,100%{transform:rotate(90deg)}
 }
-@keyframes l-reply{
+@keyframes u-reply{
   0%,40%,100%{transform:none}
-  18%{transform:translateY(-9px)}
+  18%{transform:translateY(-6px)}
 }
-@keyframes l-orbit{
+@keyframes u-orbit{
   0%{transform:none}
   19%{transform:rotate(140deg) scale(.88)}
   53%,100%{transform:rotate(360deg)}
@@ -38,10 +38,10 @@
 </style>
 
     <g fill="#3168df">
-      <path d="M9 16C9 8 12 5 20 5H26C34 5 37 8 37 16V56C37 63 40 66 47 66H78C86 66 89 69 89 77V80C89 88 86 91 78 91H34C17 91 9 83 9 66Z"/>
-      <g class="l-orbit"><path d="M65 17.7A17.8 17.8 0 1 0 86.3 39" stroke="#3168df" stroke-width="7.5" stroke-linecap="round" fill="none"/><circle cx="82.1" cy="21.9" r="6.7"/></g>
-      <g transform="translate(23 35)"><g class="l-eyes" fill="white">
-        <circle cx="-5" r="2.8"/><circle cx="5" r="2.8"/>
+      <path transform="translate(48 48) scale(.38) translate(-218 -204)" d="M113 115C113 97 119 91 137 91H150C168 91 174 97 174 115V211C174 246 189 264 218 264S262 246 262 211V115C262 97 268 91 286 91H299C317 91 323 97 323 115V211C323 278 284 317 218 317S113 278 113 211Z"/>
+      <g transform="translate(0 6)"><g class="u-orbit"><path d="M45.6 15.4A10.9 10.9 0 1 0 58.7 28.4" stroke="#3168df" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="56.1" cy="17.9" r="4.25"/></g></g>
+      <g transform="translate(48 80)"><g class="u-eyes" fill="white">
+        <circle cx="-5.6" r="2.8"/><circle cx="5.6" r="2.8"/>
       </g></g>
     </g>
   </svg>

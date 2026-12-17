@@ -22,39 +22,39 @@ p{color:var(--body);text-wrap:pretty}
 svg{display:block}
 .ico{height:18px;width:18px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .mascot{width:1em;height:1em;display:block;overflow:visible;flex:none}
-/* The stem stays fixed while the detail above its terminal moves. */
-.demo-tabs button:is([aria-pressed=true],:focus-visible),.product-title,#film .film-art,#film .film-cover{--l-loop:4s ease-in-out infinite}
+/* Keep the u still. Animate each product detail within its opening. */
+.demo-tabs a:is([data-active=true],:focus-visible),.product-title,#film .film-art,#film .film-cover{--u-loop:4s ease-in-out infinite}
 @media(hover:hover){
-  .demo-tabs button:hover,.threads button:hover{--l-loop:4s ease-in-out infinite}
+  .demo-tabs a:hover,.threads button:hover{--u-loop:4s ease-in-out infinite}
 }
-.mascot-1{--l-delay:.28s}
-.mascot-2{--l-delay:.56s}
-.mascot-3{--l-delay:.84s}
-.mascot .l-eyes{animation:l-blink var(--l-loop);animation-delay:var(--l-delay,0s)}
-.mascot .l-trend{transform-origin:68px 36px;animation:l-rise var(--l-loop)}
-.mascot .l-star{transform-origin:69px 35px;animation:l-star var(--l-loop)}
-.mascot .l-quote{animation:l-reply var(--l-loop)}
-.mascot .l-late{animation-delay:.16s}
-.mascot .l-orbit{transform-origin:69px 35px;animation:l-orbit var(--l-loop)}
-@keyframes l-blink{
+.mascot-1{--u-delay:.28s}
+.mascot-2{--u-delay:.56s}
+.mascot-3{--u-delay:.84s}
+.mascot .u-eyes{animation:u-blink var(--u-loop);animation-delay:var(--u-delay,0s)}
+.mascot .u-trend{transform-origin:48px 26px;animation:u-rise var(--u-loop)}
+.mascot .u-star{transform-origin:48px 26px;animation:u-star var(--u-loop)}
+.mascot .u-quote{animation:u-reply var(--u-loop)}
+.mascot .u-late{animation-delay:.16s}
+.mascot .u-orbit{transform-origin:48px 26px;animation:u-orbit var(--u-loop)}
+@keyframes u-blink{
   0%,54%,59%,100%{transform:none}
   56.5%{transform:scaleY(.14)}
 }
-@keyframes l-rise{
+@keyframes u-rise{
   0%,52%,100%{transform:none}
-  12%{transform:translateX(-4px) translateY(3px) scale(.82)}
-  29%{transform:translateX(2px) translateY(-8px)}
+  12%{transform:translateX(-2px) translateY(3px) scale(.82)}
+  29%{transform:translateX(1.5px) translateY(-6px)}
 }
-@keyframes l-star{
+@keyframes u-star{
   0%{transform:none}
   20%{transform:rotate(45deg) scale(.68)}
   43%,100%{transform:rotate(90deg)}
 }
-@keyframes l-reply{
+@keyframes u-reply{
   0%,40%,100%{transform:none}
-  18%{transform:translateY(-9px)}
+  18%{transform:translateY(-6px)}
 }
-@keyframes l-orbit{
+@keyframes u-orbit{
   0%{transform:none}
   19%{transform:rotate(140deg) scale(.88)}
   53%,100%{transform:rotate(360deg)}
@@ -120,10 +120,10 @@ h1>span+span{animation-delay:.135s}
 .switchers button,#pause{display:grid;place-items:center;height:34px;width:34px;border-radius:50%;border:1px solid #00000013;box-shadow:0 1px 4px #00000005;transition:background .25s}
 .switchers .ico{width:16px;height:16px}
 .demo-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:4px}
-.demo-tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:9px 0 7px;border-radius:12px;font-size:clamp(12px,.92vw,15px);line-height:1.4;letter-spacing:-.02em;transition:background .35s}
+.demo-tabs a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:9px 0 7px;border-radius:12px;font-size:clamp(12px,.92vw,15px);line-height:1.4;letter-spacing:-.02em;transition:background .35s}
 .demo-tabs .mascot{width:82%;height:auto;max-width:64px;aspect-ratio:1;transition:transform .5s var(--ease)}
-.demo-tabs button[aria-pressed=true]{background:#f1f1ef}
-.demo-tabs button[aria-pressed=true] .mascot{animation:pop .58s var(--ease)}
+.demo-tabs a[data-active=true]{background:#f1f1ef}
+.demo-tabs a[data-active=true] .mascot{animation:pop .58s var(--ease)}
 .threads{margin-top:14px}
 .threads button{display:flex;align-items:center;gap:10px;padding:9px 7px 9px 4px;border-radius:12px;text-align:left;width:100%;line-height:1.55;transition:background .3s}
 .threads .mascot{width:35px;height:35px}
@@ -194,6 +194,10 @@ h2{font-size:clamp(32px,2.65vw,51px);letter-spacing:-.042em}
 .product-actions{font-size:14px;gap:4px 17px;flex-wrap:wrap;margin:14px 0 27px}
 .product-actions button,.copy-prompt{border-radius:32px;border:1px solid #d6d6d4;transition:background .2s,color .2s,border .2s;min-height:37px;padding:6px 15px;background:#fff}
 .product-actions a{display:flex;align-items:center;min-height:40px;gap:5px}
+/* One native link covers the card. Keep the pricing and login actions independent. */
+.product-actions .card-link::after{content:"";position:absolute;inset:0;z-index:2;border-radius:var(--edge)}
+.product-actions .card-link:focus-visible::after{outline:2px solid #b74700;outline-offset:-3px}
+.product-actions :is(button,a:not(.card-link)){position:relative;z-index:3}
 .product-actions .arrow{height:15px;width:15px;transition:transform .3s}
 .mini-app{margin-top:auto;position:relative;height:193px;font-size:14px}
 .mini-report,.inbox,.flow{min-height:140px;width:91%;padding:17px 20px}
@@ -309,8 +313,8 @@ dialog[open]{animation:arrive .35s var(--ease)}
   .pill:hover,#ask-options button:hover,.filters button:hover,.lesson-options button:hover,.product-actions button:hover,.copy-prompt:hover{background:#292927;color:white;border-color:#292927}
   .pill:hover{transform:translateY(-2px)}
   header.frost .outline:hover,.follow-up:hover svg{background:var(--orange);color:#111;border-color:var(--orange)}
-  .switchers button:hover,#pause:hover,.demo-tabs button:hover,.threads button:hover,#close:hover{background:#f2f2f0}
-  .demo-tabs button:hover .mascot,.featured article:hover .product-title .mascot{transform:translateY(-2px) scale(1.045)}
+  .switchers button:hover,#pause:hover,.demo-tabs a:hover,.threads button:hover,#close:hover{background:#f2f2f0}
+  .demo-tabs a:hover .mascot,.featured article:hover .product-title .mascot{transform:translateY(-2px) scale(1.045)}
   .list a:hover i,.product-actions a:hover .arrow{transform:translate(3px,-3px)}
   .list a:hover,.demo-more:hover,.browse:hover,.product-actions a:hover,.intro a:not(.pill):hover{color:#ae4300}
 }
@@ -321,7 +325,7 @@ dialog[open]{animation:arrive .35s var(--ease)}
   .sidebar{padding-inline:10px 5px}
   .threads button{gap:6px}
   .threads .mascot{width:30px;height:30px}
-  .demo-tabs button{font-size:11px}
+  .demo-tabs a{font-size:11px}
   .statement,.receipt{max-width:89%;width:fit-content}
   .receipt{width:88%}
   .featured article{padding:21px 21px 0}
@@ -359,7 +363,7 @@ dialog[open]{animation:arrive .35s var(--ease)}
   .sidebar{display:flex;align-items:center;flex-direction:row-reverse}
   .sidebar-top{width:auto}
   .demo-tabs{width:min(77%,410px);margin:0 auto 0 0;gap:6px}
-  .demo-tabs button{font-size:13px;padding:6px 0;gap:4px}
+  .demo-tabs a{font-size:13px;padding:6px 0;gap:4px}
   .demo-tabs .mascot{width:44px}
   .conversation{padding-inline:17px}
   .chat-head{height:42px;justify-content:space-between}
@@ -406,7 +410,7 @@ dialog[open]{animation:arrive .35s var(--ease)}
   .switchers{gap:3px}
   .switchers button,#pause{width:38px;height:38px}
   .demo-tabs{width:100%;gap:2px}
-  .demo-tabs button{font-size:12px;padding:7px 0;gap:4px}
+  .demo-tabs a{font-size:12px;padding:7px 0;gap:4px}
   .conversation{padding:0 12px 10px}
   .control{font-size:11px;gap:7px}
   .who .mascot{width:18px;height:18px}
@@ -457,7 +461,7 @@ dialog[open]{animation:arrive .35s var(--ease)}
   .line-link{font-size:12px;margin-right:6px}
   .logo{width:84px}
   header .pill{padding-inline:11px}
-  .demo-tabs button{font-size:11px}
+  .demo-tabs a{font-size:11px}
   #comparison,.practice{padding:17px 12px}
   .practice .lesson-options button{padding-inline:9px}
   .lesson-options{gap:5px}

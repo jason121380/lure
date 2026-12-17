@@ -33,21 +33,22 @@ const arrow='<svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path
 const landingPages = new Set(['luredash','lurechat','lurebot']);
 const introPage = name => landingPages.has(name) ? name+'/' : '#'+name;
 const getUrl=name=>'https://'+products.find(row=>row[1]===name)[3];
-// The soft corners follow the wordmark. Each accent moves independently of the L.
-const lArtwork=[
-  ['#f76210','<path class="l-trend" d="M53 51 82 22M54 21H79Q84 21 84 26V51" fill="none" stroke="#f76210" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'],
-  ['#0a9e83','<path class="l-star" d="M66.3 14C67.1 11 70.9 11 71.7 14C74.5 25 79 29.5 90 32.3C93 33.1 93 36.9 90 37.7C79 40.5 74.5 45 71.7 56C70.9 59 67.1 59 66.3 56C63.5 45 59 40.5 48 37.7C45 36.9 45 33.1 48 32.3C59 29.5 63.5 25 66.3 14Z"/>'],
-  ['#8254de','<path class="l-quote" d="M67 28C67 40 62 49 53 53C48 55 45 49 49 46C53 43 55 40 56 36C51 35 48 32 48 27C48 21 52 17 57.5 17C63 17 67 21 67 28Z"/><path class="l-quote l-late" d="M90 28C90 40 85 49 76 53C71 55 68 49 72 46C76 43 78 40 79 36C74 35 71 32 71 27C71 21 75 17 80.5 17C86 17 90 21 90 28Z"/>'],
-  ['#3168df','<g class="l-orbit"><path d="M65 17.7A17.8 17.8 0 1 0 86.3 39" stroke="#3168df" stroke-width="7.5" stroke-linecap="round" fill="none"/><circle cx="82.1" cy="21.9" r="6.7"/></g>']
+// Reuse the exact u outline from the lure.ai wordmark, centred at (48,48).
+const uOutline="M113 115C113 97 119 91 137 91H150C168 91 174 97 174 115V211C174 246 189 264 218 264S262 246 262 211V115C262 97 268 91 286 91H299C317 91 323 97 323 115V211C323 278 284 317 218 317S113 278 113 211Z";
+const uArtwork=[
+  ['#f76210','<path class="u-trend" d="M39 35 57 17M39.8 16.5H54Q57.5 16.5 57.5 20V34.5" stroke="#f76210" fill="none" stroke-width="6.6" stroke-linecap="round" stroke-linejoin="round"/>'],
+  ['#0a9e83','<path class="u-star" d="M46.3 12.5C46.8 10.5 49.2 10.5 49.7 12.5C51.7 19.9 54 22.2 60.9 24.2C63.1 24.8 63.1 27.2 60.9 27.8C54 29.8 51.7 32.1 49.7 39.5C49.2 41.5 46.8 41.5 46.3 39.5C44.3 32.1 42 29.8 35.1 27.8C32.9 27.2 32.9 24.8 35.1 24.2C42 22.2 44.3 19.9 46.3 12.5Z"/>'],
+  ['#8254de','<path class="u-quote" d="M46.6 21.4C46.6 29 43.6 34.8 37.7 37.4C34.6 38.6 32.5 35 35.2 32.7C37.4 30.8 38.7 29 39.3 26.7C36 26 34.3 24 34.3 21C34.3 17.2 36.9 14.6 40.4 14.6C44 14.6 46.6 17.2 46.6 21.4Z"/><path class="u-quote u-late" d="M61.6 21.4C61.6 29 58.6 34.8 52.7 37.4C49.6 38.6 47.5 35 50.2 32.7C52.4 30.8 53.7 29 54.3 26.7C51 26 49.3 24 49.3 21C49.3 17.2 51.9 14.6 55.4 14.6C59 14.6 61.6 17.2 61.6 21.4Z"/>'],
+  ['#3168df','<g class="u-orbit"><path d="M45.6 15.4A10.9 10.9 0 1 0 58.7 28.4" stroke="#3168df" stroke-width="5.5" stroke-linecap="round" fill="none"/><circle cx="56.1" cy="17.9" r="4.25"/></g>']
 ];
 function mascot(index){
-  const [color,accent]=lArtwork[index];
+  const [color,accent]=uArtwork[index];
   return `<svg aria-hidden="true" class="mascot mascot-${index}" viewBox="0 0 96 96">
     <g fill="${color}">
-      <path d="M9 16C9 8 12 5 20 5H26C34 5 37 8 37 16V56C37 63 40 66 47 66H78C86 66 89 69 89 77V80C89 88 86 91 78 91H34C17 91 9 83 9 66Z"/>
-      ${accent}
-      <g transform="translate(23 35)"><g class="l-eyes" fill="white">
-        <circle cx="-5" r="2.8"/><circle cx="5" r="2.8"/>
+      <path transform="translate(48 48) scale(.38) translate(-218 -204)" d="${uOutline}"/>
+      <g transform="translate(0 6)">${accent}</g>
+      <g transform="translate(48 80)"><g class="u-eyes" fill="white">
+        <circle cx="-5.6" r="2.8"/><circle cx="5.6" r="2.8"/>
       </g></g>
     </g>
   </svg>`;
@@ -97,15 +98,15 @@ showcase.innerHTML=`
         <button id="next-demo" aria-label="下一項產品">${icon('M9 5l7 7-7 7')}</button>
       </div>
     </div>
-    <div class="demo-tabs" role="group" aria-label="切換產品情境">
-      ${featured.map((f,i)=>`<button aria-controls="example-${i}" aria-pressed="false">${mascot(i)}<span>${f.name}</span></button>`).join('')}
+    <div class="demo-tabs" role="group" aria-label="產品介紹">
+      ${featured.map((f,i)=>`<a href="${introPage(f.name)}">${mascot(i)}<span>${f.name}</span></a>`).join('')}
     </div>
     <div class="threads">${cases.map((c,i)=>`<button aria-controls="example-${i}">${mascot(i)}<span>${c.job}<small>${c.shortcut}</small></span></button>`).join('')}</div>
     <a class="browse" href="#catalog">${icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}全部 13 款工具</a>
   </aside>
   <div class="conversation">
     <div class="chat-head">
-      <div class="who"></div>
+      <a class="who" href="luredash/"></a>
       <div class="control"><span>情境示範</span><button id="pause" aria-label="暫停輪播與動畫">${icon('M8 5v14M16 5v14')}</button></div>
     </div>
     <div id="demo">${cases.map((c,i)=>`
@@ -157,7 +158,7 @@ followUp.onclick=()=>{
 all('.threads button').forEach((el,i)=>el.onclick=()=>switchProduct(i));
 $('.catalog').id='catalog';
 $('.browse').onclick=()=>{$('.catalog').open=true};
-const demo=$('#demo'),slides=all('.demo-content'),buttons=all('.demo-tabs button');
+const demo=$('#demo'),slides=all('.demo-content'),productLinks=all('.demo-tabs a');
 let current=0,timer,shown=false,gesture=null,keyboardFocus=false;
 const reader=$('.assistive');
 const timeBar=$('.demo-time span');
@@ -182,7 +183,7 @@ function switchProduct(index,direction=0,manual=true){
     el.classList.toggle('is-active',i===current);
     if(i!==current)el.classList.remove('staging');
     el.setAttribute('aria-hidden',String(i!==current));
-    buttons[i].setAttribute('aria-pressed',String(i===current));
+    productLinks[i].dataset.active=String(i===current);
   });
   if(motion&&(before!==current||offset)){
     const width=demo.clientWidth;
@@ -205,6 +206,7 @@ function switchProduct(index,direction=0,manual=true){
   const product=featured[current];
   $('.demo-more').href=introPage(product.name);
   $('.demo-more').textContent='了解 '+product.name;
+  $('.who').href=introPage(product.name);
   $('.who').innerHTML=mascot(current)+product.name;
   all('.threads button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===current)));
   extraOpen=false;
@@ -213,7 +215,6 @@ function switchProduct(index,direction=0,manual=true){
   if(manual)reader.textContent=product.name+'，'+product.title+'，第 '+(current+1)+' 項，共 4 項';
   restartClock();
 }
-buttons.forEach((button,i)=>button.addEventListener('click',()=>switchProduct(i)));
 $('#prev-demo').onclick=()=>switchProduct(current-1,-1);
 $('#next-demo').onclick=()=>switchProduct(current+1,1);
 showcase.addEventListener('keydown',e=>{
@@ -221,7 +222,7 @@ showcase.addEventListener('keydown',e=>{
   e.preventDefault();
   const delta=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0;
   switchProduct(delta?current+delta:e.key==='Home'?0:slides.length-1,delta);
-  buttons[current].focus({preventScroll:true});
+  productLinks[current].focus({preventScroll:true});
 });
 showcase.addEventListener('focusin',e=>{
   keyboardFocus=e.target.matches(':focus-visible')&&e.target.id!=='pause';
@@ -288,7 +289,7 @@ const previews=[
 $('.featured').innerHTML=featured.map((f,i)=>`<article id="${f.name}">
   <div class="product-title"><h3>${f.name}</h3>${mascot(i)}</div>
   <h4>${f.question}</h4><p>${f.desc}</p>
-  <div class="product-actions"><button aria-label="詢問 ${f.name} 月費">詢問月費</button>${!landingPages.has(f.name) ? '' : '<a href="'+introPage(f.name)+'" aria-label="了解 '+f.name+' 功能">看功能</a>'}<a href="${getUrl(f.name)}" target="_blank" rel="noopener" aria-label="開啟 ${f.name}">開啟平台 ${arrow}</a></div>
+  <div class="product-actions"><button aria-label="詢問 ${f.name} 月費">詢問月費</button>${!landingPages.has(f.name) ? '' : '<a class="card-link" href="'+introPage(f.name)+'" aria-label="了解 '+f.name+' 功能">看功能</a>'}<a href="${getUrl(f.name)}" target="_blank" rel="noopener" aria-label="開啟 ${f.name}">開啟平台 ${arrow}</a></div>
   <div class="mini-app" aria-hidden="true">${previews[i]}</div>
 </article>`).join('');
 const featureOrder=featured.map(f=>f.name);
@@ -297,7 +298,12 @@ products.sort((a,b)=>{
   return priority(a)-priority(b);
 });
 const categories=['全部 13','預約與店務','私訊與群組','廣告與商家','影音製作','回報與簽約'];
-$('.list').innerHTML=products.map(([i,n,d,u])=>'<a target="_blank" rel="noopener" href="https://'+u+'" aria-label="開啟 '+n+' '+d+'"><div><b>'+n+'</b><span>'+d+'</span></div><i><svg class="ico arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></i></a>').join('');
+$('.list').innerHTML=products.map(([,name,description,url])=>{
+  const internal=landingPages.has(name);
+  const href=internal ? introPage(name) : 'https://'+url;
+  const attrs=internal ? '' : ' target="_blank" rel="noopener"';
+  return '<a href="'+href+'"'+attrs+' aria-label="'+(internal?'了解 ':'開啟 ')+name+' '+description+'"><div><b>'+name+'</b><span>'+description+'</span></div><i>'+arrow+'</i></a>';
+}).join('');
 $('.filters').innerHTML=categories.map(n=>'<button>'+n+'</button>').join('');
 function filter(i){all('.filters button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));let delay=0;$('select').innerHTML='<option value="">請幫我推薦工具</option>';all('.list a').forEach((a,k)=>{a.hidden=!!i&&products[k][0]!==i;if(!a.hidden){a.style.setProperty('--lag',Math.min(delay++*.035,.18)+'s');$('select').add(new Option(products[k][1]))}})}
 all('.filters button').forEach((b,i)=>b.onclick=()=>filter(i));filter(0);
