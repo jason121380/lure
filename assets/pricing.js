@@ -41,8 +41,9 @@
     estimateLink.dataset.plan = tier.value;
     estimateLink.dataset.planLabel = tier.value;
     estimateLink.dataset.message = valid
-      ? '您好，我想了解「' + tier.value + '」社群方案。每月 Facebook 投放預算 ' + money(amount) +
-        '，每月合計試算為 ' + cost.value + '。請協助確認報價與拍攝安排。'
+      ? '您好，我想了解「' + tier.value + '」社群方案。以 1 個品牌計算，每月社群費用 ' + money(base) +
+        '，Facebook 廣告預算 ' + money(amount) + '，代操費 ' + money(fee) +
+        '，每月預估合計 ' + cost.value + '。請協助確認報價與合作安排。'
       : '';
     estimateLink.hidden = !valid;
   }

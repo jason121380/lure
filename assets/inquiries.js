@@ -32,11 +32,11 @@ const inquiryTypes={
   content:{title:'洽詢社群與 SEO',labels:['Facebook 社群經營','Instagram 社群經營','網站內容','SEO 優化'],message:choices=>
     '您好，我想了解'+(choices.length?choices.join('、'):'社群經營與網站內容優化')+'。請問服務項目、合作方式與報價？'},
   social:{title:'洽詢社群經營方案',labels:['潛力新星方案','進階 Plus 方案','全方位達人方案'],message:choices=>
-    '您好，我想了解 Facebook 和 Instagram 社群經營的'+(choices.length?choices.join('、'):'方案')+'。請問目前月費、素材需求、廣告代操費和贈品條件？'},
+    '您好，我想了解 Facebook 和 Instagram 社群經營的'+(choices.length?choices.join('、'):'方案')+'。月費為每個品牌 NT$12,000 起，請問各方案的費用、素材需求與贈品條件？'},
   web:{title:'洽詢網站製作',labels:['品牌官網','一頁式網站','電商網站','網站拉皮改版','金流串接'],message:choices=>
-    '您好，我想洽詢'+(choices.length?choices.join('、'):'網站製作與改版')+'。請問需要準備哪些資料？可以先評估製作時間和費用嗎？'},
+    '您好，我想洽詢'+(choices.length?choices.join('、'):'網站製作與改版')+'。請問製作時間、維護費和需要準備的資料？'},
   designer:{title:'洽詢設計師一對一陪跑',labels:['定位與版面','作品拍攝','私訊回覆','LINE 經營','廣告成效','到店輔導'],message:choices=>
-    '您好，我想了解每月 NT$9,800 的設計師一對一陪跑。'+(choices.length?'我想先了解'+choices.join('、')+'':'')+'請問兩項健檢和到店輔導如何安排？'}
+    '您好，我想了解設計師一對一陪跑（每位設計師每月 NT$9,800）。'+(choices.length?'我想先了解'+choices.join('、')+'。':'')+'請問兩項健檢、Google 商家課程和到店輔導如何安排？'}
 };
 function inquire(type,initial=[],origin=document.activeElement){
   const cfg=inquiryTypes[type];

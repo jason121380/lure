@@ -26,7 +26,7 @@
 .trial-note {display:flex;align-items:baseline;gap:18px;line-height:1.8}
 .trial-note strong {flex:none;color:var(--ink)}
 .trial-note p {font-size:inherit;line-height:inherit}
-.prices :is(#luredash,#social,#product-terms) {container-type:inline-size}
+.prices :is(#luredash,#social,#product-terms,.unit-pricing) {container-type:inline-size}
 .scroll-help {display:none}
 @container (max-width:791px) {
   .scroll-help {display:block;font-size:13px;margin-top:18px}
@@ -179,3 +179,24 @@
 .rate-calc [aria-invalid=true]+output{color:#a52239;font-size:14px}
 .rate-detail{align-self:center;display:flex;gap:22px;flex-wrap:wrap}
 @media(max-width:740px){.meimate-rates{grid-template-columns:1fr}}
+
+#services .web-options{grid-template-columns:minmax(146px,1fr) minmax(0,4fr);align-items:start;row-gap:18px}
+#services .web-options dd{grid-column:2;grid-row:auto;display:grid;grid-template-columns:2fr minmax(165px,1fr) 138px;align-items:center;gap:20px;margin:0;text-align:left;color:var(--ink);font-size:16px}
+#services .web-options small{display:block;font-size:14px;color:var(--body)}
+#services .web-options .pill{justify-self:end}
+@media(max-width:960px){
+  #services .web-options dd{grid-column:1/-1;grid-template-columns:1fr 148px 138px;gap:12px}
+}
+@media(max-width:620px){
+  #services .web-options dd{grid-template-columns:1fr auto;gap:4px 8px;margin-top:16px}
+  #services .web-options .pill{grid-column:2;grid-row:1/3;padding-inline:11px}
+  #services .web-options dd b{font-size:16px}
+}
+.unit-pricing .price-scroll table{min-width:635px}
+.unit-pricing .price-scroll th:first-child{width:21%}
+.unit-pricing .price-scroll td .pill{padding-inline:11px;white-space:nowrap}
+@container (min-width:636px){.unit-pricing .scroll-help{display:none}}
+@media(max-width:620px){
+  .unit-pricing .price-scroll table{min-width:572px}
+  .unit-pricing .price-scroll th:first-child{width:102px}
+}

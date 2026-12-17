@@ -591,3 +591,17 @@ figcaption{
 }
 
 .proof .starting-price{white-space:nowrap;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+
+/* Three tiers based on pages, business profiles or groups. */
+.plans.unit-plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+.unit-plans .plan{padding:clamp(20px,2.25vw,34px)}
+.unit-plans .plan.featured{border-color:var(--accent);box-shadow:0 0 0 .5px var(--accent);background:linear-gradient(150deg,var(--tint),white 70%)}
+.unit-plans .plan .fit{min-height:0}
+.unit-plans .rate-roi{align-self:center;margin-top:14px;font-size:14px}
+@media(max-width:820px){
+  .plans.unit-plans{grid-template-columns:1fr}
+  .unit-plans .plan .price{margin-top:12px}
+  .unit-plans .plan .fit{margin-bottom:14px}
+  .unit-plans .plan .pill{margin-top:16px}
+  .unit-plans .plan dl{padding-top:14px}
+}

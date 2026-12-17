@@ -36,6 +36,13 @@
     roi.textContent = fee ? '投資報酬率 ' + format.format(rate) + '%' : '月費為零，無法計算投資報酬率。';
   }
 
+  document.querySelectorAll('.unit-plans .rate-roi').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      fields.querySelector('input[name="fee"]').value = link.dataset.fee;
+      update();
+    });
+  });
   fields.addEventListener('input', update);
   fields.querySelector('button').addEventListener('click', () => {
     inputs.forEach(input => { input.value = input.defaultValue; });
