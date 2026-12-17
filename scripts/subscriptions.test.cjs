@@ -62,3 +62,20 @@ test('Role links, meimate, totals, discounts and structured prices agree', () =>
   assert.equal(rates.bundles.ads.savings, 0);
   assert.ok(page.includes('data-role-option="enterprise"'));
 });
+
+test('Each home role card leads with the price of the set it shows, and states what the set saves', () => {
+  for (const [role, plan] of Object.entries(rates.bundles)) {
+    const card = home.match(new RegExp('<a href="pricing/\\?role=' + role + '#recommendations"[\\s\\S]*?</a>'))[0];
+    const text = card.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+    // The large figure is the one a visitor remembers. It must be the price of everything on the card,
+    // not the cheapest single product.
+    assert.equal(card.match(/<strong>(.*?)<\/strong>/)[1], rates.money(plan.monthly), role);
+    if (plan.savings > 0) {
+      assert.ok(text.includes(plan.products.length + ' 款一起用，每月 ' + rates.money(plan.monthly)), role + ': ' + text);
+      assert.ok(text.includes('比分開買每月省 ' + rates.money(plan.savings)), role + ': ' + text);
+    } else {
+      assert.ok(text.includes('每月 ' + rates.money(plan.monthly) + ' 起'), role + ': ' + text);
+      assert.ok(!text.includes('省'), role + ' has nothing to save, so the card must not claim a saving');
+    }
+  }
+});
