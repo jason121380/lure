@@ -12,15 +12,12 @@
 .entry-routes i{font-size:18px;font-weight:400;font-style:normal;line-height:1;transition:transform .22s var(--ease)}
 .entry-audit{display:inline-flex;align-items:center;gap:7px;width:fit-content;padding-block:15px 4px;font-size:15px;font-weight:700}
 .home #hero .work-area{margin-top:clamp(32px,3.5vw,58px)}
-.home #hero .example-note{font-size:14px}
-#try-current{color:var(--ink);padding-block:9px}
 .home #resources{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .usage-proof{padding:clamp(28px,3.4vw,46px) 0;border-block:1px solid var(--line);text-align:center}
 .usage-proof h2{font-size:clamp(21px,2.16vw,36px);text-wrap:balance}
-.usage-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;align-items:start;margin:clamp(24px,3vw,42px) auto;padding:0}
+.usage-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;align-items:start;margin:clamp(24px,3vw,42px) auto 0;padding:0}
 .usage-stats li{color:var(--body);font-size:clamp(14px,1.4vw,20px);line-height:1.4;text-wrap:balance}
 .usage-stats strong{display:block;margin-bottom:8px;color:var(--brand);font-size:clamp(48px,5.5vw,81px);line-height:1.1;letter-spacing:-.05em;white-space:nowrap}
-.usage-proof p{font-size:13px;color:var(--sub);text-wrap:balance}
 .service-preview{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:8%}
 .service-preview .actions{margin-top:22px}
 .managed-list a{display:block;position:relative;padding:16px 34px 16px 0;border-bottom:1px solid var(--line)}
@@ -39,10 +36,9 @@
   .system-intro{gap:18px}
 }
 @media(max-width:760px){
-  .usage-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin:24px 0;gap:24px 8px}
+  .usage-stats{grid-template-columns:repeat(2,minmax(0,1fr));margin:24px 0 0;gap:24px 8px}
   .usage-stats li{font-size:clamp(13px,3.4vw,16px)}
   .usage-stats strong{font-size:clamp(36px,10vw,54px)}
-  .usage-proof p{font-size:12px;line-height:1.6}
 }
 .wall-title{margin:36px 0 12px;color:var(--sub);font-size:15px;font-weight:500;text-align:center}
 .home #resources .intro p{max-width:none}
@@ -56,7 +52,7 @@
 @media (hover:hover){
   .entry-route:hover i{transform:translateX(3px)}
   .entry-route:hover .outline{border-color:var(--ink)}
-  .entry-audit:hover,#try-current:hover{color:#ae4300}
+  .entry-audit:hover{color:#ae4300}
 }
 @media (max-width:1080px){
   .hero-split{gap:4%;grid-template-columns:1fr 1fr}

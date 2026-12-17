@@ -174,9 +174,6 @@ function switchProduct(index,direction=0,manual=true){
   }
   const product=featured[current];
   showcase.closest(".work-area").dataset.product=product.name;
-  const tryCurrent = $('#try-current');
-  tryCurrent.href = '#demo-' + product.name;
-  tryCurrent.textContent = '親自體驗 ' + product.name + ' →';
   $('.demo-more').href=introPage(product.name);
   $('.demo-more').textContent='了解 '+product.name;
   $('.who').href=introPage(product.name);
