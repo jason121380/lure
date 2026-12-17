@@ -31,55 +31,22 @@ const featured=[
 const icon=d=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 const arrow='<svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>';
 const getUrl=name=>'https://'+products.find(row=>row[1]===name)[3];
-// Each silhouette shares the upright l and near-black ink of the lure.ai wordmark.
-const lMarks = [
-  // Dash — a swept quiff and a rising trend.
-  `<path fill="#ff801e" d="M7 31C7 16 16 8 30 8c8 0 13-2 17-5 2-1 4 0 4 3 0 6-2 10-6 13 5 4 6 9 6 16v21q0 3 3 3h24c9 0 14 6 14 15S86 89 77 89H25C14 89 7 82 7 71Z"/>
-   <path fill="#ffb347" d="M16 15C23 6 33 11 47 3c2-1 3-.4 4 1-7 10-20 14-35 11Z"/>
-   <g class="l-trend">
-     <path d="m60 44 10-10 6 5 12-15m-12 0h12v12" fill="none" stroke="#ff801e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-   </g>`,
-  // Biz — a salon flower and a review star.
-  `<path fill="#28c3a2" d="M8 31C8 17 17 8 30 8s22 9 22 23v25q0 4 4 4c9 0 16-6 23-6 10 0 15 9 11 18-5 13-22 17-41 17H30C15 89 8 81 8 66Z"/>
-   <g class="l-bloom" fill="#ffe699">
-     <circle cx="14" cy="7" r="5.7"/><circle cx="20.7" cy="11.8" r="5.7"/><circle cx="18.1" cy="19.7" r="5.7"/><circle cx="9.9" cy="19.7" r="5.7"/><circle cx="7.3" cy="11.8" r="5.7"/>
-     <circle cx="14" cy="14" r="4" fill="#ffa819"/>
-   </g>
-   <path class="l-star" fill="#ffb421" d="M74 15c2-4 5-3.5 6.5.5l2.5 7.7 7.6 2.2c4 1 4.5 4.5.9 7l-6.4 4.7.1 7.9c0 4-3.5 5.5-6.8 3.1L72 43.5 64.5 46c-4 1.3-6.3-1.5-5-5.3l2.5-7.1-4.9-6.7c-2.4-3.5-.5-6.8 3.6-6.7l8.1.2Z"/>`,
-  // Chat — cat ears, a reply tail and typing dots.
-  `<path fill="#996bfa" d="M7 33 8 11q.5-8 7-4l10 7q5-1 10 0l10-7q7-4 7 4v41q0 3 3 3h22c9 0 15 5 15 14S86 83 77 83H58L45 93c-3 2-6 1-6-3v-7H26C14 83 7 76 7 64Z"/>
-   <path fill="#d3b8ff" d="M13 13.5 20 18l-7 4zm34 0L40 18l7 4Z"/>
-   <circle class="l-dot" fill="#b192ff" cx="62" cy="39" r="5"/>
-   <circle class="l-dot l-mid" fill="#a37cff" cx="75" cy="39" r="5"/>
-   <circle class="l-dot l-late" fill="#8955f1" cx="88" cy="39" r="5"/>`,
-  // Bot — a square headset, receiver and two status lights.
-  `<g class="l-aerial">
-     <path d="M32 23V8" stroke="#337ff3" stroke-width="5"/>
-     <circle class="l-beacon" cx="32" cy="8" r="6.5" fill="#53ceff"/>
-   </g>
-   <rect x="1" y="31" width="62" height="17" rx="6" fill="#2363cc"/>
-   <path fill="#438efe" d="M7 32q0-14 14-14h22q14 0 14 14v25q0 3 3 3h18q13 0 13 13v3q0 13-13 13H22Q7 89 7 74Z"/>
-   <rect x="12" y="25" width="40" height="29" rx="11" fill="#e9fbff"/>
-   <g fill="#a1f6ff"><rect x="62" y="72" width="6" height="6" rx="1.5"/><rect class="l-status" x="73" y="72" width="6" height="6" rx="1.5"/></g>`
-];
-const smiles=[
-  '<path d="M-4.5 6Q0 13 4.5 6" stroke="#231f20" stroke-width="2.6" stroke-linecap="round" fill="none"/>',
-  '<path d="M-4 6q4 4.6 8 0" stroke="#231f20" stroke-width="2.5" stroke-linecap="round" fill="none"/>',
-  '<path d="M-6 6q3 5 6 .5 3 4.5 6-.5" stroke="#231f20" stroke-width="2.4" stroke-linecap="round" fill="none"/>',
-  '<path d="M-4.5 6h9c0 6-9 6-9 0Z"/>'
+// Each product uses the same L as the favicon. The accent occupies the wordmark dot's position.
+const lArtwork=[
+  ['#f76210','<path class="l-trend" d="M50 16H88V54H78V33L55 56 48 49 71 26H50Z"/>'],
+  ['#0a9e83','<path class="l-star" d="M69 11C72 27 77 32 93 35 77 38 72 43 69 59 66 43 61 38 45 35 61 32 66 27 69 11Z"/>'],
+  ['#8254de','<path class="l-quote" d="M49 17H66V32C66 43 61 50 50 53V45C55 43 57 40 57 34H49Z"/><path class="l-quote l-late" d="M72 17H89V32C89 43 84 50 73 53V45C78 43 80 40 80 34H72Z"/>'],
+  ['#3168df','<g class="l-orbit"><path fill-rule="evenodd" d="M69 14a21 21 0 1 0 21 21H83a14 14 0 1 1-14-14Z"/><circle cx="83.5" cy="20.5" r="6.5"/></g>']
 ];
 function mascot(index){
-  const eye='<circle r="5.2"/><circle fill="white" cx="-1.6" cy="-1.7" r="1.65"/>';
-  const face=['29 35','30 35','30 35','32 37'][index];
-  return `<svg class="mascot mascot-${index}" viewBox="0 0 96 96" aria-hidden="true">
-    <g class="l-body">${lMarks[index]}
-      <g transform="translate(${face})" fill="#231f20">
-        <g fill="${['#ff5949','#ffacae','#ffb5e7','#ffafbf'][index]}">
-          <ellipse cx="-14" cy="7.4" rx="4" ry="2.3"/><ellipse cx="14" cy="7.4" rx="4" ry="2.3"/>
-        </g>
-        <g class="l-eyes"><g transform="translate(-9.4 0)">${eye}</g><g transform="translate(9.4 0)">${eye}</g></g>
-        <g transform="translate(0 1.4)">${smiles[index]}</g>
-      </g>
+  const [color,accent]=lArtwork[index];
+  return `<svg aria-hidden="true" class="mascot mascot-${index}" viewBox="0 0 96 96">
+    <g fill="${color}">
+      <path d="M9 5H37V66H89V91H9Z"/>
+      ${accent}
+      <g transform="translate(23 35)"><g class="l-eyes" fill="white">
+        <circle cx="-5" r="2.8"/><circle cx="5" r="2.8"/>
+      </g></g>
     </g>
   </svg>`;
 }

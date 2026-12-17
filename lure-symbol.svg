@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="LURE">
-  <title>LURE</title>
-  <path fill="#FF7417" d="M7 4.8Q8 .5 12 .9L17 1.3Q21 1.6 20.3 6L17.4 21H25Q30.8 21 29.7 26.3Q29 31 24.5 31H7.6Q1 31 2.4 24Z"/>
-  <g transform="rotate(10 12.8 10)" fill="#fff"><rect x="8.2" y="6.2" width="3.4" height="8.1" rx="1.7"/><rect x="14.1" y="6.2" width="3.4" height="8.1" rx="1.7"/></g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="lure.ai">
+  <title>lure.ai</title>
+  <path fill="#121315" d="M9 5H37V66H89V91H9Z"/>
+  <circle fill="#ff640e" cx="74" cy="36" r="15"/>
 </svg>

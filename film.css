@@ -17,11 +17,11 @@
   animation:film-drift 6s ease-in-out var(--delay) infinite alternate;
 }
 #film .mascot{display:block;width:100%;height:100%;transition:scale .8s var(--ease)}
-#film .film-cover>div:nth-child(1){width:24%;left:3%;top:6%;--tilt:-18deg;--delay:-5s}
-#film .film-cover>div:nth-child(2){width:18%;right:20%;top:4%;--tilt:16deg;--delay:-1s}
-#film .film-cover>div:nth-child(3){width:18%;left:24%;bottom:4%;--tilt:17deg;--delay:-3s}
-#film .film-cover>div:nth-child(4){width:22%;right:4%;bottom:3%;--tilt:-19deg;--delay:-4s}
-#film:not(.film-started):has(.film-toggle:hover) .mascot{scale:1.075}
+#film .film-cover>div:nth-child(1){width:22%;left:5%;top:7%;--tilt:-5deg;--delay:-5s}
+#film .film-cover>div:nth-child(2){width:17%;right:22%;top:6%;--tilt:4deg;--delay:-1s}
+#film .film-cover>div:nth-child(3){width:17%;left:25%;bottom:6%;--tilt:4deg;--delay:-3s}
+#film .film-cover>div:nth-child(4){width:21%;right:5%;bottom:6%;--tilt:-5deg;--delay:-4s}
+#film:not(.film-started):has(.film-toggle:hover) .mascot{scale:1.035}
 #film .film-controls{display:flex;align-items:center;position:absolute;inset:0;justify-content:center;gap:14px}
 #film .film-toggle,#film .film-reset{display:inline-flex;align-items:center;justify-content:center;flex:none;
   height:44px;gap:9px;border-radius:100px;transition:background .28s,transform .3s var(--ease);
@@ -57,15 +57,15 @@
 #film .film-art .mascot{animation:film-sway 4.1s .9s ease-in-out both;transform-origin:50% 75%}
 #film.film-started:not(.film-playing) .film-stage *{animation-play-state:paused!important}
 #film.film-started:not(.film-playing) :is(.film-caption,.film-head,.film-label){opacity:1!important;transform:none!important}
-@keyframes film-drift{from{transform:translateY(-3%) rotate(-4deg)}to{transform:translateY(4%) rotate(6deg)}}
+@keyframes film-drift{from{transform:translateY(-2%)}to{transform:translateY(2%)}}
 @keyframes film-rise{from{transform:translateY(.8em);opacity:0}to{transform:none;opacity:1}}
-@keyframes film-arrive{from{opacity:0;transform:translate(49%,-3%) rotate(38deg) scale(.7)}65%{opacity:1;transform:translateX(-4%) rotate(-14deg) scale(1.05)}to{opacity:1;transform:none}}
-@keyframes film-sway{0%,100%{rotate:0deg}25%{rotate:6deg;translate:0 -4%}70%{rotate:-7deg;translate:0 3%}}
+@keyframes film-arrive{from{opacity:0;transform:translate(14%,3%) scale(.94)}to{opacity:1;transform:none}}
+@keyframes film-sway{0%,100%{translate:0 0}50%{translate:0 -3%}}
 @container (max-width:620px){
-  #film .film-cover>div:nth-child(1){width:min(42cqw,144px);top:4%;left:2%}
-  #film .film-cover>div:nth-child(2){width:min(37cqw,137px);top:4%;right:5%}
-  #film .film-cover>div:nth-child(3){width:min(40cqw,141px);bottom:4%;left:5%}
-  #film .film-cover>div:nth-child(4){width:min(41cqw,145px);bottom:4%;right:4%}
+  #film .film-cover>div:nth-child(1){width:min(38cqw,126px);top:6%;left:7%}
+  #film .film-cover>div:nth-child(2){width:min(36cqw,120px);top:6%;right:7%}
+  #film .film-cover>div:nth-child(3){width:min(36cqw,120px);bottom:6%;left:7%}
+  #film .film-cover>div:nth-child(4){width:min(38cqw,126px);bottom:6%;right:7%}
   #film .film-controls{gap:3px}
   #film .film-clock{font-size:11px;margin-left:6px}
   #film .film-shot{align-items:flex-end;bottom:0}

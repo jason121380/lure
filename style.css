@@ -22,86 +22,52 @@ p{color:var(--body);text-wrap:pretty}
 svg{display:block}
 .ico{height:18px;width:18px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .mascot{width:1em;height:1em;display:block;overflow:visible;flex:none}
-/* Move the selected product and the large illustrations. Keep inline icons still. */
-.demo-tabs button:is([aria-pressed=true],:focus-visible),.product-title,#film .film-art,#film .film-cover{--l-loop:3.6s ease-in-out infinite}
+/* The stem stays fixed while the detail above its terminal moves. */
+.demo-tabs button:is([aria-pressed=true],:focus-visible),.product-title,#film .film-art,#film .film-cover{--l-loop:4s ease-in-out infinite}
 @media(hover:hover){
-  .demo-tabs button:hover,.threads button:hover{--l-loop:3.6s ease-in-out infinite}
+  .demo-tabs button:hover,.threads button:hover{--l-loop:4s ease-in-out infinite}
 }
-.mascot-1{--l-delay:.24s}
-.mascot-2{--l-delay:.48s}
-.mascot-3{--l-delay:.72s}
-.mascot .l-body{transform-origin:43px 86px;animation:l-hop var(--l-loop);animation-delay:var(--l-delay,0s)}
+.mascot-1{--l-delay:.28s}
+.mascot-2{--l-delay:.56s}
+.mascot-3{--l-delay:.84s}
 .mascot .l-eyes{animation:l-blink var(--l-loop);animation-delay:var(--l-delay,0s)}
-.mascot-3 .l-eyes{animation:l-scan var(--l-loop)}
-.mascot .l-trend{transform-origin:74px 34px;animation:l-rise var(--l-loop)}
-.mascot .l-bloom{transform-origin:14px 14px;animation:l-flower var(--l-loop)}
-.mascot .l-star{transform-origin:75px 31px;animation:l-rating var(--l-loop)}
-.mascot .l-dot{animation:l-type var(--l-loop)}
-.mascot .l-mid{animation-delay:.13s}
-.mascot .l-late{animation-delay:.26s}
-.mascot .l-aerial{transform-origin:32px 19px;animation:l-listen var(--l-loop)}
-.mascot .l-beacon{transform-origin:32px 8px;animation:l-ping var(--l-loop)}
-.mascot .l-status{transform-origin:76px 75px;animation:l-status var(--l-loop)}
-@keyframes l-hop{
-  0%,4%,38%,100%{transform:none}
-  12%{transform:scale(1.04,.94) rotate(-3deg)}
-  21%{transform:translateY(-4px) rotate(3deg)}
-  29%{transform:scale(1.01,.985) rotate(-1deg)}
-}
+.mascot .l-trend{transform-origin:68px 36px;animation:l-rise var(--l-loop)}
+.mascot .l-star{transform-origin:69px 35px;animation:l-star var(--l-loop)}
+.mascot .l-quote{animation:l-reply var(--l-loop)}
+.mascot .l-late{animation-delay:.16s}
+.mascot .l-orbit{transform-origin:69px 35px;animation:l-orbit var(--l-loop)}
 @keyframes l-blink{
-  0%,47%,53%,100%{transform:none}
-  50%{transform:scaleY(.12)}
+  0%,54%,59%,100%{transform:none}
+  56.5%{transform:scaleY(.14)}
 }
 @keyframes l-rise{
-  0%,43%,100%{transform:none}
-  12%{transform:translateX(-2px) translateY(4px) scale(.84)}
-  23%{transform:translateX(1px) translateY(-10px) scale(1.05)}
-  33%{transform:translateY(1px)}
-}
-@keyframes l-flower{
-  0%,9%{transform:rotate(0deg)}
-  41%,100%{transform:rotate(72deg)}
-}
-@keyframes l-rating{
   0%,52%,100%{transform:none}
-  11%{transform:translateY(6px) rotate(-12deg) scale(.8)}
-  26%{transform:translateY(-7px) rotate(16deg) scale(1.04)}
-  39%{transform:rotate(-4deg)}
+  12%{transform:translateX(-4px) translateY(3px) scale(.82)}
+  29%{transform:translateX(2px) translateY(-8px)}
 }
-@keyframes l-type{
-  0%,5%,27%,34%,56%,100%{transform:none}
-  16%,45%{transform:translateY(-11px)}
+@keyframes l-star{
+  0%{transform:none}
+  20%{transform:rotate(45deg) scale(.68)}
+  43%,100%{transform:rotate(90deg)}
 }
-@keyframes l-listen{
-  0%,52%,100%{transform:none}
-  11%{transform:rotate(-24deg)}
-  22%{transform:rotate(19deg)}
-  33%{transform:rotate(-11deg)}
-  42%{transform:rotate(6deg)}
+@keyframes l-reply{
+  0%,40%,100%{transform:none}
+  18%{transform:translateY(-9px)}
 }
-@keyframes l-ping{
-  0%,11%,38%,100%{transform:none;fill:#53ceff}
-  24%{transform:scale(1.21);fill:#7aeaff}
-}
-@keyframes l-status{
-  0%,11%,37%,64%,100%{transform:none}
-  24%,51%{transform:scale(.35)}
-}
-@keyframes l-scan{
-  0%,43%,60%,66%,100%{transform:none}
-  11%{transform:translateX(-2px)}
-  28%{transform:translateX(2px)}
-  63%{transform:scaleY(.12)}
+@keyframes l-orbit{
+  0%{transform:none}
+  19%{transform:rotate(140deg) scale(.88)}
+  53%,100%{transform:rotate(360deg)}
 }
 @keyframes rise{from{transform:translateY(15px);opacity:0}}
 @keyframes arrive{from{transform:translateY(25px) scale(.986);opacity:0}}
 @keyframes drift{to{transform:translate3d(-15%,7%,0) scale(1.12)}}
-@keyframes pop{0%{transform:scale(.8) rotate(-13deg)}60%{transform:scale(1.1) rotate(5deg)}}
+@keyframes pop{0%{transform:translateY(3px) scale(.93)}60%{transform:translateY(-1px) scale(1.02)}}
 header,nav,.bar-actions,.brand,.actions,.pill,.line-link,.eyebrow,.product-actions,.row,.ask-controls,.other-choices,summary,.list a,footer a,.filters,.lesson-options,#ask-options,.control,.who,.switchers{display:flex;align-items:center}
 header{height:var(--bar);position:sticky;top:0;z-index:15;justify-content:space-between;padding-inline:clamp(18px,1.7vw,50px);font-size:14px;background:var(--paper);transition:background .3s;isolation:isolate}
 header.frost{background:#fafaf9ec;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);box-shadow:0 1px #1717120d}
-.logo{height:auto;display:block;width:96px}
-@media(min-width:851px){header .logo{width:104px}}
+.logo{height:auto;display:block;width:106px}
+@media(min-width:851px){header .logo{width:116px}}
 .brand{min-height:44px;width:fit-content}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(22px,2.27vw,52px);color:#676763;white-space:nowrap}
 nav a,.line-link{padding:9px 0;transition:color .25s}
@@ -344,7 +310,7 @@ dialog[open]{animation:arrive .35s var(--ease)}
   .pill:hover{transform:translateY(-2px)}
   header.frost .outline:hover,.follow-up:hover svg{background:var(--orange);color:#111;border-color:var(--orange)}
   .switchers button:hover,#pause:hover,.demo-tabs button:hover,.threads button:hover,#close:hover{background:#f2f2f0}
-  .demo-tabs button:hover .mascot,.featured article:hover .product-title .mascot{transform:rotate(-5deg) scale(1.075)}
+  .demo-tabs button:hover .mascot,.featured article:hover .product-title .mascot{transform:translateY(-2px) scale(1.045)}
   .list a:hover i,.product-actions a:hover .arrow{transform:translate(3px,-3px)}
   .list a:hover,.demo-more:hover,.browse:hover,.product-actions a:hover,.intro a:not(.pill):hover{color:#ae4300}
 }
@@ -367,7 +333,7 @@ dialog[open]{animation:arrive .35s var(--ease)}
 }
 @media(max-width:850px){
   :root{--space:76px;--bar:56px;--edge:19px;--inset:24px}
-  .logo{width:88px}
+  .logo{width:96px}
   header{padding-inline:5%}
   header .pill{min-height:36px;padding:6px 15px;font-size:13px}
   .bar-actions{gap:11px}
@@ -489,7 +455,7 @@ dialog[open]{animation:arrive .35s var(--ease)}
 @media(max-width:365px){
   .bar-actions{gap:5px}
   .line-link{font-size:12px;margin-right:6px}
-  .logo{width:78px}
+  .logo{width:84px}
   header .pill{padding-inline:11px}
   .demo-tabs button{font-size:11px}
   #comparison,.practice{padding:17px 12px}
