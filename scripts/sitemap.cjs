@@ -12,7 +12,8 @@ const { execFileSync } = require('node:child_process');
 const root = path.join(__dirname, '..');
 const site = 'https://lure.com.tw/';
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const git = (...args) => execFileSync('git', args, {cwd: root, encoding: 'utf8'}).trim();
+// Keep leading spaces: in git's status list, they are part of the first line.
+const git = (...args) => execFileSync('git', args, {cwd: root, encoding: 'utf8'}).trimEnd();
 const address = file => site + file.replace(/(^|\/)index\.html$/, '$1');
 // A page is offered to search engines when it names itself as the address to index and does not opt out.
 const indexable = file => {
@@ -26,7 +27,8 @@ const recorded = new Map([...read('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>(?
   .map(match => [match[1], match[2]]));
 const written = git('log', '-1', '--format=%H', '--', 'sitemap.xml');
 const changed = new Set(git('diff', '--name-only', written, '--', '*.html').split('\n'));
-const uncommitted = new Set(git('status', '--porcelain', '--untracked-files=all', '--', '*.html').split('\n').map(line => line.slice(3)));
+// --no-renames: a moved page is listed under its new name, on a line of its own.
+const uncommitted = new Set(git('status', '--porcelain', '--no-renames', '--untracked-files=all', '--', '*.html').split('\n').map(line => line.slice(3)));
 const touched = file => taipei(uncommitted.has(file) ? Date.now() / 1000 : git('log', '-1', '--format=%at', '--', file));
 const later = (a, b) => a > b ? a : b;
 const known = [...recorded.keys()];

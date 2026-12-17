@@ -1,4 +1,5 @@
-// Browser checks for the paths that turn a visitor into a LINE lead.
+// Browser checks for what a visitor does and sees: the paths to a LINE lead, lost addresses and what the
+// home page downloads.
 // Run: node scripts/funnel.test.cjs
 // Needs Playwright with Chromium. It is not a site dependency: install it only where these checks run.
 const test = require('node:test');
@@ -177,4 +178,34 @@ test('A missing address deep in the site shows a complete page in Chinese with w
 test('The services folder address forwards to the page that lists the services', async () => {
   const page = await visit('/services/');
   await page.waitForURL(origin + '/marketing/', {timeout: 5000});
+});
+
+test('The home page leaves the client logos until the visitor comes near them, then gets all of them before they show', async () => {
+  const context = await browser.newContext({...devices['iPhone 13']});
+  const logos = new Set();
+  await context.route(url => url.origin !== origin, route => route.abort());
+  context.on('request', request => { if (request.url().includes('/assets/clients/')) logos.add(request.url()); });
+  const page = await context.newPage();
+  // Browsers differ in how far ahead they fetch. Move the wall far below every such distance, so that the
+  // first half of this check does not depend on the browser.
+  await page.route(origin + '/', async route => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace('</head>', '<style>#partners{margin-top:9000px!important}</style></head>');
+    await route.fulfill({response, body});
+  });
+  await page.goto(origin + '/', {waitUntil: 'load'});
+  await page.waitForTimeout(800);
+  assert.equal(logos.size, 0, 'a visitor who never scrolls still downloads client logos');
+
+  const expected = await page.evaluate(() => new Set(Array.from(document.querySelectorAll('.client-wall img'), image => image.src)).size);
+  // Stop most of a screen above the wall. It is not visible yet.
+  await page.evaluate(() => scrollTo(0, document.querySelector('.client-wall').getBoundingClientRect().top + scrollY - innerHeight - 600));
+  const ready = () => Array.from(document.querySelectorAll('.client-wall img')).every(image => image.complete && image.naturalWidth > 0);
+  await assert.doesNotReject(page.waitForFunction(ready, null, {timeout: 5000}), 'a client logo was not ready before the wall came into view');
+  assert.ok(await page.evaluate(() => document.querySelector('.client-wall').getBoundingClientRect().top > innerHeight), 'the wall is already visible');
+  assert.equal(logos.size, expected);
+  // A row shows a few logos at a time. None may wait for its row to bring it into view.
+  assert.ok(await page.evaluate(() => Array.from(document.querySelectorAll('.client-wall img')).every(image => image.loading === 'eager')),
+    'some logos still wait until they are visible in their row');
+  await context.close();
 });

@@ -159,3 +159,56 @@ test('headings in each page go down one level at a time, and none is empty befor
     }
   }
 });
+
+test('every page gives the company address and phone number in its footer', () => {
+  for (const page of indexable) {
+    const html = read(page);
+    const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
+    assert.ok(footer.includes('<address>台北市中山區南京東路二段53號2樓'), page + ': the footer has no address');
+    assert.ok(footer.includes('<a href="tel:+886225223061">02-2522-3061</a>'), page + ': the footer has no phone link');
+  }
+});
+
+test('the sitemap script dates a page by the day its change was written, or today while the change is not committed', () => {
+  const os = require('node:os');
+  const { execFileSync } = require('node:child_process');
+  const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'sitemap-'));
+  const write = (file, text) => {
+    fs.mkdirSync(path.dirname(path.join(repo, file)), {recursive: true});
+    fs.writeFileSync(path.join(repo, file), text);
+  };
+  const html = (name, extra = '') => `<link rel="canonical" href="${site}${name}/">\n${extra}`;
+  // Enough unchanged text for git to see a moved page as the same page.
+  const body = '<p>The same text before and after the move.</p>\n'.repeat(20);
+  const entry = (name, day) => `  <url>\n    <loc>${site}${name}/</loc>\n    <lastmod>${day}</lastmod>\n  </url>\n`;
+  const git = (day, ...args) => execFileSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.com', ...args],
+    {cwd: repo, env: {...process.env, GIT_AUTHOR_DATE: day + 'T12:00:00+08:00', GIT_COMMITTER_DATE: day + 'T12:00:00+08:00'}});
+  try {
+    fs.mkdirSync(path.join(repo, 'scripts'));
+    fs.copyFileSync(path.join(__dirname, 'sitemap.cjs'), path.join(repo, 'scripts', 'sitemap.cjs'));
+    write('a/index.html', html('a', '"dateModified": "2026-01-05"'));
+    write('b/index.html', html('b'));
+    write('d/index.html', html('d'));
+    write('f/index.html', html('f', body));
+    write('sitemap.xml', '<urlset>\n' + ['a', 'b', 'd', 'f'].map(name => entry(name, '2026-01-05')).join('') + '</urlset>\n');
+    git('2026-01-05', 'init', '-q');
+    git('2026-01-05', 'add', '-A');
+    git('2026-01-05', 'commit', '-q', '-m', 'first');
+    write('b/index.html', html('b', 'changed and committed'));
+    git('2026-02-10', 'commit', '-q', '-am', 'second');
+    write('a/index.html', html('a', '"dateModified": "2026-01-05" changed, not committed'));
+    write('c/index.html', html('c', 'new, not committed'));
+    git('2026-02-10', 'mv', 'f', 'g');
+    write('g/index.html', html('g', body));
+
+    execFileSync(process.execPath, ['scripts/sitemap.cjs'], {cwd: repo});
+    const days = [...fs.readFileSync(path.join(repo, 'sitemap.xml'), 'utf8').matchAll(/<loc>.*?\/(\w)\/<\/loc>\s*<lastmod>(.*?)<\/lastmod>/g)]
+      .map(match => match.slice(1));
+    assert.deepEqual(days, [['a', today], ['b', '2026-02-10'], ['d', '2026-01-05'], ['c', today], ['g', today]]);
+    assert.ok(fs.readFileSync(path.join(repo, 'a/index.html'), 'utf8').includes(`"dateModified": "${today}"`),
+      'the article does not carry its new day');
+    assert.equal(spawnSync(process.execPath, ['scripts/sitemap.cjs', '--check'], {cwd: repo}).status, 0, 'a second run still finds work');
+  } finally {
+    fs.rmSync(repo, {recursive: true, force: true});
+  }
+});
