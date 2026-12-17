@@ -31,18 +31,18 @@ const featured=[
 const icon=d=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 const arrow='<svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>';
 const getUrl=name=>'https://'+products.find(row=>row[1]===name)[3];
-// Each product uses the same L as the favicon. The accent occupies the wordmark dot's position.
+// The soft corners follow the wordmark. Each accent moves independently of the L.
 const lArtwork=[
-  ['#f76210','<path class="l-trend" d="M50 16H88V54H78V33L55 56 48 49 71 26H50Z"/>'],
-  ['#0a9e83','<path class="l-star" d="M69 11C72 27 77 32 93 35 77 38 72 43 69 59 66 43 61 38 45 35 61 32 66 27 69 11Z"/>'],
-  ['#8254de','<path class="l-quote" d="M49 17H66V32C66 43 61 50 50 53V45C55 43 57 40 57 34H49Z"/><path class="l-quote l-late" d="M72 17H89V32C89 43 84 50 73 53V45C78 43 80 40 80 34H72Z"/>'],
-  ['#3168df','<g class="l-orbit"><path fill-rule="evenodd" d="M69 14a21 21 0 1 0 21 21H83a14 14 0 1 1-14-14Z"/><circle cx="83.5" cy="20.5" r="6.5"/></g>']
+  ['#f76210','<path class="l-trend" d="M53 51 82 22M54 21H79Q84 21 84 26V51" fill="none" stroke="#f76210" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>'],
+  ['#0a9e83','<path class="l-star" d="M66.3 14C67.1 11 70.9 11 71.7 14C74.5 25 79 29.5 90 32.3C93 33.1 93 36.9 90 37.7C79 40.5 74.5 45 71.7 56C70.9 59 67.1 59 66.3 56C63.5 45 59 40.5 48 37.7C45 36.9 45 33.1 48 32.3C59 29.5 63.5 25 66.3 14Z"/>'],
+  ['#8254de','<path class="l-quote" d="M67 28C67 40 62 49 53 53C48 55 45 49 49 46C53 43 55 40 56 36C51 35 48 32 48 27C48 21 52 17 57.5 17C63 17 67 21 67 28Z"/><path class="l-quote l-late" d="M90 28C90 40 85 49 76 53C71 55 68 49 72 46C76 43 78 40 79 36C74 35 71 32 71 27C71 21 75 17 80.5 17C86 17 90 21 90 28Z"/>'],
+  ['#3168df','<g class="l-orbit"><path d="M65 17.7A17.8 17.8 0 1 0 86.3 39" stroke="#3168df" stroke-width="7.5" stroke-linecap="round" fill="none"/><circle cx="82.1" cy="21.9" r="6.7"/></g>']
 ];
 function mascot(index){
   const [color,accent]=lArtwork[index];
   return `<svg aria-hidden="true" class="mascot mascot-${index}" viewBox="0 0 96 96">
     <g fill="${color}">
-      <path d="M9 5H37V66H89V91H9Z"/>
+      <path d="M9 16C9 8 12 5 20 5H26C34 5 37 8 37 16V56C37 63 40 66 47 66H78C86 66 89 69 89 77V80C89 88 86 91 78 91H34C17 91 9 83 9 66Z"/>
       ${accent}
       <g transform="translate(23 35)"><g class="l-eyes" fill="white">
         <circle cx="-5" r="2.8"/><circle cx="5" r="2.8"/>
