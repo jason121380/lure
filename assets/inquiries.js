@@ -1,17 +1,5 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const siteBase = new URL('../',document.currentScript.src);
-const products=[
-[1,'lurechat','Messenger 廣告私訊與 AI 回覆建議','lurechat.zeabur.app/'],
-[1,'lurebot','LINE 官方帳號群組管理與 AI 自動化','lurebot.lure.com.tw/'],
-[1,'lureline','LINE 官方帳號選單更換','lureline.lure.com.tw/'],
-[2,'luredash','Meta 廣告管理與 AI 投放建議','luredash.lure.com.tw/'],
-[2,'lurebiz','Google 商家管理、即時查看評論與 AI 回覆','lurebiz.lure.com.tw/'],
-[2,'designer_web','設計師一頁式網站','#one-page'],
-[3,'lurevid','圖片與影片生成','lurevid.lure.com.tw/'],
-[3,'luremusic','音樂與配樂創作','luremusic.lure.com.tw/'],
-[4,'lurefin','外案回報管理','lurefin.lure.com.tw/'],
-[4,'luresign','線上合約簽署','luresign.lure.com.tw/']];
-
 const featured=[
   {name:'luredash',title:'Meta 廣告管理',question:'廣告自己投，成效不好該怎麼調？',
    desc:'自己管理 Meta 廣告後台。比較廣告成效，讓 AI 建議下一步該測試什麼。',
@@ -27,9 +15,7 @@ const featured=[
    interest:'我想管理多個 LINE 群組，了解如何設定 AI 自動化流程。'}
 ];
 const icon=d=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
-const arrow='<svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>';
 const systemPages = {'meimate 門市端':'beautyos','meimate 設計師端':'meimate-b','meimate 顧客端':'meimate-c'};
-const landingPages = new Set([...featured.map(product => product.name), ...Object.keys(systemPages)]);
 const introPage = name => new URL((systemPages[name] || name) + '/', siteBase).href;
 const inquiryTypes={
   systems:{title:'洽詢店務及預約系統',labels:Object.keys(systemPages),message:choices=>
@@ -61,7 +47,7 @@ function inquire(type,initial=[]){
   slots.replaceChildren();
   slots.dataset.kind=type;
   const hint=document.createElement('p');
-  hint.textContent={systems:'選擇想了解的系統，可複選。',tools:'選擇想了解的工具，可複選。',marketing:'需要哪些服務？可複選。',ads:'想在哪個平台投放？可複選。',web:'想製作或調整哪些項目？可複選。',social:'想比較哪些方案？可複選。',content:'想把哪些工作交給我們？可複選。',designer:'想先改善哪些項目？可複選。'}[type];
+  hint.textContent=cfg.hint || {systems:'選擇想了解的系統，可複選。',tools:'選擇想了解的工具，可複選。',marketing:'需要哪些服務？可複選。',ads:'想在哪個平台投放？可複選。',web:'想製作或調整哪些項目？可複選。',social:'想比較哪些方案？可複選。',content:'想把哪些工作交給我們？可複選。',designer:'想先改善哪些項目？可複選。'}[type];
   slots.append(hint);
   function refresh(){
     $('#brief').textContent=cfg.message([...selected]);

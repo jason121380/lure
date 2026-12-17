@@ -1,5 +1,5 @@
 .ico{height:18px;width:18px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.row,.list a,.filters,#ask-options,.control,.who,.switchers{display:flex;align-items:center}
+.catalog-heading,.list a,#ask-options,.control,.who,.switchers{display:flex;align-items:center}
 main{overflow:visible}
 main>section,#revenue{margin-top:var(--space);position:relative}
 /* Interactive demonstration window */
@@ -71,18 +71,18 @@ main>section,#revenue{margin-top:var(--space);position:relative}
 .intro:not(.headline)>p,#calc p{max-width:35em;margin-top:15px;line-height:1.75}
 #film,.services{margin-top:clamp(35px,3.6vw,69px)}
 .services p{font-size:clamp(14px,1.115vw,18px);line-height:1.7;max-width:31em}
-.catalog{margin-top:42px;border-bottom:1px solid var(--line)}
-.directory-hint{font-size:15px}
-.filters,#ask-options{gap:8px;flex-wrap:wrap;margin-top:25px}
-.filters button,#ask-options button{font-size:14px;min-height:40px;padding:7px 16px;line-height:1.4;border-radius:40px;border:1px solid #dcdcd9;transition:background .25s,color .25s}
-.filters [aria-pressed=true],#ask-options [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.catalog{margin-top:clamp(38px,4.4vw,70px)}
+.catalog-heading{justify-content:space-between;gap:12px}
+.catalog-heading h2{font-size:clamp(23px,2vw,32px)}
+.catalog-heading .pill{align-self:center}
+#ask-options{gap:8px;flex-wrap:wrap;margin-top:20px}
+#ask-options button{font-size:14px;min-height:40px;padding:7px 16px;line-height:1.4;border-radius:40px;border:1px solid #dcdcd9;transition:background .25s,color .25s}
+#ask-options [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
 .list{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;margin-top:20px}
 .list a{justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:18px 0}
 .list b{font-size:20px;letter-spacing:-.02em;font-weight:700}
 .list span{display:block;color:var(--body);font-size:14px}
-.list i{margin-right:6px;transition:transform .25s}
-.end{margin-block:28px 40px;gap:13px;flex-wrap:wrap}
-.end select{padding:9px 20px 9px 12px;max-width:100%;border-radius:10px;background:white;border:1px solid var(--line);font-size:16px}
+.list .ico{margin-right:6px;transition:transform .25s}
 .services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;counter-reset:service}
 .services>div{border-top:1px solid var(--line);padding-top:22px;counter-increment:service}
 .services>div:before{content:counter(service,decimal-leading-zero);font-size:13px;display:block;margin-bottom:20px;color:var(--sub)}
@@ -101,7 +101,6 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 #contact{grid-template-columns:1.2fr auto}
 #contact .intro p{max-width:29em}
 #contact .actions{align-self:center}
-#ask-options{margin-top:20px}
 #ask-options p{width:100%;margin-bottom:4px;font-size:15px}
 #ask-options button[aria-pressed=true]:before{content:'✓ ';color:#ffaf70}
 #brief{padding:14px 16px;line-height:1.7;background:var(--pane);border-radius:14px;margin:20px 0}
@@ -114,10 +113,10 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 [data-motion=zoom].waiting{scale:.958;translate:none}
 [data-motion]:focus-within{opacity:1;translate:none;scale:1}
 @media(hover:hover) and (pointer:fine){
-  #ask-options button:hover,.filters button:hover{background:#292927;color:white;border-color:#292927}
+  #ask-options button:hover{background:#292927;color:white;border-color:#292927}
   .follow-up:hover svg{background:var(--orange);color:#111;border-color:var(--orange)}
   .switchers button:hover,#pause:hover,.demo-tabs a:hover,.threads button:hover,#close:hover{background:#f2f2f0}
-  .list a:hover i{transform:translate(3px,-3px)}
+  .list a:hover .ico{transform:translate(3px,-3px)}
   .list a:hover,.demo-more:hover,.browse:hover,.intro a:not(.pill):hover{color:#ae4300}
 }
 @media(max-width:1090px){
@@ -174,18 +173,14 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   .demo-more{justify-self:end;font-size:13px;line-height:40px}
   .follow-up{width:100%;min-height:42px}
   .list{grid-template-columns:1fr}
-  .filters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-  .filters button{padding-inline:2px;font-size:13px}
   #ask-options button{padding:7px 11px;font-size:13px}
   .services h3{font-size:20px}
   #calc h2{font-size:clamp(24px,6.45vw,34px)}
 }
 @media(max-width:365px){
   .demo-tabs a{font-size:12px}
-  .filters button{font-size:12px}
   .chat-actions{font-size:12px}
   .follow-up{padding-left:10px}
-  .end select{width:100%}
 }
 .still{scroll-behavior:auto}
 .still *:not(#film .film-stage *,#film .film-controls *),.still *:before,.still *:after{animation:none!important;transition:none!important}

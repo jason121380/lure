@@ -22,7 +22,6 @@
   });
   function navigate() {
     const hash = location.hash.slice(1);
-    if (hash === 'catalog') document.getElementById(hash).open = true;
     const tab = tabs.find(item => item.dataset.product === hash);
     if (tab) {
       select(tab);
