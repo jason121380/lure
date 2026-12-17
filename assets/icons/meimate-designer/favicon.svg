@@ -1,13 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Meimate designer">
   <title>Meimate designer</title>
-  <defs>
-    <linearGradient id="meimate-designer" x1="23%" y1="0%" x2="72%" y2="100%">
-      <stop stop-color="#FF94AA"/>
-      <stop offset=".46" stop-color="#FC527F"/>
-      <stop offset="1" stop-color="#D92269"/>
-    </linearGradient>
-  </defs>
-  <rect width="96" height="96" fill="url(#meimate-designer)"/>
+  <rect width="96" height="96" fill="#FF6B75"/>
   <path fill="#FFFFFF" fill-rule="evenodd" transform="translate(12 39) scale(0.216216) translate(0 -86)" d="M0 115Q0 91 24 91H36Q59 91 59 114V117C73 97 94 86 121 86C151 86 172 98 184 121C201 98 225 86 254 86C305 86 333 119 333 175V288Q333 312 309 312H296Q272 312 272 288V184C272 154 261 139 237 139C211 139 197 160 197 192V288Q197 312 173 312H160Q136 312 136 288V184C136 154 125 139 101 139C76 139 61 160 61 192V288Q61 312 37 312H24Q0 312 0 288Z"/>
   <path fill="#FFFFFF" fill-rule="evenodd" transform="translate(87 1) scale(-.111 .111)" d="M0 32Q0 8 24 8H37Q61 8 61 32V114C76 96 97 86 124 86C184 86 222 131 222 201C222 271 183 317 123 317C94 317 72 305 58 285V291Q58 312 37 312H24Q0 312 0 288ZM60 201C60 240 79 265 111 265S161 241 161 201S142 138 111 138S60 162 60 201Z"/>
 </svg>
