@@ -109,7 +109,7 @@
   const mobile = matchMedia('(max-width: 760px)');
   const interval = 5000, duration = steps.length * interval;
   let current = -1, elapsed = 0, frame = 0, since = 0;
-  let playing = false, inView = false, manual = false;
+  let playing = false, inView = false, manual = null;
   const automatic = () => !reduced.matches && !document.documentElement.classList.contains('still');
   const time = ms => '0:' + String(Math.floor(ms / 1000)).padStart(2, '0');
 
@@ -126,6 +126,7 @@
         mark.setAttribute('aria-current', i === current ? 'step' : 'false');
         mark.classList.toggle('film-past', i < current);
         shots[i].classList.toggle('film-current', i === current);
+        shots[i].setAttribute('aria-hidden', String(!mobile.matches && i !== current));
       });
       if (!fromScroll) align();
     }
@@ -151,7 +152,7 @@
     }
   }
   function interact(index,run,fromScroll = false) {
-    manual = true;
+    manual = run;
     if (index !== null) paint(index * interval, fromScroll);
     setPlaying(run);
     window.dispatchEvent(new CustomEvent('lure:track', {detail:{
@@ -163,7 +164,7 @@
   marks.forEach((mark, i) => mark.onclick = () => interact(i, false));
   film.addEventListener('keydown', event => {
     const delta = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1};
-    if (!(event.key in delta) && !['Home','End'].includes(event.key)) return;
+    if (!Object.hasOwn(delta, event.key) && !['Home','End'].includes(event.key)) return;
     event.preventDefault();
     const next = event.key === 'Home' ? 0 : event.key === 'End' ? steps.length - 1 : current + delta[event.key];
     const index = Math.min(steps.length - 1, Math.max(0,next));
@@ -184,7 +185,7 @@
   mobile.addEventListener('change',layout);
   new ResizeObserver(align).observe(stage);
   function sync() {
-    setPlaying(inView && !document.hidden && elapsed < duration && (manual ? playing : automatic()));
+    setPlaying(inView && !document.hidden && elapsed < duration && (manual ?? automatic()));
   }
   paint(0);
   layout();
