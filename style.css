@@ -191,7 +191,7 @@ h2{font-size:clamp(32px,2.65vw,51px);letter-spacing:-.042em}
 .product-title .mascot{width:41px;height:41px;transition:transform .5s var(--ease)}
 .featured article h4{font-size:clamp(18px,1.45vw,24px);letter-spacing:-.03em;margin:13px 0 7px}
 .featured article>p,.services p{font-size:clamp(14px,1.115vw,18px);line-height:1.7;max-width:31em}
-.product-actions{font-size:14px;gap:19px;margin:14px 0 27px}
+.product-actions{font-size:14px;gap:4px 17px;flex-wrap:wrap;margin:14px 0 27px}
 .product-actions button,.copy-prompt{border-radius:32px;border:1px solid #d6d6d4;transition:background .2s,color .2s,border .2s;min-height:37px;padding:6px 15px;background:#fff}
 .product-actions a{display:flex;align-items:center;min-height:40px;gap:5px}
 .product-actions .arrow{height:15px;width:15px;transition:transform .3s}
@@ -468,7 +468,7 @@ dialog[open]{animation:arrive .35s var(--ease)}
   .chat-actions{font-size:12px}
   .follow-up{padding-left:10px}
   .pill{padding-inline:13px}
-  .product-actions{gap:13px}
+  .product-actions{gap:4px 10px;font-size:13px}.product-actions button{padding-inline:10px}
   .end select{width:100%}
   dialog{padding:17px}
 }

@@ -10,11 +10,14 @@
   <link rel="icon" href="../assets/lure-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="../assets/lure-symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/landing.css">
+  <link rel="stylesheet" href="../assets/consult.css">
+  <script defer src="../assets/landing.js"></script>
+  <script defer src="../assets/consult.js"></script>
 </head>
-<body id="top">
+<body id="top" data-product="lurebot">
   <a class="skip" href="#content">跳至主要內容</a>
   <header class="site-header">
-    <a href="#top" class="brand" aria-label="LURE，回到頁首">
+    <a href="../" class="brand" aria-label="回到 lure.ai 首頁">
       <img class="logo" src="../assets/lure-ai.svg" width="1280" height="360" alt="LURE" loading="eager">
     </a>
     <button id="menu" type="button" aria-label="頁內選單" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
@@ -27,19 +30,21 @@
       <a href="#faq">常見問題</a>
     </nav>
     <div class="bar-actions">
-      <a class="pill" href="#contact">預約產品諮詢<i class="arrow" aria-hidden="true"></i></a>
+      <a class="launch" href="https://lurebot.lure.com.tw/" target="_blank" rel="noopener" aria-label="登入 lurebot">登入</a>
+      <a class="pill" data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢<i class="arrow" aria-hidden="true"></i></a>
     </div>
+    <div id="progress" aria-hidden="true"></div>
   </header>
 
   <main id="content">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><b>lurebot</b><span>美髮設計師輔導平台</span></p>
-        <h1 id="hero-title"><span>LINE 群組再多，</span><span>一個收件夾就好。</span></h1>
+        <p class="eyebrow"><img src="../assets/lurebot.svg" width="32" height="32" alt=""><b>lurebot</b><span>美髮設計師輔導平台</span></p>
+        <h1 id="hero-title"><span>LINE 群組再多，</span><span>一個收件夾<em>就好。</em></span></h1>
         <p class="hero-intro">lurebot 透過 LINE 官方帳號，集中記錄設計師輔導群組的對話、圖片與影片。查未讀、回訊息、看每週重點，都在同一個後台。</p>
         <div class="actions three">
-          <a class="pill" href="#contact">預約產品諮詢<i class="arrow" aria-hidden="true"></i></a>
-          <a class="pill outline" href="#contact">洽詢導入方案</a>
+          <a class="pill" data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢<i class="arrow" aria-hidden="true"></i></a>
+          <a class="pill outline" data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">洽詢導入方案</a>
           <a class="text-link" href="#screens">看實際後台畫面<i class="arrow down" aria-hidden="true"></i></a>
         </div>
         <p class="proof"><span>AI 協助回覆，真人隨時接手。</span></p>
@@ -94,7 +99,7 @@
           <li>群組圖片與影片自動存進素材庫，可依群組或素材類型篩選。</li>
         </ul>
         <div class="actions">
-          <a class="pill outline" href="#contact">預約產品諮詢<i class="arrow" aria-hidden="true"></i></a>
+          <a class="pill outline" data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢<i class="arrow" aria-hidden="true"></i></a>
           <a class="text-link" href="#mobile">看手機收件夾<i class="arrow down" aria-hidden="true"></i></a>
         </div>
       </div>
@@ -119,7 +124,7 @@
           <li>分開查看各工作人員的回覆次數與回覆時間。</li>
         </ul>
         <div class="actions">
-          <a class="pill outline" href="#contact">洽詢導入方案<i class="arrow" aria-hidden="true"></i></a>
+          <a class="pill outline" data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">洽詢導入方案<i class="arrow" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
@@ -148,7 +153,7 @@
           <li>摘要產生後，可推播到 LINE 群組。</li>
         </ul>
         <div class="actions">
-          <a class="pill outline" href="#contact">洽詢導入方案<i class="arrow" aria-hidden="true"></i></a>
+          <a class="pill outline" data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">洽詢導入方案<i class="arrow" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
@@ -177,7 +182,7 @@
           <li>AI 協助回覆，真人隨時接手。</li>
         </ul>
         <div class="actions">
-          <a class="pill outline" href="#contact">預約產品諮詢<i class="arrow" aria-hidden="true"></i></a>
+          <a class="pill outline" data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢<i class="arrow" aria-hidden="true"></i></a>
           <a class="text-link" href="#screens">看實際後台畫面<i class="arrow up" aria-hidden="true"></i></a>
         </div>
       </div>
@@ -206,7 +211,7 @@
           <figcaption><span>預警提示｜推播健檢分頁</span></figcaption>
         </figure>
         <div class="actions">
-          <a class="pill outline" href="#contact">預約產品諮詢<i class="arrow" aria-hidden="true"></i></a>
+          <a class="pill outline" data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢<i class="arrow" aria-hidden="true"></i></a>
         </div>
       </article>
     </section>
@@ -245,13 +250,13 @@
       <h2 id="closing-title">想知道 lurebot 如何用在你的輔導團隊？</h2>
       <p>從門市平常怎麼回覆設計師、整理輔導重點，或追蹤需要關心的群組開始，找出最想改善的工作。</p>
       <div class="actions three">
-        <a class="pill" href="#contact">預約產品諮詢<i class="arrow" aria-hidden="true"></i></a>
-        <a class="pill outline" href="#contact">洽詢導入方案</a>
+        <a class="pill" data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢<i class="arrow" aria-hidden="true"></i></a>
+        <a class="pill outline" data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">洽詢導入方案</a>
         <a class="text-link" href="#screens">看實際後台畫面<i class="arrow up" aria-hidden="true"></i></a>
       </div>
       <div class="availability" id="contact" tabindex="-1" aria-labelledby="contact-title">
-        <h3 id="contact-title">聯絡方式確認中，正式上線前會提供。</h3>
-        <p>產品諮詢、導入與試用方式尚待確認。目前可以先從實際後台畫面，了解群組管理、分析與摘要功能。</p>
+        <h3 id="contact-title">想先從哪幾個群組開始？</h3>
+        <p>告訴我們群組數量，以及你最想交給 AI 處理的工作。我們會依照團隊分工，建議適合的導入方式。</p>
       </div>
     </section>
   </main>
@@ -259,7 +264,7 @@
   <footer>
     <div class="footer-main">
       <div class="company">
-        <a href="#top" class="brand" aria-label="LURE，回到頁首">
+        <a href="../" class="brand" aria-label="回到 lure.ai 首頁">
           <img class="logo" src="../assets/lure-ai.svg" width="1280" height="360" alt="LURE" loading="lazy">
         </a>
         <p>吸引力 AI 數位科技</p>
@@ -280,8 +285,8 @@
       </div>
       <div>
         <b>導入與諮詢</b>
-        <a href="#contact">預約產品諮詢</a>
-        <a href="#contact">洽詢導入方案</a>
+        <a data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢</a>
+        <a data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">洽詢導入方案</a>
         <a href="#screens">看實際後台畫面</a>
       </div>
     </div>
@@ -293,7 +298,7 @@
 
   <nav class="dock" aria-label="快速行動">
     <a class="pill outline" href="#screens">看實際後台畫面</a>
-    <a class="pill" href="#contact">預約產品諮詢<i class="arrow" aria-hidden="true"></i></a>
+    <a class="pill" data-consult href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢<i class="arrow" aria-hidden="true"></i></a>
   </nav>
 
   <dialog id="preview" aria-labelledby="preview-title">

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-6 -6 108 108" role="img" aria-label="luredash" class="mascot mascot-0">
+<title>luredash</title>
+<style>
+.mascot{--l-loop:4s ease-in-out infinite}
+.mascot-1{--l-delay:.28s}
+.mascot-2{--l-delay:.56s}
+.mascot-3{--l-delay:.84s}
+.mascot .l-eyes{animation:l-blink var(--l-loop);animation-delay:var(--l-delay,0s)}
+.mascot .l-trend{transform-origin:68px 36px;animation:l-rise var(--l-loop)}
+.mascot .l-star{transform-origin:69px 35px;animation:l-star var(--l-loop)}
+.mascot .l-quote{animation:l-reply var(--l-loop)}
+.mascot .l-late{animation-delay:.16s}
+.mascot .l-orbit{transform-origin:69px 35px;animation:l-orbit var(--l-loop)}
+@keyframes l-blink{
+  0%,54%,59%,100%{transform:none}
+  56.5%{transform:scaleY(.14)}
+}
+@keyframes l-rise{
+  0%,52%,100%{transform:none}
+  12%{transform:translateX(-4px) translateY(3px) scale(.82)}
+  29%{transform:translateX(2px) translateY(-8px)}
+}
+@keyframes l-star{
+  0%{transform:none}
+  20%{transform:rotate(45deg) scale(.68)}
+  43%,100%{transform:rotate(90deg)}
+}
+@keyframes l-reply{
+  0%,40%,100%{transform:none}
+  18%{transform:translateY(-9px)}
+}
+@keyframes l-orbit{
+  0%{transform:none}
+  19%{transform:rotate(140deg) scale(.88)}
+  53%,100%{transform:rotate(360deg)}
+}
+@media(prefers-reduced-motion:reduce){.mascot *{animation:none!important}}
+</style>
+
+    <g fill="#f76210">
+      <path d="M9 16C9 8 12 5 20 5H26C34 5 37 8 37 16V56C37 63 40 66 47 66H78C86 66 89 69 89 77V80C89 88 86 91 78 91H34C17 91 9 83 9 66Z"/>
+      <path class="l-trend" d="M53 51 82 22M54 21H79Q84 21 84 26V51" fill="none" stroke="#f76210" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <g transform="translate(23 35)"><g class="l-eyes" fill="white">
+        <circle cx="-5" r="2.8"/><circle cx="5" r="2.8"/>
+      </g></g>
+    </g>
+  </svg>

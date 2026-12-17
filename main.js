@@ -30,6 +30,8 @@ const featured=[
 ];
 const icon=d=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 const arrow='<svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>';
+const landingPages = new Set(['luredash','lurechat','lurebot']);
+const introPage = name => landingPages.has(name) ? name+'/' : '#'+name;
 const getUrl=name=>'https://'+products.find(row=>row[1]===name)[3];
 // The soft corners follow the wordmark. Each accent moves independently of the L.
 const lArtwork=[
@@ -124,7 +126,7 @@ showcase.innerHTML=`
     </div>
     <div class="chat-actions">
       <button class="follow-up"><span></span>${icon('M12 19V5m-6 6 6-6 6 6')}</button>
-      <a class="demo-more" href="#luredash"></a>
+      <a class="demo-more" href="luredash/"></a>
     </div>
   </div>
 </div>
@@ -201,7 +203,7 @@ function switchProduct(index,direction=0,manual=true){
     }
   }
   const product=featured[current];
-  $('.demo-more').href='#'+product.name;
+  $('.demo-more').href=introPage(product.name);
   $('.demo-more').textContent='了解 '+product.name;
   $('.who').innerHTML=mascot(current)+product.name;
   all('.threads button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===current)));
@@ -286,7 +288,7 @@ const previews=[
 $('.featured').innerHTML=featured.map((f,i)=>`<article id="${f.name}">
   <div class="product-title"><h3>${f.name}</h3>${mascot(i)}</div>
   <h4>${f.question}</h4><p>${f.desc}</p>
-  <div class="product-actions"><button aria-label="詢問 ${f.name} 月費">詢問月費</button><a href="${getUrl(f.name)}" target="_blank" rel="noopener" aria-label="開啟 ${f.name}">開啟平台 ${arrow}</a></div>
+  <div class="product-actions"><button aria-label="詢問 ${f.name} 月費">詢問月費</button>${!landingPages.has(f.name) ? '' : '<a href="'+introPage(f.name)+'" aria-label="了解 '+f.name+' 功能">看功能</a>'}<a href="${getUrl(f.name)}" target="_blank" rel="noopener" aria-label="開啟 ${f.name}">開啟平台 ${arrow}</a></div>
   <div class="mini-app" aria-hidden="true">${previews[i]}</div>
 </article>`).join('');
 const featureOrder=featured.map(f=>f.name);

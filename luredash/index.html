@@ -10,11 +10,14 @@
   <link rel="icon" href="../assets/lure-32.png" type="image/png" sizes="32x32">
   <link rel="icon" href="../assets/lure-symbol.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/landing.css">
+  <link rel="stylesheet" href="../assets/consult.css">
+  <script defer src="../assets/landing.js"></script>
+  <script defer src="../assets/consult.js"></script>
 </head>
-<body id="top">
+<body id="top" data-product="luredash">
   <a class="skip" href="#content">跳至主要內容</a>
   <header class="site-header">
-    <a href="#top" class="brand" aria-label="LURE，回到頁首">
+    <a href="../" class="brand" aria-label="回到 lure.ai 首頁">
       <img class="logo" src="../assets/lure-ai.svg" width="1280" height="360" alt="LURE" loading="eager">
     </a>
     <button id="menu" type="button" aria-label="頁內選單" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
@@ -27,15 +30,17 @@
       <a href="#faq">常見問題</a>
     </nav>
     <div class="bar-actions">
+      <a class="launch" href="https://luredash.lure.com.tw/" target="_blank" rel="noopener" aria-label="登入 luredash">登入</a>
       <a class="pill" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢<i class="arrow ext" aria-hidden="true"></i></a>
     </div>
+    <div id="progress" aria-hidden="true"></div>
   </header>
 
   <main id="content">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><b>luredash</b><span>Meta 廣告儀表板</span></p>
-        <h1 id="hero-title"><span>帳號越管越多，</span><span>哪個活動在燒錢？</span></h1>
+        <p class="eyebrow"><img src="../assets/luredash.svg" width="32" height="32" alt=""><b>luredash</b><span>Meta 廣告儀表板</span></p>
+        <h1 id="hero-title"><span>帳號越管越多，</span><span>哪個活動<em>在燒錢？</em></span></h1>
         <p class="hero-intro">luredash 把團隊管理的所有 Meta 廣告帳號放進同一個儀表板。私訊成本變高就先示警，成效報告自動推到 LINE 群組。</p>
         <div class="actions">
           <a class="pill" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢<i class="arrow ext" aria-hidden="true"></i></a>
@@ -203,7 +208,7 @@
           <p class="kicker">方案與價格</p>
           <h2 id="pricing-title">依團隊規模選方案，<br>先聊再決定。</h2>
         </div>
-        <p>先對照團隊成員、廣告帳戶與 LINE 推播設定群組的數量。按「聯絡我們」，就會開啟 LINE 諮詢。</p>
+        <p>先對照團隊成員、廣告帳戶與 LINE 推播設定群組的數量。按「聯絡我們」，就能複製需求，再開啟 LINE 諮詢。</p>
       </div>
 
       <div class="plans">
@@ -305,7 +310,7 @@
   <footer>
     <div class="footer-main">
       <div class="company">
-        <a href="#top" class="brand" aria-label="LURE，回到頁首">
+        <a href="../" class="brand" aria-label="回到 lure.ai 首頁">
           <img class="logo" src="../assets/lure-ai.svg" width="1280" height="360" alt="LURE" loading="lazy">
         </a>
         <p>吸引力 AI 數位科技</p>
