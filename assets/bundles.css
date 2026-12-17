@@ -1,0 +1,67 @@
+/* Shared comparison for the homepage and pricing. */
+.bundle-display{font-variant-numeric:tabular-nums}
+.bundle-heading,.bundle-top,.bundle-price,.bundle-savings,.bundle-plan li{display:flex;align-items:center;gap:12px}
+.bundle-heading{flex-wrap:wrap;gap:8px 16px}
+.bundle-stage,.bundle-pick{font-size:13px;font-weight:600;line-height:1.5;padding:4px 12px;border-radius:30px;background:var(--pane);color:#494945}
+.bundle-copy{margin-top:14px;line-height:1.8;max-width:54em}
+.bundle-copy strong{color:var(--ink);white-space:nowrap}
+.bundle-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-top:26px}
+.bundle-plan{padding:clamp(17px,2.15vw,32px);border-radius:22px;border:1px solid var(--line);background:white;display:flex;flex-direction:column}
+.bundle-plan[data-plan="growth"]{border-color:#f89f63;background:linear-gradient(168deg,#fff1e5,#fffaf5 55%,white)}
+.bundle-top{justify-content:space-between;min-height:34px}
+.bundle-top h3,.prices .bundle-top h3{font-size:clamp(22px,2vw,30px)}
+.bundle-pick{background:#ffdfc7;color:#923500}
+.bundle-fit{font-size:15px;line-height:1.65;margin:9px 0 18px;min-height:3.3em}
+.bundle-price{gap:4px;align-items:baseline;font-size:14px;line-height:1.32;color:var(--body)}
+.bundle-price strong{color:var(--ink);font-size:clamp(25px,2.3vw,36px);letter-spacing:-.04em}
+.bundle-savings{gap:3px 12px;flex-wrap:wrap;font-size:14px;margin:7px 0 20px}
+.bundle-savings b{color:#a13c00;font-weight:600}
+.bundle-plan[data-plan="essential"] .bundle-savings b{color:var(--body)}
+.bundle-plan ul{margin:0 0 auto;list-style:none;border-top:1px solid var(--line);padding:17px 0 26px}
+.bundle-plan li{justify-content:space-between;font-size:14px;gap:8px;color:var(--body)}
+.bundle-plan li+li{margin-top:10px}
+.bundle-plan li img{height:17px;width:auto;max-width:44%;object-fit:contain;object-position:left}
+.bundle-plan .pill{width:100%;min-height:44px}
+.bundle-plan[data-plan="growth"] .pill{background:#b13e00;color:white;border-color:#b13e00}
+.bundle-plan[data-plan="growth"] .pill:hover{background:#933600;border-color:#933600}
+.bundle-foot{margin-top:16px;font-size:14px}
+.bundle-more,.bundle-comparison th a{display:inline-block;color:var(--ink);text-decoration:underline;text-decoration-color:#aaa;text-underline-offset:4px}
+.bundle-more{margin-top:12px;font-size:15px}
+.bundle-comparison{margin-top:45px}
+.bundle-comparison h3{margin-bottom:20px}
+.prices .bundle-comparison table{border-radius:18px;background:white;border:1px solid var(--line);overflow:hidden;min-width:0;text-align:center}
+.prices .bundle-comparison :is(th,td){text-align:center;padding:16px 12px}
+.prices .bundle-comparison th:first-child{position:static;width:46%;text-align:left;padding:18px;color:var(--ink)}
+.bundle-comparison th span{display:block;font-weight:400;color:var(--body);margin-top:6px}
+.prices .bundle-comparison tr>:nth-child(3){background:#fff6ee;color:#943600}
+.bundle-yes,.bundle-amount{font-weight:700}
+.bundle-yes:before{content:"";display:inline-block;width:11px;height:6px;transform:rotate(-45deg);border:solid currentColor;border-width:0 0 2px 2px;margin-right:7px;vertical-align:4px}
+@media (min-width:901px) and (max-width:1150px){
+  .bundle-savings{flex-direction:column;align-items:flex-start}
+  .bundle-plan li{font-size:13px}
+}
+@media(max-width:900px){
+  .bundle-plans{grid-template-columns:1fr}
+  .bundle-plan{padding:24px}
+  .bundle-fit{min-height:0}
+  .bundle-price strong{font-size:29px}
+  .prices .bundle-comparison thead th:not(:first-child){font-size:15px}
+  .prices .bundle-comparison :is(td,th){font-size:14px;padding:11px 4px}
+  .prices .bundle-comparison th:first-child{width:39%}
+}
+@media(max-width:660px){
+  .prices .bundle-comparison :is(thead,tbody,table){display:block}
+  .prices .bundle-comparison tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .prices .bundle-comparison th:first-child{width:auto;grid-column:1/-1;border-right:none;padding:14px}
+  .prices .bundle-comparison :is(td,thead th:not(:first-child)){font-size:clamp(12px,3.6vw,15px);padding:12px 1px}
+  .prices .bundle-comparison thead th:first-child{display:none}
+  .bundle-yes:before{margin-right:4px}
+  .bundle-plan{padding:20px}
+  .bundle-copy{font-size:15px}
+  .bundle-foot{font-size:13px}
+}
+@media print{
+  .bundle-plans{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bundle-plan{padding:12px;break-inside:avoid}
+  .bundle-plan .pill,.bundle-more{display:none}
+}

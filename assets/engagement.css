@@ -5,7 +5,7 @@
   position:fixed;
   z-index:22;
   right:max(var(--gap),env(safe-area-inset-right,0px));
-  bottom:calc(var(--gap) + max(var(--dock,0px),env(safe-area-inset-bottom,0px)));
+  bottom:calc(var(--gap) + var(--lulu-lift,0px) + max(var(--dock,0px),env(safe-area-inset-bottom,0px)));
   font:400 15px/1.55 var(--font-sans);
   color:#121315;
 }
@@ -35,7 +35,7 @@
   bottom:calc(var(--size) + 12px);
   width:min(350px,100vw - 2 * var(--gap) - env(safe-area-inset-right,0px) - env(safe-area-inset-left,0px));
   max-height:calc(100vh - var(--size) - 2 * var(--gap) - var(--bar,58px) - var(--dock,0px) - 12px);
-  max-height:calc(100dvh - var(--size) - 2 * var(--gap) - var(--bar,58px) - max(var(--dock,0px),env(safe-area-inset-bottom,0px)) - 12px);
+  max-height:calc(100dvh - var(--lulu-lift,0px) - var(--size) - 2 * var(--gap) - var(--bar,58px) - max(var(--dock,0px),env(safe-area-inset-bottom,0px)) - 12px);
   padding:16px;
   overflow:auto;
   overscroll-behavior:contain;
@@ -49,18 +49,13 @@
 .lulu-head img{width:38px;height:38px}
 .lulu-close{margin-left:auto;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#585858}
 .lulu-list{padding-block:8px}
-.lulu-list :is(a,button),.lulu-line,.lulu-support :is(a,button){
+.lulu-list :is(a,button),.lulu-line{
   display:flex;align-items:center;gap:13px;min-height:46px;
   width:100%;padding:9px 11px;border-radius:12px;line-height:1.5;text-align:left;
 }
 .lulu-list :is(a,button) svg:last-child{margin-left:auto;width:14px;color:#777}
 .lulu-widget .lulu-line{justify-content:center;background:#121315;color:white;font-weight:700;border-radius:30px}
-.lulu-line svg,.lulu-support svg{width:15px}
-.lulu-support{padding:6px 6px 15px}
-.lulu-support h3{font-size:17px}
-.lulu-support p{font-size:14px;line-height:1.75;color:#555;margin-top:7px}
-.lulu-support :is(a,button){padding-inline:0;gap:5px;font-size:14px}
-.lulu-support a{text-decoration:underline;text-underline-offset:4px}
+.lulu-line svg{width:15px}
 @media(hover:hover){
   #lulu-launcher:hover{box-shadow:0 2px 5px #1515150c,0 8px 24px #13131521}
   .lulu-close:hover,.lulu-list :is(a,button):hover{background:#f6f6f6}
@@ -68,10 +63,11 @@
 }
 @media(max-width:560px){
   .lulu-widget{--size:48px;font-size:14px}
+  .lulu-list :is(a,button),.lulu-line{min-height:44px;padding-block:7px}
   .lulu-head h2{font-size:15px}
 }
 @media(max-height:380px){
-  #lulu-panel{bottom:0;right:calc(var(--size) + 12px);max-height:calc(100dvh - var(--dock,0px) - var(--bar,58px) - 2 * var(--gap));width:min(345px,100vw - 2 * var(--gap) - var(--size) - 12px)}
+  #lulu-panel{bottom:0;right:calc(var(--size) + 12px);max-height:calc(100dvh - var(--lulu-lift,0px) - var(--dock,0px) - var(--bar,58px) - 2 * var(--gap));width:min(345px,100vw - 2 * var(--gap) - var(--size) - 12px)}
 }
 @keyframes lulu-bob {
   0%,16%,42%,100%{translate:0 0}

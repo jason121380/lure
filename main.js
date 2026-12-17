@@ -26,29 +26,29 @@ function wordmark(index) {
 }
 const cases=[
   {job:'Meta 廣告',shortcut:'這週的私訊成本變高了',time:'09:30',
-   lead:'店長早安！這週 Meta 廣告的每則私訊成本是 NT$86　比上週多了 NT$12',
-   request:'先不加預算　可以怎麼調整？',
-   reply:'保留原本的預算　分成兩組　試試一張作品照、一張服務流程圖',
-   other:'怎麼知道該留哪一張？',answer:'先比較兩張圖各帶來多少有效私訊　再對照預約和到店紀錄　把預算留給到店成本較低的那一張',
+   lead:'店長早安！這週 Meta 廣告的每則私訊成本是 NT$86，比上週多了 NT$12。',
+   request:'先不加預算，可以怎麼調整？',
+   reply:'保留原本的預算，分成兩組。試試一張作品照、一張服務流程圖。',
+   other:'怎麼知道該留哪一張？',answer:'先比較兩張圖各帶來多少有效私訊，再對照預約和到店紀錄。把預算留給到店成本較低的那一張。',
    label:'Meta 廣告成效',result:'每則私訊成本'},
   {job:'Google 評論',shortcut:'收到一則新的五星評論',time:'11:05',
-   lead:'Google 商家有一則新評論　「第一次來就很安心　店員把每個步驟都講得好清楚！」',
-   request:'想回得親切一點　可以怎麼寫？',
-   reply:'客人特別提到說明清楚　可以從這個細節回覆',
-   other:'改成店長的口吻',answer:'「謝謝你第一次來就願意分享！我會把這段話帶給今天接待你的同事」',
-   label:'Google 評論回覆草稿',result:'很開心我們的說明讓你第一次來就覺得安心　還有想了解的細節　隨時都可以問我們！'},
+   lead:'Google 商家有一則新評論。「第一次來就很安心，店員把每個步驟都講得好清楚！」',
+   request:'想回得親切一點，可以怎麼寫？',
+   reply:'客人特別提到說明清楚，可以從這個細節回覆。',
+   other:'改成店長的口吻',answer:'「謝謝你第一次來就願意分享！我會把這段話帶給今天接待你的同事。」',
+   label:'Google 評論回覆草稿',result:'很開心我們的說明讓你第一次來就覺得安心。還有想了解的細節，隨時都可以問我們！'},
   {job:'Messenger 私訊',shortcut:'客人想知道體驗費用',time:'13:45',
-   lead:'廣告有新私訊　「請問第一次體驗多少錢？兩個人一起去可以嗎？」',
-   request:'報價前　先問什麼好？',
-   reply:'先確認想體驗的項目和門市　再提供對應的價目表',
-   other:'兩個人想同一時段',answer:'「你們希望哪一天、幾點到店呢？我先幫你確認有沒有兩個人一起體驗的時段」',
-   label:'Messenger 回覆建議',result:'你們想在哪間門市體驗哪個項目呢？我幫你確認兩人的費用和可預約時段'},
+   lead:'廣告有新私訊。「請問第一次體驗多少錢？兩個人一起去可以嗎？」',
+   request:'報價前，先問什麼好？',
+   reply:'先確認想體驗的項目和門市，再提供對應的價目表。',
+   other:'兩個人想同一時段',answer:'「你們希望哪一天、幾點到店呢？我先幫你確認有沒有兩個人一起體驗的時段。」',
+   label:'Messenger 回覆建議',result:'你們想在哪間門市體驗哪個項目呢？我幫你確認兩人的費用和可預約時段。'},
   {job:'LINE 群組',shortcut:'群組裡有人想預約週六',time:'16:20',
-   lead:'LINE 群組收到提問　「週六還有空嗎？想約兩個人」',
+   lead:'LINE 群組收到提問。「週六還有空嗎？想約兩個人。」',
    request:'可以先幫我問清楚時段嗎？',
-   reply:'依照你設定的預約流程　先詢問時段　再由門市確認空檔',
-   other:'有多間分店怎麼問？',answer:'可以在流程裡多問一句「想預約哪一間分店呢？」再由門市核對班表　確認可預約的時間',
-   label:'LINE 群組自動回覆示例',result:'週六上午或下午　哪個時段比較方便呢？我們會幫你查看可預約的時間'}
+   reply:'依照你設定的預約流程，先詢問時段，再由門市確認空檔。',
+   other:'有多間分店怎麼問？',answer:'可以在流程裡多問一句「想預約哪一間分店呢？」再由門市核對班表，確認可預約的時間。',
+   label:'LINE 群組自動回覆示例',result:'週六上午或下午，哪個時段比較方便呢？我們會幫你查看可預約的時間。'}
 ];
 const chart=`<svg viewBox="0 0 210 42" class="cost-chart" preserveAspectRatio="none" aria-hidden="true">
   <path d="M1 36H210M1 20H210M1 4H210" stroke="#e4e4e3" stroke-dasharray="2 4"/>
@@ -81,8 +81,8 @@ showcase.innerHTML=`
       <div class="control"><span>情境示範</span><button id="pause" aria-label="暫停輪播與動畫">${icon('M8 5v14M16 5v14')}</button></div>
     </div>
     <div id="demo">${cases.map((c,i)=>`
-      <div class="demo-content" id="example-${i}" role="group" aria-roledescription="產品情境" aria-label="${featured[i].name}　第 ${i+1} 項　共 4 項">
-        <div class="stamp">今天　${c.time}</div>
+      <div class="demo-content" id="example-${i}" role="group" aria-roledescription="產品情境" aria-label="${featured[i].name}，第 ${i+1} 項，共 4 項">
+        <div class="stamp">今天，${c.time}</div>
         <div class="statement lead">${c.lead}</div>
         <div class="statement outgoing">${c.request}</div>
         <div class="reply">
@@ -174,6 +174,9 @@ function switchProduct(index,direction=0,manual=true){
   }
   const product=featured[current];
   showcase.closest(".work-area").dataset.product=product.name;
+  const tryCurrent = $('#try-current');
+  tryCurrent.href = '#demo-' + product.name;
+  tryCurrent.textContent = '親自體驗 ' + product.name + ' →';
   $('.demo-more').href=introPage(product.name);
   $('.demo-more').textContent='了解 '+product.name;
   $('.who').href=introPage(product.name);
@@ -182,7 +185,7 @@ function switchProduct(index,direction=0,manual=true){
   extraOpen=false;
   populateSlide(current);
   if(motion && before!==current) $('.who').animate([{opacity:.3,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:410});
-  if(manual)reader.textContent=product.name+'　'+product.title+'　第 '+(current+1)+' 項　共 4 項';
+  if(manual)reader.textContent=product.name+'，'+product.title+'，第 '+(current+1)+' 項，共 4 項';
   restartClock();
 }
 $('#prev-demo').onclick=()=>switchProduct(current-1,-1);
@@ -325,8 +328,7 @@ for (const row of all('.client-logos')) {
 const wall = $('#partners');
 new IntersectionObserver(([entry]) => wall.classList.toggle('moving',entry.isIntersecting)).observe(wall);
 stage('.intro>small,.intro>h2,.intro>p,.intro>button','rise',.065,4);
-stage('.case-heading,.case-foot,.footer-end','rise');
-stage('#case-list','zoom');
+stage('.casebook-heading,.footer-end','rise');
 stage('#contact .actions','rise');
 stage('.answers details','rise',.04);
 all('dialog').forEach(el=>el.addEventListener('close',restartClock));

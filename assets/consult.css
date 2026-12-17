@@ -29,3 +29,15 @@
 .consult-copy:disabled{cursor:default;opacity:.45}
 .consult-status{min-height:1.65em;margin-top:12px;font-size:14px}
 @media print{#consult{display:none!important}}
+#consult{max-height:min(90svh,90dvh);overscroll-behavior:contain;overflow:auto}
+#consult .consult-brand{font-size:14px;font-weight:600;line-height:1.5}
+#consult-product{width:100%;padding:10px 13px;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:16px}
+#consult .dialog-actions{flex-wrap:wrap;gap:8px 20px}
+#consult .consult-open{min-height:46px}
+#consult .consult-copy{min-height:44px;white-space:nowrap}
+#consult .consult-status:empty{display:none}
+#consult .consult-manual{margin-top:16px;font-size:13px;line-height:1.75}
+#consult .consult-manual a{display:inline;color:var(--ink);text-decoration:underline;text-underline-offset:3px;margin-inline:4px}
+#consult .consult-copy:hover{color:var(--body)}
+dialog:has(#ask-options) .consult-manual{display:inline-block;margin-top:8px;font-size:13px;color:var(--body);text-decoration:underline;text-underline-offset:3px}
+dialog:has(#ask-options) .dialog-actions .link{min-height:44px}

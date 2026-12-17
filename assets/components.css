@@ -241,3 +241,14 @@ body[data-product] :focus-visible,body[data-product] #consult-message:focus{outl
     19%{transform:translateY(-35%) scale(.99,1.01);animation-timing-function:ease-in}
   }
 }
+
+/* Keep Chinese closing punctuation with the preceding text. */
+:lang(zh-Hant){line-break:strict;word-break:normal}
+.site-footer .footer-end{gap:10px 18px;justify-content:flex-start}
+.site-footer .footer-end a:last-child{margin-inline-start:auto}
+.site-footer .footer-end>span{margin-inline-end:auto}
+@media(max-width:960px){
+  .site-footer .footer-end>span{flex-basis:100%;margin-bottom:8px}
+  .site-footer .footer-end{padding-right:46px;gap:12px 18px}
+  .site-footer .footer-end a:last-child{margin-inline-start:0}
+}

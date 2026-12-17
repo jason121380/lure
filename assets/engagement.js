@@ -20,22 +20,18 @@
     <section id="lulu-panel" aria-label="Lulu 諮詢" hidden>
       <div class="lulu-head">
         ${mascot}
-        <h2>嗨！我是 Lulu　<br>有什麼需要幫忙的嗎？</h2>
+        <h2>嗨！我是 Lulu<br>今天想了解什麼呢？</h2>
         <button type="button" class="lulu-close" aria-label="關閉諮詢選單">${close}</button>
       </div>
-      <div class="lulu-list">
-        <a href="${local('ai/')}">${svg('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z')}認識你的AI員工${next}</a>
-        <a href="${local('pricing/')}">${svg('M4 19V9m8 10V4m8 15v-7')}我想比較訂閱價格${next}</a>
-        <a href="${local('services/ads/')}">${svg('M3 9h6l11-5v16L9 15H3zM9 9v6m-4 0 2 5h3l-1-5')}我想了解廣告代操${next}</a>
-        <a href="${local('services/web/')}">${svg('M3 5h18v14H3zM3 9h18M6 7h.2m2.8 0h.2')}我想製作網站${next}</a>
-        <button type="button" class="lulu-help">${svg('M3 15v-2a9 9 0 0 1 18 0v2M3 12h4v6H5a2 2 0 0 1-2-2zm18 0h-4v6h2a2 2 0 0 0 2-2zm-2 6q0 3-7 3')}我需要技術支援${next}</button>
+      <div class="lulu-list" data-source="lulu">
+        <a href="${local('ai/')}">${svg('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z')}了解 AI 團隊${next}</a>
+        <a href="${local('pricing/')}">${svg('M4 19V9m8 10V4m8 15v-7')}比較產品價格${next}</a>
+        <a href="${line}" target="_blank" rel="noopener noreferrer" data-trial>${svg('m6 4 13 8-13 8Z')}申請產品試用${next}</a>
+        <a href="${local('audit/')}">${svg('M3 12h5l3-8 3 16 3-8h4')}免費美業健檢${next}</a>
+        <a href="${local('services/marketing/')}">${svg('M3 9h6l11-5v16L9 15H3zM9 9v6m-4 0 2 5h3l-1-5')}數位行銷服務${next}</a>
+        <a href="${local('systems/')}">${svg('M4 6h16v14H4zM4 10h16M8 4v4m8-4v4')}店務及預約系統${next}</a>
       </div>
-      <div class="lulu-support" hidden>
-        <button type="button" class="lulu-back">${svg('m15 5-7 7 7 7')}返回選單</button>
-        <h3>技術支援</h3>
-        <p>請在 LINE 告訴顧問你使用的產品、操作步驟和遇到的問題　提供截圖前　請遮住顧客資料、密碼與驗證碼</p>
-      </div>
-      <a class="lulu-line" href="${line}" target="_blank" rel="noopener noreferrer">聯繫 LINE 真人顧問${external}</a>
+      <a class="lulu-line" data-source="lulu" data-consult href="${line}" target="_blank" rel="noopener noreferrer">聯繫真人顧問${external}</a>
     </section>`;
   document.body.append(lulu);
   // CSS cannot pause animations inside a separate SVG image. Use the matching static mark.
@@ -48,19 +44,13 @@
     syncMotion();
     new MutationObserver(syncMotion).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
   }
+  lulu.querySelectorAll('[data-trial],[data-consult]').forEach(link => {
+    link.setAttribute('aria-haspopup','dialog');
+    link.setAttribute('aria-controls','consult');
+  });
   const launcher = lulu.querySelector('#lulu-launcher');
   const panel = lulu.querySelector('#lulu-panel');
   const list = lulu.querySelector('.lulu-list');
-  const support = lulu.querySelector('.lulu-support');
-  const help = lulu.querySelector('.lulu-help');
-  const back = lulu.querySelector('.lulu-back');
-  const contact = lulu.querySelector('.lulu-line');
-  function showSupport(open) {
-    support.hidden = !open;
-    list.hidden = open;
-    contact.dataset.plan = open ? 'support' : 'consult';
-    (open ? back : help).focus({preventScroll:true});
-  }
   function dismiss(restoreFocus) {
     panel.hidden = true;
     launcher.setAttribute('aria-expanded', 'false');
@@ -69,18 +59,13 @@
   }
   launcher.onclick = () => {
     if (!panel.hidden) return dismiss(true);
-    list.hidden = false;
-    support.hidden = true;
-    contact.dataset.plan = 'consult';
     panel.hidden = false;
     panel.scrollTop = 0;
     launcher.setAttribute('aria-expanded','true');
     launcher.setAttribute('aria-label','關閉 Lulu 諮詢');
     list.querySelector('a').focus({preventScroll:true});
-    track('click_lulu');
+    track('click_lulu',{source:'lulu'});
   };
-  help.onclick = () => showSupport(true);
-  back.onclick = () => showSupport(false);
   lulu.querySelector('.lulu-close').onclick = () => dismiss(true);
   panel.addEventListener('click', event => {
     const link = event.target.closest('a');
@@ -96,6 +81,45 @@
   document.addEventListener('focusin', outside);
   window.addEventListener('pagehide', () => dismiss(false));
 
+  // Move above visible actions that would otherwise sit under the floating button.
+  if ('IntersectionObserver' in window) {
+    const actions = new Set();
+    let frame = 0;
+    let lifted = 0;
+    function position() {
+      frame = 0;
+      if (!panel.hidden) return;
+      const rect = lulu.getBoundingClientRect();
+      const baseline = rect.bottom + lifted;
+      let bottom = baseline;
+      const visible = Array.from(actions, el => el.getBoundingClientRect())
+        .filter(box => box.right > rect.left - 6 && box.left < rect.right + 6)
+        .sort((a,b) => b.bottom - a.bottom);
+      for (const box of visible) {
+        if (box.bottom > bottom - rect.height - 8 && box.top < bottom + 8 && box.top > rect.height + 70) {
+          bottom = box.top - 10;
+        }
+      }
+      if (lifted === baseline - bottom) return;
+      lifted = baseline - bottom;
+      lulu.style.setProperty('--lulu-lift', lifted + 'px');
+    }
+    function queuePosition() {
+      if (!frame) frame = requestAnimationFrame(position);
+    }
+    const monitor = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) actions.add(entry.target);
+        else actions.delete(entry.target);
+      }
+      queuePosition();
+    });
+    document.querySelectorAll('main .pill,main [data-trial],main [data-consult],.footer-end a,.dock .pill').forEach(el=>monitor.observe(el));
+    window.addEventListener('scroll',queuePosition,{passive:true});
+    window.addEventListener('resize',queuePosition);
+    new MutationObserver(queuePosition).observe(panel,{attributes:true,attributeFilter:['hidden']});
+  }
+
   // Keep preview analytics inspectable in memory. Never load a remote tag on preview hosts.
   const measurement = 'G-E85LBBXENY';
   const disabled = navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window['ga-disable-' + measurement];
@@ -103,17 +127,20 @@
   const live = location.protocol === 'https:' && ['lure.com.tw','www.lure.com.tw'].includes(location.hostname);
   const queue = (window.dataLayer = window.dataLayer || []);
   function tag() { queue.push(arguments); }
-  const source = location.pathname.replace(/index\.html$/, '');
+  // Keep only public paths. The query string, fragment and referring path are never forwarded.
+  const path = location.pathname.replace(/index\.html$/, '');
+  const publicPath = /^\/[a-z0-9_/-]*$/i.test(path) || /^\/blog\/[a-z0-9-]+\.html$/i.test(path);
+  const source = publicPath && !/\d{8}/.test(path) ? path : '/';
   const slug = source.slice(base.pathname.length).split('/')[0];
   const products = ['luredash', 'lurebot', 'lurechat', 'lurebiz', 'beautyos', 'meimate-store', 'meimate-b', 'meimate-c'];
   const pricingPage = slug === 'pricing';
-  const product = document.body.dataset.product || (products.includes(slug) || slug === 'audit' ? slug : pricingPage ? 'all' : 'lure.ai');
+  const product = label(document.body.dataset.product) || (products.includes(slug) || slug === 'audit' ? slug : pricingPage ? 'all' : 'lure.ai');
 
   // Only send known fields. Do not forward query strings, form values or contact details.
   function label(value) {
     if (typeof value !== 'string') return '';
     const text = value.trim();
-    return /^[\p{L}\p{N}_ .+\-/]{1,80}$/u.test(text) && !/\d{8}/.test(text) ? text : '';
+    return /^[\p{L}\p{N}_ .+\-/]{1,80}$/u.test(text) && !/\d{8}/.test(text.replace(/\D/g,'')) ? text : '';
   }
   function read(key) {
     try { return JSON.parse(sessionStorage.getItem('lure:' + key)); } catch { return null; }
@@ -128,13 +155,13 @@
   const campaign = {};
   for (const key of utm) {
     const value = label(incoming ? query.get('utm_' + key) : cached?.[key]);
-    if (value) campaign[key] = value;
+    if (/^[a-z0-9_.-]{1,64}$/i.test(value)) campaign[key] = value;
   }
   if (incoming) remember('campaign', campaign);
   const context = {
     page_location: location.origin + source,
-    page_referrer: document.referrer ? new URL(document.referrer).origin : '',
-    source_page: source,
+    page_referrer: /^https?:/.test(document.referrer) ? new URL(document.referrer).origin : '',
+    source_page: source, source: slug || 'home',
     product, plan:'none', campaign: campaign.campaign || 'none',
     ...Object.fromEntries(Object.entries(campaign).map(([key,value]) => ['campaign_' + (key === 'campaign' ? 'name' : key), value]))
   };
@@ -149,6 +176,7 @@
 
   // Funnel events must come from a confirmed application action, never from a CTA label.
   const events = new Set(['view_product','view_pricing','click_demo','click_line','click_lulu',
+    'select_plan','start_demo','complete_demo','download_report','request_trial',
     'start_audit','complete_audit','sign_up','start_trial','begin_checkout','purchase','generate_lead']);
   const seen = new Set();
   function track(name, detail = {}) {
@@ -157,6 +185,7 @@
       ...context,
       product: label(detail.product) || product,
       plan: label(detail.plan) || 'none',
+      source: label(detail.source) || context.source,
       send_to: measurement
     };
     for (const key of ['demo','billing','method']) {
@@ -199,37 +228,42 @@
   window.addEventListener('lure:track', ({detail}) => {
     if (detail?.event) track(detail.event, detail);
   });
+  // Delegate for cards added after page load, including Lulu and the shared draft editor.
   function details(el) {
     return {
-      product:el.closest('[data-product]')?.dataset.product || el.closest('[data-intent]')?.dataset.intent,
-      plan:el.closest('[data-plan]')?.dataset.plan || el.closest('.plan')?.querySelector('h3')?.textContent || el.dataset.consult,
-      method:el.closest('.lulu-widget') ? 'lulu' : undefined,
-      demo:el.closest('[data-demo]')?.dataset.demo
+      product: el.closest('[data-product]')?.dataset.product || el.closest('[data-intent]')?.dataset.intent,
+      plan: el.closest('[data-plan]')?.dataset.plan || el.closest('.plan')?.querySelector('h3')?.textContent.trim(),
+      source: el.closest('[data-source]')?.dataset.source || el.closest('section[id]')?.id ||
+        (el.closest('header') ? 'header' : el.closest('footer') ? 'footer' : undefined),
+      demo: el.closest('[data-demo]')?.dataset.demo,
+      method: el.closest('.lulu-widget') || el.dataset.source === 'lulu' ? 'lulu' : undefined
     };
   }
-  let consult;
   document.addEventListener('click', event => {
     const el = event.target.closest('a,button');
     if (!el) return;
-    if (el.matches('#showcase .switchers button,#showcase .threads button,#showcase .follow-up,.walk-controls button,.zoom-link,[data-track="click_demo"]')) {
-      track('click_demo',details(el));
-    }
-    if (!el.matches('a[href]') || !['lin.ee','line.me'].includes(el.hostname)) return;
-    if (event.defaultPrevented) {
-      // Product consultation links open a message editor first. Only the outbound link counts.
-      if (el.getAttribute('aria-controls') === 'consult') consult = details(el);
+    const detail = details(el);
+    const outbound = el.dataset.lineOutbound;
+    if (outbound) {
+      detail.method = el.hostname === 'lin.ee' && !el.matches('.consult-open') ? 'fallback' : 'prefill';
+      track('click_line', detail);
+      if (outbound === 'trial') track('request_trial', detail);
       return;
     }
-    const choices = el.closest('dialog')?.querySelector('#ask-options');
-    if (choices) {
-      const selected = [...choices.querySelectorAll('button[aria-pressed="true"]')].map(button => button.textContent);
-      const tools = ['tools','systems'].includes(choices.dataset.kind);
-      track('click_line',{
-        product: tools && selected.length ? selected.join('+') : choices.dataset.kind,
-        plan: tools ? '' : selected.join('+')
-      });
-    } else {
-      track('click_line',el.closest('#consult') && consult ? consult : details(el));
+    const official = el.matches('a[href]') && ['lin.ee','line.me'].includes(el.hostname);
+    const action = el.dataset.track;
+    if (detail.plan && !['none','trial','cancel'].includes(detail.plan) && (el.matches('[data-plan],[data-trial],[data-consult]') || official || action === 'select_plan')) {
+      track('select_plan', detail);
+    }
+    if (action === 'start_demo' || action === 'complete_demo' || action === 'download_report') {
+      track(action, detail);
+    } else if (el.matches('#showcase .switchers button,#showcase .threads button,#showcase .follow-up,.walk-controls button,.zoom-link,[data-track="click_demo"]')) {
+      track('click_demo', detail);
+    }
+    // A draft opened by consult.js is not a LINE click.
+    if (official && !event.defaultPrevented) {
+      track('click_line', detail);
+      if (el.hasAttribute('data-trial')) track('request_trial', detail);
     }
   });
 })();

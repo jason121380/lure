@@ -1,12 +1,10 @@
 .prices {max-width:1260px;--price-space:clamp(90px,8.7vw,130px);font-variant-numeric:tabular-nums}
 .prices > section+section {margin-top:var(--price-space)}
 .prices #hero {text-align:center}
-.prices #hero h1 {padding-left:.5em}
 .prices #hero p {margin:20px auto 25px;line-height:1.85;font-size:clamp(16px,1.28vw,20px);text-wrap:balance}
-.pricing-nav,.price-period {display:inline-flex;align-items:center;background:#ededeb;padding:4px;border-radius:40px}
-.pricing-nav a,.price-period button {padding:9px 18px;line-height:1.45;border-radius:32px;font-weight:500;font-size:14px;transition:background .2s,color .2s}
+.pricing-nav {display:inline-flex;align-items:center;background:#ededeb;padding:4px;border-radius:40px}
+.pricing-nav a {padding:9px 18px;line-height:1.45;border-radius:32px;font-weight:500;font-size:14px;transition:background .2s,color .2s}
 .pricing-nav a:after {content:'';display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg);vertical-align:3px;margin-left:11px}
-.price-period button[aria-pressed="true"] {background:var(--ink);color:white}
 .price-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
 .prices #products {margin-top:clamp(54px,5.5vw,74px)}
 .prices h3 {font-size:clamp(19px,1.7vw,25px)}
@@ -28,7 +26,7 @@
 .trial-note {display:flex;align-items:baseline;gap:18px;line-height:1.8}
 .trial-note strong {flex:none;color:var(--ink)}
 .trial-note p {font-size:inherit;line-height:inherit}
-.prices :is(#luredash,#social) {container-type:inline-size}
+.prices :is(#luredash,#social,#product-terms) {container-type:inline-size}
 .scroll-help {display:none}
 @container (max-width:791px) {
   .scroll-help {display:block;font-size:13px;margin-top:18px}
@@ -45,14 +43,8 @@
 .prices td .pill {font-size:14px;padding-inline:13px}
 .price-row td {font-size:clamp(16px,1.43vw,21px);font-weight:700;letter-spacing:-.03em}
 .price-note+.price-link {display:inline-block;margin-top:14px}
-.prices #beautyos,.social-estimate {display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:7%;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,64px);background:white}
-.prices #beautyos h2 {display:flex;align-items:center;gap:14px;font-size:clamp(22px,2vw,32px);flex-wrap:wrap}
-.prices #beautyos h2 img {width:auto;height:1.06em}
-.prices #beautyos .actions {margin-top:24px}
-.bundle-status {padding:24px clamp(20px,2.75vw,40px);background:var(--tint);border-radius:16px}
-.bundle-status h3 {font-size:15px;font-weight:500}
-.bundle-status p:first-of-type {font-size:22px;font-weight:700;color:var(--ink);margin:4px 0 12px}
-.bundle-status p:last-child,.social-estimate p {font-size:15px}
+.social-estimate {display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:7%;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,64px);background:white}
+.social-estimate p {font-size:15px}
 .service-list {margin-top:28px}
 .service-list > div {display:grid;grid-template-columns:minmax(146px,1fr) 2fr minmax(165px,1fr) auto;gap:20px;align-items:center;border-top:1px solid var(--line);padding:24px 0}
 .service-list dt {font-weight:700;font-size:18px}
@@ -77,7 +69,7 @@
 .prices #faq {grid-template-columns:1fr 1.8fr}
 .prices #faq summary {padding-inline-end:11px}
 @media(hover:hover){
-  .pricing-nav a:hover,.price-period button[aria-pressed="false"]:hover {background:white}
+  .pricing-nav a:hover {background:white}
   .price-link:hover,.service-list dt a:hover {text-decoration-color:currentColor}
   .prices tbody tr:hover {background:#fbfbfa}
 }
@@ -97,7 +89,6 @@
   .trial-note {display:block}
   .trial-note p {margin-top:5px}
   .prices #faq {grid-template-columns:1fr}
-  .prices #beautyos {grid-template-columns:1fr;gap:24px}
   .price-scroll {margin-top:22px;scroll-padding-inline-start:136px}
   .prices th:first-child {width:130px}
   .prices table {font-size:14px}
@@ -115,7 +106,6 @@
   .price-cards .quote {margin:18px 0}
   .quote strong {font-size:27px}
   .price-heading {gap:12px}
-  .price-period button {font-size:13px;padding:9px 13px}
   .prices :is(.price-heading,h2)+p {margin-top:10px;font-size:15px}
   .prices .price-note {font-size:13px}
   .price-scroll {border-radius:16px;scroll-padding-inline-start:106px}
@@ -125,7 +115,7 @@
   .prices th,.prices td {padding:13px 11px}
   .prices thead th:not(:first-child) {font-size:16px}
   .prices td .pill {font-size:13px;min-height:38px}
-  .prices #beautyos,.social-estimate {padding:20px}
+  .social-estimate {padding:20px}
   .service-list>div {display:block;padding:22px 0}
   .service-list dd:first-of-type {margin:6px 0 16px}
   .service-list dd:nth-of-type(2),.service-list dd:last-child {display:inline-block;vertical-align:middle;text-align:left}
@@ -149,12 +139,33 @@
 }
 @media(max-width:365px){
   .pricing-nav a:after {display:none}
-  .prices #beautyos h2 {gap:8px}
-  .prices #beautyos,.price-cards article,.social-estimate {padding:17px}
+  .price-cards article,.social-estimate {padding:17px}
 }
 @media print{
   .price-scroll {overflow:visible}
   .prices table {min-width:0;font-size:11px}
   .prices td,.prices th {padding:6px}
-  .prices .pill,.pricing-nav,.price-period,.cost-controls {display:none}
+  .prices .pill,.pricing-nav,.cost-controls {display:none}
+}
+
+.subscription-terms {margin-top:44px}
+.subscription-terms .price-scroll {margin-top:18px}
+.subscription-terms td[colspan] {font-size:14px}
+.subscription-terms td[colspan] .price-link {font-size:inherit}
+.prices .price-cards h3+p {text-wrap:pretty}
+@media (min-width:1121px) and (max-width:1280px) {
+  .price-cards h3+p {min-height:3.4em}
+}
+@media (min-width:461px) and (max-width:750px) {
+  .pricing-nav a {padding:10px 8px;font-size:13px}
+  .pricing-nav a:after {display:none}
+}
+@container (max-width:791px) {
+  .subscription-terms td[colspan]>span {display:block;position:sticky;left:144px;width:calc(100cqw - 164px)}
+}
+@media (max-width:620px) {
+  .subscription-terms td[colspan]>span {left:111px;width:calc(100cqw - 128px)}
+}
+@media (max-width:990px) {
+  .prices #luredash td .pill {padding-inline:9px;font-size:13px}
 }

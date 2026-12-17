@@ -1,0 +1,68 @@
+/* Case directory and compact home navigation */
+.casebook-heading, .casebook-links b, .casebook-tools a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.casebook-heading { flex-wrap: wrap; gap: 4px 18px }
+.casebook-heading a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 15px }
+.casebook-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+.casebook-links a {
+  padding: clamp(18px, 2vw, 30px);
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: #fff;
+  transition: border-color .2s, background .2s;
+}
+.casebook-links b { font-size: clamp(18px,1.5vw,22px); line-height: 1.45; letter-spacing: var(--heading-tracking) }
+.casebook-links b::after, .casebook-tools a::after {
+  content: "";
+  flex: none;
+  width: 18px;
+  height: 18px;
+  background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23222222' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 10h14m-6-6 6 6-6 6'/%3E%3C/svg%3E");
+}
+.casebook-links span { display: block; color: var(--body); font-size: 15px; margin-top: 9px; text-wrap: pretty }
+.casebook .casebook-nav { display: flex; flex-wrap: wrap; gap: 0 22px; margin-top: 24px }
+.casebook-nav a { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; font-size: 15px; font-weight: 700 }
+.casebook-nav span { color: #ae4200 }
+.casebook .casebook-section { margin-top: clamp(52px, 6vw, 84px) }
+.casebook-section > p, .casebook-section > div > p { margin-top: 12px; max-width: 38em }
+.casebook-section :is(h2,h3) { text-wrap: pretty }
+.casebook-tools a { min-height: 68px; border-bottom: 1px solid var(--line); padding: 10px 0; font-size: 15px }
+.casebook-tools img { width: auto; height: 22px; max-width: 115px; object-fit: contain }
+.casebook-tools span { margin-left: auto; color: var(--body) }
+.casebook .port-web a { display: flex; font-weight: 700 }
+.casebook .port-web a span { margin-left: auto; color: var(--body); font-weight: 400 }
+.casebook .port-web h3 { margin-bottom: 8px; font-size: 19px }
+.casebook .port-web p { margin: 0 0 16px; font-size: 15px }
+.casebook .port-case h3 { margin: 20px 0 8px; font-size: 19px }
+.casebook .port-name b { overflow-wrap: anywhere }
+.casebook .port-name img { flex: none }
+.casebook .port-end { margin-top: clamp(60px, 6vw, 88px) }
+@media (hover:hover) {
+  .casebook-links a:hover { background: #fff9f4; border-color: #e0c7b6 }
+  .casebook-tools a:hover span,.casebook-nav a:hover,.casebook-heading a:hover { color: #ae4200 }
+}
+@media(max-width:900px) {
+  .casebook-links { gap: 10px }
+  .casebook-links span { font-size: 14px }
+  .casebook .port-web { grid-template-columns: 1fr; gap: 24px }
+}
+@media(max-width:720px) {
+  .casebook-heading h2 { font-size: clamp(23px, 6.6vw, 30px) }
+  .casebook-heading a { font-size: 14px }
+  .casebook-links { grid-template-columns: 1fr; margin-top: 18px }
+  .casebook-links a { padding: 16px 18px }
+  .casebook-links span { margin-top: 5px }
+  .casebook .casebook-nav { gap: 0 14px; margin-top: 14px }
+  .casebook-nav a { font-size: 14px; gap: 4px }
+  .casebook-tools a { gap: 10px; font-size: 14px }
+  .casebook-tools img { height: 19px; max-width: 95px }
+}

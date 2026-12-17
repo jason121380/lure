@@ -11,7 +11,7 @@ function update(){
     return value;
   });
   const visits=messages*rate/100;
-  $('.money').textContent='NT$ '+Math.round(visits*price).toLocaleString('zh-TW');
+  $('.money').textContent='NT$'+Math.round(visits*price).toLocaleString('zh-TW');
   $('#extra').textContent='預估每月到店 '+visits.toLocaleString('zh-TW',{maximumFractionDigits:2})+' 人';
   $('#formula').textContent=inputs.map(input=>input.previousElementSibling.value).join(' × ');
 }
