@@ -228,23 +228,19 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 .client-row{display:flex;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .client-logos{flex:0 0 calc(100% * var(--brands) / var(--across,6));display:grid;grid-template-columns:repeat(var(--brands),minmax(0,1fr));padding:0;list-style:none;margin:0}
 .client-logos li{display:grid;position:relative;place-items:center;aspect-ratio:16/9;min-width:0;overflow:hidden}
-.client-logos img{position:absolute;display:block;object-fit:contain;width:64%;height:68%;filter:grayscale(1) var(--tone,contrast(1.15));opacity:.45;transition:opacity .25s}
-.client-logos .wide img{height:97%}
-.client-logos .portrait img{height:88%}
-.client-logos .canvas img{width:100%;height:100%}
-.client-logos .script img{width:56%;height:54%}
-.client-logos .compact img{width:49%;height:57%}
-.client-logos .long img{width:85%;height:70%}
-.client-logos .padded img{width:139%;height:72%;max-width:none;--tone:contrast(2.4)}
-.client-logos .inverse{--tone:invert(1) contrast(1.95)}
-.client-logos .inverted-light{--tone:invert(1) brightness(3.5) contrast(3)}
-.client-logos .muted{--tone:brightness(.42)}
-.client-logos .light-bg{--tone:contrast(1.85)}
-.client-logos .cream{--tone:brightness(.74) contrast(3.2)}
-.client-logos .tonal{--tone:contrast(1.8)}
-.client-logos .silhouette{--tone:brightness(0)}
-.client-logos .school img{height:55%;--tone:contrast(2)}
-.client-logos img:hover{opacity:.72}
+/* Size the visible artwork, allowing for each file’s internal margins. */
+.client-logos img{position:absolute;top:50%;left:50%;translate:calc(-50% + var(--x,0%)) calc(-50% + var(--y,0%));width:var(--width,52%);max-width:none;height:auto;filter:grayscale(1) var(--tone,contrast(1.12));opacity:var(--opacity,.45);transition:opacity .25s}
+.client-logos .mark-ink{--tone:brightness(0)}
+.client-logos .mark-soft{--tone:brightness(.46)}
+.client-logos .mark-dark{--tone:brightness(.2)}
+.client-logos .mark-clean{--tone:contrast(1.85)}
+.client-logos .mark-inverse{--tone:invert(1) contrast(1.95)}
+.client-logos .mark-reverse{--tone:invert(1) brightness(3.1) contrast(3)}
+.client-logos .mark-faint{--tone:brightness(.64) contrast(5.3)}
+.client-logos .mark-tone{--tone:contrast(1.5)}
+.client-logos img[src$="/partner.jpg"]{clip-path:circle(46%)}
+.client-logos img[src$="/xu.jpg"]{clip-path:inset(2% 0 0)}
+.client-logos img:hover{opacity:.75}
 .client-logos[aria-hidden]{display:none}
 @keyframes clients-slide{to{transform:translate3d(-100%,0,0)}}
 @media(prefers-reduced-motion:no-preference){

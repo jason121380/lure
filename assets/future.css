@@ -1,4 +1,4 @@
-/* BeautyOS integrations are a roadmap. Links open today's individual products. */
+/* meimate integrations are a roadmap. Links open today's individual products. */
 .os-overview,.os-demos{display:grid;gap:18px;margin-top:clamp(30px,3.4vw,50px)}
 .os-network,.os-demo{background:white;border:1px solid var(--line);border-radius:22px}
 .os-network{padding:20px 10px 12px;text-align:center}

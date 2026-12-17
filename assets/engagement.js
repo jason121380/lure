@@ -24,7 +24,7 @@
         <button type="button" class="lulu-close" aria-label="關閉諮詢選單">${close}</button>
       </div>
       <div class="lulu-list">
-        <a href="${local('ai/')}">${svg('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z')}我想認識 AI 團隊${next}</a>
+        <a href="${local('ai/')}">${svg('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z')}認識你的AI員工${next}</a>
         <a href="${local('pricing/')}">${svg('M4 19V9m8 10V4m8 15v-7')}我想比較訂閱價格${next}</a>
         <a href="${local('services/ads/')}">${svg('M3 9h6l11-5v16L9 15H3zM9 9v6m-4 0 2 5h3l-1-5')}我想了解廣告代操${next}</a>
         <a href="${local('services/web/')}">${svg('M3 5h18v14H3zM3 9h18M6 7h.2m2.8 0h.2')}我想製作網站${next}</a>
@@ -33,8 +33,7 @@
       <div class="lulu-support" hidden>
         <button type="button" class="lulu-back">${svg('m15 5-7 7 7 7')}返回選單</button>
         <h3>技術支援</h3>
-        <p>請在 LINE 告訴顧問你使用的產品、操作步驟和遇到的問題。提供截圖前　請遮住顧客資料、密碼與驗證碼。</p>
-        <a href="https://bos.lure.com.tw/manual/" target="_blank" rel="noopener noreferrer">查看店務與預約操作手冊${external}</a>
+        <p>請在 LINE 告訴顧問你使用的產品、操作步驟和遇到的問題　提供截圖前　請遮住顧客資料、密碼與驗證碼</p>
       </div>
       <a class="lulu-line" href="${line}" target="_blank" rel="noopener noreferrer">聯繫 LINE 真人顧問${external}</a>
     </section>`;

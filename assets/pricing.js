@@ -26,7 +26,7 @@
       });
       page.querySelectorAll('[data-year-only]').forEach(note => {note.hidden = !year});
       periodNote.textContent = year
-        ? '年繳試算以月費乘以 12 估算全年預算。年繳方式與優惠請先向顧問確認。'
+        ? '年繳試算以月費乘以 12 估算全年預算　年繳方式與優惠請先向顧問確認'
         : monthlyNote;
       window.dispatchEvent(new CustomEvent('lure:track', {detail: {
         event: 'view_pricing',
@@ -68,16 +68,16 @@
   const status = dialog.querySelector('.consult-status');
   const launch = dialog.querySelector('a');
   const questions = {
-    luredash: '我們有＿位成員、＿個廣告帳戶　想設定＿個 LINE 推播群組。',
-    lurechat: '我們要管理＿個 Facebook 粉專。想確認 AI 回覆額度與試用資格。',
-    lurebiz: '我們有＿間門市需要管理 Google 評論。想確認試用及正式開通方式。',
-    lurebot: '我們有＿個 LINE 群組。想了解群組與 AI 摘要的用量限制。',
-    beautyos: '我們有＿間店。想了解預約、結帳及報表功能的導入費用。',
-    social: '想確認拍攝、修改次數及合約期限。',
-    ads: '想了解投放平台、預算和代操費的計算方式。',
-    web: '想了解建置費用、後續維護與交付時間。',
-    seo: '想確認網站健檢、內容調整的費用與時程。',
-    designer: '想了解陪跑方式、服務頻率與月費。'
+    luredash: '我們有＿位成員、＿個廣告帳戶　想設定＿個 LINE 推播群組',
+    lurechat: '我們要管理＿個 Facebook 粉專　想確認 AI 回覆額度與試用資格',
+    lurebiz: '我們有＿間門市需要管理 Google 評論　想確認試用及正式開通方式',
+    lurebot: '我們有＿個 LINE 群組　想了解群組與 AI 摘要的用量限制',
+    'meimate-store': '我們有＿間店　想了解預約、結帳及報表功能的導入費用',
+    social: '想確認拍攝、修改次數及合約期限',
+    ads: '想了解投放平台、預算和代操費的計算方式',
+    web: '想了解建置費用、後續維護與交付時間',
+    seo: '想確認網站健檢、內容調整的費用與時程',
+    designer: '想了解陪跑方式、服務頻率與月費'
   };
   function resetCopy() {
     status.textContent = '';
@@ -94,14 +94,14 @@
       const product = productBlock?.dataset.product || 'subscription';
       const plan = link.dataset.plan;
       const budget = link === estimateLink
-        ? '每月 Facebook 投放預算 ' + money(spend.valueAsNumber) + '　每月合計試算為 ' + cost.value + '。請協助確認報價。'
+        ? '每月 Facebook 投放預算 ' + money(spend.valueAsNumber) + '　每月合計試算為 ' + cost.value + '　請協助確認報價'
         : '';
-      const annual = year && productBlock?.querySelector('[data-monthly]') ? '另外想確認能否年繳。' : '';
+      const annual = year && productBlock?.querySelector('[data-monthly]') ? '另外想確認能否年繳' : '';
       dialog.querySelector('#consult-title').textContent = plan;
       launch.dataset.plan = plan;
       launch.dataset.product = product;
       const question = link.closest('#other-tools') ? '請問方案內容、使用額度與開通方式？' : questions[product];
-      message.value = '您好　我想了解「' + plan + '」。' + budget + (question || '請問要怎麼辦理？') + annual;
+      message.value = '您好　我想了解「' + plan + '」' + budget + (question || '請問要怎麼辦理？') + annual;
       resetCopy();
       dialog.showModal();
     });
@@ -114,11 +114,11 @@
       await navigator.clipboard.writeText(original);
       if (!dialog.open || original !== message.value) return;
       copy.textContent = '已複製';
-      status.textContent = '已複製　請到 LINE 貼上並傳送。';
+      status.textContent = '已複製　請到 LINE 貼上並傳送';
     } catch {
       message.focus();
       message.select();
-      status.textContent = '請手動複製上方訊息　再到 LINE 貼上。';
+      status.textContent = '請手動複製上方訊息　再到 LINE 貼上';
     }
   });
 })();

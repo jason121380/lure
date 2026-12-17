@@ -4,7 +4,7 @@
 .biz-range details:last-child{border-bottom:1px solid var(--line)}
 .footer-main .biz-links b:not(:first-child){margin-top:8px}
 
-/* 桌機截圖聚焦操作區　放大檢視時保留相同的取景範圍。 */
+/* 桌機截圖聚焦操作區　放大檢視時保留相同的取景範圍 */
 .biz-screen{
   --shot-w:1240;
   --shot-h:780;

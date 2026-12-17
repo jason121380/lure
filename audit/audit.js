@@ -37,48 +37,48 @@
       const value = field.value.normalize('NFKC').trim();
       const key = field.id;
       const max = key === 'budget' ? 999999999 : 9999999;
-      if (!value) errors[key] = '請填入數字　沒有請填 0。';
-      else if (!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(value)) errors[key] = '請填入 0 或正整數。';
+      if (!value) errors[key] = '請填入數字　沒有請填 0';
+      else if (!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(value)) errors[key] = '請填入 0 或正整數';
       else {
         const n = Number(value.replaceAll(',', ''));
-        if (n > max) errors[key] = '請填入不超過 ' + fmt(max) + ' 的數字。';
+        if (n > max) errors[key] = '請填入不超過 ' + fmt(max) + ' 的數字';
         else values[key] = n;
       }
     }
-    if (values.bookings > values.messages) errors.bookings = '預約人數不能超過私訊人數。';
-    if (values.visits > values.bookings) errors.visits = '到店人數不能超過預約人數。';
+    if (values.bookings > values.messages) errors.bookings = '預約人數不能超過私訊人數';
+    if (values.visits > values.bookings) errors.visits = '到店人數不能超過預約人數';
     return {values, errors};
   }
 
   function recommendation({ budget, messages, bookings, visits, ticket }) {
     if (!messages) return [
       '先確認廣告能不能帶來私訊',
-      '這個月還沒有私訊。先確認廣告是否有投放、按鈕能否開啟對話　再比較不同作品照的私訊成本。',
+      '這個月還沒有私訊　先確認廣告是否有投放、按鈕能否開啟對話　再比較不同作品照的私訊成本',
       'luredash', '比較廣告成效'
     ];
     if (visits && !ticket) return [
       '先核對新客的消費紀錄',
-      '已有 ' + people(visits) + '到店　但平均客單價是 0 元。先從帳單確認這些客人的實收金額　再回來試算。',
+      '已有 ' + people(visits) + '到店　但平均客單價是 0 元　先從帳單確認這些客人的實收金額　再回來試算',
       'beautyos', '用 meimate 門市端核對帳單'
     ];
     if (bookings > visits && (bookings - visits) / bookings >= (messages - bookings) / messages) return [
       '先讓預約的客人如期到店',
-      '已有 ' + people(bookings) + '預約　其中 ' + people(bookings - visits) + '沒有到店。預約時確認服務時間和地址　並提醒客人綁定 LINE 接收預約通知。',
-      'meimate-c', '了解 Meimate 預約提醒'
+      '已有 ' + people(bookings) + '預約　其中 ' + people(bookings - visits) + '沒有到店　預約時確認服務時間和地址　並提醒客人綁定 LINE 接收預約通知',
+      'meimate-c', '了解 meimate 預約提醒'
     ];
     if (budget && visits && visits * ticket < budget) return [
       '先找出成本偏高的廣告',
-      '目前平均取得一位新客需要 ' + cost(budget, visits) + '　已超過客單價 ' + money(ticket) + '。分別核對每組廣告的詢問成本和到店人數　再調整預算。',
+      '目前平均取得一位新客需要 ' + cost(budget, visits) + '　已超過客單價 ' + money(ticket) + '　分別核對每組廣告的詢問成本和到店人數　再調整預算',
       'luredash', '查看 luredash 廣告分析'
     ];
     if (messages > bookings) return [
       '回覆私訊時　直接提供可約時段',
-      '有 ' + people(messages - bookings) + '私訊後還沒預約。先整理最常被問的價格和服務時間　回覆時主動提供兩個可預約時段。',
+      '有 ' + people(messages - bookings) + '私訊後還沒預約　先整理最常被問的價格和服務時間　回覆時主動提供兩個可預約時段',
       'lurechat', '查看 lurechat 回覆建議'
     ];
     return [
       '回顧服務　邀請顧客分享體驗',
-      '這批私訊客人都已到店。結帳後可以邀請客人分享真實感受　再從 Google 評論整理常見建議。',
+      '這批私訊客人都已到店　結帳後可以邀請客人分享真實感受　再從 Google 評論整理常見建議',
       'lurebiz', '用 lurebiz 管理商家評論'
     ];
   }
@@ -113,7 +113,7 @@
       byId(key + '-bar').style.width = (messages ? n / messages * 100 : 0) + '%';
     }
     const zero = !budget || !bookings || !visits;
-    text('estimate-note', (zero ? '分母為 0 的指標以「—」表示。' : '') + '營收未扣除廣告、人事、材料及其他成本。');
+    text('estimate-note', (zero ? '分母為 0 的指標以「—」表示' : '') + '營收未扣除廣告、人事、材料及其他成本');
     const [title, reason, route, action] = recommendation(values);
     text('tip', title);
     text('reason', reason);
@@ -127,8 +127,8 @@
     slider.disabled = remaining === 0;
     if (changed) slider.value = Math.min(remaining, Math.max(1, Math.round(visits * .1)));
     text('scenario-note', remaining
-      ? '廣告費和客單價不變。假設還沒到店的 ' + people(remaining) + '中　有部分客人完成預約並到店。拖曳下方滑桿試算。'
-      : messages ? '這批私訊的客人都已到店　目前沒有其他人可以計入。' : '目前沒有私訊人數　填入後即可試算。');
+      ? '廣告費和客單價不變　假設還沒到店的 ' + people(remaining) + '中　有部分客人完成預約並到店　拖曳下方滑桿試算'
+      : messages ? '這批私訊的客人都已到店　目前沒有其他人可以計入' : '目前沒有私訊人數　填入後即可試算');
     project();
   }
 
@@ -178,7 +178,7 @@
     const results = byId('results');
     results.focus({preventScroll:true});
     results.scrollIntoView({block:'start'});
-    text('announcement', '報告已更新。預估營收 ' + money(current.visits * current.ticket) + '　' + byId('tip').textContent + '。');
+    text('announcement', '報告已更新　預估營收 ' + money(current.visits * current.ticket) + '　' + byId('tip').textContent + '');
   });
 
   function reset(sample) {
@@ -187,7 +187,7 @@
     started = completed = false;
     fields.forEach(field => { field.value = sample ? field.defaultValue : ''; });
     update();
-    text('announcement', sample ? '已載入範例數據。' : '已清空數據。');
+    text('announcement', sample ? '已載入範例數據' : '已清空數據');
     if (!sample) fields[0].focus();
   }
   byId('clear').onclick = () => reset(false);
@@ -241,12 +241,12 @@
     }
     add(body,'small',byId('estimate-note').textContent);
     add(body,'h2','改善試算');
-    add(body,'p','假設廣告費和客單價不變　多 ' + byId('extra-count').textContent + '到店　營收 ' + byId('gain').textContent + '。');
+    add(body,'p','假設廣告費和客單價不變　多 ' + byId('extra-count').textContent + '到店　營收 ' + byId('gain').textContent + '');
     add(body,'p',byId('projection').textContent);
     add(body,'h2',byId('tip').textContent);
     add(body,'p',byId('reason').textContent);
     add(body,'p','推薦工具　' + byId('suggested-product').textContent.replace(' →',''));
-    add(body,'small','此報告依輸入數字推算　實際結果依門市營運及投放狀況而異。');
+    add(body,'small','此報告依輸入數字推算　實際結果依門市營運及投放狀況而異');
     const blob = new Blob(['<!doctype html>',report.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
     const link = add(document.body,'a');
     link.href = URL.createObjectURL(blob);
@@ -255,7 +255,7 @@
     link.remove();
     setTimeout(() => URL.revokeObjectURL(link.href),60000);
     byId('save-status').hidden = false;
-    text('save-status','報告是可離線閱讀的 HTML 檔案　可用瀏覽器開啟或列印。');
+    text('save-status','報告是可離線閱讀的 HTML 檔案　可用瀏覽器開啟或列印');
   };
   update();
 })();

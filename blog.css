@@ -1,4 +1,4 @@
-/* 部落格內容。字型、色票、按鈕與導覽由 components.css 提供。 */
+/* 部落格內容　字型、色票、按鈕與導覽由 components.css 提供 */
 main.wrap{width:var(--page-width);max-width:1370px;margin-inline:auto}
 main.wrap :is(li,dd,blockquote){text-wrap:pretty}
 main.wrap .actions{margin-top:30px;flex-wrap:wrap}
