@@ -30,41 +30,53 @@ const featured=[
 ];
 const icon=d=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 const arrow='<svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>';
-const landingPages = new Set(['luredash','lurechat','lurebot']);
-const introPage = name => landingPages.has(name) ? name+'/' : '#'+name;
+const landingPages = new Set(featured.map(product => product.name));
+const introPage = name => name + '/';
+// Backlinks to the former homepage card now open the full product page.
+if (location.hash === '#lurebiz') location.replace(introPage('lurebiz') + location.search);
 const getUrl=name=>'https://'+products.find(row=>row[1]===name)[3];
-// Colour, letter outline, face origin and animated detail for each product.
+// Portraits share a 96-unit canvas. Letter cues live in the silhouette and accessories.
 const productMarks=[
   {
-    color:'#f76210', face:[20.5,42],
-    body:'M7 18C7 9 11 5 20 5H43C72 5 90 21 90 48S72 91 43 91H20C11 91 7 87 7 78ZM34 28V68H43C56 68 64 61 64 48S56 28 43 28Z',
-    detail:'<g transform="translate(47.5 48)"><path class="mark-trend" d="M-7 7 6.5-6.5M-6.7-7H4.3Q7-7 7-4.3V6.7" stroke="#f76210" fill="none" stroke-width="4.8" stroke-linecap="round" stroke-linejoin="round"/></g>'
+    color:'#f76210', face:[54,61],
+    art:`<path d="M21.3 23.5C26.4 12.5 38.5 6.5 49.7 6.5C68.7 6.5 90 21.8 87.4 46.6C90 51.5 92.5 56.5 91.3 63.5C90.1 71.5 82 77.7 75 81.7C67.3 86.3 60.2 89.2 52.7 89.2C42 89.2 32.3 83.2 26.8 76.7C18.5 77.6 12.3 67.7 14.8 58.4C11 56.3 8.2 51.8 9 49.8Q9.4 47.8 11.7 48.3C21.5 50.4 22.8 35 51 36.4C36.4 34.3 25.6 34.7 17.1 42.6C10.7 48.7 1.2 42.8 3.1 35.8C6.2 22 33.5 23.4 64.2 33.4C66.5 19.8 58.2 8.7 48.5 9.6C38.2 10 29 15.4 25.4 23.4Z"/>
+      <path fill="#fff" d="M25.4 23.4C29 15.4 38.2 10 48.5 9.6C58.2 8.7 66.5 19.8 64.2 33.4Q44 26 25.4 23.4Z"/>
+      <path fill="#fff" d="M31.4 53.3Q37 54 44.6 50.2Q40.6 55.1 45.7 55.2C52 55.3 61.3 49.7 66.4 42.8Q75 45.3 75.6 61.4Q76 65.5 80.2 56.7C88.2 57.1 87.5 71 76.1 69.4C67.9 87.8 38.5 88.6 30.4 70.3C25.6 72.8 17.6 69 19.3 62.1Q23.7 63.4 26.9 61.5Q30.5 66.6 30.3 62.3Q30.3 57.3 31.4 53.3Z"/>
+      <g transform="translate(47.3 19.8)"><path class="mark-trend" d="M-4.6 4.6 4.1-4.1M-4.2-4.1H4.1V4.2" fill="none" stroke="#f76210" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>`
   },
   {
-    color:'#0a9e83', face:[17.5,44],
-    body:'M91 53V70C91 78 88 82 82 85C74 89 62 92 50 92C21 92 5 75 5 48C5 21 23 4 51 4C65 4 76 8 83 15C88 20 88 25 83 30L80 33C76 37 72 37 66 33C62 30 57 28 50 28C38 28 30 36 30 48C30 62 37 71 52 71C58 71 63 70 68 67V61H60C54 61 51 58 51 52V50C51 44 54 41 60 41H80C88 41 91 44 91 53Z',
-    detail:'<g transform="translate(40.5 48) scale(.82)"><path class="mark-star" d="M-1.4-8.3Q0-12 1.4-8.3Q2.8-2.9 7.6-1.5Q11.6 0 7.6 1.5Q2.8 2.9 1.4 8.3Q0 12-1.4 8.3Q-2.8 2.9-7.6 1.5Q-11.6 0-7.6-1.5Q-2.8-2.9-1.4-8.3Z"/></g>'
+    color:'#0a9e83',face:[52.3,56.7],
+    art:`<path fill="#fff" d="M44 18L67 27Q83 40 82 57L62 78H41C18.2 74.9 8.8 64.6 15.2 49.6Z"/>
+      <path d="M44.3 78.5C23 89.1 2.5 75.1 4.3 52.9C6.1 26.9 25.2 8 53.8 8C69 8 83.2 15 85 24.2C86.6 31.7 81.5 37.4 74.8 39.7C99.9 47.4 96 88.9 65 88.9C58 88.9 51.3 85.1 51.3 78.3C51.3 72.8 55.9 68.1 62.6 68.1C71.7 68.1 73.7 61.7 73.7 56.7C73.7 50.4 70.4 46.4 63.8 46.4C54.5 46.4 46.5 42.9 40.6 36Q38.9 44.4 29 47.4Q27.8 51.3 27.9 57Q27.9 60.2 24.3 56L23 52C15.1 52 14.7 67.6 27.3 65.4Q30.4 74.9 44.1 77.7Q45.1 78 44.3 78.5Z"/>
+      <g transform="translate(28 31.5)"><path fill="#fff" class="mark-star" d="M-1-6.7Q0-9.2 1-6.7L2.5-2.6 6.5-1Q9 0 6.5 1L2.5 2.6 1 6.8Q0 9.3-1 6.8L-2.5 2.6-6.5 1Q-9 0-6.5-1L-2.5-2.6Z"/></g>`
   },
   {
-    color:'#8254de', face:[16.2,43],
-    body:'M4 80V19C4 9 8 5 18 5H21C28 5 32 8 35 14L48 40L61 14C64 8 68 5 75 5H78C88 5 92 9 92 19V80C92 88 89 91 81 91H79C71 91 68 88 68 80V49L58 67C56 71 53 73 48 73S40 71 38 67L28 49V80C28 88 25 91 17 91H15C7 91 4 88 4 80Z',
-    detail:'<g transform="translate(48 14.3) scale(.82)"><path class="mark-quote" d="M-1-3Q-1 4-7 7C-9 8-11 5-9 3L-7 1.2C-12-.1-11-7.7-5.5-7.7Q-1-7.7-1-3Z"/><path class="mark-quote mark-late" d="M10-3Q10 4 4 7C2 8 0 5 2 3L4 1.2C-1-.1 0-7.7 5.5-7.7Q10-7.7 10-3Z"/></g>'
+    color:'#8254de',face:[48,59.3],
+    art:`<g transform="translate(18.6 22.7)"><circle class="mark-bun" r="14.8"/></g>
+      <g transform="translate(76.8 22.7)"><circle class="mark-bun mark-late" r="14.8"/></g>
+      <path fill="#fff" d="M47 29C22 26 14 43 13 62C14 78 31 81 48 81C71 81 86 72 83 57C82 40 64 26 47 29Z"/>
+      <path d="M39.6 81.5C19.8 92.8 2.9 81.9 5 61.5C7 43.8 21.6 18.3 41.8 18.3Q46 18.3 49.8 20.3Q53.7 18.3 57.9 18.9C75.8 20.5 90.6 45.1 90.3 64.8C90.1 73 86.4 79.3 79.4 82.4L80.9 89.3Q81.3 91 79.5 90.3L70 86.2Q60.2 87.8 50.8 82.3Q49.6 81.6 51 81.5Q66 80.1 71.3 67.8C83.5 70.5 84.7 54.9 76.2 55Q71.2 65.9 71.2 57.9L71 54.8C61.1 54.8 51.5 45 48 33.2C44.3 46.1 35.2 54.5 25 54.7L24.8 59.6Q24.6 64 20.2 55C12 55 12 70.2 24.1 67.8Q28 77.1 39.1 80.7Q40.1 81 39.6 81.5Z"/>`
   },
   {
-    color:'#3168df', face:[23,40],
-    body:'M9 16C9 8 12 5 20 5H26C34 5 37 8 37 16V56C37 63 40 66 47 66H78C86 66 89 69 89 77V80C89 88 86 91 78 91H34C17 91 9 83 9 66Z',
-    detail:'<g transform="translate(66 35)"><g class="mark-orbit"><path d="M-3.5-15A15.4 15.4 0 1 0 15 3.5" stroke="#3168df" stroke-width="7.6" stroke-linecap="round" fill="none"/><circle cx="11.5" cy="-11.5" r="6.1"/></g></g>'
+    color:'#3168df',face:[50.8,60],
+    art:`<path fill="#fff" d="M22.7 53Q31 28 66 36L79 42L82 59L81 70Q77 79 60 83Q28 83 23.4 68Z"/>
+      <path d="M5.6 51.6C4.2 39.3 10.6 30.7 16.6 28.3C17.3 19.6 20.6 15.6 23.8 12.6Q25 11.8 26.2 13Q27.5 14.1 26.3 15.3Q21.7 20 21 27.1Q22.9 26.5 25.2 27C30.2 17.7 41.8 12.5 55.4 17.2Q60.8 19.1 58.3 13.9Q57.1 11 60.8 11.8C68 13.2 72.1 18 71.9 23.9Q79.6 28.2 84 22.8Q86.1 20.1 87.7 24C89.8 29.5 89.8 35.8 84.7 40.8Q87.2 42.3 89.3 41Q92 39.3 91.6 43Q90.1 51.1 83 54.7C92 60.8 88.3 73 78 74.3Q73.7 82.4 64 85.1C61.1 85.8 60.7 81.4 63.1 80.4Q71.4 77.5 74.5 68.8C84.5 72 86.5 59.5 78.7 56.8Q75.2 66.3 74.5 59.6C74.5 48.7 67.5 44.2 59.2 48.8Q48 51.4 35.2 42Q33.3 50.7 26.1 52.2L25.4 63L22.2 63Q21.8 52.1 13.8 50.8Q13.5 37.7 23.3 31.7Q10 35.9 10.2 50.7Z"/>
+      <rect x="5.3" y="54.2" width="12.4" height="20.1" rx="6.2"/>
+      <path d="M22.2 62.6H25.4Q26 76.7 41 77.5L41.2 81.9Q27.5 80.6 21.2 73.1Q22.4 70 22.4 63Z"/>
+      <rect x="39.4" y="75.3" width="15.2" height="9.1" rx="4.55"/>
+      <g transform="translate(32 8.3)"><circle class="mark-signal" r="4.9"/></g>`
   }
 ];
 function mascot(index){
-  const {color,body,face,detail}=productMarks[index];
+  const {color,art,face}=productMarks[index];
   return `<svg aria-hidden="true" class="mascot mascot-${index}" viewBox="0 0 96 96">
     <g fill="${color}">
-      <path d="${body}" fill-rule="evenodd"/>
-      ${detail}
+      ${art}
       <g transform="translate(${face.join(' ')})">
-        <g class="mark-eyes" fill="#fff"><circle cx="-5.4" r="3.05"/><circle cx="5.4" r="3.05"/></g>
-        <path d="M-3.2 6.2C-1.8 9 1.8 9 3.2 6.2" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round"/>
+        <g class="mark-look">
+          <g class="mark-eyes"><circle cx="-11.4" r="4"/><circle cx="11.4" r="4"/></g>
+          <path d="M-4.3 7.2C-2.2 10.1 2.2 10.1 4.3 7.2" fill="none" stroke="${color}" stroke-width="3.15" stroke-linecap="round"/>
+        </g>
       </g>
     </g>
   </svg>`;
@@ -303,9 +315,9 @@ const previews=[
     ${['收到群組提問','AI 辨識預約需求','依設定詢問時段'].map(s=>`<p>${icon('M4 12l5 5 11-11')}${s}</p>`).join('')}</div>`
 ];
 $('.featured').innerHTML=featured.map((f,i)=>`<article id="${f.name}">
-  <a class="product-title" href="${landingPages.has(f.name) ? introPage(f.name) : getUrl(f.name)}" ${landingPages.has(f.name) ? '' : 'target="_blank" rel="noopener"'}><h3>${f.name}</h3>${mascot(i)}</a>
+  <a class="product-title" href="${introPage(f.name)}"><h3>${f.name}</h3>${mascot(i)}</a>
   <h4>${f.question}</h4><p>${f.desc}</p>
-  <div class="product-actions"><button aria-label="詢問 ${f.name} 月費">詢問月費</button>${!landingPages.has(f.name) ? '' : '<a class="card-link" href="'+introPage(f.name)+'" aria-label="了解 '+f.name+' 功能">看功能</a>'}<a href="${getUrl(f.name)}" target="_blank" rel="noopener" aria-label="開啟 ${f.name}">開啟平台 ${arrow}</a></div>
+  <div class="product-actions"><button aria-label="詢問 ${f.name} 月費">詢問月費</button><a class="card-link" href="${introPage(f.name)}" aria-label="了解 ${f.name} 功能">看功能</a><a href="${getUrl(f.name)}" target="_blank" rel="noopener" aria-label="開啟 ${f.name}">開啟平台 ${arrow}</a></div>
   <div class="mini-app" aria-hidden="true">${previews[i]}</div>
 </article>`).join('');
 const featureOrder=featured.map(f=>f.name);

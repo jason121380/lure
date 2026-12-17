@@ -4,179 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
-  <meta name="theme-color" content="#fffcf8">
-  <title>lurebiz｜Google 商家評論管理平台｜LURE</title>
-  <meta name="description" content="lurebiz 是專為 Google 商家打造的評論管理平台，集中監控多家門市的 Google 評論、以 AI 生成回覆、分析負評並掌握評分趨勢。">
-  <link rel="icon" href="../assets/lure-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="../assets/lure-symbol.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/landing.css">
-  <link rel="stylesheet" href="css/consult.css">
-  <style>
-    body[data-product="lurebiz"] .biz-canvas{overflow-x:clip}
-    body[data-product="lurebiz"] .eyebrow b em{color:#c74a04;font-style:normal}
-    body[data-product="lurebiz"] .bar-actions .launch{display:inline-flex}
-    body[data-product="lurebiz"] .frame .zoom-link{width:100%;height:100%}
-
-    /* 桌機截圖聚焦操作區，放大檢視時保留相同的取景範圍。 */
-    body[data-product="lurebiz"] .biz-screen{
-      --shot-w:1240;
-      --shot-h:780;
-      position:relative;
-      width:100%;
-      aspect-ratio:var(--shot-w) / var(--shot-h);
-      overflow:hidden;
-      background:#f7f7f7;
-    }
-    body[data-product="lurebiz"] .biz-screen.stores{--shot-h:488}
-    body[data-product="lurebiz"] .biz-screen.reviews{--shot-h:818}
-    body[data-product="lurebiz"] .biz-screen.settings{--shot-h:548}
-    body[data-product="lurebiz"] .biz-screen.line{--shot-w:784;--shot-h:710}
-    body[data-product="lurebiz"] .browser .biz-screen{border-top:1px solid #1717120d}
-    body[data-product="lurebiz"] .biz-screen>img{
-      position:absolute;
-      top:0;
-      left:calc(-200 * 100% / var(--shot-w));
-      width:calc(1440 * 100% / var(--shot-w));
-      height:auto;
-      max-width:none;
-      max-height:none;
-      margin:0;
-      border:0;
-    }
-    body[data-product="lurebiz"] .preview-shot .biz-screen{
-      width:min(94vw,calc(var(--shot-w) * 1px),calc((94vh - 88px) * var(--shot-w) / var(--shot-h)));
-      max-width:100%;
-      margin-inline:auto;
-    }
-    body[data-product="lurebiz"] #line-push>figure{
-      width:min(100%,550px);
-      justify-self:center;
-    }
-
-    /* 負評原因文字卡 */
-    body[data-product="lurebiz"] .biz-tags{
-      grid-area:art;
-      display:grid;
-      grid-template-columns:repeat(3,minmax(0,1fr));
-      gap:clamp(10px,1.15vw,19px);
-      padding:clamp(26px,4vw,64px);
-      border-radius:var(--edge);
-      background:var(--pane);
-    }
-    body[data-product="lurebiz"] .biz-tags li{
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      gap:.75em;
-      min-width:0;
-      min-height:clamp(66px,5.8vw,96px);
-      border:1px solid var(--line);
-      border-radius:16px;
-      background:#fff;
-      box-shadow:var(--shadow);
-      font-size:clamp(15px,1.25vw,20px);
-      font-weight:500;
-      line-height:1.45;
-    }
-    body[data-product="lurebiz"] .biz-tags li::before{
-      content:"";
-      flex:none;
-      width:.5em;
-      height:.5em;
-      border-radius:50%;
-      background:var(--dot,#eb792c);
-      box-shadow:0 0 0 .25em color-mix(in srgb,var(--dot,#eb792c) 13%,transparent);
-    }
-    body[data-product="lurebiz"] .biz-tags li:nth-child(2){--dot:#5685c1}
-    body[data-product="lurebiz"] .biz-tags li:nth-child(3){--dot:#c75c4f}
-    body[data-product="lurebiz"] .biz-tags li:nth-child(4){--dot:#3b936e}
-    body[data-product="lurebiz"] .biz-tags li:nth-child(5){--dot:#d55788}
-    body[data-product="lurebiz"] .biz-tags li:nth-child(6){--dot:#985ab7}
-    body[data-product="lurebiz"] .biz-tags li:nth-child(7){--dot:#299a9c}
-    body[data-product="lurebiz"] .biz-tags li:nth-child(8){--dot:#ba852e}
-    body[data-product="lurebiz"] .biz-tags li:nth-child(9){--dot:#89837e}
-
-    body[data-product="lurebiz"] .biz-range{margin-top:14px}
-    body[data-product="lurebiz"] .biz-range summary{padding-block:9px 14px;font-size:15px}
-    body[data-product="lurebiz"] .biz-range details p{padding:0 0 13px;font-size:14px}
-    body[data-product="lurebiz"] .biz-range details p b{color:var(--ink)}
-
-    /* 開通方式與試用額度 */
-    body[data-product="lurebiz"] #activation>div{min-width:0}
-    body[data-product="lurebiz"] #activation figure{margin-top:25px}
-    body[data-product="lurebiz"] #activation .browser{
-      --chrome:clamp(17px,1.5vw,24px);
-      box-shadow:var(--shadow);
-    }
-    body[data-product="lurebiz"] #activation .rows{margin-top:13px}
-    body[data-product="lurebiz"] #activation .rows>div{
-      display:flex;
-      align-items:baseline;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:4px 14px;
-      padding-block:17px;
-    }
-    body[data-product="lurebiz"] #activation .rows dd{
-      margin:0;
-      color:var(--ink);
-      font-weight:600;
-      font-variant-numeric:tabular-nums;
-    }
-    body[data-product="lurebiz"] .biz-note{
-      margin-top:8px;
-      font-size:14px;
-      line-height:1.8;
-    }
-    body[data-product="lurebiz"] #consult:not([open]){display:none}
-    body[data-product="lurebiz"] .consult-close span{font:300 27px/1 Arial,sans-serif}
-
-    @media(min-width:981px){
-      body[data-product="lurebiz"] .paths{grid-template-columns:repeat(4,minmax(0,1fr))}
-    }
-    @media(min-width:741px) and (max-width:980px){
-      body[data-product="lurebiz"] .paths{
-        grid-template-columns:repeat(2,minmax(0,1fr));
-        row-gap:32px;
-      }
-      body[data-product="lurebiz"] .paths>a:nth-child(odd){padding-left:0;border-left:0}
-      body[data-product="lurebiz"] .paths>a:nth-child(even){padding-right:0}
-    }
-    @media(max-width:840px){
-      body[data-product="lurebiz"] .biz-tags{margin-top:31px}
-    }
-    @media(max-width:640px){
-      body[data-product="lurebiz"] .biz-tags{
-        gap:8px;
-        padding:20px 13px;
-        margin-top:26px;
-      }
-      body[data-product="lurebiz"] .biz-tags li{
-        gap:.6em;
-        min-height:60px;
-        border-radius:12px;
-        font-size:14px;
-      }
-      body[data-product="lurebiz"] #activation .rows>div{padding-block:15px}
-      body[data-product="lurebiz"] #activation .actions .pill{padding-inline:14px}
-    }
-    @media(max-width:365px){
-      body[data-product="lurebiz"] .hero .actions .pill{padding-inline:12px}
-      body[data-product="lurebiz"] #activation .actions .pill{width:100%}
-      body[data-product="lurebiz"] .biz-tags{padding-inline:10px;gap:6px}
-      body[data-product="lurebiz"] .biz-tags li{font-size:13px}
-    }
-  </style>
-  <script defer src="css/landing.js"></script>
+  <meta name="theme-color" content="#fafaf9">
+  <title>lurebiz｜Google 商家評論管理平台｜lure.ai</title>
+  <meta name="description" content="lurebiz 是Google 商家評論管理，集中監控多家門市的 Google 評論、以 AI 生成回覆、分析負評並掌握評分趨勢。">
+  <link rel="icon" href="../lure-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="../lure-symbol.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/components.css">
+  <script defer src="../assets/components.js"></script>
+  <link rel="stylesheet" href="../assets/landing.css">
+  <link rel="stylesheet" href="../assets/consult.css">
+  <link rel="stylesheet" href="css/product.css">
+  <script defer src="../assets/landing.js"></script>
+  <script defer src="../assets/consult.js"></script>
 </head>
 <body id="top" data-product="lurebiz">
   <a class="skip" href="#content">跳至主要內容</a>
 
   <header class="site-header">
-    <a href="../" class="brand" aria-label="回到 lure.ai 首頁">
-      <img class="logo" src="../assets/lure-ai.svg" width="1280" height="360" alt="LURE">
-    </a>
-    <button id="menu" type="button" aria-label="頁內選單" aria-controls="nav" aria-expanded="false"><span></span><span></span></button>
+    <a href="../" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" src="../lure-ai.svg" width="1280" height="360" alt="lure.ai"></a>
     <nav id="nav" aria-label="頁內導覽">
       <a href="#stores">評論監控</a>
       <a href="#ai-reply">AI 回覆</a>
@@ -186,363 +31,360 @@
       <a href="#activation">開通方式</a>
     </nav>
     <div class="bar-actions">
-      <a class="launch" href="https://lurebiz.lure.com.tw" target="_blank" rel="noopener" aria-label="登入 lurebiz">登入</a>
-      <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill">用 LINE 諮詢<i class="arrow ext" aria-hidden="true"></i></a>
+      <a class="line-link" href="https://lurebiz.lure.com.tw" target="_blank" rel="noopener" aria-label="登入 lurebiz">登入</a>
+      <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">LINE 諮詢</a>
+      <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="開啟選單"><span></span><span></span></button>
     </div>
     <div id="progress" aria-hidden="true"></div>
   </header>
 
-  <div class="biz-canvas">
-    <main id="content" tabindex="-1">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><b>lure<em>biz</em></b><span>專為 Google 商家打造的評論管理平台</span></p>
-          <h1 id="hero-title"><span>門市這麼多，</span><span>哪些負評<em>還沒回？</em></span></h1>
-          <p class="hero-intro">lurebiz 把各店的 Google 評論放在同一頁。篩出還沒回的負評，讓 AI 先擬好回覆。關注的門市有新負評，LINE 也能通知你。</p>
-          <div class="actions">
-            <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill" data-consult="trial">申請試用<i class="arrow ext" aria-hidden="true"></i></a>
-            <a href="https://lurebiz.lure.com.tw" target="_blank" rel="noopener" class="pill outline">使用 Google 帳號登入</a>
-          </div>
-          <p class="proof"><span>新用戶試用期<strong>預設 14 天</strong>，實際以正式開通設定為準。</span></p>
-        </div>
-        <figure class="hero-art">
-          <div class="pair">
-            <div class="frame browser">
-              <div class="biz-screen">
-                <img src="shots/desktop-analytics.webp" width="1440" height="900" alt="lurebiz 電腦版數據分析，顯示回覆率、每日負評趨勢與各店負評排行" loading="eager" fetchpriority="high">
-              </div>
-            </div>
-            <div class="frame phone">
-              <img src="shots/mobile-reviews.webp" width="780" height="1688" alt="lurebiz 手機版評論監控，評論卡片列出星級、問題標籤與 AI 回覆按鈕" loading="eager">
-            </div>
-          </div>
-          <figcaption><span>數據分析與手機評論｜畫面為示範資料</span></figcaption>
-        </figure>
-      </section>
-
-      <nav class="paths" aria-label="從評論管理需求找功能">
-        <a href="#stores">
-          <span class="topic">多店評論監控<i class="arrow diag" aria-hidden="true"></i></span>
-          <strong>還在逐店查評論？</strong>
-          <p>一次查看各門市的 Google 評論與評分。</p>
-        </a>
-        <a href="#ai-reply">
-          <span class="topic">AI 智慧回覆<i class="arrow diag" aria-hidden="true"></i></span>
-          <strong>外語評論怎麼回？</strong>
-          <p>AI 自動偵測語言，依評論內容擬好回覆。</p>
-        </a>
-        <a href="#negative">
-          <span class="topic">負評分析標籤<i class="arrow diag" aria-hidden="true"></i></span>
-          <strong>客人為什麼不滿？</strong>
-          <p>讓 AI 分類負評原因，按標籤查看同類問題。</p>
-        </a>
-        <a href="#analytics">
-          <span class="topic">數據統計分析<i class="arrow diag" aria-hidden="true"></i></span>
-          <strong>負評變多了嗎？</strong>
-          <p>對照評分分布、回覆率與每日負評趨勢。</p>
-        </a>
-      </nav>
-
-      <section class="feature swap" id="stores" aria-labelledby="stores-title">
-        <div class="lead">
-          <p class="kicker">多店評論監控</p>
-          <h2 id="stores-title">各店的回覆進度，<br>一張表就看清楚。</h2>
-          <p>店家列表彙整所有分店的評論數、平均分和 1 到 5 星分布。不必逐店切換，就能比較各店的評分。</p>
-        </div>
-        <figure>
-          <div class="frame browser">
-            <div class="biz-screen stores">
-              <img src="shots/desktop-stores.webp" width="1440" height="900" alt="店家列表並排顯示各門市的平均分、星級分布、已回覆與未回覆筆數及回覆率" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <figcaption><span>店家列表｜畫面為示範資料</span></figcaption>
-        </figure>
-        <div class="tail">
-          <ul class="points" role="list">
-            <li>並排查看「已回覆」、「未回覆」與「回覆率」。</li>
-            <li>搜尋店家，或依回覆率排序，先看需要跟進的門市。</li>
-            <li>在手機上展開單一店家，就能查看詳細數據。</li>
-          </ul>
-          <div class="actions">
-            <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">聊聊多店評論管理<i class="arrow ext" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="feature" id="ai-reply" aria-labelledby="reply-title">
-        <div class="lead">
-          <p class="kicker">AI 評論監控</p>
-          <h2 id="reply-title">AI 先擬好回覆，<br>你看過再送出。</h2>
-          <p>各門市的評論依時間排序。勾選「只顯示負評」和「隱藏已回覆」，就能先看還沒回的負評。</p>
-        </div>
-        <figure>
-          <div class="frame browser">
-            <div class="biz-screen reviews">
-              <img src="shots/desktop-reviews.webp" width="1440" height="900" alt="AI 評論監控頁面，上方可篩選評論，下方的評論卡片提供 AI 回覆、修改回覆與前往 Google 查看等操作" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <figcaption><span>AI 評論監控與回覆｜畫面為示範資料</span></figcaption>
-        </figure>
-        <div class="tail">
-          <ul class="points" role="list">
-            <li>依星級、商家或 AI 標籤篩選。也能從評論卡片前往 Google 查看原文。</li>
-            <li>用「AI 回覆」一鍵擬稿，系統會自動偵測評論語言。</li>
-            <li>直接在 lurebiz 內回覆或修改回覆，再送到 Google。</li>
-          </ul>
-          <div class="actions">
-            <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline" data-topic="AI 智慧回覆">詢問 AI 回覆怎麼用<i class="arrow ext" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="feature swap" id="negative" aria-labelledby="negative-title">
-        <div class="lead">
-          <p class="kicker">AI 負評分析</p>
-          <h2 id="negative-title">是等太久，<br>還是溝通有落差？</h2>
-          <p>比起只看星等，更想知道客人為什麼給低分？讓 AI 依評論內容，用 9 種問題標籤整理負評原因。</p>
-        </div>
-        <ul class="biz-tags" role="list" aria-label="AI 負評分析的 9 種問題標籤">
-          <li>服務態度</li>
-          <li>技術品質</li>
-          <li>價格爭議</li>
-          <li>環境衛生</li>
-          <li>等候時間</li>
-          <li>溝通問題</li>
-          <li>預約問題</li>
-          <li>售後服務</li>
-          <li>其他</li>
-        </ul>
-        <div class="tail">
-          <ul class="points" role="list">
-            <li>在評論頁手動按下「AI 負評分析」。</li>
-            <li>分析後，問題標籤會直接顯示在評論卡片上。</li>
-            <li>依標籤篩選，例如選擇「等候時間」，就能把相關負評放在一起看。</li>
-          </ul>
-          <div class="actions">
-            <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">了解負評標籤怎麼用<i class="arrow ext" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="feature" id="analytics" aria-labelledby="analytics-title">
-        <div class="lead">
-          <p class="kicker">數據分析</p>
-          <h2 id="analytics-title">哪天負評變多？<br>哪間店需要跟進？</h2>
-          <p>近 14 天的每日負評趨勢圖，分開顯示已回覆與未回覆的負評。分析資料也能下載成 Excel 檔。</p>
-        </div>
-        <figure>
-          <div class="frame browser">
-            <div class="biz-screen">
-              <img src="shots/desktop-analytics.webp" width="1440" height="900" alt="數據分析頁面，上方列出評論與回覆指標，下方顯示每日負評趨勢圖和各店家負評數量排行" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <figcaption><span>負評趨勢與店家排行｜畫面為示範資料</span></figcaption>
-        </figure>
-        <div class="tail">
-          <ul class="points" role="list">
-            <li>查看評論總數、負評總數（1–3 星）、負評分析總數與今日新增負評。</li>
-            <li>比較整體回覆率與負評回覆率。</li>
-            <li>依評論則數或天數，查看各店家負評數量排行。</li>
-          </ul>
-          <div class="questions biz-range">
-            <details>
-              <summary>查看排行範圍與資料來源</summary>
-              <p><b>依則數：</b>過去 10、20、30、50 則評論，畫面預設過去 10 則。</p>
-              <p><b>依天數：</b>近 7、30、60、90、180 天，畫面預設近 7 天。</p>
-              <p><b>資料來源：</b>已同步的歷史評論，每間店上限 5000 則。</p>
-            </details>
-          </div>
-          <div class="actions">
-            <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">詢問數據分析與報表下載<i class="arrow ext" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="feature swap" id="watchlist" aria-labelledby="watchlist-title">
-        <div class="lead">
-          <p class="kicker">設定關注店家</p>
-          <h2 id="watchlist-title">想追蹤哪些門市？<br>勾選就好。</h2>
-          <p>從你有管理權限的 Google 商家中，選出需要監控的門市，建立自己的關注清單。</p>
-        </div>
-        <figure>
-          <div class="frame browser">
-            <div class="biz-screen settings">
-              <img src="shots/desktop-settings.webp" width="1440" height="900" alt="設定關注店家頁面，左側以顏色區分資料夾，右側可勾選門市並查看關注狀態" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <figcaption><span>關注清單與資料夾｜畫面為示範資料</span></figcaption>
-        </figure>
-        <div class="tail">
-          <ul class="points" role="list">
-            <li>逐間勾選或全選，批量關注或取消關注。</li>
-            <li>用資料夾分類，透過顏色標籤辨識不同資料夾。</li>
-            <li>LINE 推播依照這份關注清單監控店家。</li>
-          </ul>
-          <div class="actions">
-            <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">聊聊門市分類與設定<i class="arrow ext" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="feature" id="line-push" aria-labelledby="push-title">
-        <div class="lead">
-          <p class="kicker">LINE 推播</p>
-          <h2 id="push-title">有新負評，<br>讓 LINE 通知你。</h2>
-          <p>關注的門市出現 1–3 星負評時，lurebiz 會自動發送 LINE 通知。不必反覆打開評論頁查看。</p>
-        </div>
-        <figure>
-          <div class="frame browser">
-            <div class="biz-screen line">
-              <img src="shots/desktop-line.webp" width="1440" height="900" alt="LINE 推播設定，顯示監控狀態、掃描頻率、測試訊息按鈕、群組與個人選項及本月推播用量" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <figcaption><span>LINE 推播設定｜畫面為示範資料</span></figcaption>
-        </figure>
-        <div class="tail">
-          <ul class="points" role="list">
-            <li>伺服器端預設每 10 分鐘掃描一次，不必開著後台。</li>
-            <li>可同時勾選多個 LINE 群組或個人接收通知。</li>
-            <li>可發送測試訊息，並查看本月推播則數。</li>
-          </ul>
-          <div class="actions">
-            <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">詢問 LINE 推播設定<i class="arrow ext" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="feature swap" id="mobile" aria-labelledby="mobile-title">
-        <div class="lead">
-          <p class="kicker">手機版與安裝</p>
-          <h2 id="mobile-title">不在電腦前，<br>也能回覆評論。</h2>
-          <p>在手機上打開 lurebiz，就能閱讀門市評論、修改回覆，或查看每日負評趨勢。</p>
-        </div>
-        <figure>
-          <div class="handsets">
-            <div class="frame phone">
-              <img src="shots/mobile-reviews.webp" width="780" height="1688" alt="手機版評論頁，顯示評論內容、負評原因標籤、AI 回覆按鈕與底部導覽" loading="lazy" decoding="async">
-            </div>
-            <div class="frame phone">
-              <img src="shots/mobile-analytics.webp" width="780" height="1688" alt="手機版數據分析頁，以指標卡片和長條圖顯示回覆率與每日負評趨勢" loading="lazy" decoding="async">
-            </div>
-          </div>
-          <figcaption><span>手機版評論與數據分析｜畫面為示範資料</span></figcaption>
-        </figure>
-        <div class="tail">
-          <ul class="points" role="list">
-            <li>從底部導覽切換評論與數據分析。</li>
-            <li>評論頁會提示未回覆的負評數量。</li>
-            <li>可將 lurebiz 安裝成手機主畫面 App（PWA）。</li>
-          </ul>
-          <div class="actions">
-            <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">詢問手機安裝方式<i class="arrow ext" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="panel" id="activation" aria-labelledby="activation-title">
-        <div>
-          <p class="kicker">開通方式</p>
-          <h2 id="activation-title">想先試試 lurebiz？</h2>
-          <p>lurebiz 由管理員人工開通，不提供線上付款。請洽您的聯繫窗口開通帳號。</p>
-          <figure>
-            <div class="frame browser">
-              <img src="shots/desktop-login.webp" width="1440" height="900" alt="lurebiz 登入頁，左側介紹評論管理功能，右側提供使用 Google 帳號登入的按鈕" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>Google 帳號登入｜畫面為示範資料</span></figcaption>
-          </figure>
-        </div>
-        <div>
-          <h3>試用與 AI 每月額度</h3>
-          <dl class="rows">
-            <div>
-              <dt>新用戶試用期</dt>
-              <dd>預設 14 天</dd>
-            </div>
-            <div>
-              <dt>關注店家</dt>
-              <dd>試用期間預設最多關注 5 間店</dd>
-            </div>
-            <div>
-              <dt>AI 生成回覆</dt>
-              <dd>預設每月 30 次</dd>
-            </div>
-            <div>
-              <dt>AI 負評分析</dt>
-              <dd>預設每月 5 次</dd>
-            </div>
-          </dl>
-          <p class="biz-note">AI 生成回覆與 AI 負評分析的月額度分開計算。以上皆為預設，實際以正式開通設定為準。</p>
-          <div class="actions">
-            <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill" data-consult="trial">用 LINE 申請試用<i class="arrow ext" aria-hidden="true"></i></a>
-            <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline" data-consult="activate">洽詢開通<i class="arrow ext" aria-hidden="true"></i></a>
-          </div>
-        </div>
-      </section>
-
-      <section class="faq ruled" id="faq" aria-labelledby="faq-title">
-        <div>
-          <p class="kicker">關於 lurebiz</p>
-          <h2 id="faq-title">常見問題</h2>
-        </div>
-        <div class="questions">
-          <details open>
-            <summary>該用哪個 Google 帳號登入？</summary>
-            <p>開通後，請<a href="https://lurebiz.lure.com.tw" target="_blank" rel="noopener">使用 Google 帳號登入</a>。你可以管理該帳號有權限的 Google 商家評論與數據。</p>
-          </details>
-          <details>
-            <summary>怎麼只看還沒回覆的負評？</summary>
-            <p>在「AI 評論監控」同時勾選「只顯示負評」和「隱藏已回覆」。想看特定門市或問題，還可以依商家、星級或 AI 標籤篩選。</p>
-          </details>
-          <details>
-            <summary>AI 生成的回覆可以修改嗎？</summary>
-            <p>可以。AI 會自動偵測評論語言並產生回覆。你可以在 lurebiz 內修改內容，確認後再送到 Google。</p>
-          </details>
-          <details>
-            <summary>數據分析包含哪些評論？</summary>
-            <p>資料來自已同步的歷史評論，每間店上限 5000 則。其中，1–3 星的評論計入負評。</p>
-          </details>
-          <details>
-            <summary>一定要開著後台，才會收到 LINE 通知嗎？</summary>
-            <p>不用。伺服器端預設每 10 分鐘掃描一次。發現關注店家有新的 1–3 星負評時，會自動通知你勾選的 LINE 群組或個人。</p>
-          </details>
-          <details>
-            <summary>AI 回覆與 AI 負評分析共用額度嗎？</summary>
-            <p>不共用。兩項功能的月額度分開計算。可以先<a href="#activation">查看試用條件與預設額度</a>，實際以正式開通設定為準。</p>
-          </details>
-          <details>
-            <summary>要怎麼申請試用？</summary>
-            <p>先<a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" data-consult="trial">用 LINE 申請試用</a>，告訴我們你想管理幾間門市。帳號由管理員人工開通，不提供線上付款。</p>
-          </details>
-        </div>
-      </section>
-
-      <section class="closing ruled" id="contact" aria-labelledby="contact-title">
-        <p class="eyebrow"><b>lure<em>biz</em></b><span lang="en">LURE MY BUSINESS</span></p>
-        <h2 id="contact-title">想集中管理幾間店？</h2>
-        <p>用 LINE 告訴我們門市數，以及你目前怎麼處理 Google 評論。想先試試 AI 回覆，或了解負評通知怎麼設定，都可以從這裡開始。</p>
-        <div class="actions">
-          <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill" data-consult="trial">申請試用<i class="arrow ext" aria-hidden="true"></i></a>
-          <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">用 LINE 諮詢<i class="arrow ext" aria-hidden="true"></i></a>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <footer>
-    <div class="footer-main">
-      <div class="company">
-        <a href="../" class="brand" aria-label="回到 lure.ai 首頁">
-          <img class="logo" src="../assets/lure-ai.svg" width="1280" height="360" alt="LURE">
-        </a>
-        <p>lurebiz by LURE 吸引力</p>
+  <main id="content" tabindex="-1">
+    <section id="hero" class="hero" aria-labelledby="hero-title">
+      <div class="eyebrow">
+        <img src="../assets/lurebiz.svg" width="32" height="32" alt="">
+        <b>lurebiz</b><span>Google 商家評論管理</span>
       </div>
-      <div class="products">
+      <div class="headline">
+        <h1 id="hero-title"><span>門市這麼多，</span><span>哪些負評還沒回<span class="period">？</span></span></h1>
+        <p class="hero-intro"><strong>lurebiz</strong> 把各店的 Google 評論放在同一頁。篩出還沒回的負評，讓 AI 先擬好回覆。關注的門市有新負評，LINE 也能通知你。</p>
+        <div class="actions">
+          <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill" data-consult="trial">申請試用</a>
+          <a href="https://lurebiz.lure.com.tw" target="_blank" rel="noopener" class="pill outline">使用 Google 帳號登入</a>
+        </div>
+      </div>
+      <p class="proof"><span>新用戶試用期<strong>預設 14 天</strong>，實際以正式開通設定為準。</span></p>
+      <figure class="hero-art work-area">
+        <div class="light" aria-hidden="true"><div></div><div></div></div>
+        <div class="pair">
+          <div class="frame browser">
+            <div data-preview-crop class="biz-screen">
+              <img src="shots/desktop-analytics.webp" width="1440" height="900" alt="lurebiz 電腦版數據分析，顯示回覆率、每日負評趨勢與各店負評排行" loading="eager" fetchpriority="high">
+            </div>
+          </div>
+          <div class="frame phone">
+            <img src="shots/mobile-reviews.webp" width="780" height="1688" alt="lurebiz 手機版評論監控，評論卡片列出星級、問題標籤與 AI 回覆按鈕" loading="eager">
+          </div>
+        </div>
+        <figcaption><span>數據分析與手機評論｜畫面為示範資料</span></figcaption>
+      </figure>
+    </section>
+
+    <nav class="paths" aria-label="從評論管理需求找功能">
+      <a href="#stores">
+        <span class="topic">多店評論監控</span>
+        <strong>還在逐店查評論？</strong>
+        <p>一次查看各門市的 Google 評論與評分。</p>
+      </a>
+      <a href="#ai-reply">
+        <span class="topic">AI 智慧回覆</span>
+        <strong>外語評論怎麼回？</strong>
+        <p>AI 自動偵測語言，依評論內容擬好回覆。</p>
+      </a>
+      <a href="#negative">
+        <span class="topic">負評分析標籤</span>
+        <strong>客人為什麼不滿？</strong>
+        <p>讓 AI 分類負評原因，按標籤查看同類問題。</p>
+      </a>
+      <a href="#analytics">
+        <span class="topic">數據統計分析</span>
+        <strong>負評變多了嗎？</strong>
+        <p>對照評分分布、回覆率與每日負評趨勢。</p>
+      </a>
+    </nav>
+
+    <section class="feature swap" id="stores" aria-labelledby="stores-title">
+      <div class="lead">
+        <p class="kicker">多店評論監控</p>
+        <h2 id="stores-title">各店的回覆進度，<br>一張表就看清楚。</h2>
+        <p>店家列表彙整所有分店的評論數、平均分和 1 到 5 星分布。不必逐店切換，就能比較各店的評分。</p>
+      </div>
+      <figure>
+        <div class="frame browser">
+          <div data-preview-crop class="biz-screen stores">
+            <img src="shots/desktop-stores.webp" width="1440" height="900" alt="店家列表並排顯示各門市的平均分、星級分布、已回覆與未回覆筆數及回覆率" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption><span>店家列表｜畫面為示範資料</span></figcaption>
+      </figure>
+      <div class="tail">
+        <ul class="points" role="list">
+          <li>並排查看「已回覆」、「未回覆」與「回覆率」。</li>
+          <li>搜尋店家，或依回覆率排序，先看需要跟進的門市。</li>
+          <li>在手機上展開單一店家，就能查看詳細數據。</li>
+        </ul>
+        <div class="actions">
+          <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">聊聊多店評論管理</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="ai-reply" aria-labelledby="reply-title">
+      <div class="lead">
+        <p class="kicker">AI 評論監控</p>
+        <h2 id="reply-title">AI 先擬好回覆，<br>你看過再送出。</h2>
+        <p>各門市的評論依時間排序。勾選「只顯示負評」和「隱藏已回覆」，就能先看還沒回的負評。</p>
+      </div>
+      <figure>
+        <div class="frame browser">
+          <div data-preview-crop class="biz-screen reviews">
+            <img src="shots/desktop-reviews.webp" width="1440" height="900" alt="AI 評論監控頁面，上方可篩選評論，下方的評論卡片提供 AI 回覆、修改回覆與前往 Google 查看等操作" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption><span>AI 評論監控與回覆｜畫面為示範資料</span></figcaption>
+      </figure>
+      <div class="tail">
+        <ul class="points" role="list">
+          <li>依星級、商家或 AI 標籤篩選。也能從評論卡片前往 Google 查看原文。</li>
+          <li>用「AI 回覆」一鍵擬稿，系統會自動偵測評論語言。</li>
+          <li>直接在 lurebiz 內回覆或修改回覆，再送到 Google。</li>
+        </ul>
+        <div class="actions">
+          <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline" data-topic="AI 智慧回覆">詢問 AI 回覆怎麼用</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature swap" id="negative" aria-labelledby="negative-title">
+      <div class="lead">
+        <p class="kicker">AI 負評分析</p>
+        <h2 id="negative-title">是等太久，<br>還是溝通有落差？</h2>
+        <p>比起只看星等，更想知道客人為什麼給低分？讓 AI 依評論內容，用 9 種問題標籤整理負評原因。</p>
+      </div>
+      <ul class="biz-tags" role="list" aria-label="AI 負評分析的 9 種問題標籤">
+        <li>服務態度</li>
+        <li>技術品質</li>
+        <li>價格爭議</li>
+        <li>環境衛生</li>
+        <li>等候時間</li>
+        <li>溝通問題</li>
+        <li>預約問題</li>
+        <li>售後服務</li>
+        <li>其他</li>
+      </ul>
+      <div class="tail">
+        <ul class="points" role="list">
+          <li>在評論頁手動按下「AI 負評分析」。</li>
+          <li>分析後，問題標籤會直接顯示在評論卡片上。</li>
+          <li>依標籤篩選，例如選擇「等候時間」，就能把相關負評放在一起看。</li>
+        </ul>
+        <div class="actions">
+          <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">了解負評標籤怎麼用</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="analytics" aria-labelledby="analytics-title">
+      <div class="lead">
+        <p class="kicker">數據分析</p>
+        <h2 id="analytics-title">哪天負評變多？<br>哪間店需要跟進？</h2>
+        <p>近 14 天的每日負評趨勢圖，分開顯示已回覆與未回覆的負評。分析資料也能下載成 Excel 檔。</p>
+      </div>
+      <figure>
+        <div class="frame browser">
+          <div data-preview-crop class="biz-screen">
+            <img src="shots/desktop-analytics.webp" width="1440" height="900" alt="數據分析頁面，上方列出評論與回覆指標，下方顯示每日負評趨勢圖和各店家負評數量排行" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption><span>負評趨勢與店家排行｜畫面為示範資料</span></figcaption>
+      </figure>
+      <div class="tail">
+        <ul class="points" role="list">
+          <li>查看評論總數、負評總數（1–3 星）、負評分析總數與今日新增負評。</li>
+          <li>比較整體回覆率與負評回覆率。</li>
+          <li>依評論則數或天數，查看各店家負評數量排行。</li>
+        </ul>
+        <div class="biz-range">
+          <details>
+            <summary>查看排行範圍與資料來源</summary>
+            <p><b>依則數：</b>過去 10、20、30、50 則評論，畫面預設過去 10 則。</p>
+            <p><b>依天數：</b>近 7、30、60、90、180 天，畫面預設近 7 天。</p>
+            <p><b>資料來源：</b>已同步的歷史評論，每間店上限 5000 則。</p>
+          </details>
+        </div>
+        <div class="actions">
+          <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">詢問數據分析與報表下載</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature swap" id="watchlist" aria-labelledby="watchlist-title">
+      <div class="lead">
+        <p class="kicker">設定關注店家</p>
+        <h2 id="watchlist-title">想追蹤哪些門市？<br>勾選就好。</h2>
+        <p>從你有管理權限的 Google 商家中，選出需要監控的門市，建立自己的關注清單。</p>
+      </div>
+      <figure>
+        <div class="frame browser">
+          <div data-preview-crop class="biz-screen settings">
+            <img src="shots/desktop-settings.webp" width="1440" height="900" alt="設定關注店家頁面，左側以顏色區分資料夾，右側可勾選門市並查看關注狀態" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption><span>關注清單與資料夾｜畫面為示範資料</span></figcaption>
+      </figure>
+      <div class="tail">
+        <ul class="points" role="list">
+          <li>逐間勾選或全選，批量關注或取消關注。</li>
+          <li>用資料夾分類，透過顏色標籤辨識不同資料夾。</li>
+          <li>LINE 推播依照這份關注清單監控店家。</li>
+        </ul>
+        <div class="actions">
+          <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">聊聊門市分類與設定</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature" id="line-push" aria-labelledby="push-title">
+      <div class="lead">
+        <p class="kicker">LINE 推播</p>
+        <h2 id="push-title">有新負評，<br>讓 LINE 通知你。</h2>
+        <p>關注的門市出現 1–3 星負評時，lurebiz 會自動發送 LINE 通知。不必反覆打開評論頁查看。</p>
+      </div>
+      <figure>
+        <div class="frame browser">
+          <div data-preview-crop class="biz-screen line">
+            <img src="shots/desktop-line.webp" width="1440" height="900" alt="LINE 推播設定，顯示監控狀態、掃描頻率、測試訊息按鈕、群組與個人選項及本月推播用量" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption><span>LINE 推播設定｜畫面為示範資料</span></figcaption>
+      </figure>
+      <div class="tail">
+        <ul class="points" role="list">
+          <li>伺服器端預設每 10 分鐘掃描一次，不必開著後台。</li>
+          <li>可同時勾選多個 LINE 群組或個人接收通知。</li>
+          <li>可發送測試訊息，並查看本月推播則數。</li>
+        </ul>
+        <div class="actions">
+          <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">詢問 LINE 推播設定</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature swap" id="mobile" aria-labelledby="mobile-title">
+      <div class="lead">
+        <p class="kicker">手機版與安裝</p>
+        <h2 id="mobile-title">不在電腦前，<br>也能回覆評論。</h2>
+        <p>在手機上打開 lurebiz，就能閱讀門市評論、修改回覆，或查看每日負評趨勢。</p>
+      </div>
+      <figure>
+        <div class="handsets">
+          <div class="frame phone">
+            <img src="shots/mobile-reviews.webp" width="780" height="1688" alt="手機版評論頁，顯示評論內容、負評原因標籤、AI 回覆按鈕與底部導覽" loading="lazy" decoding="async">
+          </div>
+          <div class="frame phone">
+            <img src="shots/mobile-analytics.webp" width="780" height="1688" alt="手機版數據分析頁，以指標卡片和長條圖顯示回覆率與每日負評趨勢" loading="lazy" decoding="async">
+          </div>
+        </div>
+        <figcaption><span>手機版評論與數據分析｜畫面為示範資料</span></figcaption>
+      </figure>
+      <div class="tail">
+        <ul class="points" role="list">
+          <li>從底部導覽切換評論與數據分析。</li>
+          <li>評論頁會提示未回覆的負評數量。</li>
+          <li>可將 lurebiz 安裝成手機主畫面 App（PWA）。</li>
+        </ul>
+        <div class="actions">
+          <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">詢問手機安裝方式</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="activation" aria-labelledby="activation-title">
+      <div>
+        <p class="kicker">開通方式</p>
+        <h2 id="activation-title">想先試試 lurebiz？</h2>
+        <p>lurebiz 由管理員人工開通，不提供線上付款。請洽您的聯繫窗口開通帳號。</p>
+        <figure>
+          <div class="frame browser">
+            <img src="shots/desktop-login.webp" width="1440" height="900" alt="lurebiz 登入頁，左側介紹評論管理功能，右側提供使用 Google 帳號登入的按鈕" loading="lazy" decoding="async">
+          </div>
+          <figcaption><span>Google 登入｜示範資料</span></figcaption>
+        </figure>
+      </div>
+      <div>
+        <h3>試用與 AI 每月額度</h3>
+        <dl class="rows">
+          <div>
+            <dt>新用戶試用期</dt>
+            <dd>預設 14 天</dd>
+          </div>
+          <div>
+            <dt>關注店家</dt>
+            <dd>試用期間預設最多關注 5 間店</dd>
+          </div>
+          <div>
+            <dt>AI 生成回覆</dt>
+            <dd>預設每月 30 次</dd>
+          </div>
+          <div>
+            <dt>AI 負評分析</dt>
+            <dd>預設每月 5 次</dd>
+          </div>
+        </dl>
+        <p class="biz-note">AI 生成回覆與 AI 負評分析的月額度分開計算。以上皆為預設，實際以正式開通設定為準。</p>
+        <div class="actions">
+          <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill" data-consult="trial">用 LINE 申請試用</a>
+          <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline" data-consult="activate">洽詢開通</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq ruled" id="faq" aria-labelledby="faq-title">
+      <div>
+        <p class="kicker">關於 lurebiz</p>
+        <h2 id="faq-title">常見問題</h2>
+      </div>
+      <div class="answers">
+        <details open>
+          <summary>該用哪個 Google 帳號登入？</summary>
+          <p>開通後，請<a href="https://lurebiz.lure.com.tw" target="_blank" rel="noopener">使用 Google 帳號登入</a>。你可以管理該帳號有權限的 Google 商家評論與數據。</p>
+        </details>
+        <details>
+          <summary>怎麼只看還沒回覆的負評？</summary>
+          <p>在「AI 評論監控」同時勾選「只顯示負評」和「隱藏已回覆」。想看特定門市或問題，還可以依商家、星級或 AI 標籤篩選。</p>
+        </details>
+        <details>
+          <summary>AI 生成的回覆可以修改嗎？</summary>
+          <p>可以。AI 會自動偵測評論語言並產生回覆。你可以在 lurebiz 內修改內容，確認後再送到 Google。</p>
+        </details>
+        <details>
+          <summary>數據分析包含哪些評論？</summary>
+          <p>資料來自已同步的歷史評論，每間店上限 5000 則。其中，1–3 星的評論計入負評。</p>
+        </details>
+        <details>
+          <summary>一定要開著後台，才會收到 LINE 通知嗎？</summary>
+          <p>不用。伺服器端預設每 10 分鐘掃描一次。發現關注店家有新的 1–3 星負評時，會自動通知你勾選的 LINE 群組或個人。</p>
+        </details>
+        <details>
+          <summary>AI 回覆與 AI 負評分析共用額度嗎？</summary>
+          <p>不共用。兩項功能的月額度分開計算。可以先<a href="#activation">查看試用條件與預設額度</a>，實際以正式開通設定為準。</p>
+        </details>
+        <details>
+          <summary>要怎麼申請試用？</summary>
+          <p>先<a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" data-consult="trial">用 LINE 申請試用</a>，告訴我們你想管理幾間門市。帳號由管理員人工開通，不提供線上付款。</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="closing ruled" id="contact" aria-labelledby="contact-title">
+      <p class="eyebrow"><b>lurebiz</b><span>LINE 諮詢</span></p>
+      <h2 id="contact-title">想集中管理幾間店？</h2>
+      <p>用 LINE 告訴我們門市數，以及你目前怎麼處理 Google 評論。想先試試 AI 回覆，或了解負評通知怎麼設定，都可以從這裡開始。</p>
+      <div class="actions">
+        <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill" data-consult="trial">申請試用</a>
+        <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">用 LINE 諮詢</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div><a href="../" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" width="1280" height="360" src="../lure-ai.svg" alt="lure.ai"></a><p>吸引力 AI 數位科技</p><p>美業的 AI 夥伴</p><address>台北市中山區南京東路二段53號2樓<br><a href="tel:+886225223061">02-2522-3061</a></address></div>
+      <div><b>AI 工具</b><a href="../luredash/">luredash</a><a href="../lurebiz/" aria-current="page">lurebiz</a><a href="../lurechat/">lurechat</a><a href="../lurebot/">lurebot</a></div>
+      <div class="biz-links">
         <b>評論管理</b>
         <a href="#stores">店家列表</a>
         <a href="#ai-reply">AI 回覆</a>
         <a href="#negative">負評分析</a>
-      </div>
-      <div>
         <b>追蹤與通知</b>
         <a href="#analytics">數據分析</a>
         <a href="#watchlist">關注店家</a>
@@ -557,209 +399,20 @@
         <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" data-consult="trial">申請試用</a>
       </div>
     </div>
-    <div class="footer-end">
-      <span>© 2026 吸引力科技 Lurebiz</span>
-      <a href="#top">回到頂部<i class="arrow up" aria-hidden="true"></i></a>
-    </div>
+    <div class="footer-end"><span>© lure.ai</span><a href="#top">回到頂部 ↑</a></div>
   </footer>
 
   <nav class="dock" aria-label="快速行動">
-    <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">用 LINE 諮詢<i class="arrow ext" aria-hidden="true"></i></a>
-    <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill" data-consult="trial">申請試用<i class="arrow ext" aria-hidden="true"></i></a>
+    <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill outline">用 LINE 諮詢</a>
+    <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" class="pill" data-consult="trial">申請試用</a>
   </nav>
 
-  <dialog id="preview" aria-labelledby="preview-title">
+  <dialog id="preview" data-caption="｜畫面為示範資料" aria-labelledby="preview-title">
     <div class="preview-bar">
       <span id="preview-title"></span>
       <button type="button" data-close aria-label="關閉放大畫面">關閉</button>
     </div>
     <div class="preview-shot"></div>
   </dialog>
-
-  <dialog id="consult" aria-labelledby="consult-title" aria-describedby="consult-guide">
-    <div class="consult-panel">
-      <button type="button" class="consult-close" data-close aria-label="關閉諮詢視窗" autofocus>
-        <span aria-hidden="true">×</span>
-      </button>
-      <p class="consult-brand">lurebiz</p>
-      <h2 id="consult-title">用 LINE 諮詢</h2>
-      <p id="consult-guide">填入門市數，複製訊息，再到 LINE 貼上並送出。</p>
-      <label for="consult-message">諮詢訊息<span>可自行修改</span></label>
-      <textarea id="consult-message" rows="4" autocomplete="off"></textarea>
-      <div class="consult-buttons">
-        <button type="button" class="consult-copy">複製訊息</button>
-        <a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">開啟 LINE<i class="arrow ext" aria-hidden="true"></i></a>
-      </div>
-      <p class="consult-status" role="status" aria-live="polite" aria-atomic="true"></p>
-    </div>
-  </dialog>
-
-  <script>
-    (() => {
-      'use strict';
-
-      const root = document.documentElement;
-      const menu = document.getElementById('menu');
-      const nav = document.getElementById('nav');
-      const opened = () => menu.getAttribute('aria-expanded') === 'true';
-      const toggle = state => menu.setAttribute('aria-expanded', String(state));
-
-      menu.addEventListener('click', () => toggle(!opened()));
-      document.addEventListener('click', event => {
-        if (!menu.contains(event.target)) toggle(false);
-      });
-      document.addEventListener('focusin', event => {
-        if (!menu.contains(event.target) && !nav.contains(event.target)) toggle(false);
-      });
-      document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && opened()) {
-          toggle(false);
-          menu.focus();
-        }
-      });
-      root.classList.add('nav-ready');
-
-      const preview = document.getElementById('preview');
-      const consult = document.getElementById('consult');
-
-      // 不支援原生對話框時，保留原本的 LINE 連結。
-      if (typeof consult.showModal !== 'function' || typeof preview.showModal !== 'function') return;
-
-      function bindDialog(dialog) {
-        let opener = null;
-
-        dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());
-
-        dialog.addEventListener('click', event => {
-          if (event.target === dialog) dialog.close();
-        });
-
-        dialog.addEventListener('cancel', event => {
-          event.preventDefault();
-          dialog.close();
-        });
-
-        dialog.addEventListener('close', () => {
-          if (opener && opener.isConnected) {
-            opener.focus({preventScroll: true});
-          }
-          opener = null;
-        });
-
-        return trigger => {
-          opener = trigger;
-          dialog.showModal();
-          dialog.scrollTop = 0;
-        };
-      }
-
-      const showConsult = bindDialog(consult);
-      const title = document.getElementById('consult-title');
-      const guide = document.getElementById('consult-guide');
-      const message = document.getElementById('consult-message');
-      const copy = consult.querySelector('.consult-copy');
-      const status = consult.querySelector('.consult-status');
-      const scale = '我們有＿間門市，想集中管理 Google 評論。';
-      const trialMessage = '您好，我想申請試用 lurebiz。我們有＿間門市，請問如何開通？';
-
-      function prepareConsult(link) {
-        const trial = link.dataset.consult === 'trial' || link.textContent.includes('試用');
-        const activate = link.dataset.consult === 'activate';
-        const feature = link.dataset.topic ||
-          link.closest('.feature')?.querySelector('.kicker')?.textContent.trim();
-
-        title.textContent = trial ? '用 LINE 申請試用' : activate ? '用 LINE 洽詢開通' : '用 LINE 諮詢';
-        guide.textContent = (trial || activate ? '帳號由管理員人工開通。' : '') +
-          '填入門市數，複製訊息，再到 LINE 貼上並送出。';
-
-        if (trial) {
-          message.value = trialMessage;
-        } else if (activate) {
-          message.value = `您好，我想洽詢 lurebiz 的開通方式。${scale}請問需要準備哪些資料？`;
-        } else if (feature) {
-          message.value = `您好，我想了解 lurebiz 的「${feature}」。${scale}請問這項功能怎麼使用？`;
-        } else {
-          message.value = `您好，我想了解 lurebiz。${scale}請問可以如何導入？`;
-        }
-      }
-
-      function resetCopy() {
-        status.textContent = '';
-        copy.textContent = '複製訊息';
-        copy.disabled = !message.value.trim();
-      }
-
-      message.addEventListener('input', resetCopy);
-
-      copy.addEventListener('click', async () => {
-        const original = message.value;
-        if (!original.trim()) return;
-
-        try {
-          await navigator.clipboard.writeText(original);
-          if (!consult.open || original !== message.value) return;
-          copy.textContent = '已複製';
-          status.textContent = '訊息已複製。請開啟 LINE 貼上並送出。';
-        } catch {
-          if (!consult.open || original !== message.value) return;
-          message.focus();
-          message.select();
-          status.textContent = '請手動複製上方訊息，再到 LINE 貼上。';
-        }
-      });
-
-      document.querySelectorAll('a[href="https://lin.ee/DGhde7E"]').forEach(link => {
-        if (consult.contains(link)) return;
-
-        link.setAttribute('aria-haspopup', 'dialog');
-        link.setAttribute('aria-controls', consult.id);
-
-        link.addEventListener('click', event => {
-          if (event.defaultPrevented || event.ctrlKey || event.metaKey ||
-              event.shiftKey || event.altKey || event.button > 0) return;
-
-          prepareConsult(link);
-          resetCopy();
-          showConsult(link);
-          message.scrollTop = 0;
-          event.preventDefault();
-        });
-      });
-
-      // 截圖放大檢視。
-      const showPreview = bindDialog(preview);
-      const previewTitle = document.getElementById('preview-title');
-      const previewShot = preview.querySelector('.preview-shot');
-
-      document.querySelectorAll('.frame img').forEach(img => {
-        const trigger = document.createElement('button');
-        trigger.type = 'button';
-        trigger.className = 'zoom-link';
-        trigger.setAttribute('aria-label', '放大檢視：' + img.alt);
-        trigger.setAttribute('aria-haspopup', 'dialog');
-        trigger.setAttribute('aria-controls', preview.id);
-
-        trigger.addEventListener('click', () => {
-          const source = img.closest('.biz-screen') || img;
-          const enlarged = source.cloneNode(true);
-          const enlargedImg = enlarged.tagName === 'IMG' ? enlarged : enlarged.querySelector('img');
-
-          enlargedImg.loading = 'eager';
-          enlargedImg.removeAttribute('fetchpriority');
-          previewShot.replaceChildren(enlarged);
-          previewTitle.textContent = img.alt + '｜畫面為示範資料';
-          showPreview(trigger);
-        });
-
-        img.closest('.frame').append(trigger);
-      });
-
-      preview.addEventListener('close', () => {
-        previewShot.replaceChildren();
-      });
-
-      root.classList.add('with-zoom');
-    })();
-  </script>
 </body>
 </html>

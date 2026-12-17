@@ -1,48 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="-6 -6 108 108" role="img" aria-label="lurechat" class="mascot mascot-2">
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 96 96" role="img" aria-label="lurechat" class="mascot mascot-2">
 <title>lurechat</title>
 <style>
 .mascot{--mark-loop:4s ease-in-out infinite}
-.mascot-1{--mark-delay:.28s}
-.mascot-2{--mark-delay:.56s}
-.mascot-3{--mark-delay:.84s}
+.mascot-1{--mark-delay:.34s}
+.mascot-2{--mark-delay:.68s}
+.mascot-3{--mark-delay:1.02s}
+.mascot .mark-eyes,.mascot .mark-look,.mascot .mark-trend,.mascot .mark-star,.mascot .mark-bun,.mascot .mark-signal{transform-origin:0 0}
 .mascot .mark-eyes{animation:mark-blink var(--mark-loop);animation-delay:var(--mark-delay,0s)}
-.mascot .mark-trend{transform-origin:0 0;animation:mark-rise var(--mark-loop)}
-.mascot .mark-star{transform-origin:0 0;animation:mark-star var(--mark-loop)}
-.mascot .mark-quote{animation:mark-reply var(--mark-loop)}
-.mascot .mark-late{animation-delay:.16s}
-.mascot .mark-orbit{transform-origin:0 0;animation:mark-orbit var(--mark-loop)}
+.mascot .mark-look{animation:mark-glance var(--mark-loop);animation-delay:var(--mark-delay,0s)}
+.mascot .mark-trend{animation:mark-rise var(--mark-loop)}
+.mascot .mark-star{animation:mark-star var(--mark-loop)}
+.mascot .mark-bun{animation:mark-bounce var(--mark-loop)}
+.mascot .mark-late{animation-delay:.14s}
+.mascot .mark-signal{animation:mark-signal var(--mark-loop)}
 @keyframes mark-blink{
-  0%,54%,59%,100%{transform:none}
-  56.5%{transform:scaleY(.14)}
+  0%,51%,56%,100%{transform:none}
+  53.5%{transform:scaleY(.13)}
+}
+@keyframes mark-glance{
+  0%,14%,41%,100%{transform:none}
+  22%,32%{transform:translateX(1.45px) translateY(-1px)}
 }
 @keyframes mark-rise{
-  0%,52%,100%{transform:none}
-  12%{transform:translateX(-2px) translateY(3px) scale(.82)}
-  29%{transform:translateX(1px) translateY(-3px)}
+  0%,5%,33%,100%{transform:none}
+  13%{transform:translateX(-1.5px) translateY(1.5px) scale(.83)}
+  22%{transform:translateX(1.3px) translateY(-1.3px)}
 }
 @keyframes mark-star{
-  0%{transform:none}
-  20%{transform:rotate(45deg) scale(.68)}
-  43%,100%{transform:rotate(90deg)}
+  0%,25%{transform:none}
+  35%{transform:rotate(42deg) scale(.6)}
+  45%{transform:rotate(90deg) scale(1.22)}
+  53%,100%{transform:rotate(90deg)}
 }
-@keyframes mark-reply{
-  0%,40%,100%{transform:none}
-  18%{transform:translateY(-3px)}
+@keyframes mark-bounce{
+  0%,49%,74%,100%{transform:none}
+  56%{transform:translateY(1px) scale(1.05,.9)}
+  64%{transform:translateY(-3px) scale(.97,1.08)}
 }
-@keyframes mark-orbit{
-  0%{transform:none}
-  19%{transform:rotate(140deg) scale(.88)}
-  53%,100%{transform:rotate(360deg)}
+@keyframes mark-signal{
+  0%,70%,86%,100%{transform:none}
+  76%{transform:translateY(-1px) scale(1.28)}
+  81%{transform:scale(.84)}
+  91%{transform:scale(1.16)}
 }
 @media(prefers-reduced-motion:reduce){.mascot *{animation:none!important}}
 </style>
 
     <g fill="#8254de">
-      <path d="M4 80V19C4 9 8 5 18 5H21C28 5 32 8 35 14L48 40L61 14C64 8 68 5 75 5H78C88 5 92 9 92 19V80C92 88 89 91 81 91H79C71 91 68 88 68 80V49L58 67C56 71 53 73 48 73S40 71 38 67L28 49V80C28 88 25 91 17 91H15C7 91 4 88 4 80Z" fill-rule="evenodd"/>
-      <g transform="translate(48 14.3) scale(.82)"><path class="mark-quote" d="M-1-3Q-1 4-7 7C-9 8-11 5-9 3L-7 1.2C-12-.1-11-7.7-5.5-7.7Q-1-7.7-1-3Z"/><path class="mark-quote mark-late" d="M10-3Q10 4 4 7C2 8 0 5 2 3L4 1.2C-1-.1 0-7.7 5.5-7.7Q10-7.7 10-3Z"/></g>
-      <g transform="translate(16.2 43)">
-        <g class="mark-eyes" fill="#fff"><circle cx="-5.4" r="3.05"/><circle cx="5.4" r="3.05"/></g>
-        <path d="M-3.2 6.2C-1.8 9 1.8 9 3.2 6.2" fill="none" stroke="white" stroke-width="2.1" stroke-linecap="round"/>
+      <g transform="translate(18.6 22.7)"><circle class="mark-bun" r="14.8"/></g>
+      <g transform="translate(76.8 22.7)"><circle class="mark-bun mark-late" r="14.8"/></g>
+      <path fill="#fff" d="M47 29C22 26 14 43 13 62C14 78 31 81 48 81C71 81 86 72 83 57C82 40 64 26 47 29Z"/>
+      <path d="M39.6 81.5C19.8 92.8 2.9 81.9 5 61.5C7 43.8 21.6 18.3 41.8 18.3Q46 18.3 49.8 20.3Q53.7 18.3 57.9 18.9C75.8 20.5 90.6 45.1 90.3 64.8C90.1 73 86.4 79.3 79.4 82.4L80.9 89.3Q81.3 91 79.5 90.3L70 86.2Q60.2 87.8 50.8 82.3Q49.6 81.6 51 81.5Q66 80.1 71.3 67.8C83.5 70.5 84.7 54.9 76.2 55Q71.2 65.9 71.2 57.9L71 54.8C61.1 54.8 51.5 45 48 33.2C44.3 46.1 35.2 54.5 25 54.7L24.8 59.6Q24.6 64 20.2 55C12 55 12 70.2 24.1 67.8Q28 77.1 39.1 80.7Q40.1 81 39.6 81.5Z"/>
+      <g transform="translate(48 59.3)">
+        <g class="mark-look">
+          <g class="mark-eyes"><circle cx="-11.4" r="4"/><circle cx="11.4" r="4"/></g>
+          <path d="M-4.3 7.2C-2.2 10.1 2.2 10.1 4.3 7.2" fill="none" stroke="#8254de" stroke-width="3.15" stroke-linecap="round"/>
+        </g>
       </g>
     </g>
   </svg>

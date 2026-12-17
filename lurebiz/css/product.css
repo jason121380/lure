@@ -1,0 +1,146 @@
+/* lurebiz-specific shot crops and content layouts. Shared controls come from assets/. */
+#hero .eyebrow b{flex-shrink:0}
+.biz-range summary{min-height:46px}
+.biz-range details:last-child{border-bottom:1px solid var(--line)}
+.footer-main .biz-links b:not(:first-child){margin-top:8px}
+
+/* 桌機截圖聚焦操作區，放大檢視時保留相同的取景範圍。 */
+.biz-screen{
+  --shot-w:1240;
+  --shot-h:780;
+  position:relative;
+  width:100%;
+  aspect-ratio:var(--shot-w) / var(--shot-h);
+  overflow:hidden;
+  background:#f7f7f7;
+}
+.biz-screen.stores{--shot-h:488}
+.biz-screen.reviews{--shot-h:818}
+.biz-screen.settings{--shot-h:548}
+.biz-screen.line{--shot-w:784;--shot-h:710}
+.browser .biz-screen{border-top:1px solid #1717120d}
+.biz-screen>img{
+  position:absolute;
+  top:0;
+  left:calc(-200 * 100% / var(--shot-w));
+  width:calc(1440 * 100% / var(--shot-w));
+  height:auto;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  border:0;
+}
+.preview-shot .biz-screen{
+  width:min(94vw,calc(var(--shot-w) * 1px),calc((94vh - 88px) * var(--shot-w) / var(--shot-h)));
+  max-width:100%;
+  margin-inline:auto;
+}
+#line-push>figure{
+  width:min(100%,550px);
+  justify-self:center;
+}
+
+/* 負評原因文字卡 */
+.biz-tags{
+  grid-area:art;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(10px,1.15vw,19px);
+  padding:clamp(26px,4vw,64px);
+  border-radius:var(--edge);
+  background:var(--pane);
+}
+.biz-tags li{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.75em;
+  min-width:0;
+  min-height:clamp(66px,5.8vw,96px);
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:#fff;
+  box-shadow:var(--shadow);
+  font-size:clamp(15px,1.25vw,20px);
+  font-weight:500;
+  line-height:1.45;
+}
+.biz-tags li::before{
+  content:"";
+  flex:none;
+  width:.5em;
+  height:.5em;
+  border-radius:50%;
+  background:var(--orange);
+  box-shadow:0 0 0 .25em color-mix(in srgb,var(--orange) 13%,transparent);
+}
+
+.biz-range{margin-top:14px}
+.biz-range summary{padding-block:9px 14px;font-size:15px}
+.biz-range details p{padding:0 0 13px;font-size:14px}
+.biz-range details p b{color:var(--ink)}
+
+/* 開通方式與試用額度 */
+#activation>div{min-width:0}
+#activation figure{margin-top:25px}
+#activation .browser{
+  --chrome:clamp(17px,1.5vw,24px);
+  box-shadow:var(--shadow);
+}
+#activation .rows{margin-top:13px}
+#activation .rows>div{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4px 14px;
+  padding-block:17px;
+}
+#activation .rows dd{
+  margin:0;
+  color:var(--ink);
+  font-weight:600;
+  font-variant-numeric:tabular-nums;
+}
+.biz-note{
+  margin-top:8px;
+  font-size:14px;
+  line-height:1.8;
+}
+
+@media(min-width:981px){
+  .paths{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(min-width:741px) and (max-width:980px){
+  .paths{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    row-gap:32px;
+  }
+  .paths>a:nth-child(odd){padding-left:0;border-left:0}
+  .paths>a:nth-child(even){padding-right:0}
+}
+@media(max-width:840px){
+  .biz-tags{margin-top:31px}
+}
+@media(max-width:640px){
+  .biz-tags{
+    gap:8px;
+    padding:20px 13px;
+    margin-top:26px;
+  }
+  .biz-tags li{
+    gap:.6em;
+    min-height:60px;
+    border-radius:12px;
+    font-size:14px;
+  }
+  #activation .rows>div{padding-block:15px}
+  #activation .actions .pill{padding-inline:14px}
+}
+@media(max-width:365px){
+  .hero .actions .pill{padding-inline:10px;font-size:13px}
+  #hero .eyebrow span{line-height:1.45}
+  #activation .actions .pill{width:100%}
+  .biz-tags{padding-inline:10px;gap:6px}
+  .biz-tags li{font-size:13px}
+}

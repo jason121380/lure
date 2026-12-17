@@ -35,14 +35,26 @@
 
   function brief(link) {
     const plan = link.closest('.plan')?.querySelector('h3')?.textContent.trim();
-    const feature = link.closest('.feature, .panel, .duo article')?.querySelector('.kicker, .measure')?.textContent.trim();
+    const feature = link.dataset.topic || link.closest('.feature, .panel, .duo article')?.querySelector('.kicker, .measure')?.textContent.trim();
     const intent = [link.dataset.consult, link.textContent].join(' ');
     const subject = feature ? `${product} 的「${feature}」` : product;
     const scale = {
+      lurebiz: '我們有＿間門市，想集中管理 Google 評論。',
       luredash: '我們有＿位成員，管理＿個 Meta 廣告帳號。',
       lurechat: '我們管理＿個 Facebook 粉專，想加快預約私訊的回覆速度。',
       lurebot: '我們需要管理＿個 LINE 群組，想設定自動回覆和每週摘要。'
     }[product] || '';
+    if (product === 'lurebiz') {
+      const trial = /試用|trial/i.test(intent);
+      const activate = link.dataset.consult === 'activate';
+      dialog.querySelector('#consult-title').textContent =
+        trial ? '用 LINE 申請試用' : activate ? '用 LINE 洽詢開通' : '用 LINE 諮詢';
+      dialog.querySelector('#consult-guide').textContent =
+        (trial || activate ? '帳號由管理員人工開通。' : '') + '填入門市數，複製訊息，再到 LINE 貼上並送出。';
+      if (trial) return '您好，我想申請試用 lurebiz。我們有＿間門市，請問如何開通？';
+      if (activate) return `您好，我想洽詢 lurebiz 的開通方式。${scale}請問需要準備哪些資料？`;
+      if (feature) return `您好，我想了解 ${subject}。${scale}請問這項功能怎麼使用？`;
+    }
     if (plan) return `您好，我想了解 ${product} 的 ${plan} 方案。${scale}請問這個方案適合我們嗎？`;
     if (/試用|trial/i.test(intent)) return `您好，我想試用 ${subject}。請問可以申請嗎？`;
     if (/導入|方案|月費|plan|pricing/i.test(intent)) return `您好，我們想使用 ${subject}。${scale}請問適合哪種月費方案？`;
