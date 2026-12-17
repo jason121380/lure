@@ -294,6 +294,7 @@ showcase.addEventListener('pointerleave',()=>{hovered=false;restartClock()});
 function setMotion(){
   motion=!(paused||reduced.matches);
   root.classList.toggle('still',!motion);
+  updateWall();
   if(!motion)slides.forEach(el=>{
     el.classList.remove('wf-stage');
     el.getAnimations().forEach(a=>a.cancel());
@@ -308,20 +309,89 @@ toggle.onclick=()=>{
   keyboardFocus=false;
   setMotion();
 };
+// Desktop uses a CSS transform. On touch screens, move the native scroller
+// so the user can take over at the current position, including during a fling.
+function setupBrandWall(wall) {
+  const desktop = matchMedia('(min-width:641px) and (hover:hover) and (pointer:fine)');
+  const tracks = Array.from(wall.querySelectorAll('.client-row'), (row, index) => {
+    const list = row.querySelector('.client-logos');
+    const copy = list.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    const period = index ? -64000 : 60000;
+    row.style.setProperty('--brands', list.children.length);
+    row.style.setProperty('--period', Math.abs(period) + 'ms');
+    list.after(copy);
+    row.classList.add('loop');
+    return {row, list, period};
+  });
+  let visible = false, touching = false, resumeTimer, frame, previous;
+
+  function move(now) {
+    const elapsed = Math.max(0, Math.min(now - previous, 64));
+    previous = now;
+    for (const track of tracks) {
+      const {row, width, period} = track;
+      // Wrap at equivalent positions halfway through each copy. This leaves
+      // room for a swipe in either direction even at the start of the loop.
+      track.x += elapsed * width / period;
+      if (track.x < width / 2) track.x += width;
+      if (track.x >= width * 1.5) track.x -= width;
+      row.scrollLeft = track.x;
+    }
+    frame = requestAnimationFrame(move);
+  }
+  function update() {
+    cancelAnimationFrame(frame);
+    const running = visible && motion && !document.hidden && !touching && !resumeTimer;
+    wall.classList.toggle('moving', running);
+    if (desktop.matches || !running || wall.querySelector(':focus-visible')) return;
+    for (const track of tracks) {
+      track.width = track.list.getBoundingClientRect().width;
+      track.x = track.row.scrollLeft;
+    }
+    previous = performance.now();
+    frame = requestAnimationFrame(move);
+  }
+  function layout() {
+    if (wall.classList.toggle('desktop', desktop.matches)) {
+      for (const {row} of tracks) row.scrollLeft = 0;
+    }
+    update();
+  }
+  function resumeAfterScroll() {
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => { resumeTimer = null; update(); }, 2200);
+  }
+  wall.addEventListener('touchstart', () => { touching = true; update(); }, {passive:true});
+  function release(event) {
+    touching = event.touches.length > 0;
+    if (!touching) resumeAfterScroll();
+  }
+  wall.addEventListener('touchend', release, {passive:true});
+  wall.addEventListener('touchcancel', release, {passive:true});
+  wall.addEventListener('wheel', event => {
+    if (desktop.matches || !event.deltaX) return;
+    resumeAfterScroll();
+    update();
+  }, {passive:true});
+  wall.addEventListener('scroll', () => {
+    if (resumeTimer) resumeAfterScroll();
+  }, {capture:true, passive:true});
+  wall.addEventListener('focusin', update);
+  wall.addEventListener('focusout', update);
+  document.addEventListener('visibilitychange', update);
+  desktop.addEventListener('change', layout);
+  window.addEventListener('resize', update);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    update();
+  }).observe(wall);
+  layout();
+  return update;
+}
+const updateWall = setupBrandWall($('.client-wall'));
 switchProduct(0,0,false);
 reduced.addEventListener('change',setMotion);setMotion();
-// The desktop marquee repeats each row. Touch and keyboard users scroll the original.
-for (const row of all('.client-logos')) {
-  const copy = row.cloneNode(true);
-  copy.setAttribute('aria-hidden','true');
-  row.parentElement.style.setProperty('--brands', row.children.length);
-  row.after(copy);
-  row.parentElement.classList.add('loop');
-}
-const wall = $('.client-wall');
-new IntersectionObserver(([entry]) => {
-  wall.classList.toggle('moving', entry.isIntersecting);
-}).observe(wall);
 
 // Leave the real values in the layout and accessibility tree during the one-off count.
 const statObserver = new IntersectionObserver(([entry]) => {

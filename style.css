@@ -244,20 +244,23 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   .client-logos li:hover img[src$="/moshi.png"]{filter:brightness(.22)}
 }
 @keyframes clients-slide{to{transform:translate3d(-100%,0,0)}}
-@media(min-width:641px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  :root:not(.still) .client-row.loop:not(:focus-visible){overflow:clip;scroll-snap-type:none}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(.still) .client-row.loop:not(:focus-visible){scroll-snap-type:none}
   :root:not(.still) .client-row.loop:not(:focus-visible) .client-logos{
     display:grid;flex-basis:calc(100% * var(--brands) / var(--across,6));
-    grid-auto-columns:calc(100% / var(--brands));
-    animation:clients-slide var(--period,60s) linear infinite var(--direction,normal) paused
+    grid-auto-columns:calc(100% / var(--brands))
   }
-  .client-row+.client-row{--direction:reverse;--period:64s}
+  :root:not(.still) .client-wall.desktop .client-row.loop:not(:focus-visible){overflow:clip}
+  :root:not(.still) .client-wall.desktop .client-row.loop:not(:focus-visible) .client-logos{
+    animation:clients-slide var(--period) linear infinite var(--direction,normal) paused
+  }
+  .client-row+.client-row{--direction:reverse}
   :root:not(.still) .client-wall.moving:not(:hover) .client-row.loop:not(:focus-visible) .client-logos{animation-play-state:running}
 }
 @media(max-width:1050px){#partners{--across:5}}
 @media(max-width:850px){#partners{--across:4}}
 @media(max-width:640px){
-  #partners{--across:3;--fade:3%}
+  #partners{--across:3;--fade:9%}
   .client-logos li{aspect-ratio:5/3}
   .client-logos img{width:calc(var(--width,52%) * 1.12)}
 }
