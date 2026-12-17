@@ -21,7 +21,7 @@
   film.setAttribute('aria-label','門市故事，20 秒動畫情境示範');
   film.innerHTML = `
     <div class="film-cover" aria-hidden="true">${scenes.map(([id])=>'<div>'+wordmark(id)+'</div>').join('')}</div>
-    <div class="film-stage" aria-live="polite"></div>
+    <div class="film-stage" aria-live="off"></div>
     <div class="film-controls">
       <button type="button" class="film-toggle">${play}<span>播放門市故事</span><time>0:20</time></button>
       <div class="film-track" hidden>${scenes.map((s,i)=>'<button type="button" data-mark="'+s[1]+'" aria-label="播放第'+(i+1)+'幕，'+s[2]+'" title="'+s[2]+'"><span></span></button>').join('')}</div>
@@ -84,6 +84,23 @@
     marks[i].click();
     marks[i].focus({preventScroll:true});
   });
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)setState(false)});
-  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting&&playing)setState(false)}).observe(film);
+  // Only resume a pause caused by leaving the viewport or hiding the tab.
+  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+  let inView=false, resume=false;
+  function syncPlayback(){
+    if(!inView || document.hidden){
+      if(playing){
+        resume=true;
+        setState(false);
+      }
+    }else if(resume || (current<0 && !reducedMotion.matches)){
+      resume=false;
+      setState(true);
+    }
+  }
+  document.addEventListener('visibilitychange',syncPlayback);
+  new IntersectionObserver(([entry])=>{
+    inView=entry.isIntersecting && (inView || entry.intersectionRatio>=0.25);
+    syncPlayback();
+  },{threshold:[0,0.25]}).observe(film);
 })();
