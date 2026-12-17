@@ -153,3 +153,28 @@ test('The visitor can read the whole draft, source code included, without scroll
   assert.ok(hidden <= 1, hidden + 'px of the draft is hidden');
   await page.context().close();
 });
+
+test('A missing address deep in the site shows a complete page in Chinese with ways forward', async () => {
+  const page = await visit('/');
+  const broken = [];
+  page.on('response', response => {
+    if (response.status() >= 400 && response.request().resourceType() !== 'document') broken.push(response.url());
+  });
+  // GitHub Pages serves one 404 file for every missing address, so it must work far below the root.
+  const response = await page.goto(origin + '/cases/no-such-brand/old-page.html');
+  assert.equal(response.status(), 404);
+  assert.equal(await page.locator('html').getAttribute('lang'), 'zh-Hant');
+  assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ''), '找不到這個頁面。');
+  assert.deepEqual(broken, [], 'files the page needs did not load');
+  assert.notEqual(await page.evaluate(() => getComputedStyle(document.querySelector('main .pill')).backgroundColor),
+    'rgba(0, 0, 0, 0)', 'the site styles are not applied: the main button has no fill');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'the page is wider than the phone');
+  assert.equal(await page.locator('main a[href="https://lin.ee/DGhde7E"]').count(), 1, 'no LINE link for a lost visitor');
+  await page.locator('main a', {hasText: '免費健檢'}).click();
+  await page.waitForURL(origin + '/audit/');
+});
+
+test('The services folder address forwards to the page that lists the services', async () => {
+  const page = await visit('/services/');
+  await page.waitForURL(origin + '/marketing/', {timeout: 5000});
+});
