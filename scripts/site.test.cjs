@@ -40,3 +40,51 @@ test('no page points at a file that is not on the site', () => {
     }
   }
 });
+
+const { spawnSync } = require('node:child_process');
+const site = 'https://lure.com.tw/';
+const address = page => site + page.split(path.sep).join('/').replace(/(^|\/)index\.html$/, '$1');
+const graph = html => {
+  const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  const data = block ? JSON.parse(block[1]) : {};
+  return data['@graph'] || [data];
+};
+// A page is offered to search engines when it names itself as the address to index and does not opt out.
+const indexable = pages.filter(page => {
+  const html = read(page);
+  return html.includes(`<link rel="canonical" href="${address(page)}">`) && !/<meta name="robots" content="[^"]*noindex/.test(html);
+});
+const sitemap = new Map([...read('sitemap.xml').matchAll(/<loc>([^<]*)<\/loc>(?:\s*<lastmod>([^<]*)<\/lastmod>)?/g)]
+  .map(match => [match[1], match[2]]));
+// The business is in Taiwan, which stays at UTC+8 all year.
+const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
+
+test('the sitemap lists exactly the pages a search engine may index', () => {
+  assert.deepEqual([...sitemap.keys()].sort(), indexable.map(address).sort());
+});
+
+test('every sitemap entry carries a real day, not later than today, for when its page last changed', () => {
+  for (const [url, day] of sitemap) {
+    assert.match(day || '', /^\d{4}-\d{2}-\d{2}$/, url + ' has no day');
+    assert.ok(new Date(day).toISOString().startsWith(day) && day <= today, url + ' has an impossible day: ' + day);
+  }
+});
+
+test('no page changed after the sitemap was last written', () => {
+  const check = spawnSync(process.execPath, [path.join(__dirname, 'sitemap.cjs'), '--check'], {encoding: 'utf8'});
+  assert.equal(check.status, 0, check.stderr || check.stdout);
+});
+
+test('each article and case study shows its publication day, and search engines get the same day', () => {
+  const stories = indexable.filter(page => graph(read(page)).some(node => ['BlogPosting', 'Article'].includes(node['@type'])));
+  assert.equal(stories.length, 9, 'three articles and six case studies');
+  for (const page of stories) {
+    const html = read(page);
+    const story = graph(html).find(node => ['BlogPosting', 'Article'].includes(node['@type']));
+    const shown = main(html).match(/<time datetime="(\d{4}-\d{2}-\d{2})">/);
+    assert.ok(shown, page + ' shows no publication day to its readers');
+    assert.equal(story.datePublished, shown[1], page + ': the day in the page and the day for search engines differ');
+    assert.equal(story.dateModified, sitemap.get(address(page)), page + ': dateModified must be the day in the sitemap');
+    assert.ok(story.dateModified >= story.datePublished, page + ' was changed before it was published');
+  }
+});
