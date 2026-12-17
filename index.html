@@ -4,23 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fafaf9">
-<title>lure.ai 吸引力｜美業 AI 工具月費訂閱、廣告代投與 AI 應用課</title>
-<meta name="description" content="lure.ai 吸引力提供美業 AI 工具月費訂閱，協助分析 Meta 廣告成效、回覆 Google 商家評論與 Messenger 私訊、處理 LINE 群組常見問題，另有 Meta 與 Google 廣告代投及美業 AI 應用課。">
+<title>lure.ai 吸引力｜美業 AI 工具月費訂閱、廣告代操與 AI 應用課</title>
+<meta name="description" content="lure.ai 吸引力提供美業 AI 工具月費訂閱，協助分析 Meta 廣告成效、回覆 Google 商家評論與 Messenger 私訊、處理 LINE 群組常見問題，另有 Meta 與 Google 廣告代操、設計師一對一輔導及美業 AI 應用課。">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://lure.com.tw/">
 <meta property="og:locale" content="zh_TW">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="lure.ai 吸引力">
-<meta property="og:title" content="lure.ai 吸引力｜美業 AI 工具月費訂閱、廣告代投與 AI 應用課">
-<meta property="og:description" content="專為美業打造的月費制 AI 工具，協助分析廣告、回覆評論和私訊、處理 LINE 群組常見問題。另提供 Meta 與 Google 廣告代投及 AI 應用課。">
+<meta property="og:title" content="lure.ai 吸引力｜美業 AI 工具月費訂閱、廣告代操與 AI 應用課">
+<meta property="og:description" content="專為美業打造的月費制 AI 工具，協助分析廣告、回覆評論和私訊、處理 LINE 群組常見問題。另提供 Meta 與 Google 廣告代操、設計師一對一輔導及 AI 應用課。">
 <meta property="og:url" content="https://lure.com.tw/">
 <meta property="og:image" content="https://lure.com.tw/lure-touch.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:alt" content="lure.ai 吸引力品牌圖示">
+<link rel="preload" href="assets/type/dm-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/type/tc-400-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/type/tc-700-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/type/fonts.css">
 <link rel="stylesheet" href="assets/components.css">
 <script defer src="assets/components.js"></script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="film.css">
+<link rel="stylesheet" href="assets/agency.css">
 <link rel="icon" href="lure-32.png" type="image/png" sizes="32x32">
 <link rel="icon" href="lure-symbol.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="lure-touch.png" sizes="180x180">
@@ -67,8 +72,8 @@
       "@type": "WebPage",
       "@id": "https://lure.com.tw/#webpage",
       "url": "https://lure.com.tw/",
-      "name": "lure.ai 吸引力｜美業 AI 工具月費訂閱、廣告代投與 AI 應用課",
-      "description": "lure.ai 吸引力提供美業 AI 工具月費訂閱，協助分析 Meta 廣告成效、回覆 Google 商家評論與 Messenger 私訊、處理 LINE 群組常見問題，另有 Meta 與 Google 廣告代投及美業 AI 應用課。",
+      "name": "lure.ai 吸引力｜美業 AI 工具月費訂閱、廣告代操與 AI 應用課",
+      "description": "lure.ai 吸引力提供美業 AI 工具月費訂閱，協助分析 Meta 廣告成效、回覆 Google 商家評論與 Messenger 私訊、處理 LINE 群組常見問題，另有 Meta 與 Google 廣告代操、設計師一對一輔導及美業 AI 應用課。",
       "inLanguage": "zh-Hant",
       "isPartOf": {"@id": "https://lure.com.tw/#website"},
       "publisher": {"@id": "https://lure.com.tw/#organization"},
@@ -76,6 +81,7 @@
         {"@id": "https://lure.com.tw/#organization"},
         {"@id": "https://lure.com.tw/#tools"},
         {"@id": "https://lure.com.tw/#marketing"},
+        {"@id": "https://lure.com.tw/#designer"},
         {"@id": "https://lure.com.tw/#education"}
       ],
       "hasPart": {"@id": "https://lure.com.tw/#faq"}
@@ -91,9 +97,17 @@
     {
       "@type": "Service",
       "@id": "https://lure.com.tw/#marketing",
-      "name": "Meta 與 Google 廣告代投",
+      "name": "Meta 與 Google 廣告代操",
       "url": "https://lure.com.tw/#marketing",
       "description": "依門市商圈、主打服務與想補滿的時段討論廣告投放，搭配預約與到店紀錄比較廣告成本。",
+      "provider": {"@id": "https://lure.com.tw/#organization"}
+    },
+    {
+      "@type": "Service",
+      "@id": "https://lure.com.tw/#designer",
+      "name": "美髮設計師一對一輔導",
+      "url": "https://lure.com.tw/#designer",
+      "description": "從個人定位、社群版面與作品拍攝，到私訊回覆與廣告成效分析，由顧問一對一輔導。",
       "provider": {"@id": "https://lure.com.tw/#organization"}
     },
     {
@@ -119,13 +133,13 @@
         },
         {
           "@type": "Question",
-          "name": "luredash 和廣告代投有什麼不同？",
-          "acceptedAnswer": {"@type": "Answer", "text": "用 luredash 時，你自己管理 Meta 廣告，參考 AI 建議決定如何調整。選擇廣告代投時，則由 lure.ai 團隊操作 Meta 或 Google 廣告。代投的服務費與廣告預算需另外洽詢。"}
+          "name": "luredash 和廣告代操有什麼不同？",
+          "acceptedAnswer": {"@type": "Answer", "text": "用 luredash 時，你自己管理 Meta 廣告，參考 AI 建議決定如何調整。選擇廣告代操時，則由 lure.ai 團隊操作 Meta 或 Google 廣告。代操的服務費與廣告預算需另外洽詢。"}
         },
         {
           "@type": "Question",
           "name": "Google 商家和 Google 廣告要選哪一個？",
-          "acceptedAnswer": {"@type": "Answer", "text": "想即時查看和回覆 Google 商家評論，可以訂閱 lurebiz。想在顧客搜尋附近的服務時投放廣告，可以洽詢 Google 廣告代投。"}
+          "acceptedAnswer": {"@type": "Answer", "text": "想即時查看和回覆 Google 商家評論，可以訂閱 lurebiz。想在顧客搜尋附近的服務時投放廣告，可以洽詢 Google 廣告代操。"}
         },
         {
           "@type": "Question",
@@ -148,7 +162,7 @@
 <a class="skip" href="#main">跳至主要內容</a>
 <header class="site-header">
   <a href="#atTop" class="brand"><img class="logo" src="lure-ai.svg" width="1280" height="360" alt="lure.ai"></a>
-  <nav id="nav" aria-label="主選單"><a href="#tools">AI 工具</a><a href="#marketing">廣告代投</a><a href="#education">AI 應用課</a><a href="#faq">常見問題</a><a href="blog/">部落格</a></nav>
+  <nav id="nav" aria-label="主選單"><a href="#tools">AI 工具</a><a href="#marketing">廣告代操</a><a href="#education">AI 應用課</a><a href="#faq">常見問題</a><a href="blog/">部落格</a></nav>
   <div class="bar-actions">
     <a class="line-link" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">LINE 諮詢</a>
     <button class="pill outline" data-intent="tools">詢問月費</button>
@@ -162,7 +176,7 @@
   <div class="headline">
     <h1><span>你專心服務客人，</span><span>讓 AI 幫你做行銷<span class="period">。</span></span></h1>
     <p><strong>專為美業打造的月費制 AI 工具。</strong>分析廣告成效、回覆評論和私訊，也能自動處理 LINE 群組的常見問題。</p>
-    <div class="actions"><a class="pill" href="#tools">探索 AI 工具</a><button class="pill outline" data-intent="tools">詢問訂閱方案</button></div>
+    <div class="actions"><a class="pill" href="#tools">探索 AI 工具</a><a class="pill outline" href="#marketing">了解廣告代操</a></div>
   </div>
   <div class="work-area">
     <div class="light" aria-hidden="true"><div data-shift="-80" data-side="-35"></div><div data-shift="65" data-side="60"></div></div>
@@ -188,15 +202,85 @@
 </section>
 <section id="marketing" class="ruled">
   <div class="intro headline">
-    <small>廣告代投</small><h2>想找新客，<br>沒時間盯廣告？</h2>
-    <p><strong>把 Meta 和 Google 廣告交給 lure.ai。</strong>告訴我們門市商圈、主打服務和想補滿的時段，一起決定預算該花在哪裡。</p>
-    <button class="pill" data-intent="ads">洽詢廣告代投</button>
+    <small>Meta 與 Google 廣告代操</small>
+    <h2>私訊一直來，<br>預約卻沒增加<span class="period">？</span></h2>
+    <p><strong>把廣告交給 lure.ai。</strong>從門市商圈、主打服務和想補滿的時段開始。團隊替你投放廣告，再核對預約與到店紀錄，找出哪一組廣告值得繼續投。</p>
+    <div class="actions">
+      <button class="pill" data-intent="ads">洽詢廣告代操</button>
+      <a class="pill outline" href="#cases">看合作案例</a>
+      <a class="plan-link" href="#designer">設計師一對一輔導 <span aria-hidden="true">↓</span></a>
+    </div>
   </div>
   <div class="services">
-  <div><h3>Meta 廣告代投</h3><p>在 Facebook 和 Instagram 展示作品，測試不同主題與受眾，找出哪些廣告能帶來有效詢問。</p></div>
-  <div><h3>Google 廣告代投</h3><p>針對「附近美甲推薦」「台北做臉」等搜尋需求，依商圈和服務設定關鍵字，讓正在找店的人看到你。</p></div>
-  <div><h3>從廣告一路看到店</h3><p>搭配門市的預約與到店紀錄，對照每組廣告的成本，作為下一次調整預算的依據。</p></div>
- </div>
+    <div><h3>Meta 廣告代操</h3><p>在 Facebook 和 Instagram 測試不同作品照、文案與受眾，找出哪些組合能帶來有效詢問。</p></div>
+    <div><h3>Google 廣告代操</h3><p>依商圈和服務設定「附近美甲推薦」「台北做臉」等關鍵字，讓正在找店的人看見你。</p></div>
+    <div><h3>追蹤預約與到店</h3><p>對照各組廣告收到的私訊、預約數與到店人數，算出每帶來一位客人要花多少錢，再調整預算。</p></div>
+  </div>
+
+  <section id="cases" aria-labelledby="case-title">
+    <div class="case-heading">
+      <div class="intro"><small>整合行銷實績</small><h2 id="case-title">美業合作案例</h2></div>
+      <div class="case-controls" hidden>
+        <button type="button" aria-controls="case-list" aria-label="上一個案例"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+        <button type="button" aria-controls="case-list" aria-label="下一個案例"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ul id="case-list" tabindex="0" aria-label="六個合作案例，左右滑動或使用方向鍵切換">
+      <li>
+        <div class="case-brand"><img src="assets/cases/sweeskin.webp" width="54" height="54" alt="" loading="lazy"><div><h3>SWEESKIN</h3><span>美容 SPA</span></div></div>
+        <div class="case-stat">月預約量提升<strong>837<span>%</span></strong></div>
+        <p>淡季想多接幾組客人。團隊同步經營社群和投放廣告，讓更多人看見店裡的服務。</p>
+      </li>
+      <li>
+        <div class="case-brand"><img src="assets/cases/museher.webp" width="54" height="54" alt="" loading="lazy"><div><h3>MUSEHER</h3><span>除毛與護膚</span></div></div>
+        <div class="case-stat">月預約量提升<strong>322<span>%</span></strong></div>
+        <p>想吸引年輕客群。團隊用短片介紹服務，再搭配社群經營和廣告投放。</p>
+      </li>
+      <li>
+        <div class="case-brand"><img src="assets/cases/eyelash.webp" width="54" height="54" alt="" loading="lazy"><div><h3>愛漾美睫</h3><span>紋繡</span></div></div>
+        <div class="case-stat">詢問度提升<strong>450<span>%</span></strong></div>
+        <p>從社群版面到網路口碑，讓客人看見作品和評價，再透過廣告吸引新客詢問。</p>
+      </li>
+      <li>
+        <div class="case-brand"><img src="assets/cases/scalp.webp" width="54" height="54" alt="" loading="lazy"><div><h3>多加頭皮</h3><span>頭皮護理</span></div></div>
+        <div class="case-stat">預約率提升<strong>780<span>%</span></strong></div>
+        <p>搭配社群經營和廣告投放，由顧問和門市一起找出影響客人預約的原因。</p>
+      </li>
+      <li>
+        <div class="case-brand"><img src="assets/cases/egroom.webp" width="54" height="54" alt="" loading="lazy"><div><h3>EG ROOM</h3><span>美髮沙龍</span></div></div>
+        <div class="case-stat">討論度提升<strong>500<span>%</span></strong></div>
+        <p>用社群企劃帶動顧客討論，再結合廣告投放與網路口碑，讓更多人認識品牌。</p>
+      </li>
+      <li>
+        <div class="case-brand"><img src="assets/cases/garden.webp" width="54" height="54" alt="" loading="lazy"><div><h3>HAIR GARDEN</h3><span>美髮沙龍</span></div></div>
+        <div class="case-stat">詢問度提升<strong>430<span>%</span></strong></div>
+        <p>結合社群企劃、廣告投放與顧客口碑，把對作品的興趣帶到服務諮詢。</p>
+      </li>
+    </ul>
+    <div class="case-foot">
+      <span role="status" aria-live="polite" aria-atomic="true" id="case-position"></span>
+      <p>以上為吸引力過往的整合行銷成果，包含社群、廣告等服務。原案例未列比較期間與基期，實際成效因店而異。</p>
+    </div>
+  </section>
+
+  <section id="designer" aria-labelledby="designer-title">
+    <div class="intro">
+      <small>美髮設計師專屬方案</small>
+      <h2 id="designer-title">設計師一對一輔導</h2>
+      <p>作品有人按讚，客人問完價格卻沒下文？帶著你的作品和私訊紀錄，和顧問一起練習，從挑選照片到邀請客人預約。</p>
+    </div>
+    <dl>
+      <div><dt>找出你的風格</dt><dd>檢視 IG 和 Facebook 版面，找出擅長的服務，學習拍出能呈現作品特色的照片。</dd></div>
+      <div><dt>練習回覆私訊</dt><dd>一起讀廣告帶來的詢問，練習問需求、說明價格，再自然地邀請客人選時段。</dd></div>
+      <div><dt>定期檢視成效</dt><dd>每週、每月分析成效，搭配定期到店輔導，決定下一輪要調整的內容。</dd></div>
+      <div><dt>經營在地客群</dt><dd>提供 LINE 官方帳號經營建議，另含一堂 Google 商家課程。</dd></div>
+    </dl>
+    <div class="plan-quote">
+      <p class="plan-price">參考月費 <strong>NT$ 6,000</strong></p>
+      <p>原方案另列 Facebook 廣告代操費 20%。現行月費、代操費計算方式與廣告預算，請先洽詢確認。</p>
+      <button type="button" class="pill" data-intent="designer">洽詢一對一輔導</button>
+    </div>
+  </section>
 </section>
 <section id="comparison" class="story">
  <div class="intro">
@@ -246,11 +330,11 @@
  </ol></div>
 </section>
 <section id="faq" class="ruled">
- <div class="intro"><small>常見問題</small><h2>選工具、找人代投，<br>還是先學 AI？</h2></div>
+ <div class="intro"><small>常見問題</small><h2>選工具、找人代操，<br>還是先學 AI？</h2></div>
  <div class="answers">
   <details open><summary>工具怎麼收費？如何訂閱？</summary><p>lure.ai 工具採月費訂閱制。選擇想用的工具，點「詢問月費」，再透過 LINE 確認每月費用、方案內容及開通方式。</p></details>
-  <details><summary>luredash 和廣告代投有什麼不同？</summary><p>用 luredash 時，你自己管理 Meta 廣告，參考 AI 建議決定如何調整。選擇廣告代投時，則由 lure.ai 團隊操作 Meta 或 Google 廣告。代投的服務費與廣告預算需另外洽詢。</p></details>
-  <details><summary>Google 商家和 Google 廣告要選哪一個？</summary><p>想即時查看和回覆 Google 商家評論，可以訂閱 lurebiz。想在顧客搜尋附近的服務時投放廣告，可以洽詢 Google 廣告代投。</p></details>
+  <details><summary>luredash 和廣告代操有什麼不同？</summary><p>用 luredash 時，你自己管理 Meta 廣告，參考 AI 建議決定如何調整。選擇廣告代操時，則由 lure.ai 團隊操作 Meta 或 Google 廣告。代操的服務費與廣告預算需另外洽詢。</p></details>
+  <details><summary>Google 商家和 Google 廣告要選哪一個？</summary><p>想即時查看和回覆 Google 商家評論，可以訂閱 lurebiz。想在顧客搜尋附近的服務時投放廣告，可以洽詢 Google 廣告代操。</p></details>
   <details><summary>lurechat 和 lurebot 怎麼選？</summary><p>想即時回覆從廣告進入 Messenger 的客人，可以用 lurechat 取得 AI 回覆建議。管理 LINE 官方帳號的多個群組，想自動處理重複工作，可以選 lurebot。</p></details>
   <details><summary>美業 AI 應用課會練習哪些內容？</summary><p>從門市日常工作開始，練習用 AI 寫作品文案、回覆顧客私訊與處理商家評論。你也可以先試試上方的課堂練習，再告訴我們最想練習的情境。</p></details>
  </div>
@@ -264,7 +348,7 @@
   <div class="footer-main">
     <div><a href="#atTop" class="brand"><img class="logo" width="1280" height="360" src="lure-ai.svg" alt="lure.ai"></a><p>吸引力 AI 數位科技</p><p>美業的 AI 夥伴</p></div>
     <div><b>AI 工具</b><a href="luredash/">luredash</a><a href="lurebiz/">lurebiz</a><a href="lurechat/">lurechat</a><a href="lurebot/">lurebot</a></div>
-    <div><b>美業服務</b><a href="#marketing">廣告代投</a><a href="#comparison">成效比較</a><a href="#revenue">營收試算</a><a href="#education">AI 應用課</a></div>
+    <div><b>美業服務</b><a href="#marketing">廣告代操</a><a href="#cases">合作案例</a><a href="#designer">一對一輔導</a><a href="#comparison">成效比較</a><a href="#revenue">營收試算</a><a href="#education">AI 應用課</a></div>
     <div><b>開始使用</b><button data-intent="tools">詢問月費</button><a href="#faq">常見問題</a><a href="blog/">美業部落格</a><a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">LINE 諮詢 ↗</a></div>
   </div>
   <div class="footer-end"><span>© lure.ai</span><a href="#atTop">回到頂部 ↑</a></div>
@@ -279,5 +363,6 @@
 </dialog>
 <script src="main.js"></script>
 <script src="film.js"></script>
+<script src="assets/agency.js"></script>
 </body>
 </html>

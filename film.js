@@ -1,7 +1,7 @@
 (() => {
   'use strict';
   const film = document.getElementById('film');
-  if (!film || typeof mascot !== 'function') return;
+  if (!film || typeof wordmark !== 'function') return;
   const scenes = [
     [0,'luredash','Meta 廣告','想主打法式美甲，<br>哪張照片更吸睛？','AI 建議用相同預算測試兩張作品照，比較每則私訊的成本。'],
     [2,'lurechat','Messenger 私訊','「這款要卸甲嗎？<br>大概多少錢？」','AI 建議回覆「方便傳張現在的指甲照嗎？我先幫你評估卸甲費用。」'],
@@ -15,7 +15,7 @@
   film.setAttribute('role','group');
   film.setAttribute('aria-label','門市故事，20 秒動畫情境示範');
   film.innerHTML = `
-    <div class="film-cover" aria-hidden="true">${scenes.map(([id])=>'<div>'+mascot(id)+'</div>').join('')}</div>
+    <div class="film-cover" aria-hidden="true">${scenes.map(([id])=>'<div>'+wordmark(id)+'</div>').join('')}</div>
     <div class="film-stage" aria-live="polite"></div>
     <div class="film-controls">
       <button type="button" class="film-toggle">${play}<span>播放門市故事</span><time>0:20</time></button>
@@ -34,7 +34,7 @@
     if(index!==current) {
       const [id,name,label,headline,caption] = scenes[index];
       stage.innerHTML = `<div class="film-shot">
-        <div class="film-art" aria-hidden="true">${mascot(id)}</div>
+        <div class="film-art" aria-hidden="true">${wordmark(id)}</div>
         <div class="film-text"><div class="film-label"><b>${name}</b>${label}</div>
         <div class="film-head">${headline}</div><div class="film-caption">${caption}</div></div></div>`;
       current = index;

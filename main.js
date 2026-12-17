@@ -35,51 +35,11 @@ const introPage = name => name + '/';
 // Backlinks to the former homepage card now open the full product page.
 if (location.hash === '#lurebiz') location.replace(introPage('lurebiz') + location.search);
 const getUrl=name=>'https://'+products.find(row=>row[1]===name)[3];
-// Portraits share a 96-unit canvas. Letter cues live in the silhouette and accessories.
-const productMarks=[
-  {
-    color:'#f76210', face:[54,61],
-    art:`<path d="M21.3 23.5C26.4 12.5 38.5 6.5 49.7 6.5C68.7 6.5 90 21.8 87.4 46.6C90 51.5 92.5 56.5 91.3 63.5C90.1 71.5 82 77.7 75 81.7C67.3 86.3 60.2 89.2 52.7 89.2C42 89.2 32.3 83.2 26.8 76.7C18.5 77.6 12.3 67.7 14.8 58.4C11 56.3 8.2 51.8 9 49.8Q9.4 47.8 11.7 48.3C21.5 50.4 22.8 35 51 36.4C36.4 34.3 25.6 34.7 17.1 42.6C10.7 48.7 1.2 42.8 3.1 35.8C6.2 22 33.5 23.4 64.2 33.4C66.5 19.8 58.2 8.7 48.5 9.6C38.2 10 29 15.4 25.4 23.4Z"/>
-      <path fill="#fff" d="M25.4 23.4C29 15.4 38.2 10 48.5 9.6C58.2 8.7 66.5 19.8 64.2 33.4Q44 26 25.4 23.4Z"/>
-      <path fill="#fff" d="M31.4 53.3Q37 54 44.6 50.2Q40.6 55.1 45.7 55.2C52 55.3 61.3 49.7 66.4 42.8Q75 45.3 75.6 61.4Q76 65.5 80.2 56.7C88.2 57.1 87.5 71 76.1 69.4C67.9 87.8 38.5 88.6 30.4 70.3C25.6 72.8 17.6 69 19.3 62.1Q23.7 63.4 26.9 61.5Q30.5 66.6 30.3 62.3Q30.3 57.3 31.4 53.3Z"/>
-      <g transform="translate(47.3 19.8)"><path class="mark-trend" d="M-4.6 4.6 4.1-4.1M-4.2-4.1H4.1V4.2" fill="none" stroke="#f76210" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>`
-  },
-  {
-    color:'#0a9e83',face:[52.3,56.7],
-    art:`<path fill="#fff" d="M44 18L67 27Q83 40 82 57L62 78H41C18.2 74.9 8.8 64.6 15.2 49.6Z"/>
-      <path d="M44.3 78.5C23 89.1 2.5 75.1 4.3 52.9C6.1 26.9 25.2 8 53.8 8C69 8 83.2 15 85 24.2C86.6 31.7 81.5 37.4 74.8 39.7C99.9 47.4 96 88.9 65 88.9C58 88.9 51.3 85.1 51.3 78.3C51.3 72.8 55.9 68.1 62.6 68.1C71.7 68.1 73.7 61.7 73.7 56.7C73.7 50.4 70.4 46.4 63.8 46.4C54.5 46.4 46.5 42.9 40.6 36Q38.9 44.4 29 47.4Q27.8 51.3 27.9 57Q27.9 60.2 24.3 56L23 52C15.1 52 14.7 67.6 27.3 65.4Q30.4 74.9 44.1 77.7Q45.1 78 44.3 78.5Z"/>
-      <g transform="translate(28 31.5)"><path fill="#fff" class="mark-star" d="M-1-6.7Q0-9.2 1-6.7L2.5-2.6 6.5-1Q9 0 6.5 1L2.5 2.6 1 6.8Q0 9.3-1 6.8L-2.5 2.6-6.5 1Q-9 0-6.5-1L-2.5-2.6Z"/></g>`
-  },
-  {
-    color:'#8254de',face:[48,59.3],
-    art:`<g transform="translate(18.6 22.7)"><circle class="mark-bun" r="14.8"/></g>
-      <g transform="translate(76.8 22.7)"><circle class="mark-bun mark-late" r="14.8"/></g>
-      <path fill="#fff" d="M47 29C22 26 14 43 13 62C14 78 31 81 48 81C71 81 86 72 83 57C82 40 64 26 47 29Z"/>
-      <path d="M39.6 81.5C19.8 92.8 2.9 81.9 5 61.5C7 43.8 21.6 18.3 41.8 18.3Q46 18.3 49.8 20.3Q53.7 18.3 57.9 18.9C75.8 20.5 90.6 45.1 90.3 64.8C90.1 73 86.4 79.3 79.4 82.4L80.9 89.3Q81.3 91 79.5 90.3L70 86.2Q60.2 87.8 50.8 82.3Q49.6 81.6 51 81.5Q66 80.1 71.3 67.8C83.5 70.5 84.7 54.9 76.2 55Q71.2 65.9 71.2 57.9L71 54.8C61.1 54.8 51.5 45 48 33.2C44.3 46.1 35.2 54.5 25 54.7L24.8 59.6Q24.6 64 20.2 55C12 55 12 70.2 24.1 67.8Q28 77.1 39.1 80.7Q40.1 81 39.6 81.5Z"/>`
-  },
-  {
-    color:'#3168df',face:[50.8,60],
-    art:`<path fill="#fff" d="M22.7 53Q31 28 66 36L79 42L82 59L81 70Q77 79 60 83Q28 83 23.4 68Z"/>
-      <path d="M5.6 51.6C4.2 39.3 10.6 30.7 16.6 28.3C17.3 19.6 20.6 15.6 23.8 12.6Q25 11.8 26.2 13Q27.5 14.1 26.3 15.3Q21.7 20 21 27.1Q22.9 26.5 25.2 27C30.2 17.7 41.8 12.5 55.4 17.2Q60.8 19.1 58.3 13.9Q57.1 11 60.8 11.8C68 13.2 72.1 18 71.9 23.9Q79.6 28.2 84 22.8Q86.1 20.1 87.7 24C89.8 29.5 89.8 35.8 84.7 40.8Q87.2 42.3 89.3 41Q92 39.3 91.6 43Q90.1 51.1 83 54.7C92 60.8 88.3 73 78 74.3Q73.7 82.4 64 85.1C61.1 85.8 60.7 81.4 63.1 80.4Q71.4 77.5 74.5 68.8C84.5 72 86.5 59.5 78.7 56.8Q75.2 66.3 74.5 59.6C74.5 48.7 67.5 44.2 59.2 48.8Q48 51.4 35.2 42Q33.3 50.7 26.1 52.2L25.4 63L22.2 63Q21.8 52.1 13.8 50.8Q13.5 37.7 23.3 31.7Q10 35.9 10.2 50.7Z"/>
-      <rect x="5.3" y="54.2" width="12.4" height="20.1" rx="6.2"/>
-      <path d="M22.2 62.6H25.4Q26 76.7 41 77.5L41.2 81.9Q27.5 80.6 21.2 73.1Q22.4 70 22.4 63Z"/>
-      <rect x="39.4" y="75.3" width="15.2" height="9.1" rx="4.55"/>
-      <g transform="translate(32 8.3)"><circle class="mark-signal" r="4.9"/></g>`
-  }
-];
-function mascot(index){
-  const {color,art,face}=productMarks[index];
-  return `<svg aria-hidden="true" class="mascot mascot-${index}" viewBox="0 0 96 96">
-    <g fill="${color}">
-      ${art}
-      <g transform="translate(${face.join(' ')})">
-        <g class="mark-look">
-          <g class="mark-eyes"><circle cx="-11.4" r="4"/><circle cx="11.4" r="4"/></g>
-          <path d="M-4.3 7.2C-2.2 10.1 2.2 10.1 4.3 7.2" fill="none" stroke="${color}" stroke-width="3.15" stroke-linecap="round"/>
-        </g>
-      </g>
-    </g>
-  </svg>`;
+// Preserve the vector outlines and advance widths across platforms.
+const logoWidths={"luredash":1678,"lurebot":1418,"lurechat":1604,"lurebiz":1319};
+function wordmark(index) {
+  const name=featured[index].name;
+  return `<img class="product-wordmark" src="assets/${name}.svg" width="${logoWidths[name]}" height="324" alt="${name}">`;
 }
 const cases=[
   {job:'Meta 廣告',shortcut:'這週的私訊成本變高了',time:'09:30',
@@ -127,9 +87,9 @@ showcase.innerHTML=`
       </div>
     </div>
     <div class="demo-tabs" role="group" aria-label="產品介紹">
-      ${featured.map((f,i)=>`<a href="${introPage(f.name)}">${mascot(i)}<span>${f.name}</span></a>`).join('')}
+      ${featured.map((f,i)=>`<a href="${introPage(f.name)}">${wordmark(i)}</a>`).join('')}
     </div>
-    <div class="threads">${cases.map((c,i)=>`<button aria-controls="example-${i}">${mascot(i)}<span>${c.job}<small>${c.shortcut}</small></span></button>`).join('')}</div>
+    <div class="threads">${cases.map((c,i)=>`<button aria-controls="example-${i}"><span>${c.job}<small>${c.shortcut}</small></span></button>`).join('')}</div>
     <a class="browse" href="#catalog">${icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}全部 13 款工具</a>
   </aside>
   <div class="conversation">
@@ -143,10 +103,10 @@ showcase.innerHTML=`
         <div class="statement lead">${c.lead}</div>
         <div class="statement outgoing">${c.request}</div>
         <div class="reply">
-          <div class="thinking" aria-hidden="true">${mascot(i)}<i></i><i></i><i></i></div>
+          <div class="thinking" aria-hidden="true"><i></i><i></i><i></i></div>
           <div class="response">
             <div class="statement suggestion">${c.reply}</div>
-            <div class="receipt"><div>${mascot(i)}${c.label}</div>
+            <div class="receipt"><div>${c.label}</div>
               ${i===0?`<div class="cost"><span><b>NT$86</b>${c.result}</span>${chart}</div>`:`<p>${c.result}</p>`}
             </div>
           </div>
@@ -235,7 +195,7 @@ function switchProduct(index,direction=0,manual=true){
   $('.demo-more').href=introPage(product.name);
   $('.demo-more').textContent='了解 '+product.name;
   $('.who').href=introPage(product.name);
-  $('.who').innerHTML=mascot(current)+product.name;
+  $('.who').innerHTML=wordmark(current);
   all('.threads button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===current)));
   extraOpen=false;
   populateSlide(current);
@@ -306,16 +266,16 @@ new IntersectionObserver(([entry])=>{
 },{threshold:[0,.25]}).observe(showcase);
 const previews=[
   `<div class="mini-report"><div>每則私訊成本 <span>近 7 天</span></div><div class="cost"><span><b>NT$86</b>比上週多 NT$12</span>${chart}</div></div>
-    <div class="mini-note">${mascot(0)}<div><b>AI 投放建議</b><p>維持預算，測試作品照和服務流程圖。</p></div></div>`,
+    <div class="mini-note"><div><b>AI 投放建議</b><p>維持預算，測試作品照和服務流程圖。</p></div></div>`,
   `<div class="mini-report"><div>Google 商家 <span class="stars" aria-label="五星">★★★★★</span></div><p>第一次來，店員說明得很清楚！</p></div>
-    <div class="mini-note">${mascot(1)}<div><b>AI 回覆草稿</b><p>很開心我們的說明讓你第一次來就覺得安心！</p></div></div>`,
+    <div class="mini-note"><div><b>AI 回覆草稿</b><p>很開心我們的說明讓你第一次來就覺得安心！</p></div></div>`,
   `<div class="inbox"><div>Messenger · 體驗廣告</div><span>請問兩個人體驗多少錢？</span></div>
-    <div class="mini-note">${mascot(2)}<div><b>AI 建議先確認需求</b><p>想在哪間門市體驗哪個項目呢？</p></div></div>`,
+    <div class="mini-note"><div><b>AI 建議先確認需求</b><p>想在哪間門市體驗哪個項目呢？</p></div></div>`,
   `<div class="flow"><div>LINE 官方帳號 <span>預約流程</span></div>
     ${['收到群組提問','AI 辨識預約需求','依設定詢問時段'].map(s=>`<p>${icon('M4 12l5 5 11-11')}${s}</p>`).join('')}</div>`
 ];
 $('.featured').innerHTML=featured.map((f,i)=>`<article id="${f.name}">
-  <a class="product-title" href="${introPage(f.name)}"><h3>${f.name}</h3>${mascot(i)}</a>
+  <a class="product-title" href="${introPage(f.name)}"><h3>${wordmark(i)}</h3></a>
   <h4>${f.question}</h4><p>${f.desc}</p>
   <div class="product-actions"><button aria-label="詢問 ${f.name} 月費">詢問月費</button><a class="card-link" href="${introPage(f.name)}" aria-label="了解 ${f.name} 功能">看功能</a><a href="${getUrl(f.name)}" target="_blank" rel="noopener" aria-label="開啟 ${f.name}">開啟平台 ${arrow}</a></div>
   <div class="mini-app" aria-hidden="true">${previews[i]}</div>
@@ -378,8 +338,10 @@ const inquiryTypes={
     const product=choices.length===1?featured.find(f=>f.name===choices[0]):null;
     return '您好，我想了解 '+choices.join('、')+' 的月費訂閱方案。'+(product?product.interest:'')+'請問每月費用、方案內容與開通方式是什麼？';
   }},
-  ads:{title:'洽詢廣告代投',labels:['Meta','Google'],message:choices=>
-    '您好，我想了解 '+(choices.length?choices.join(' 和 '):'Meta 和 Google')+' 廣告代投。請問如何評估門市商圈與廣告預算？代投服務費怎麼計算？'},
+  ads:{title:'洽詢廣告代操',labels:['Meta','Google'],message:choices=>
+    '您好，我想了解 '+(choices.length?choices.join(' 和 '):'Meta 和 Google')+' 廣告代操。請問如何評估門市商圈與廣告預算？代操服務費怎麼計算？'},
+  designer:{title:'洽詢設計師一對一輔導',labels:['個人定位與社群','作品拍攝','私訊回覆','廣告成效'],message:choices=>
+    '您好，我想了解美髮設計師一對一輔導。'+(choices.length?'我想先改善'+choices.join('、')+'。':'')+'請問目前的月費、到店輔導方式與時程？Facebook 廣告代操費和廣告預算怎麼計算？'},
   course:{title:'洽詢美業 AI 應用課',labels:lessons.map(t=>t.topic),message:choices=>
     '您好，我想了解美業 AI 應用課。'+(choices.length?'我想練習用 AI 處理'+choices.join('、')+'。':'')+'請問課程內容、上課方式與費用如何安排？'}
 };
@@ -392,7 +354,7 @@ function inquire(type,initial=[]){
   slots.replaceChildren();
   slots.dataset.kind=type;
   const hint=document.createElement('p');
-  hint.textContent={tools:'選擇想了解的工具，可複選。',ads:'想在哪個平台投放？可複選。',course:'想先學會哪些應用？可複選。'}[type];
+  hint.textContent={tools:'選擇想了解的工具，可複選。',ads:'想在哪個平台投放？可複選。',designer:'想先改善哪些項目？可複選。',course:'想先學會哪些應用？可複選。'}[type];
   slots.append(hint);
   function refresh(){
     $('#brief').textContent=cfg.message([...selected]);
@@ -497,6 +459,9 @@ stage('.footer-main>div','rise',.04);
 stage('#film','zoom');
 stage('.intro>small,.intro>h2,.intro>p,.intro>button','rise',.065,4);
 stage('#marketing .services>div','side',.1);
+stage('#marketing .actions,.case-heading,.case-foot,#designer .plan-quote','rise');
+stage('#case-list','zoom');
+stage('#designer dl>div','rise',.06,4);
 stage('#education .services>div','left',.1);
 stage('.featured article','rise',.085,2);
 stage('.filters,.end','zoom');
