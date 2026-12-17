@@ -449,10 +449,43 @@ stage('#partners','rise');
 stage('.system-card','rise',.075);
 stage('.web-group','rise',.06);
 stage('#systems .actions','rise');
-const pikkiLogo=$('.pikki-link img');
-function showPartnerLogo(){if(pikkiLogo.naturalWidth>0)pikkiLogo.parentElement.classList.add('loaded')}
-pikkiLogo.addEventListener('load',showPartnerLogo);
-showPartnerLogo();
+function setupClients(){
+  const list=$('.client-logos');
+  const [prev,play,next]=all('.client-controls button');
+  let direction=1, stopped=false, visible=false, hovering=false, timer;
+  function move(step){
+    const end=list.scrollWidth-list.clientWidth;
+    if(list.scrollLeft>=end-1 && step>0)step=-1;
+    if(list.scrollLeft<=1 && step<0)step=1;
+    direction=step;
+    list.scrollBy({left:step*list.firstElementChild.getBoundingClientRect().width,behavior:reduced.matches?'instant':'smooth'});
+    update();
+  }
+  function update(){
+    clearTimeout(timer);
+    play.hidden=!motion;
+    play.setAttribute('aria-label',stopped?'開始輪播':'暫停輪播');
+    play.querySelector('path').setAttribute('d',stopped?'M6 4l13 8-13 8Z':'M8 5v14M16 5v14');
+    prev.disabled=list.scrollLeft<=1;
+    next.disabled=list.scrollLeft>=list.scrollWidth-list.clientWidth-1;
+    if(visible && !hovering && !stopped && motion && !document.hidden)
+      timer=setTimeout(()=>move(direction),3000);
+  }
+  prev.onclick=()=>move(-1);
+  next.onclick=()=>move(1);
+  play.onclick=()=>{stopped=!stopped;update()};
+  list.addEventListener('scroll',update,{passive:true});
+  list.onmouseenter=()=>{hovering=true;update()};
+  list.onmouseleave=()=>{hovering=false;update()};
+  list.ontouchstart=list.onfocus=()=>{stopped=true;update()};
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(list);
+  new ResizeObserver(update).observe(list);
+  document.addEventListener('visibilitychange',update);
+  reduced.addEventListener('change',update);
+  toggle.addEventListener('click',update);
+  update();
+}
+setupClients();
 stage('.intro>small,.intro>h2,.intro>p,.intro>button','rise',.065,4);
 stage('#marketing .services>div','rise',.07);
 stage('.social-plans article','rise',.08);
