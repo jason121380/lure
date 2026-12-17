@@ -51,7 +51,7 @@
     '.security-content>section', '.portfolio .port-steps>li', '.port-cases>a',
     '.port-web>div', '.coach-work>li', '.services>div', '.web-group',
     '.social-plans>article', '.price-cards article', '.price-heading',
-    '.price-scroll', '.service-list>div', '.social-estimate', '.store-grid>article',
+    '.offer-card', '.role-options', '.rate-options', '.rate-panel', '.enterprise', '.price-scroll', '.service-list>div', '.social-estimate', '.store-grid>article',
     '.store-ledger', '.store-reports', '#results', '#advice>div', '.footer-main>div'
   ];
   document.querySelectorAll(parts.join(',')).forEach(el => observer.observe(el));

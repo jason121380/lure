@@ -1,29 +1,26 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
 const siteBase = new URL('../',document.currentScript.src);
+const rates = window.lurePricing;
 const featured=[
-  {name:'luredash',title:'Meta 廣告管理',question:'廣告自己投，成效不好該怎麼調？',
-   desc:'自己管理 Meta 廣告後台。比較廣告成效，讓 AI 建議下一步該測試什麼。',
-   interest:'我自己管理 Meta 廣告，想知道 AI 如何提供投放建議。'},
-  {name:'lurebiz',title:'Google 商家管理',question:'新評論來了，怎麼回才有溫度？',
-   desc:'管理 Google 商家，即時查看最新評論。讓 AI 根據客人提到的細節擬好回覆。',
-   interest:'我想即時查看 Google 商家評論，並用 AI 回覆顧客。'},
-  {name:'lurechat',title:'Messenger 廣告私訊',question:'客人問了價格，下一句怎麼接？',
-   desc:'即時回覆從廣告進來的 Messenger 私訊。參考 AI 回覆建議，先問清楚需求，再接著談報價與預約。',
-   interest:'我想參考 AI 建議，即時回覆 Messenger 廣告帶來的詢問。'},
-  {name:'lurebot',title:'LINE 官方帳號',question:'LINE 群組一多，訊息就難管？',
-   desc:'透過 LINE 官方帳號管理各個群組，把反覆處理的工作設成 AI 自動化流程。',
-   interest:'我想管理多個 LINE 群組，了解如何設定 AI 自動化流程。'}
+  {...rates.products.luredash, interest:'我想用 AI 分析廣告成效、追蹤異常並取得優化建議。'},
+  {...rates.products.lurebiz, interest:'我想管理各店的 Google 商家，追蹤負評並用 AI 擬好回覆。'},
+  {...rates.products.lurechat, interest:'我想讓 AI 依照我的價目表與說話風格，協助我回覆顧客私訊。'},
+  {...rates.products.lurebot, interest:'我想讓 AI 在現有 LINE 私人群組整理客人需求和待辦事項。'}
 ];
 const icon=d=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
-const systemPages = {'meimate 門市端':'beautyos','meimate 設計師端':'meimate-b','meimate 顧客端':'meimate-c'};
+const systemPages = {[rates.meimate.store.name]:'beautyos',[rates.meimate.mobile.name]:'meimate-b',[rates.meimate.customer.name]:'meimate-c'};
 const introPage = name => new URL((systemPages[name] || name) + '/', siteBase).href;
 const inquiryTypes={
-  systems:{title:'洽詢店務及預約系統',labels:Object.keys(systemPages),message:choices=>
-    '您好，我想了解'+(choices.length?' '+choices.join('、'):'店務及預約系統')+'。請問適合我們門市的使用方式、費用及導入流程？'},
+  systems:{title:'洽詢店務及預約系統',labels:Object.keys(systemPages),message:choices=>{
+    const selected = choices.map(name => Object.values(rates.meimate).find(p => p.name === name));
+    const info = selected.map(p => p.name + '（' + p.unit + (p.monthly ? '每月 ' + rates.money(p.monthly) : '，顧客免費') + '）');
+    return '您好，我想了解 ' + (info.join('、') || 'meimate 店務及預約系統') + '。請問適合我的使用方式及導入流程？';
+  }},
   tools:{title:'詢問訂閱月費',labels:featured.map(f=>f.name),message:choices=>{
-    if(!choices.length)return '您好，我想找適合門市的美業 AI 工具。可以依照我的需求推薦工具，並說明月費和開通方式嗎？';
+    if(!choices.length)return '您好，請依照我的需求推薦適合的 AI 工具，並說明單一產品與整合方案的月費。';
     const product=choices.length===1?featured.find(f=>f.name===choices[0]):null;
-    return '您好，我想了解 '+choices.join('、')+' 的月費訂閱方案。'+(product?product.interest:'')+'請問每月費用、方案內容與開通方式是什麼？';
+    const info = choices.map(name => name+'（測試月費 '+rates.money(rates.products[name].plans[0].monthly)+' 起）');
+    return '您好，我想了解 '+info.join('、')+'。'+(product?product.interest:'')+'請問使用額度、試用條件與正式報價？';
   }},
   marketing:{title:'洽詢數位行銷',labels:['廣告代操','社群經營','網站內容與 SEO','網站製作與改版','設計師一對一陪跑'],message:choices=>
     '您好，我想了解'+(choices.length?choices.join('、'):'數位行銷服務')+'。可以依照我的需求，建議適合的服務和預算嗎？'},
@@ -32,11 +29,11 @@ const inquiryTypes={
   content:{title:'洽詢社群與 SEO',labels:['Facebook 社群經營','Instagram 社群經營','網站內容','SEO 優化'],message:choices=>
     '您好，我想了解'+(choices.length?choices.join('、'):'社群經營與網站內容優化')+'。請問服務項目、合作方式與報價？'},
   social:{title:'洽詢社群經營方案',labels:['潛力新星方案','進階 Plus 方案','全方位達人方案'],message:choices=>
-    '您好，我想了解 Facebook 和 Instagram 社群經營的'+(choices.length?choices.join('、'):'方案')+'。月費為每個品牌 NT$12,000 起，請問各方案的費用、素材需求與贈品條件？'},
+    '您好，我想了解 Facebook 和 Instagram 社群經營的'+(choices.length?choices.join('、'):'方案')+'。月費為每個品牌 '+rates.money(rates.services.social[0])+' 起，請問各方案的費用、素材需求與贈品條件？'},
   web:{title:'洽詢網站製作',labels:['品牌官網','一頁式網站','電商網站','網站拉皮改版','金流串接'],message:choices=>
     '您好，我想洽詢'+(choices.length?choices.join('、'):'網站製作與改版')+'。請問製作時間、維護費和需要準備的資料？'},
   designer:{title:'洽詢設計師一對一陪跑',labels:['定位與版面','作品拍攝','私訊回覆','LINE 經營','廣告成效','到店輔導'],message:choices=>
-    '您好，我想了解設計師一對一陪跑（每位設計師每月 NT$9,800）。'+(choices.length?'我想先了解'+choices.join('、')+'。':'')+'請問兩項健檢、Google 商家課程和到店輔導如何安排？'}
+    '您好，我想了解設計師一對一陪跑（每位設計師每月 '+rates.money(rates.services.designer)+'）。'+(choices.length?'我想先了解'+choices.join('、')+'。':'')+'請問兩項健檢、Google 商家課程和到店輔導如何安排？'}
 };
 function inquire(type,initial=[],origin=document.activeElement){
   const cfg=inquiryTypes[type];
@@ -75,7 +72,7 @@ function inquire(type,initial=[],origin=document.activeElement){
     if (!window.lureLine) return;
     launch.href=window.lureLine.prefill($('#brief').textContent);
     const tools=['tools','otherTools','systems'].includes(type);
-    const labels=[...selected].map(item => item === 'meimate 門市端' ? 'meimate-store' : systemPages[item] || item).join('+');
+    const labels=[...selected].map(item => item === rates.meimate.store.name ? 'meimate-store' : systemPages[item] || item).join('+');
     const meta={
       product:tools && labels ? labels : type,
       plan:tools ? 'none' : labels,

@@ -5,6 +5,18 @@
   const base = new URL('../', document.currentScript.src);
   const local = path => new URL(path, base).href;
   const line = 'https://lin.ee/DGhde7E';
+  const catalog = window.lurePricing;
+  const pricingPage = /\/pricing\/?(?:index\.html)?$/.test(location.pathname);
+  function recommendedPlan() {
+    if (!pricingPage) return null;
+    const target = location.hash.slice(1);
+    if (Object.hasOwn(catalog.products, target)) return {product:target, plan:'solo', name:target + ' Solo'};
+    const role = document.body.dataset.role;
+    if (role === 'enterprise') return {product:'enterprise', plan:'enterprise', name:'企業客製方案'};
+    if (!Object.hasOwn(catalog.bundles, role)) return null;
+    const bundle = catalog.bundles[role];
+    return {product:'bundle', plan:bundle.id, name:bundle.name};
+  }
   const svg = path => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg>';
   // Keep the mark still. The launcher itself responds to user actions.
   const mascot = '<img class="lulu-mark" width="56" height="56" alt="" src="' + local('lure-app.svg') + '">';
@@ -26,8 +38,8 @@
       </div>
       <div class="lulu-list" data-source="lulu">
         <a href="${local('ai/')}">${svg('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z')}了解 AI 團隊${next}</a>
-        <a href="${local('pricing/')}">${svg('M4 19V9m8 10V4m8 15v-7')}比較產品價格${next}</a>
-        <a href="${line}" target="_blank" rel="noopener noreferrer" data-trial>${svg('m6 4 13 8-13 8Z')}申請產品試用${next}</a>
+        <a href="${local('pricing/')}" data-pricing>${svg('M4 19V9m8 10V4m8 15v-7')}比較產品價格${next}</a>
+        <a href="${line}" target="_blank" rel="noopener noreferrer" data-trial>${svg('m6 4 13 8-13 8Z')}<span>申請產品試用</span>${next}</a>
         <a href="${local('audit/')}">${svg('M3 12h5l3-8 3 16 3-8h4')}免費美業健檢${next}</a>
         <a href="${local('services/marketing/')}">${svg('M3 9h6l11-5v16L9 15H3zM9 9v6m-4 0 2 5h3l-1-5')}數位行銷服務${next}</a>
         <a href="${local('systems/')}">${svg('M4 6h16v14H4zM4 10h16M8 4v4m8-4v4')}店務及預約系統${next}</a>
@@ -42,6 +54,32 @@
   const launcher = lulu.querySelector('#lulu-launcher');
   const panel = lulu.querySelector('#lulu-panel');
   const list = lulu.querySelector('.lulu-list');
+  const trial = list.querySelector('[data-trial]');
+  const compare = list.querySelector('[data-pricing]');
+  const advisor = lulu.querySelector('.lulu-line');
+  // Read the current selection when the panel opens. Never retain a previous visitor's choice.
+  function bindOffer(offer) {
+    const product = offer?.product || document.body.dataset.product || location.pathname.split('/').filter(Boolean)[0];
+    const ai = Object.hasOwn(catalog.products, product) && product;
+    const enterprise = offer?.product === 'enterprise';
+    const target = ai ? '#' + ai : offer ? '?role=' + document.body.dataset.role + '#recommendations' : '';
+    compare.href = local('pricing/' + target);
+    for (const link of [trial, advisor]) {
+      if (offer) {
+        link.dataset.product = offer.product;
+        link.dataset.plan = offer.plan;
+        link.dataset.planLabel = offer.name;
+      } else {
+        delete link.dataset.product;
+        delete link.dataset.plan;
+        delete link.dataset.planLabel;
+      }
+    }
+    trial.toggleAttribute('data-trial', !enterprise);
+    trial.toggleAttribute('data-consult', enterprise);
+    trial.querySelector('span').textContent = enterprise ? '洽詢企業導入' :
+      offer ? '申請試用 ' + offer.name : ai ? '申請試用 ' + ai + ' Solo' : '申請產品試用';
+  }
   function hop() {
     if (panel.hidden && !document.documentElement.classList.contains('still') &&
         !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
@@ -64,6 +102,8 @@
   }
   launcher.onclick = () => {
     if (!panel.hidden) return dismiss(true);
+    const offer = recommendedPlan();
+    bindOffer(offer);
     rest();
     panel.inert = false;
     panel.hidden = false;
@@ -71,7 +111,7 @@
     launcher.setAttribute('aria-expanded','true');
     launcher.setAttribute('aria-label','關閉 Lulu 諮詢');
     list.querySelector('a').focus({preventScroll:true});
-    track('click_lulu',{source:'lulu'});
+    track('click_lulu',{...offer, source:'lulu'});
   };
   lulu.querySelector('.lulu-close').onclick = () => dismiss(true);
   panel.addEventListener('click', event => {
@@ -128,6 +168,7 @@
     }, {rootMargin:'180px 0px'});
     document.querySelectorAll('main .pill,main [data-trial],main [data-consult],.footer-end a,.dock .pill,' +
       '.visit-flow,.port-art,.casebook-tools a,.casebook-links a,.managed-list a,' +
+      '.prices .rate-table td:nth-last-child(2),.prices .rate-options a,.role-options a,.offer-rate,.role-combo,' +
       '#tryout-hint,#showcase .control,#showcase .demo-tabs,.wf-title,.wf-alert,.wf-stars,.chat-actions,.tryout button,.tryout textarea,.tryout label,.entry input').forEach(el=>monitor.observe(el));
     // Also follow the horizontally scrollable plan comparison tables.
     document.addEventListener('scroll',queuePosition,{passive:true,capture:true});
@@ -148,7 +189,6 @@
   const source = publicPath && !/\d{8}/.test(path) ? path : '/';
   const slug = source.slice(base.pathname.length).split('/')[0];
   const products = ['luredash', 'lurebot', 'lurechat', 'lurebiz', 'beautyos', 'meimate-store', 'meimate-b', 'meimate-c'];
-  const pricingPage = slug === 'pricing';
   const product = label(document.body.dataset.product) || (products.includes(slug) || slug === 'audit' ? slug : pricingPage ? 'all' : 'lure.ai');
 
   // Only send known fields. Do not forward query strings, form values or contact details.
@@ -229,7 +269,7 @@
   }
   tag('event','page_view',{...context, send_to:measurement});
   if (products.includes(product)) track('view_product');
-  if (pricingPage) track('view_pricing', {billing:'monthly'});
+  if (pricingPage) track('view_pricing', {...recommendedPlan(), billing:'monthly'});
   const pricing = document.getElementById('pricing');
   if (pricing && !pricingPage && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {

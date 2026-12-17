@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../assets/type/fonts.css">
   <link rel="stylesheet" href="../assets/components.css">
   <link rel="stylesheet" href="audit.css">
+  <script src="../assets/subscriptions.js"></script>
   <script defer src="../assets/components.js"></script>
   <script defer src="audit.js"></script>
 <link rel="stylesheet" href="../assets/engagement.css">
@@ -307,7 +308,14 @@
         <span>建議先做這件事</span>
         <h2 id="tip"></h2>
         <p id="reason"></p>
-        <a id="suggested-product" href="../luredash/" class="action-link"></a>
+        <div class="suggested-offer">
+          <strong id="suggested-rate"></strong>
+          <p id="suggested-bundle"></p>
+        </div>
+        <div class="suggested-links">
+          <a id="suggested-product" href="../luredash/" class="action-link"></a>
+          <a id="suggested-plan" href="../pricing/" class="action-link" data-source="audit-report" data-track="select_plan"></a>
+        </div>
       </div>
       <div class="save">
         <div>
@@ -317,7 +325,7 @@
         <div class="actions">
           <button type="button" class="pill" id="download"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v10M5 7l5 5 5-5M3 13v4h14v-4"/></svg>下載報告</button>
           <button type="button" class="pill outline" id="print">列印或存成 PDF</button>
-          <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">LINE 諮詢</a>
+          <a id="audit-inquiry" class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" data-consult data-source="audit-report">LINE 諮詢</a>
         </div>
         <p id="save-status" role="status" hidden></p>
       </div>
@@ -351,8 +359,8 @@
       <div><b>你的 AI 員工</b><a href="../luredash/">luredash</a><a href="../lurebiz/">lurebiz</a><a href="../lurechat/">lurechat</a><a href="../lurebot/">lurebot</a></div>
       <div>
         <b>店務及預約系統</b>
-        <a href="../beautyos/">meimate 門市端</a>
-        <a href="../meimate-b/">meimate 設計師端</a>
+        <a href="../beautyos/">meimate 店家端</a>
+        <a href="../meimate-b/">meimate 手機端</a>
         <a href="../meimate-c/">meimate 顧客端</a>
       </div>
       <div>

@@ -25,18 +25,18 @@ function wordmark(index) {
   return `<img class="product-wordmark" src="assets/${name}.svg" width="${logoWidths[name]}" height="324" alt="${name}">`;
 }
 const cases=[
-  {job:'Meta 廣告管理', title:'染護體驗廣告', detail:'近 7 天', duration:10000,
+  {title:'染護體驗廣告', detail:'近 7 天', duration:10000,
    question:'怎麼測試廣告素材？', undo:'返回成效分析',
    reply:'每則私訊比上週多花 NT$12。先測試染髮作品照和短影片，暫時不用加預算。',
    answer:'兩組廣告使用相同受眾和預算。比較每組帶來的預約數，再把預算移到每筆預約成本較低的一組。'},
-  {job:'Google 評論管理', title:'中山店的新評論', detail:'Google 商家', duration:8000,
+  {title:'中山店的新評論', detail:'Google 商家', duration:8000,
    question:'改用店長的口吻回覆',undo:'返回原草稿',
    reply:'謝謝你第一次來就願意分享！很開心染前說明讓你放心，也喜歡這次的奶茶棕。',
    answer:'我是中山店店長，謝謝你的鼓勵！我會把這份肯定轉達給 Mia，期待下次再為你服務。'},
-  {job:'顧客私訊回覆', title:'染護方案詢問', detail:'Messenger', duration:8000,
+  {title:'染護方案詢問', detail:'Messenger', duration:8000,
    question:'確認草稿並模擬回覆',undo:'重新查看草稿',
    reply:'長髮染護 NT$3,200 起。奶茶棕需不需要漂，要看目前的底色。方便傳一張自然光下的髮色照嗎？'},
-  {job:'LINE 群組自動化',title:'週六雙人染髮預約', detail:'LINE 私人群組', duration:10000,
+  {title:'週六雙人染髮預約', detail:'LINE 私人群組', duration:10000,
    question:'標記已回覆顧客',undo:'還原待辦狀態'}
 ];
 const trend="M0 82C45 82 55 60 100 60S157 74 200 74S260 47 300 47S360 54 400 54S455 30 500 30S556 8 600 8";
@@ -93,7 +93,7 @@ showcase.innerHTML=`
       </div>
     </div>
     <div class="demo-tabs" role="group" aria-label="切換產品示範">
-      ${featured.map((f,i)=>`<button aria-controls="example-${i}" aria-label="${f.name}，${cases[i].job}" data-track="click_demo" data-mark="${f.name}">${wordmark(i)}<span>${cases[i].job}</span></button>`).join('')}
+      ${featured.map((f,i)=>`<button aria-controls="example-${i}" aria-label="${f.name}，${f.title}" data-track="click_demo" data-mark="${f.name}">${wordmark(i)}<span>${f.title}</span></button>`).join('')}
     </div>
     <a class="browse" href="ai/#catalog">${icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}其他工具</a>
   </aside>

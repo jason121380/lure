@@ -59,12 +59,12 @@
     if (visits && !ticket) return [
       '先核對新客的消費紀錄',
       '已有 ' + people(visits) + '到店，但平均客單價是 0 元。先從帳單確認這些客人的實收金額，再回來試算。',
-      'beautyos', '用 meimate 門市端核對帳單'
+      'beautyos', '用 meimate 店家端核對帳單'
     ];
     if (bookings > visits && (bookings - visits) / bookings >= (messages - bookings) / messages) return [
       '先讓預約的客人如期到店',
       '已有 ' + people(bookings) + '預約，其中 ' + people(bookings - visits) + '沒有到店。預約時確認服務時間和地址，並提醒客人綁定 LINE 接收預約通知。',
-      'meimate-c', '了解 meimate 預約提醒'
+      'meimate-c', '了解顧客端預約提醒'
     ];
     if (budget && visits && visits * ticket < budget) return [
       '先找出成本偏高的廣告',
@@ -72,7 +72,7 @@
       'luredash', '查看 luredash 廣告分析'
     ];
     if (messages > bookings) return [
-      '回覆私訊時，直接提供可約時段',
+      '提供兩個可約時段',
       '有 ' + people(messages - bookings) + '私訊後還沒預約。先整理最常被問的價格和服務時間，回覆時主動提供兩個可預約時段。',
       'lurechat', '查看 lurechat 回覆建議'
     ];
@@ -81,6 +81,33 @@
       '這批私訊客人都已到店。結帳後可以邀請客人分享真實感受，再從 Google 評論整理常見建議。',
       'lurebiz', '用 lurebiz 管理商家評論'
     ];
+  }
+
+  function suggestPlan(route) {
+    const {products, meimate, bundles, money} = window.lurePricing;
+    const role = route === 'luredash' ? 'ads' :
+      route === 'lurebiz' || route === 'beautyos' ? 'store' : 'designer';
+    const bundle = bundles[role];
+    const system = route === 'beautyos' ? meimate.store : meimate.mobile;
+    const item = products[route];
+    const rate = item ? item.name + ' Solo 測試月費 ' + money(item.plans[0].monthly) :
+      system.name + '，' + system.unit + '每月 ' + money(system.monthly);
+    const context = {
+      designer:'也要管理私訊、LINE 群組和預約，可選 ',
+      store:'也要管理店務、薪資和 Google 評論，可選 ',
+      ads:'想掌握廣告成本和異常，可選 '
+    };
+    text('suggested-rate', rate);
+    text('suggested-bundle', (route === 'meimate-c' ? '顧客搭配使用免費。' : '') + context[role] +
+      bundle.name + (role === 'ads' ? '（含 luredash Solo）。' : '，測試月費 ' + money(bundle.monthly) + '。'));
+    const compare = byId('suggested-plan');
+    compare.textContent = '查看 ' + bundle.name + ' →';
+    compare.href = '../pricing/?role=' + role + '#recommendations';
+    compare.dataset.product = 'bundle';
+    compare.dataset.plan = bundle.id;
+    const inquiry = byId('audit-inquiry');
+    inquiry.dataset.product = route === 'beautyos' ? 'meimate-store' : route === 'meimate-c' ? 'meimate-b' : route;
+    inquiry.dataset.plan = item ? 'solo' : route === 'beautyos' ? 'meimate-store' : 'meimate-mobile';
   }
 
   let current;
@@ -121,6 +148,7 @@
     product.textContent = action + ' →';
     product.href = '../' + route + '/';
     product.dataset.product = route;
+    suggestPlan(route);
     // The hypothetical number of additional visitors cannot exceed the remaining leads.
     const remaining = messages - visits;
     slider.max = remaining;
@@ -245,7 +273,8 @@
     add(body,'p',byId('projection').textContent);
     add(body,'h2',byId('tip').textContent);
     add(body,'p',byId('reason').textContent);
-    add(body,'p','推薦工具，' + byId('suggested-product').textContent.replace(' →',''));
+    add(body,'p',byId('suggested-rate').textContent);
+    add(body,'p',byId('suggested-bundle').textContent);
     add(body,'small','此報告依輸入數字推算，實際結果依門市營運及投放狀況而異。');
     const blob = new Blob(['<!doctype html>',report.documentElement.outerHTML],{type:'text/html;charset=utf-8'});
     const link = add(document.body,'a');

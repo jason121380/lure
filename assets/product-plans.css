@@ -1,0 +1,83 @@
+/* The longest headline still needs two lines at 320px. */
+body[data-product] #hero h1 { font-size: clamp(38px,4.7vw,71px) }
+.hero .proof small {
+  margin-left: 5px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+@media (max-width:850px) {
+  body[data-product] #hero h1 { font-size: clamp(24px,8.8vw,58px) }
+  body[data-product="lurebot"] #hero h1 { font-size: clamp(24px,8.4vw,58px) }
+}
+
+.plans.unit-plans { grid-template-columns: repeat(4,minmax(0,1fr)) }
+.unit-plans .plan { padding: clamp(18px,1.8vw,28px) }
+.unit-plans .plan .price { margin-top: 16px }
+.unit-plans .plan .price strong { font-size: clamp(32px,2.65vw,42px) }
+.unit-plans .plan .price .quote { font-size: 26px }
+.unit-plans .plan-day { margin-top: 4px; font-size: 14px }
+.unit-plans .plan .fit { margin: 16px 0 }
+.unit-plans .plan dl { padding-top: 0; gap: 4px }
+.unit-plans .plan-links { display: grid; justify-items: center }
+.unit-plans .plan .pill { margin-top: 22px }
+.unit-plans .rate-roi { margin: 8px 0 -8px; min-height: 44px }
+.unit-plans .popular { background: var(--surface) }
+.plan-bundle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: var(--card-pad);
+  border-radius: var(--card-radius);
+  margin-top: 30px;
+  background: var(--tint);
+}
+.plan-bundle p { margin-top: 6px; font-size: 15px }
+@media (min-width: 1021px) and (max-width: 1240px) {
+  .unit-plans .plan dl > div { padding-inline: 8px; font-size: 13px; gap: 5px }
+}
+
+@media (min-width: 1021px) {
+  .unit-plans .plan.company {
+    display: grid;
+    grid-column: 1/-1;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    grid-template-areas: "name cost limits consult" "fit cost limits consult";
+    align-items: center;
+    column-gap: 4%;
+  }
+  .company .plan-name { grid-area: name; align-self: end }
+  .company .plan-amount { grid-area: cost }
+  .company .plan-links { grid-area: consult }
+  .unit-plans .company dl { grid-area: limits; margin: 0 }
+  .unit-plans .company .fit { grid-area: fit; align-self: start; margin: 6px 0 0 }
+  .unit-plans .company .price, .unit-plans .company .pill { margin-top: 0 }
+}
+@media (max-width: 1020px) {
+  .plans.unit-plans { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .unit-plans .company { grid-column: 1/-1 }
+}
+@media (min-width: 621px) and (max-width: 1020px) {
+  .unit-plans .company { display: grid; align-items: center; grid-template-columns: 1fr 1fr; column-gap: 24px }
+  .unit-plans .company .plan-amount { grid-column: 1 }
+  .unit-plans .company .plan-links { grid-column: 2; grid-row: 3 }
+  .unit-plans .company dl { grid-column: 2; grid-row: 1/3; margin: 0 }
+  .unit-plans .company .pill { margin-top: 12px }
+}
+@media (max-width: 620px) {
+  #pricing-title { font-size: clamp(24px,7.5vw,36px) }
+  .plans.unit-plans { grid-template-columns: 1fr }
+  .unit-plans .plan { padding: 22px }
+  .unit-plans .plan .pill { margin-top: 16px }
+  .unit-plans .plan-amount {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 12px;
+    margin-top: 12px;
+  }
+  .unit-plans .plan .price,.unit-plans .plan .plan-day { margin-top: 0 }
+  .unit-plans .plan .fit { margin: 10px 0 }
+  .plan-bundle .pill { width: 100% }
+}

@@ -62,7 +62,10 @@ button.action-link{min-height:38px;margin-block:-5px}
 #projection{margin-top:7px}
 .suggestion{padding:var(--pad);background:#f1f1ef;border-radius:22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
 .suggestion h2{margin-top:14px}
-.suggestion a{margin-top:24px}
+.suggested-offer{margin-top:20px;font-size:15px;line-height:1.65;text-wrap:pretty}
+.suggested-offer p{margin-top:4px;color:var(--body)}
+.suggested-links{display:flex;align-items:center;flex-wrap:wrap;gap:0 22px;margin-top:12px}
+.suggested-links a{display:flex;align-items:center;min-height:44px}
 .save{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;padding-top:35px;border-top:1px solid var(--line)}
 #advice .save h2{font-size:22px}
 .save p{max-width:36em;margin-top:8px;font-size:14px}
@@ -121,6 +124,7 @@ button.action-link{min-height:38px;margin-block:-5px}
   .entry{padding-inline:4px;gap:3px}
   #numbers figure{padding-block:14px;margin:16px 0}
   .metrics{gap:12px 18px}
-  #scenario-note,#reason{font-size:13px}
+  #scenario-note,#reason,.suggested-offer{font-size:13px}
+  .suggested-offer{margin-top:10px}
   *{animation:none!important;transition:none!important}
 }

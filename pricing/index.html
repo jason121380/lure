@@ -11,12 +11,13 @@
   <link rel="stylesheet" href="../assets/components.css">
   <link rel="stylesheet" href="../assets/consult.css">
   <link rel="stylesheet" href="../assets/pricing.css">
+  <script src="../assets/subscriptions.js"></script>
   <script defer src="../assets/components.js"></script>
   <script defer src="../assets/pricing.js"></script>
   <script defer src="../assets/consult.js"></script>
 <link rel="stylesheet" href="../assets/engagement.css">
   <title>方案與價格｜美業 AI 訂閱、meimate 與社群經營｜lure.ai</title>
-  <meta name="description" content="比較 lure.ai 的 4 款 AI 產品月費與使用額度，查看 meimate 門市端每店每月 NT$1,980、設計師端與顧客端每位設計師每月 NT$680，以及其他工具與專人代操費用。">
+  <meta name="description" content="比較個人設計師、店長、廣告主與連鎖企業的 AI 訂閱方案。lurechat 每月 NT$690 起，Designer Pro NT$1,490，Store Pro NT$2,990。測試月費，開放試用申請與諮詢。">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://lure.com.tw/pricing/">
   <link rel="alternate" hreflang="zh-Hant" href="https://lure.com.tw/pricing/">
@@ -25,7 +26,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="lure.ai">
   <meta property="og:title" content="方案與價格｜美業 AI 訂閱、meimate 與社群經營｜lure.ai">
-  <meta property="og:description" content="比較 lure.ai 的 4 款 AI 產品月費與使用額度，查看 meimate 門市端每店每月 NT$1,980、設計師端與顧客端每位設計師每月 NT$680，以及其他工具與專人代操費用。">
+  <meta property="og:description" content="比較個人設計師、店長、廣告主與連鎖企業的 AI 訂閱方案。lurechat 每月 NT$690 起，Designer Pro NT$1,490，Store Pro NT$2,990。測試月費，開放試用申請與諮詢。">
   <meta property="og:url" content="https://lure.com.tw/pricing/">
   <meta property="og:image" content="https://lure.com.tw/assets/og/pricing.png">
   <meta property="og:image:type" content="image/png">
@@ -34,7 +35,7 @@
   <meta property="og:image:alt" content="方案與價格｜美業 AI 訂閱、meimate 與社群經營｜lure.ai">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="方案與價格｜美業 AI 訂閱、meimate 與社群經營｜lure.ai">
-  <meta name="twitter:description" content="比較 lure.ai 的 4 款 AI 產品月費與使用額度，查看 meimate 門市端每店每月 NT$1,980、設計師端與顧客端每位設計師每月 NT$680，以及其他工具與專人代操費用。">
+  <meta name="twitter:description" content="比較個人設計師、店長、廣告主與連鎖企業的 AI 訂閱方案。lurechat 每月 NT$690 起，Designer Pro NT$1,490，Store Pro NT$2,990。測試月費，開放試用申請與諮詢。">
   <meta name="twitter:image" content="https://lure.com.tw/assets/og/pricing.png">
   <meta name="twitter:image:alt" content="方案與價格｜美業 AI 訂閱、meimate 與社群經營｜lure.ai">
   <link rel="icon" href="../favicon.ico?v=lu5" type="image/x-icon" sizes="16x16 32x32 48x48">
@@ -88,7 +89,7 @@
       "@id": "https://lure.com.tw/pricing/#webpage",
       "url": "https://lure.com.tw/pricing/",
       "name": "方案與價格｜美業 AI 訂閱、meimate 與社群經營｜lure.ai",
-      "description": "比較 lure.ai 的 4 款 AI 產品月費與使用額度，查看 meimate 門市端每店每月 NT$1,980、設計師端與顧客端每位設計師每月 NT$680，以及其他工具與專人代操費用。",
+      "description": "比較個人設計師、店長、廣告主與連鎖企業的 AI 訂閱方案。lurechat 每月 NT$690 起，Designer Pro NT$1,490，Store Pro NT$2,990。測試月費，開放試用申請與諮詢。",
       "inLanguage": "zh-Hant",
       "isPartOf": {
         "@id": "https://lure.com.tw/#website"
@@ -116,56 +117,470 @@
     {
       "@type": "ItemList",
       "@id": "https://lure.com.tw/pricing/#list",
-      "name": "單一產品訂閱",
-      "numberOfItems": 8,
+      "name": "AI 產品、meimate 與推薦方案",
+      "numberOfItems": 30,
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "luredash｜Meta 廣告儀表板、成效警示與 LINE 推播",
-          "url": "https://lure.com.tw/luredash/"
+          "item": {
+            "@type": "Offer",
+            "name": "Designer Pro",
+            "url": "https://lure.com.tw/pricing/?role=designer#recommendations",
+            "description": "測試月費，設計師成長方案。AI 私訊客服，1 個 Facebook 粉專、LINE 顧客管理，暫定 3 個群組、個人預約與顧客管理、顧客免費線上預約。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 1490
+            }
+          }
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "lurechat｜Messenger 私訊與 AI 回覆建議",
-          "url": "https://lure.com.tw/lurechat/"
+          "item": {
+            "@type": "Offer",
+            "name": "Store Pro",
+            "url": "https://lure.com.tw/pricing/?role=store#recommendations",
+            "description": "測試月費，門市經營方案。門市預約、開單與收銀、薪資計算與抽成管理、門市營運報表、Google 評論管理，1 間商家。設計師手機端另計。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 2990
+            }
+          }
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "lurebiz｜Google 商家評論管理平台",
-          "url": "https://lure.com.tw/lurebiz/"
+          "item": {
+            "@type": "Offer",
+            "name": "Marketing Solo",
+            "url": "https://lure.com.tw/pricing/?role=ads#recommendations",
+            "description": "測試月費，廣告管理方案。管理 1 個廣告帳戶、廣告成效與成本分析、異常追蹤、AI 廣告優化建議。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 990
+            }
+          }
         },
         {
           "@type": "ListItem",
           "position": 4,
-          "name": "lurebot｜LINE 群組管理與 AI 自動化",
-          "url": "https://lure.com.tw/lurebot/"
+          "item": {
+            "@type": "Offer",
+            "name": "lurechat Solo",
+            "url": "https://lure.com.tw/pricing/#lurechat",
+            "description": "測試方案，AI 私訊客服助理。Solo · Facebook 粉專 1 個，NT$690。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 690
+            }
+          }
         },
         {
           "@type": "ListItem",
           "position": 5,
-          "name": "lurevid｜圖片與影片生成",
-          "url": "https://lure.com.tw/pricing/#lurevid"
+          "item": {
+            "@type": "Offer",
+            "name": "lurechat Starter",
+            "url": "https://lure.com.tw/pricing/#lurechat",
+            "description": "測試方案，AI 私訊客服助理。Starter · Facebook 粉專 3 個，NT$1,990。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 1990
+            }
+          }
         },
         {
           "@type": "ListItem",
           "position": 6,
-          "name": "luremusic｜音樂與配樂創作",
-          "url": "https://lure.com.tw/pricing/#luremusic"
+          "item": {
+            "@type": "Offer",
+            "name": "lurechat Pro",
+            "url": "https://lure.com.tw/pricing/#lurechat",
+            "description": "測試方案，AI 私訊客服助理。Pro · Facebook 粉專 8 個，NT$4,990。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 4990
+            }
+          }
         },
         {
           "@type": "ListItem",
           "position": 7,
-          "name": "luresign｜線上合約簽署",
-          "url": "https://lure.com.tw/pricing/#luresign"
+          "item": {
+            "@type": "Offer",
+            "name": "lurechat Business",
+            "url": "https://lure.com.tw/pricing/#lurechat",
+            "description": "測試方案，AI 私訊客服助理。Business · Facebook 粉專 25 個，NT$14,900。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 14900
+            }
+          }
         },
         {
           "@type": "ListItem",
           "position": 8,
-          "name": "lureline｜LINE 官方帳號選單更換",
-          "url": "https://lure.com.tw/pricing/#lureline"
+          "item": {
+            "@type": "Offer",
+            "name": "lurechat Enterprise",
+            "url": "https://lure.com.tw/pricing/#lurechat",
+            "description": "測試方案，AI 私訊客服助理。Enterprise · Facebook 粉專 25 個以上，專人報價。"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "Offer",
+            "name": "lurebot Solo",
+            "url": "https://lure.com.tw/pricing/#lurebot",
+            "description": "測試方案，AI LINE 顧客管理助理。Solo · LINE 群組 3 個（暫定），NT$690。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 690
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "Offer",
+            "name": "lurebot Starter",
+            "url": "https://lure.com.tw/pricing/#lurebot",
+            "description": "測試方案，AI LINE 顧客管理助理。Starter · LINE 群組 10 個，NT$1,990。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 1990
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "Offer",
+            "name": "lurebot Pro",
+            "url": "https://lure.com.tw/pricing/#lurebot",
+            "description": "測試方案，AI LINE 顧客管理助理。Pro · LINE 群組 30 個，NT$4,990。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 4990
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "Offer",
+            "name": "lurebot Business",
+            "url": "https://lure.com.tw/pricing/#lurebot",
+            "description": "測試方案，AI LINE 顧客管理助理。Business · LINE 群組 100 個，NT$14,900。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 14900
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "Offer",
+            "name": "lurebot Enterprise",
+            "url": "https://lure.com.tw/pricing/#lurebot",
+            "description": "測試方案，AI LINE 顧客管理助理。Enterprise · LINE 群組 100 個以上，專人報價。"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 14,
+          "item": {
+            "@type": "Offer",
+            "name": "lurebiz Solo",
+            "url": "https://lure.com.tw/pricing/#lurebiz",
+            "description": "測試方案，AI Google 商家管理。Solo · Google 商家 1 間，NT$1,490。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 1490
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 15,
+          "item": {
+            "@type": "Offer",
+            "name": "lurebiz Starter",
+            "url": "https://lure.com.tw/pricing/#lurebiz",
+            "description": "測試方案，AI Google 商家管理。Starter · Google 商家 3 間，NT$3,990。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 3990
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 16,
+          "item": {
+            "@type": "Offer",
+            "name": "lurebiz Pro",
+            "url": "https://lure.com.tw/pricing/#lurebiz",
+            "description": "測試方案，AI Google 商家管理。Pro · Google 商家 8 間，NT$9,900。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 9900
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 17,
+          "item": {
+            "@type": "Offer",
+            "name": "lurebiz Business",
+            "url": "https://lure.com.tw/pricing/#lurebiz",
+            "description": "測試方案，AI Google 商家管理。Business · Google 商家 25 間，NT$24,900。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 24900
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 18,
+          "item": {
+            "@type": "Offer",
+            "name": "lurebiz Enterprise",
+            "url": "https://lure.com.tw/pricing/#lurebiz",
+            "description": "測試方案，AI Google 商家管理。Enterprise · Google 商家 25 間以上，專人報價。"
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 19,
+          "item": {
+            "@type": "Offer",
+            "name": "luredash Solo",
+            "url": "https://lure.com.tw/pricing/#luredash",
+            "description": "測試方案，AI 廣告分析與管理。Solo · 廣告帳戶 1 個，NT$990。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 990
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 20,
+          "item": {
+            "@type": "Offer",
+            "name": "luredash Starter",
+            "url": "https://lure.com.tw/pricing/#luredash",
+            "description": "測試方案，AI 廣告分析與管理。Starter · 廣告帳戶 3 個，NT$3,990。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 3990
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 21,
+          "item": {
+            "@type": "Offer",
+            "name": "luredash Pro",
+            "url": "https://lure.com.tw/pricing/#luredash",
+            "description": "測試方案，AI 廣告分析與管理。Pro · 廣告帳戶 8 個，NT$9,900。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 9900
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 22,
+          "item": {
+            "@type": "Offer",
+            "name": "luredash Business",
+            "url": "https://lure.com.tw/pricing/#luredash",
+            "description": "測試方案，AI 廣告分析與管理。Business · 廣告帳戶 25 個，NT$29,900。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 29900
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 23,
+          "item": {
+            "@type": "Offer",
+            "name": "luredash Enterprise",
+            "url": "https://lure.com.tw/pricing/#luredash",
+            "description": "測試方案，AI 廣告分析與管理。Enterprise · 廣告帳戶 不限，NT$60,000 起。",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "minPrice": 60000
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 24,
+          "item": {
+            "@type": "Offer",
+            "name": "meimate 手機端",
+            "url": "https://lure.com.tw/pricing/#meimate-plans",
+            "description": "每位設計師每月 NT$680",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 680
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 25,
+          "item": {
+            "@type": "Offer",
+            "name": "meimate 店家端",
+            "url": "https://lure.com.tw/pricing/#meimate-plans",
+            "description": "每間門市每月 NT$1,980",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 1980
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 26,
+          "item": {
+            "@type": "Offer",
+            "name": "meimate 顧客端",
+            "url": "https://lure.com.tw/pricing/#meimate-plans",
+            "description": "搭配設計師端使用，免費",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "price": 0
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 27,
+          "item": {
+            "@type": "Offer",
+            "name": "lurevid",
+            "url": "https://lure.com.tw/pricing/#lurevid",
+            "description": "其他工具月費",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "minPrice": 2490
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 28,
+          "item": {
+            "@type": "Offer",
+            "name": "luremusic",
+            "url": "https://lure.com.tw/pricing/#luremusic",
+            "description": "其他工具月費",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "minPrice": 1990
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 29,
+          "item": {
+            "@type": "Offer",
+            "name": "luresign",
+            "url": "https://lure.com.tw/pricing/#luresign",
+            "description": "其他工具月費",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "minPrice": 1490
+            }
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 30,
+          "item": {
+            "@type": "Offer",
+            "name": "lureline",
+            "url": "https://lure.com.tw/pricing/#lureline",
+            "description": "其他工具月費",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "priceCurrency": "TWD",
+              "unitCode": "MON",
+              "minPrice": 1290
+            }
+          }
         }
       ]
     },
@@ -199,26 +614,42 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "訂閱 AI 工具包含廣告費嗎？",
+          "name": "單訂或選整合方案，每月差多少？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "luredash 的費用是使用工具的費用。廣告平台扣款和專人代操費另計。需要有人替你規劃與投放廣告，可以洽詢專人服務。"
+            "text": "Designer Pro 單訂合計 NT$2,060，方案月費 NT$1,490，每月省 NT$570。Store Pro 單訂合計 NT$3,470，方案月費 NT$2,990，每月省 NT$480。Marketing Solo 與 luredash Solo 同價，每月 NT$990。"
           }
         },
         {
           "@type": "Question",
-          "name": "meimate 怎麼計費？顧客也要付費嗎？",
+          "name": "顧客也要付費嗎？Store Pro 包含設計師手機端嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "門市端每店每月 NT$1,980。設計師端與顧客端一起計費，每位設計師每月 NT$680。顧客人數不列入計算。以 3 位設計師為例，兩個手機端合計每月 NT$2,040。"
+            "text": "搭配 meimate 設計師端，顧客端免費使用。手機端每位設計師每月 NT$680，店家端每間門市每月 NT$1,980。Store Pro 的設計師手機端另計。"
           }
         },
         {
           "@type": "Question",
-          "name": "怎麼開通？會自動扣款嗎？",
+          "name": "怎麼選擇單一產品的方案？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "選擇產品或服務後，透過 LINE 確認費用、付款方式與開通時間。本頁不會收取信用卡資料，也不會自動續訂或扣款。"
+            "text": "設計師可按 Facebook 粉專數選 lurechat，按 LINE 群組數選 lurebot。店長與總部按 Google 商家數選 lurebiz。廣告主、設計師、店長或行銷公司則按廣告帳戶數選 luredash。比較單一產品"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "訂閱 luredash 包含廣告費嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "廣告平台扣款與代操費另計。Solo 適合個人管理 1 個廣告帳戶，團隊功能、AI 分析額度與自動報告受限。需要專人投放，請洽詢數位行銷服務。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "試用會扣款嗎？既有客戶會自動改價嗎？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "本頁只提供試用申請和諮詢，不收取信用卡資料，也不會自動扣款。顧問會先確認試用與報價。既有客戶沿用原訂閱條件。"
           }
         },
         {
@@ -226,7 +657,7 @@
           "name": "門市變多，可以升級嗎？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "請提供產品名稱、目前方案、預計新增的帳號或門市數，以及希望生效的日期。請顧問確認新額度、價差和生效日後，再決定是否升級。"
+            "text": "請告訴顧問目前使用的產品、方案和預計新增的帳號或門市數。確認額度、價差和生效日後，再決定是否升級。"
           }
         },
         {
@@ -234,7 +665,7 @@
           "name": "想取消或不再續訂，該怎麼辦？",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "請向原服務窗口或LINE 顧問提供產品名稱與訂閱方案，確認通知期限、最後使用日和後續款項。取消及退款條件依原合約辦理。"
+            "text": "請向原服務窗口或 LINE 顧問提供產品名稱與方案，確認通知期限、最後使用日和後續款項。取消及退款條件依原合約辦理。"
           }
         }
       ]
@@ -266,237 +697,313 @@
   </header>
   <main id="content" class="prices">
     <section id="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title"><span>方案與價格</span></h1>
-      <p>自己用 AI 管理日常工作，或請專人一起經營。<br>依照團隊人數、門市規模與預算，找到合適的方案。</p>
-      <nav class="pricing-nav" aria-label="方案類別">
-        <a href="#products">單一產品</a>
-        <a href="#meimate-plans">meimate</a>
-        <a href="#other-tools">其他工具</a>
-        <a href="#services">專人服務</a>
+      <h1 id="hero-title"><span>選擇適合你的方案<span class="period">。</span></span></h1>
+      <p>從個人設計師到連鎖品牌，依照你的經營需求，選擇合適的 AI 團隊。</p>
+    </section>
+
+    <section id="recommendations" aria-label="依照身分選擇方案">
+      <nav class="role-options" aria-label="依照身分選擇">
+        <a href="?role=designer#recommendations" data-role-option="designer" data-product="bundle" data-plan="designer-pro" data-source="pricing-role">我是設計師</a>
+        <a href="?role=store#recommendations" data-role-option="store" data-product="bundle" data-plan="store-pro" data-source="pricing-role">我是店家管理者</a>
+        <a href="?role=ads#recommendations" data-role-option="ads" data-product="bundle" data-plan="marketing-solo" data-source="pricing-role">我要管理廣告</a>
+        <a href="?role=enterprise#recommendations" data-role-option="enterprise" data-product="enterprise" data-plan="enterprise" data-source="pricing-role">我是連鎖企業</a>
+      </nav>
+      <div class="role-guidance" aria-live="polite" aria-atomic="true">
+        <p data-guide="designer" hidden><strong>Designer Pro</strong>只想先用一款？<a href="#lurechat">lurechat NT$690 起</a>、<a href="#lurebot">lurebot NT$690 起</a> 或 <a href="#meimate-plans">meimate 手機端 NT$680 起</a></p>
+        <p data-guide="store" hidden><strong>Store Pro</strong>先管理評論？<a href="#lurebiz">lurebiz NT$1,490 起</a>。只需要店務？<a href="#meimate-plans">meimate 店家端 NT$1,980</a></p>
+        <p data-guide="ads" hidden><strong>Marketing Solo</strong>管理多個廣告帳戶？<a href="#luredash">比較 luredash 各級月費與團隊人數</a></p>
+        <p data-guide="enterprise" hidden><strong>企業客製方案</strong>lurebiz 多店管理由專人報價，luredash 不限帳戶每月 NT$60,000 起。<a class="pill primary" href="https://lin.ee/DGhde7E" data-consult data-product="enterprise" data-plan="enterprise" data-plan-label="企業客製方案" data-source="pricing-role" target="_blank" rel="noopener noreferrer">洽詢企業導入</a></p>
+      </div>
+      <div class="offer-grid">
+        <article id="designer-pro" class="offer-card" data-for="designer" aria-labelledby="designer-pro-name">
+          <div class="offer-heading"><span class="pick-label">設計師推薦</span><span>設計師成長方案</span></div>
+          <h2 id="designer-pro-name">Designer Pro</h2>
+          <p class="offer-rate"><strong data-monthly="1490">NT$1,490</strong>／月<span>測試價</span></p>
+          <p class="offer-saving">單訂 NT$2,060 <b>每月省 NT$570</b></p>
+          <p class="offer-reason">每天約 50 元，擁有自己的 AI 工作團隊。</p>
+          <div class="offer-logos"><a href="../lurechat/" aria-label="了解 lurechat Solo"><img src="../assets/lurechat.svg" alt="lurechat"><small>Solo</small></a><a href="../lurebot/" aria-label="了解 lurebot Solo"><img src="../assets/lurebot.svg" alt="lurebot"><small>Solo</small></a><a href="../meimate-b/" aria-label="了解 meimate 手機端"><img src="../assets/meimate.svg" alt="meimate"><small>手機端</small></a></div>
+          <ul><li>AI 私訊客服，1 個 Facebook 粉專</li><li>LINE 顧客管理，暫定 3 個群組</li><li>個人預約與顧客管理</li><li>顧客免費線上預約</li></ul>
+          <p class="offer-scope">每位設計師計費，含 meimate 手機端</p>
+          <a class="pill primary" href="https://lin.ee/DGhde7E" data-trial data-product="bundle" data-plan="designer-pro" data-plan-label="Designer Pro" data-source="recommended-plans" target="_blank" rel="noopener noreferrer">申請試用</a>
+        </article>
+        <article id="store-pro" class="offer-card" data-for="store" aria-labelledby="store-pro-name">
+          <div class="offer-heading"><span class="pick-label">店長推薦</span><span>門市經營方案</span></div>
+          <h2 id="store-pro-name">Store Pro</h2>
+          <p class="offer-rate"><strong data-monthly="2990">NT$2,990</strong>／月<span>測試價</span></p>
+          <p class="offer-saving">單訂 NT$3,470 <b>每月省 NT$480</b></p>
+          <p class="offer-reason">每天約 100 元，從門市營運到顧客口碑，一次管理。</p>
+          <div class="offer-logos"><a href="../beautyos/" aria-label="了解 meimate 店家端"><img src="../assets/meimate.svg" alt="meimate"><small>店家端</small></a><a href="../lurebiz/" aria-label="了解 lurebiz Solo"><img src="../assets/lurebiz.svg" alt="lurebiz"><small>Solo</small></a></div>
+          <ul><li>門市預約、開單與收銀</li><li>薪資計算與抽成管理</li><li>門市營運報表</li><li>Google 評論管理，1 間商家</li></ul>
+          <p class="offer-scope">每間門市計費，設計師手機端另計</p>
+          <a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="bundle" data-plan="store-pro" data-plan-label="Store Pro" data-source="recommended-plans" target="_blank" rel="noopener noreferrer">洽詢方案</a>
+        </article>
+        <article id="marketing-solo" class="offer-card" data-for="ads" aria-labelledby="marketing-solo-name">
+          <div class="offer-heading"><span class="pick-label">廣告主推薦</span><span>廣告管理方案</span></div>
+          <h2 id="marketing-solo-name">Marketing Solo</h2>
+          <p class="offer-rate"><strong data-monthly="990">NT$990</strong>／月<span>測試價</span></p>
+          <p class="offer-saving">與 luredash Solo 同價</p>
+          <p class="offer-reason">每天約 33 元，讓 AI 協助你掌握廣告成效。</p>
+          <div class="offer-logos"><a href="../luredash/" aria-label="了解 luredash Solo"><img src="../assets/luredash.svg" alt="luredash"><small>Solo</small></a></div>
+          <ul><li>管理 1 個廣告帳戶</li><li>廣告成效與成本分析</li><li>異常追蹤</li><li>AI 廣告優化建議</li></ul>
+          <p class="offer-scope">廣告預算另計，Solo 功能有限制</p>
+          <a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="bundle" data-plan="marketing-solo" data-plan-label="Marketing Solo" data-source="recommended-plans" target="_blank" rel="noopener noreferrer">洽詢方案</a>
+        </article>
+      </div>
+      <p class="price-note offer-terms">以上為測試月費，每日費用按 30 天換算。僅開放試用申請與諮詢，既有客戶沿用原訂閱條件。</p>
+      <details class="compare-offers">
+        <summary>比較 3 個方案的完整功能</summary>
+        <p class="scroll-help">左右滑動比較各方案 <span aria-hidden="true">↔</span></p>
+        <div class="price-scroll" tabindex="0" role="region" aria-label="主推方案功能比較">
+          <table>
+            <thead><tr><th scope="col">功能</th><th scope="col">Designer Pro</th><th scope="col">Store Pro</th><th scope="col">Marketing Solo</th></tr></thead>
+            <tbody><tr><th scope="row">AI 私訊客服</th><td><span aria-label="包含" role="img">✓</span></td><td><span aria-label="未包含" role="img">—</span></td><td><span aria-label="未包含" role="img">—</span></td></tr>
+              <tr><th scope="row">LINE 顧客管理</th><td><span aria-label="包含" role="img">✓</span></td><td><span aria-label="未包含" role="img">—</span></td><td><span aria-label="未包含" role="img">—</span></td></tr>
+              <tr><th scope="row">個人預約</th><td><span aria-label="包含" role="img">✓</span></td><td><span aria-label="未包含" role="img">—</span></td><td><span aria-label="未包含" role="img">—</span></td></tr>
+              <tr><th scope="row">店務管理</th><td><span aria-label="未包含" role="img">—</span></td><td><span aria-label="包含" role="img">✓</span></td><td><span aria-label="未包含" role="img">—</span></td></tr>
+              <tr><th scope="row">薪資計算</th><td><span aria-label="未包含" role="img">—</span></td><td><span aria-label="包含" role="img">✓</span></td><td><span aria-label="未包含" role="img">—</span></td></tr>
+              <tr><th scope="row">Google 評論</th><td><span aria-label="未包含" role="img">—</span></td><td><span aria-label="包含" role="img">✓</span></td><td><span aria-label="未包含" role="img">—</span></td></tr>
+              <tr><th scope="row">廣告分析</th><td><span aria-label="未包含" role="img">—</span></td><td><span aria-label="未包含" role="img">—</span></td><td><span aria-label="包含" role="img">✓</span></td></tr>
+              <tr><th scope="row">AI 廣告建議</th><td><span aria-label="未包含" role="img">—</span></td><td><span aria-label="未包含" role="img">—</span></td><td><span aria-label="包含" role="img">✓</span></td></tr></tbody>
+          </table>
+        </div>
+      </details>
+      <nav class="pricing-nav" aria-label="更多方案">
+        <a href="#products">單一產品</a><a href="#meimate-plans">meimate</a><a href="#enterprise">企業方案</a><a href="#services">專人服務</a>
       </nav>
     </section>
 
     <section id="products" aria-labelledby="products-title">
-      <div class="price-heading">
-        <h2 id="products-title">單一產品訂閱</h2>
-      </div>
-      <p class="price-note">月費依產品與方案而定。開通前，先確認團隊人數、門市數與 AI 額度。</p>
-      <a class="price-link" href="#product-terms">比較使用額度與訂閱條件</a>
-      <div class="price-cards">
-        <article data-product="luredash" aria-labelledby="dash-label">
-          <h3 id="dash-label"><img src="../assets/luredash.svg" width="1678" height="324" alt="luredash"></h3>
-          <p>適合自行投放 Meta 廣告的團隊。</p>
-          <p class="quote"><strong data-monthly="3990">NT$3,990</strong><span> 起<span>／月</span></span></p>
-          <ul>
-            <li>多帳號廣告儀表板</li>
-            <li>私訊成本警示、AI 建議</li>
-            <li>入門含 3 人、3 個帳戶</li>
-          </ul>
-          <a class="pill" href="https://lin.ee/DGhde7E" data-consult data-product="luredash" data-plan="starter" data-plan-label="luredash Starter" data-source="pricing" target="_blank" rel="noopener noreferrer">諮詢廣告管理</a>
-          <a class="price-link" href="#luredash">比較 4 種團隊方案</a>
-          <a class="price-link" href="../luredash/">看廣告管理功能</a>
-        </article>
-        <article data-product="lurechat" aria-labelledby="chat-label">
-          <h3 id="chat-label"><img src="../assets/lurechat.svg" width="1604" height="324" alt="lurechat"></h3>
-          <p>適合用 Messenger 接單的門市。</p>
-          <p class="quote"><strong data-monthly="4990">NT$4,990</strong><span> 起<span>／月</span></span></p>
-          <ul>
-            <li>依 Facebook 粉專數計費，入門含 3 個</li>
-            <li>AI 擬稿，確認後送出</li>
-            <li>可開啟近 7 天對話總結</li>
-          </ul>
-          <a class="pill" href="https://lin.ee/DGhde7E" data-product="lurechat" data-source="pricing" data-trial target="_blank" rel="noopener noreferrer">申請試用</a>
-          <a class="price-link" href="#lurechat">比較 3 種粉專方案</a>
-          <a class="price-link" href="../lurechat/">看私訊工作台</a>
-        </article>
-        <article data-product="lurebiz" aria-labelledby="biz-label">
-          <h3 id="biz-label"><img src="../assets/lurebiz.svg" width="1319" height="324" alt="lurebiz"></h3>
-          <p>適合追蹤 Google 評論的店長。</p>
-          <p class="quote"><strong data-monthly="2990">NT$2,990</strong><span> 起<span>／月</span></span></p>
-          <ul>
-            <li>依 Google 商家數計費，入門含 3 個</li>
-            <li>篩選還沒回覆的負評</li>
-            <li>AI 擬稿與負評分析</li>
-          </ul>
-          <a class="pill" href="https://lin.ee/DGhde7E" data-product="lurebiz" data-plan="trial" data-plan-label="lurebiz 評論管理" data-source="pricing" aria-describedby="biz-trial" data-trial target="_blank" rel="noopener noreferrer">申請試用</a>
-          <a class="price-link" href="#lurebiz">比較 3 種商家方案</a>
-          <a class="price-link" href="../lurebiz/">看評論管理功能</a>
-        </article>
-        <article data-product="lurebot" aria-labelledby="bot-label">
-          <h3 id="bot-label"><img src="../assets/lurebot.svg" width="1418" height="324" alt="lurebot"></h3>
-          <p>適合用 LINE 協作的門市團隊。</p>
-          <p class="quote"><strong data-monthly="3990">NT$3,990</strong><span> 起<span>／月</span></span></p>
-          <ul>
-            <li>依 LINE 群組數計費，入門含 10 個</li>
-            <li>AI 協助回覆，真人可接手</li>
-            <li>定期整理群組重點與待辦</li>
-          </ul>
-          <a class="pill" href="https://lin.ee/DGhde7E" data-product="lurebot" data-source="pricing" data-trial target="_blank" rel="noopener noreferrer">申請試用</a>
-          <a class="price-link" href="#lurebot">比較 3 種群組方案</a>
-          <a class="price-link" href="../lurebot/">看 LINE 自動化</a>
-        </article>
-      </div>
-      <div id="product-terms" class="subscription-terms">
-        <h3 id="product-terms-title">單一產品的額度與訂閱條件</h3>
-        <p class="price-note">依各產品入門月費比較。尚未公布的條件，請在申請前向顧問確認。</p>
-        <p class="scroll-help">左右滑動比較 4 款產品 <span aria-hidden="true">↔</span></p>
-        <div class="price-scroll" role="region" aria-labelledby="product-terms-title" tabindex="0">
-          <table>
-            <thead><tr><th scope="col">比較項目</th><th scope="col">luredash</th><th scope="col">lurechat</th><th scope="col">lurebiz</th><th scope="col">lurebot</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">適合對象</th><td>廣告投放團隊</td><td>粉專客服人員</td><td>管理評論的店長</td><td>跨店協作團隊</td></tr>
-              <tr><th scope="row">使用人數</th><td>Starter 3 人</td><td>待確認</td><td>待確認</td><td>待確認</td></tr>
-              <tr><th scope="row">入門管理數量</th><td>3 個廣告帳戶</td><td>3 個 Facebook 粉專</td><td>3 個 Google 商家</td><td>10 個 LINE 群組</td></tr>
-              <tr><th scope="row">可管理門市數</th><td>門市數待確認</td><td>待確認</td><td>按 Google 商家數計算</td><td>待確認</td></tr>
-              <tr><th scope="row">AI 使用額度</th><td>優化建議次數待確認</td><td>擬稿及摘要次數待確認</td><td>試用預設每月擬稿 30 次、負評分析 5 次</td><td>回覆及摘要次數待確認</td></tr>
-              <tr><th scope="row">試用期限</th><td>待確認</td><td>待確認</td><td>預設 14 天</td><td>待確認</td></tr>
-              <tr><th scope="row">超額計費方式</th><td colspan="4"><span>各產品的超額處理與費率尚待確認。</span></td></tr>
-              <tr><th scope="row">是否需要綁約</th><td colspan="4"><span>各產品的合約期限與綁約條件尚待確認。</span></td></tr>
-              <tr><th scope="row">是否包含導入費用</th><td colspan="4"><span>月費是否含導入服務與費用尚待確認。</span></td></tr>
-              <tr><th scope="row">取消訂閱方式</th><td colspan="4"><span>請向原服務窗口或 <a class="price-link" href="https://lin.ee/DGhde7E" data-product="subscription" data-plan="取消或停止續訂" data-plan-label="取消或停止續訂" data-source="pricing" data-consult data-message="您好，我想洽詢取消訂閱，請協助確認通知期限、最後使用日與後續款項。" target="_blank" rel="noopener noreferrer">LINE 顧問</a>提出申請，依合約確認最後使用日與費用。</span></td></tr>
-            </tbody>
-          </table>
+      <div class="price-heading"><h2 id="products-title">單一產品訂閱</h2><a class="price-link" href="#other-tools">其他工具 →</a></div>
+      <p>選擇產品，比較 Solo 到 Enterprise 的使用範圍與測試月費。</p>
+      <nav class="rate-options" aria-label="比較單一產品">
+        <a href="#lurechat" data-rate="lurechat"><img src="../assets/lurechat.svg" alt="lurechat"><span>NT$690 起</span></a>
+        <a href="#lurebot" data-rate="lurebot"><img src="../assets/lurebot.svg" alt="lurebot"><span>NT$690 起</span></a>
+        <a href="#lurebiz" data-rate="lurebiz"><img src="../assets/lurebiz.svg" alt="lurebiz"><span>NT$1,490 起</span></a>
+        <a href="#luredash" data-rate="luredash"><img src="../assets/luredash.svg" alt="luredash"><span>NT$990 起</span></a>
+      </nav>
+      <section id="lurechat" class="rate-panel" data-product="lurechat" aria-labelledby="lurechat-title">
+        <div class="rate-heading">
+          <div><h3 id="lurechat-title"><img src="../assets/lurechat.svg" alt="lurechat"> AI 私訊客服助理</h3>
+          <p>適合個人設計師。 忙著服務客人時，先讓 AI 整理私訊，依價目表和你的語氣擬好回覆。</p></div>
+          <a class="price-link" href="../lurechat/">了解產品 →</a>
         </div>
-      </div>
-      <aside class="price-note trial-note" id="biz-trial" aria-labelledby="trial-title">
-        <strong id="trial-title">lurebiz 試用額度</strong>
-        <p>由管理員開通，AI 擬稿與負評分析分開計次。表列為試用預設值，實際額度以開通設定為準。<a class="price-link" href="https://lin.ee/DGhde7E" data-product="lurebiz" data-plan="lurebiz" data-plan-label="lurebiz 付費方案" data-source="pricing" data-consult="activate" target="_blank" rel="noopener noreferrer">詢問付費方案</a></p>
-      </aside>
-    </section>
-
-    <section id="luredash" class="ruled" data-product="luredash" aria-labelledby="dash-title">
-      <div class="price-heading">
-        <h2 id="dash-title">luredash 團隊方案</h2>
-      </div>
-      <p>依團隊人數、廣告帳戶與 LINE 推播群組數，選擇能同時滿足三項需求的方案。</p>
-      <p class="scroll-help">左右滑動比較 4 種方案 <span aria-hidden="true">↔</span></p>
-      <div class="price-scroll" role="region" aria-labelledby="dash-title" tabindex="0">
-        <table>
-          <thead>
-            <tr><th scope="col">項目</th><th scope="col">Starter</th><th scope="col">Pro</th><th scope="col">Business</th><th scope="col">Enterprise</th></tr>
-          </thead>
+        <table class="rate-table">
+          <thead><tr><th scope="col">方案</th><th scope="col">Facebook 粉專數</th><th scope="col">每月費用</th><th scope="col">諮詢</th></tr></thead>
           <tbody>
-            <tr class="price-row"><th scope="row">每月費用</th><td data-monthly="3990">NT$3,990</td><td data-monthly="9900">NT$9,900</td><td data-monthly="29900">NT$29,900</td><td><span data-monthly="60000">NT$60,000</span> 起</td></tr>
-            <tr><th scope="row">團隊成員</th><td>3 人</td><td>8 人</td><td>25 人</td><td>不限</td></tr>
-            <tr><th scope="row">廣告帳戶</th><td>3 個</td><td>8 個</td><td>25 個</td><td>不限</td></tr>
-            <tr><th scope="row">LINE 推播群組</th><td>10 個</td><td>30 個</td><td>100 個</td><td>不限</td></tr>
-            <tr><th scope="row">洽詢開通</th>
-              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-product="luredash" data-plan="starter" data-plan-label="luredash Starter" data-source="pricing" data-consult target="_blank" rel="noopener noreferrer">諮詢 Starter</a></td>
-              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-product="luredash" data-plan="pro" data-plan-label="luredash Pro" data-source="pricing" data-consult target="_blank" rel="noopener noreferrer">諮詢 Pro</a></td>
-              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-product="luredash" data-plan="business" data-plan-label="luredash Business" data-source="pricing" data-consult target="_blank" rel="noopener noreferrer">諮詢 Business</a></td>
-              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-product="luredash" data-plan="enterprise" data-plan-label="luredash Enterprise" data-source="pricing" data-consult target="_blank" rel="noopener noreferrer">詢問 Enterprise</a></td>
+            <tr data-plan="solo">
+              <th scope="row">Solo</th>
+              <td><span class="rate-unit">Facebook 粉專 </span>1 個</td>
+
+              <td><strong data-monthly="690">NT$690</strong><small>每天約 23 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurechat" data-plan="solo" data-plan-label="lurechat Solo" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="starter">
+              <th scope="row">Starter</th>
+              <td><span class="rate-unit">Facebook 粉專 </span>3 個</td>
+
+              <td><strong data-monthly="1990">NT$1,990</strong><small>每天約 66 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurechat" data-plan="starter" data-plan-label="lurechat Starter" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="pro">
+              <th scope="row">Pro</th>
+              <td><span class="rate-unit">Facebook 粉專 </span>8 個</td>
+
+              <td><strong data-monthly="4990">NT$4,990</strong><small>每天約 166 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurechat" data-plan="pro" data-plan-label="lurechat Pro" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="business">
+              <th scope="row">Business</th>
+              <td><span class="rate-unit">Facebook 粉專 </span>25 個</td>
+
+              <td><strong data-monthly="14900">NT$14,900</strong><small>每天約 497 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurechat" data-plan="business" data-plan-label="lurechat Business" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="enterprise">
+              <th scope="row">Enterprise</th>
+              <td><span class="rate-unit">Facebook 粉專 </span>25 個以上</td>
+
+              <td><strong>專人報價</strong></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurechat" data-plan="enterprise" data-plan-label="lurechat Enterprise" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
             </tr>
           </tbody>
         </table>
-      </div>
-      <p class="price-note">門市數不等於廣告帳戶數。若多店共用帳戶，請先確認團隊權限及 AI 報告用量。廣告投放預算另計，費用與額度以正式報價為準。</p>
-      <a class="price-link" href="../services/ads/">需要團隊協助投放？看廣告代操</a>
-    </section>
-
-    <section id="lurechat" class="ruled unit-pricing" data-product="lurechat" aria-labelledby="lurechat-title">
-      <div class="price-heading">
-        <h2 id="lurechat-title">lurechat 粉專方案</h2>
-        <a class="price-link" href="../lurechat/">看產品功能</a>
-      </div>
-      <p>依 Facebook 粉專數計費。例如管理 5 個粉專，適用 Pro。</p>
-      <p class="scroll-help">左右滑動比較 3 種方案 <span aria-hidden="true">↔</span></p>
-      <div class="price-scroll" role="region" aria-labelledby="lurechat-title" tabindex="0">
-        <table>
-          <thead>
-            <tr><th scope="col">項目</th><th scope="col">Starter</th><th scope="col">Pro</th><th scope="col">Business</th></tr>
-          </thead>
+        <p class="price-note">依 Facebook 粉專數計費，個人設計師可從 Solo 開始。</p>
+      </section>
+      <section id="lurebot" class="rate-panel" data-product="lurebot" aria-labelledby="lurebot-title">
+        <div class="rate-heading">
+          <div><h3 id="lurebot-title"><img src="../assets/lurebot.svg" alt="lurebot"> AI LINE 顧客管理助理</h3>
+          <p>適合個人設計師。 在現有 LINE 私人群組整理顧客提問和待辦，顧客不用另加官方帳號。</p></div>
+          <a class="price-link" href="../lurebot/">了解產品 →</a>
+        </div>
+        <table class="rate-table">
+          <thead><tr><th scope="col">方案</th><th scope="col">LINE 群組數</th><th scope="col">每月費用</th><th scope="col">諮詢</th></tr></thead>
           <tbody>
-            <tr class="price-row"><th scope="row">每月費用</th><td data-monthly="4990">NT$4,990</td><td data-monthly="11900">NT$11,900</td><td data-monthly="34900">NT$34,900</td></tr>
-            <tr><th scope="row">Facebook 粉專</th><td>最多 3 個</td><td>最多 8 個</td><td>最多 25 個</td></tr>
-            <tr><th scope="row">洽詢開通</th>
-              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurechat" data-plan="starter" data-plan-label="lurechat Starter" data-message="您好，我想了解 lurechat Starter 方案，每月 NT$4,990，最多管理 3 個 Facebook 粉專。請問如何開通？" data-source="pricing" target="_blank" rel="noopener noreferrer" aria-label="洽詢 lurechat Starter">洽詢 Starter</a></td>
-              <td><a class="pill" href="https://lin.ee/DGhde7E" data-consult data-product="lurechat" data-plan="pro" data-plan-label="lurechat Pro" data-message="您好，我想了解 lurechat Pro 方案，每月 NT$11,900，最多管理 8 個 Facebook 粉專。請問如何開通？" data-source="pricing" target="_blank" rel="noopener noreferrer" aria-label="洽詢 lurechat Pro">洽詢 Pro</a></td>
-              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurechat" data-plan="business" data-plan-label="lurechat Business" data-message="您好，我想了解 lurechat Business 方案，每月 NT$34,900，最多管理 25 個 Facebook 粉專。請問如何開通？" data-source="pricing" target="_blank" rel="noopener noreferrer" aria-label="洽詢 lurechat Business">洽詢 Business</a></td>
+            <tr data-plan="solo">
+              <th scope="row">Solo</th>
+              <td><span class="rate-unit">LINE 群組 </span>3 個（暫定）</td>
+
+              <td><strong data-monthly="690">NT$690</strong><small>每天約 23 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebot" data-plan="solo" data-plan-label="lurebot Solo" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="starter">
+              <th scope="row">Starter</th>
+              <td><span class="rate-unit">LINE 群組 </span>10 個</td>
+
+              <td><strong data-monthly="1990">NT$1,990</strong><small>每天約 66 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebot" data-plan="starter" data-plan-label="lurebot Starter" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="pro">
+              <th scope="row">Pro</th>
+              <td><span class="rate-unit">LINE 群組 </span>30 個</td>
+
+              <td><strong data-monthly="4990">NT$4,990</strong><small>每天約 166 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebot" data-plan="pro" data-plan-label="lurebot Pro" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="business">
+              <th scope="row">Business</th>
+              <td><span class="rate-unit">LINE 群組 </span>100 個</td>
+
+              <td><strong data-monthly="14900">NT$14,900</strong><small>每天約 497 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebot" data-plan="business" data-plan-label="lurebot Business" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="enterprise">
+              <th scope="row">Enterprise</th>
+              <td><span class="rate-unit">LINE 群組 </span>100 個以上</td>
+
+              <td><strong>專人報價</strong></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebot" data-plan="enterprise" data-plan-label="lurebot Enterprise" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
             </tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section id="lurebiz" class="ruled unit-pricing" data-product="lurebiz" aria-labelledby="lurebiz-title">
-      <div class="price-heading">
-        <h2 id="lurebiz-title">lurebiz 商家方案</h2>
-        <a class="price-link" href="../lurebiz/">看產品功能</a>
-      </div>
-      <p>依 Google 商家數計費。每個 Google 商家檔案計為 1 個商家。例如同一個帳號管理 5 個商家檔案，適用 Pro。</p>
-      <p class="scroll-help">左右滑動比較 3 種方案 <span aria-hidden="true">↔</span></p>
-      <div class="price-scroll" role="region" aria-labelledby="lurebiz-title" tabindex="0">
-        <table>
-          <thead>
-            <tr><th scope="col">項目</th><th scope="col">Starter</th><th scope="col">Pro</th><th scope="col">Business</th></tr>
-          </thead>
+        <p class="price-note">Solo 的群組數暫定，開通前請確認可用群組和自動回覆範圍。</p>
+      </section>
+      <section id="lurebiz" class="rate-panel" data-product="lurebiz" aria-labelledby="lurebiz-title">
+        <div class="rate-heading">
+          <div><h3 id="lurebiz-title"><img src="../assets/lurebiz.svg" alt="lurebiz"> AI Google 商家管理</h3>
+          <p>適合店長、門市管理者、企業總部。 集中追蹤各店 Google 評論與負評，讓店長和總部掌握服務品質。</p></div>
+          <a class="price-link" href="../lurebiz/">了解產品 →</a>
+        </div>
+        <table class="rate-table">
+          <thead><tr><th scope="col">方案</th><th scope="col">Google 商家數</th><th scope="col">每月費用</th><th scope="col">諮詢</th></tr></thead>
           <tbody>
-            <tr class="price-row"><th scope="row">每月費用</th><td data-monthly="2990">NT$2,990</td><td data-monthly="6900">NT$6,900</td><td data-monthly="19900">NT$19,900</td></tr>
-            <tr><th scope="row">Google 商家</th><td>最多 3 個</td><td>最多 8 個</td><td>最多 25 個</td></tr>
-            <tr><th scope="row">洽詢開通</th>
-              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebiz" data-plan="starter" data-plan-label="lurebiz Starter" data-message="您好，我想了解 lurebiz Starter 方案，每月 NT$2,990，最多管理 3 個 Google 商家。請問如何開通？" data-source="pricing" target="_blank" rel="noopener noreferrer" aria-label="洽詢 lurebiz Starter">洽詢 Starter</a></td>
-              <td><a class="pill" href="https://lin.ee/DGhde7E" data-consult data-product="lurebiz" data-plan="pro" data-plan-label="lurebiz Pro" data-message="您好，我想了解 lurebiz Pro 方案，每月 NT$6,900，最多管理 8 個 Google 商家。請問如何開通？" data-source="pricing" target="_blank" rel="noopener noreferrer" aria-label="洽詢 lurebiz Pro">洽詢 Pro</a></td>
-              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebiz" data-plan="business" data-plan-label="lurebiz Business" data-message="您好，我想了解 lurebiz Business 方案，每月 NT$19,900，最多管理 25 個 Google 商家。請問如何開通？" data-source="pricing" target="_blank" rel="noopener noreferrer" aria-label="洽詢 lurebiz Business">洽詢 Business</a></td>
+            <tr data-plan="solo">
+              <th scope="row">Solo</th>
+              <td><span class="rate-unit">Google 商家 </span>1 間</td>
+
+              <td><strong data-monthly="1490">NT$1,490</strong><small>每天約 50 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebiz" data-plan="solo" data-plan-label="lurebiz Solo" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="starter">
+              <th scope="row">Starter</th>
+              <td><span class="rate-unit">Google 商家 </span>3 間</td>
+
+              <td><strong data-monthly="3990">NT$3,990</strong><small>每天約 133 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebiz" data-plan="starter" data-plan-label="lurebiz Starter" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="pro">
+              <th scope="row">Pro</th>
+              <td><span class="rate-unit">Google 商家 </span>8 間</td>
+
+              <td><strong data-monthly="9900">NT$9,900</strong><small>每天約 330 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebiz" data-plan="pro" data-plan-label="lurebiz Pro" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="business">
+              <th scope="row">Business</th>
+              <td><span class="rate-unit">Google 商家 </span>25 間</td>
+
+              <td><strong data-monthly="24900">NT$24,900</strong><small>每天約 830 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebiz" data-plan="business" data-plan-label="lurebiz Business" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="enterprise">
+              <th scope="row">Enterprise</th>
+              <td><span class="rate-unit">Google 商家 </span>25 間以上</td>
+
+              <td><strong>專人報價</strong></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebiz" data-plan="enterprise" data-plan-label="lurebiz Enterprise" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
             </tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section id="lurebot" class="ruled unit-pricing" data-product="lurebot" aria-labelledby="lurebot-title">
-      <div class="price-heading">
-        <h2 id="lurebot-title">lurebot 群組方案</h2>
-        <a class="price-link" href="../lurebot/">看產品功能</a>
-      </div>
-      <p>客戶不用另加官方帳號為好友。依 LINE 群組數計費，管理 20 個群組可選 Pro。</p>
-      <p class="scroll-help">左右滑動比較 3 種方案 <span aria-hidden="true">↔</span></p>
-      <div class="price-scroll" role="region" aria-labelledby="lurebot-title" tabindex="0">
-        <table>
-          <thead>
-            <tr><th scope="col">項目</th><th scope="col">Starter</th><th scope="col">Pro</th><th scope="col">Business</th></tr>
-          </thead>
+        <p class="price-note">依 Google 商家數計費。連鎖總部可洽詢多店管理與導入。</p>
+      </section>
+      <section id="luredash" class="rate-panel" data-product="luredash" aria-labelledby="luredash-title">
+        <div class="rate-heading">
+          <div><h3 id="luredash-title"><img src="../assets/luredash.svg" alt="luredash"> AI 廣告分析與管理</h3>
+          <p>適合廣告主、設計師、店長、行銷公司。 比較廣告成本，追蹤異常，參考 AI 建議調整投放。廣告預算另計。</p></div>
+          <a class="price-link" href="../luredash/">了解產品 →</a>
+        </div>
+        <table class="rate-table">
+          <thead><tr><th scope="col">方案</th><th scope="col">廣告帳戶數</th><th class="team-quota" scope="col">團隊成員</th><th class="team-quota" scope="col">LINE 推播群組</th><th scope="col">每月費用</th><th scope="col">諮詢</th></tr></thead>
           <tbody>
-            <tr class="price-row"><th scope="row">每月費用</th><td data-monthly="3990">NT$3,990</td><td data-monthly="9900">NT$9,900</td><td data-monthly="29900">NT$29,900</td></tr>
-            <tr><th scope="row">LINE 群組</th><td>最多 10 個</td><td>最多 30 個</td><td>最多 100 個</td></tr>
-            <tr><th scope="row">洽詢開通</th>
-              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebot" data-plan="starter" data-plan-label="lurebot Starter" data-message="您好，我想了解 lurebot Starter 方案，每月 NT$3,990，最多管理 10 個 LINE 群組。請問如何開通？" data-source="pricing" target="_blank" rel="noopener noreferrer" aria-label="洽詢 lurebot Starter">洽詢 Starter</a></td>
-              <td><a class="pill" href="https://lin.ee/DGhde7E" data-consult data-product="lurebot" data-plan="pro" data-plan-label="lurebot Pro" data-message="您好，我想了解 lurebot Pro 方案，每月 NT$9,900，最多管理 30 個 LINE 群組。請問如何開通？" data-source="pricing" target="_blank" rel="noopener noreferrer" aria-label="洽詢 lurebot Pro">洽詢 Pro</a></td>
-              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebot" data-plan="business" data-plan-label="lurebot Business" data-message="您好，我想了解 lurebot Business 方案，每月 NT$29,900，最多管理 100 個 LINE 群組。請問如何開通？" data-source="pricing" target="_blank" rel="noopener noreferrer" aria-label="洽詢 lurebot Business">洽詢 Business</a></td>
+            <tr data-plan="solo">
+              <th scope="row">Solo</th>
+              <td><span class="rate-unit">廣告帳戶 </span>1 個<small class="team-mobile">個人使用 · 推播依開通設定</small></td>
+              <td class="team-quota">個人使用</td><td class="team-quota">依開通設定</td>
+              <td><strong data-monthly="990">NT$990</strong><small>每天約 33 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="luredash" data-plan="solo" data-plan-label="luredash Solo" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="starter">
+              <th scope="row">Starter</th>
+              <td><span class="rate-unit">廣告帳戶 </span>3 個<small class="team-mobile">3 人 · 推播10 個</small></td>
+              <td class="team-quota">3 人</td><td class="team-quota">10 個</td>
+              <td><strong data-monthly="3990">NT$3,990</strong><small>每天約 133 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="luredash" data-plan="starter" data-plan-label="luredash Starter" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="pro">
+              <th scope="row">Pro</th>
+              <td><span class="rate-unit">廣告帳戶 </span>8 個<small class="team-mobile">8 人 · 推播30 個</small></td>
+              <td class="team-quota">8 人</td><td class="team-quota">30 個</td>
+              <td><strong data-monthly="9900">NT$9,900</strong><small>每天約 330 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="luredash" data-plan="pro" data-plan-label="luredash Pro" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="business">
+              <th scope="row">Business</th>
+              <td><span class="rate-unit">廣告帳戶 </span>25 個<small class="team-mobile">25 人 · 推播100 個</small></td>
+              <td class="team-quota">25 人</td><td class="team-quota">100 個</td>
+              <td><strong data-monthly="29900">NT$29,900</strong><small>每天約 997 元</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="luredash" data-plan="business" data-plan-label="luredash Business" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
+            </tr>
+            <tr data-plan="enterprise">
+              <th scope="row">Enterprise</th>
+              <td><span class="rate-unit">廣告帳戶 </span>不限<small class="team-mobile">不限 · 推播不限</small></td>
+              <td class="team-quota">不限</td><td class="team-quota">不限</td>
+              <td><strong data-monthly="60000">NT$60,000 起</strong><small>每天約 2,000 元起</small></td>
+              <td><a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="luredash" data-plan="enterprise" data-plan-label="luredash Enterprise" data-source="single-prices" target="_blank" rel="noopener noreferrer">洽詢</a></td>
             </tr>
           </tbody>
         </table>
-      </div>
+        <p class="price-note">Solo 限個人使用，團隊功能、AI 分析額度與自動報告受限。Enterprise 不限廣告帳戶數，依導入需求報價。</p>
+      </section>
+      <div id="product-terms" class="price-note">開通前，顧問會說明試用期限、使用人數、AI 額度、超額費用、綁約與導入費。<a class="price-link" href="#cancel">取消訂閱方式</a></div>
+      <p id="biz-trial" class="price-note">lurebiz 試用預設為 14 天，每月可擬稿 30 次、分析負評 5 次。實際試用額度依開通設定，付費方案另計。</p>
     </section>
 
     <section id="meimate-plans" class="ruled" aria-labelledby="meimate-title">
-      <div class="price-heading">
-        <h2 id="meimate-title">meimate 店務及預約系統</h2>
-      </div>
-      <p>依門市數或設計師人數試算月費。顧客使用預約功能，不另按顧客人數計費。</p>
+      <div class="price-heading"><h2 id="meimate-title">meimate 店務及預約系統</h2></div>
+      <p>店家端與手機端分開計費。顧客端搭配設計師端免費使用。</p>
       <div class="price-cards meimate-rates">
-        <article data-product="meimate-store" aria-labelledby="store-rate">
-          <h3 id="store-rate">門市端</h3>
-          <p>管理薪資抽成、預約、開單與結帳，查看營運報表。</p>
-          <p class="quote"><strong data-monthly="1980">NT$1,980</strong> 每店／月</p>
-          <div class="rate-calc" hidden>
-            <label for="store-qty">門市數</label>
-            <input id="store-qty" type="number" min="1" step="1" inputmode="numeric" value="1">
-            <output for="store-qty"></output>
-          </div>
-          <a class="pill" href="https://lin.ee/DGhde7E" data-consult data-product="meimate-store" data-plan="meimate-store" data-plan-label="meimate 門市端" data-source="pricing" target="_blank" rel="noopener noreferrer">洽詢門市端</a>
-          <div class="rate-detail"><a class="price-link" href="../beautyos/">看店務管理</a></div>
-        </article>
         <article data-product="meimate-b" aria-labelledby="mobile-rate">
-          <h3 id="mobile-rate">設計師端＋顧客端</h3>
-          <p>設計師管理行程，顧客用手機選時段。兩端一起計費。</p>
-          <p class="quote"><strong data-monthly="680">NT$680</strong> 每位設計師／月</p>
+          <h3 id="mobile-rate">meimate 手機端</h3>
+          <p>設計師管理個人預約、顧客資料與服務紀錄，顧客可免費選擇時段。</p>
+          <p class="quote"><strong data-monthly="680">NT$680</strong> 每位設計師／月 · 每天約 23 元</p>
           <div class="rate-calc" hidden>
             <label for="designer-qty">設計師人數</label>
             <input id="designer-qty" type="number" min="1" step="1" inputmode="numeric" value="3">
             <output for="designer-qty"></output>
           </div>
-          <a class="pill" href="https://lin.ee/DGhde7E" data-consult data-product="meimate-b" data-plan="meimate-mobile" data-plan-label="meimate 設計師端＋顧客端" data-source="pricing" target="_blank" rel="noopener noreferrer">洽詢設計師端＋顧客端</a>
+          <a class="pill primary" href="https://lin.ee/DGhde7E" data-consult data-product="meimate-b" data-plan="meimate-mobile" data-plan-label="meimate 手機端" data-source="pricing" target="_blank" rel="noopener noreferrer">洽詢手機端</a>
           <div class="rate-detail"><a class="price-link" href="../meimate-b/">看設計師端</a><a class="price-link" href="../meimate-c/">看顧客端</a></div>
+        </article>
+        <article data-product="meimate-store" aria-labelledby="store-rate">
+          <h3 id="store-rate">meimate 店家端</h3>
+          <p>店長管理全店預約、打帳單、結帳與薪資抽成，查看各式營運報表。</p>
+          <p class="quote"><strong data-monthly="1980">NT$1,980</strong> 每間門市／月 · 每天約 66 元</p>
+          <div class="rate-calc" hidden>
+            <label for="store-qty">門市數</label>
+            <input id="store-qty" type="number" min="1" step="1" inputmode="numeric" value="1">
+            <output for="store-qty"></output>
+          </div>
+          <a class="pill primary" href="https://lin.ee/DGhde7E" data-consult data-product="meimate-store" data-plan="meimate-store" data-plan-label="meimate 店家端" data-source="pricing" target="_blank" rel="noopener noreferrer">洽詢店家端</a>
+          <div class="rate-detail"><a class="price-link" href="../beautyos/">看店家端</a></div>
         </article>
       </div>
     </section>
@@ -534,9 +1041,16 @@
       <a class="price-link" href="../ai/#catalog">看其他工具功能</a>
     </section>
 
+    <section id="enterprise" class="enterprise" aria-labelledby="enterprise-title">
+      <div><h2 id="enterprise-title">企業客製方案</h2>
+        <p>大量帳號、多店管理或跨品牌協作，顧問會依門市數、帳號數與客製需求，協助規劃權限和導入流程。</p>
+        <p>luredash Enterprise 不限廣告帳戶，每月 NT$60,000 起。其餘產品由專人報價。</p></div>
+      <a class="pill primary" href="https://lin.ee/DGhde7E" data-consult data-product="enterprise" data-plan="enterprise" data-plan-label="企業客製方案" data-source="enterprise" target="_blank" rel="noopener noreferrer">洽詢企業導入</a>
+    </section>
+
     <section id="services" class="ruled" aria-labelledby="services-title">
       <div class="price-heading">
-        <h2 id="services-title">專人服務</h2>
+        <h2 id="services-title">真人數位行銷服務</h2>
       </div>
       <p>想把工作交給專人處理？點選服務名稱查看合作流程，AI 工具可另行搭配。</p>
       <dl class="service-list">
@@ -625,24 +1139,32 @@
       <h2 id="faq-title">計費常見問題</h2>
       <div class="answers">
         <details open>
-          <summary>訂閱 AI 工具包含廣告費嗎？</summary>
-          <p>luredash 的費用是使用工具的費用。廣告平台扣款和專人代操費另計。需要有人替你規劃與投放廣告，可以<a class="price-link" href="#services">洽詢專人服務</a></p>
+          <summary>單訂或選整合方案，每月差多少？</summary>
+          <p>Designer Pro 單訂合計 NT$2,060，方案月費 NT$1,490，每月省 NT$570。Store Pro 單訂合計 NT$3,470，方案月費 NT$2,990，每月省 NT$480。Marketing Solo 與 luredash Solo 同價，每月 NT$990。</p>
         </details>
         <details>
-          <summary>meimate 怎麼計費？顧客也要付費嗎？</summary>
-          <p>門市端每店每月 NT$1,980。設計師端與顧客端一起計費，每位設計師每月 NT$680。顧客人數不列入計算。以 3 位設計師為例，兩個手機端合計每月 NT$2,040。</p>
+          <summary>顧客也要付費嗎？Store Pro 包含設計師手機端嗎？</summary>
+          <p>搭配 meimate 設計師端，顧客端免費使用。手機端每位設計師每月 NT$680，店家端每間門市每月 NT$1,980。Store Pro 的設計師手機端另計。</p>
         </details>
         <details>
-          <summary>怎麼開通？會自動扣款嗎？</summary>
-          <p>選擇產品或服務後，透過 LINE 確認費用、付款方式與開通時間。本頁不會收取信用卡資料，也不會自動續訂或扣款。</p>
+          <summary>怎麼選擇單一產品的方案？</summary>
+          <p>設計師可按 Facebook 粉專數選 lurechat，按 LINE 群組數選 lurebot。店長與總部按 Google 商家數選 lurebiz。廣告主、設計師、店長或行銷公司則按廣告帳戶數選 luredash。<a class="price-link" href="#products">比較單一產品</a></p>
+        </details>
+        <details>
+          <summary>訂閱 luredash 包含廣告費嗎？</summary>
+          <p>廣告平台扣款與代操費另計。Solo 適合個人管理 1 個廣告帳戶，團隊功能、AI 分析額度與自動報告受限。需要專人投放，請<a class="price-link" href="#services">洽詢數位行銷服務</a>。</p>
+        </details>
+        <details>
+          <summary>試用會扣款嗎？既有客戶會自動改價嗎？</summary>
+          <p>本頁只提供試用申請和諮詢，不收取信用卡資料，也不會自動扣款。顧問會先確認試用與報價。既有客戶沿用原訂閱條件。</p>
         </details>
         <details>
           <summary>門市變多，可以升級嗎？</summary>
-          <p>請提供產品名稱、目前方案、預計新增的帳號或門市數，以及希望生效的日期。請顧問確認新額度、價差和生效日後，再決定是否升級。</p>
+          <p>請告訴顧問目前使用的產品、方案和預計新增的帳號或門市數。確認額度、價差和生效日後，再決定是否升級。</p>
         </details>
         <details id="cancel">
           <summary>想取消或不再續訂，該怎麼辦？</summary>
-          <p>請向原服務窗口或<a class="price-link" href="https://lin.ee/DGhde7E" data-product="subscription" data-plan="取消或停止續訂" data-plan-label="取消或停止續訂" data-source="pricing" data-consult data-message="您好，我想洽詢取消訂閱，請協助確認通知期限、最後使用日與後續款項。" target="_blank" rel="noopener noreferrer">LINE 顧問</a>提供產品名稱與訂閱方案，確認通知期限、最後使用日和後續款項。取消及退款條件依原合約辦理。</p>
+          <p>請向原服務窗口或 <a class="price-link" href="https://lin.ee/DGhde7E" data-product="subscription" data-plan="cancel" data-consult data-message="您好，我想洽詢取消訂閱，請協助確認通知期限、最後使用日與後續款項。" target="_blank" rel="noopener noreferrer">LINE 顧問</a>提供產品名稱與方案，確認通知期限、最後使用日和後續款項。取消及退款條件依原合約辦理。</p>
         </details>
       </div>
     </section>
@@ -652,7 +1174,7 @@
     <div class="footer-main">
       <div><a href="../" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" width="1280" height="360" src="../lure-ai.svg" alt="lure.ai"></a><p>吸引力 AI 數位科技</p><p>美業 AI 營運平台</p><address>台北市中山區南京東路二段53號2樓<br><a href="tel:+886225223061">02-2522-3061</a></address></div>
       <div><b>你的 AI 員工</b><a href="../luredash/">luredash</a><a href="../lurechat/">lurechat</a><a href="../lurebiz/">lurebiz</a><a href="../lurebot/">lurebot</a></div>
-      <div><b>方案與價格</b><a href="#luredash">luredash 團隊方案</a><a href="#lurechat">lurechat 粉專方案</a><a href="#lurebiz">lurebiz 商家方案</a><a href="#lurebot">lurebot 群組方案</a><a href="#meimate-plans">meimate 月費</a><a href="#social">社群經營比較</a><a href="#faq">計費常見問題</a></div>
+      <div><b>方案與價格</b><a href="#luredash">luredash 廣告帳戶方案</a><a href="#lurechat">lurechat 粉專方案</a><a href="#lurebiz">lurebiz 商家方案</a><a href="#lurebot">lurebot 群組方案</a><a href="#meimate-plans">meimate 月費</a><a href="#social">社群經營比較</a><a href="#faq">計費常見問題</a></div>
       <div><b>更多服務</b><a href="../marketing/">數位行銷</a><a href="../systems/">店務及預約系統</a><a href="../blog/">知識庫</a></div>
     </div>
     <div class="footer-end"><span>© 2027 LURE AI MARTECH</span><a href="../sitemap/">網站導覽</a><a href="../security/#privacy">隱私權政策</a><a href="../security/#terms">服務條款</a><a href="../security/">資料安全</a><a href="../security/#refunds">取消及退款政策</a><a href="../security/#contact">聯絡我們</a><a href="#top">回到頂部 ↑</a></div>
@@ -662,12 +1184,12 @@
   <form method="dialog"><button class="dialog-close" aria-label="關閉登入選單">×</button></form>
   <h2 class="dialog-title" id="login-title">選擇要登入的產品</h2>
   <div class="login-items">
-      <a href="https://luredash.lure.com.tw/" target="_blank" rel="noopener"><img src="../assets/luredash.svg" alt="luredash">AI 廣告專員</a>
-      <a href="https://lurechat.lure.com.tw/" target="_blank" rel="noopener"><img src="../assets/lurechat.svg" alt="lurechat">AI 客服專員</a>
-      <a href="https://lurebiz.lure.com.tw/" target="_blank" rel="noopener"><img src="../assets/lurebiz.svg" alt="lurebiz">AI 評論專員</a>
-      <a href="https://lurebot.lure.com.tw/" target="_blank" rel="noopener"><img src="../assets/lurebot.svg" alt="lurebot">AI LINE 助理</a>
-      <a href="https://bos.lure.com.tw/order/create" target="_blank" rel="noopener"><img src="../assets/meimate.svg" alt="meimate">門市端</a>
-      <a href="https://designer.lure.com.tw/#/login" target="_blank" rel="noopener"><img src="../assets/meimate.svg" alt="meimate">設計師端</a>
+      <a href="https://luredash.lure.com.tw/" target="_blank" rel="noopener"><img src="../assets/luredash.svg" alt="luredash">AI 廣告分析與管理</a>
+      <a href="https://lurechat.lure.com.tw/" target="_blank" rel="noopener"><img src="../assets/lurechat.svg" alt="lurechat">AI 私訊客服助理</a>
+      <a href="https://lurebiz.lure.com.tw/" target="_blank" rel="noopener"><img src="../assets/lurebiz.svg" alt="lurebiz">AI Google 商家管理</a>
+      <a href="https://lurebot.lure.com.tw/" target="_blank" rel="noopener"><img src="../assets/lurebot.svg" alt="lurebot">AI LINE 顧客管理助理</a>
+      <a href="https://bos.lure.com.tw/order/create" target="_blank" rel="noopener"><img src="../assets/meimate.svg" alt="meimate">店家端</a>
+      <a href="https://designer.lure.com.tw/#/login" target="_blank" rel="noopener"><img src="../assets/meimate.svg" alt="meimate">手機端（設計師）</a>
       <a href="https://customer.lure.com.tw/" target="_blank" rel="noopener"><img src="../assets/meimate.svg" alt="meimate">顧客端</a>
   </div>
 </dialog>

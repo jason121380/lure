@@ -1,6 +1,57 @@
 (() => {
   const page = document.querySelector('.prices');
-  const money = amount => 'NT$' + amount.toLocaleString('zh-TW');
+  const {money, products, services} = window.lurePricing;
+  const roles = [...page.querySelectorAll('[data-role-option]')];
+  const cards = [...page.querySelectorAll('.offer-card')];
+  const switches = [...page.querySelectorAll('[data-rate]')];
+  const guides = page.querySelectorAll('[data-guide]');
+  const panels = page.querySelectorAll('.rate-panel');
+  const preferred = {designer:'lurechat',store:'lurebiz',ads:'luredash',enterprise:'lurebiz'};
+  const select = (el, active) => {
+    if (active) el.setAttribute('aria-current','true');
+    else el.removeAttribute('aria-current');
+  };
+  function showProduct(name) {
+    switches.forEach(link => select(link,link.dataset.rate===name));
+    panels.forEach(panel => panel.hidden = panel.id !== name);
+  }
+  function syncView() {
+    const url = new URL(location.href);
+    const key = url.searchParams.get('role');
+    const role = Object.hasOwn(preferred,key) ? key : '';
+    document.body.dataset.role = role;
+    roles.forEach(link => select(link,link.dataset.roleOption===role));
+    cards.forEach(card => card.classList.toggle('recommended', card.dataset.for===role));
+    guides.forEach(guide => guide.hidden = guide.dataset.guide !== role);
+    const target = url.hash.slice(1);
+    showProduct(Object.hasOwn(products,target) ? target : preferred[role] || 'lurechat');
+  }
+  // All links remain standard deep links when opened in a new tab or without JS.
+  page.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    if (link.dataset.roleOption) {
+      event.preventDefault();
+      const url = new URL(location.href);
+      url.searchParams.set('role',link.dataset.roleOption);
+      url.hash = 'recommendations';
+      if (url.href !== location.href) history.pushState(null,'',url);
+      syncView();
+    } else if (link.dataset.rate) {
+      event.preventDefault();
+      if (link.hash !== location.hash) history.pushState(null,'',link.hash);
+      showProduct(link.dataset.rate);
+    }
+  });
+  // Reveal hidden anchors before the browser handles jumps, including footer links.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && !event.defaultPrevented && Object.hasOwn(products,link.hash.slice(1))) showProduct(link.hash.slice(1));
+  });
+  window.addEventListener('popstate',syncView);
+  window.addEventListener('hashchange',syncView);
+  syncView();
+
   page.querySelectorAll('.meimate-rates article').forEach(card => {
     const rate = Number(card.querySelector('[data-monthly]').dataset.monthly);
     const input = card.querySelector('input');
@@ -29,7 +80,7 @@
   const invalid = page.querySelector('#cost-error');
   function calculateBudget() {
     const amount = spend.valueAsNumber;
-    const valid = Number.isSafeInteger(amount) && amount >= 0 && Number.isSafeInteger(amount * 2 + 20000);
+    const valid = Number.isSafeInteger(amount) && amount >= 0 && Number.isSafeInteger(amount * 2 + Math.max(...services.social));
     const base = Number(monthlyRates[tier.selectedIndex].dataset.monthly);
     const fee = Math.round(amount * 0.2);
     invalid.hidden = valid;

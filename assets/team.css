@@ -122,3 +122,5 @@
   .catalog-links .pill{padding-inline:12px}
 }
 @media(max-width:380px){.catalog-heading{flex-wrap:wrap}}
+.role-detail .role-market{font-size:14px;margin-top:12px;line-height:1.65;text-wrap:pretty}
+.role-detail .actions .plain-link{flex-basis:100%;padding-inline:0;gap:6px}
