@@ -223,3 +223,7 @@ body[data-product] :focus-visible,body[data-product] #consult-message:focus{outl
 .login-items a:after{content:'↗';margin-left:auto}
 .login-items a:hover{color:var(--ink);background:var(--paper)}
 @media(max-width:360px){.login-items a{gap:9px;font-size:13px}.login-items img{width:87px}}
+#nav a[aria-current="page"]{font-weight:700}
+@media(min-width:961px) and (max-width:1160px){
+  #nav[aria-label="主選單"]{font-size:13px;gap:16px}
+}

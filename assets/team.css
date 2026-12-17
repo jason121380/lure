@@ -47,3 +47,38 @@
   .role-detail figure{min-height:46vw}
   #hero h1{font-size:min(9.86vw,53px)}
 }
+
+/* Entry points to the three independent guides. */
+.home-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,22px);margin-top:34px}
+.home-paths>a{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--edge);padding:clamp(21px,2.1vw,34px);transition:box-shadow .3s,border-color .3s}
+.home-paths span,.home-paths b{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.4}
+.home-paths span{font-weight:700}
+.home-paths svg{stroke:var(--brand);stroke-width:1.65;fill:none;width:23px;height:23px;stroke-linejoin:round;stroke-linecap:round}
+.home-paths h3{margin:32px 0 12px;font-size:clamp(19px,1.55vw,25px);line-height:1.47}
+.home-paths p{font-size:clamp(15px,1.1vw,17px);margin-bottom:32px}
+.home-paths b{margin-top:auto;font-weight:500}
+.home-paths i{font-size:18px;font-style:normal;transition:transform .24s}
+@media(hover:hover){
+  .home-paths>a:hover{border-color:#dcdcd8;box-shadow:0 9px 32px -16px #1112}
+  .home-paths>a:hover i{transform:translateX(4px)}
+}
+.needs-help{margin-top:26px;border-bottom:1px solid var(--line)}
+.needs-help h2{margin-top:24px}
+.needs-help[open]{padding-bottom:38px}
+.division-page .division-head{margin-top:clamp(48px,5vw,82px)}
+.division-page .division-head h1{font-size:clamp(34px,4.4vw,70px);line-height:1.27}
+.division-end .actions{margin-top:20px}
+.system-card h3 .meimate-icon{height:1.53em;width:1.53em;border-radius:23%;margin-right:.42em}
+.system-card h3{font-size:clamp(21px,1.9vw,30px)}
+@media(min-width:851px) and (max-width:1030px){
+  .system-card h3{font-size:19px}
+  .system-card h3 small{font-size:12px}
+  .system-card{padding-inline:16px}
+}
+@media(max-width:850px){
+  .home-paths{grid-template-columns:1fr;margin-top:20px}
+  .home-paths h3{margin:18px 0 7px}
+  .home-paths p{margin-bottom:15px}
+  .division-page .division-head h1{font-size:clamp(26px,7.55vw,46px)}
+  .system-card h3{font-size:clamp(20px,5.8vw,26px)}
+}

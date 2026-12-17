@@ -1,10 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Lulu">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Lulu">
   <title>Lulu</title>
-  <g fill="#fff" stroke="#121315" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M111 63C112 40 110 12 93 11C84 10.5 78 16 78 27V31C78 43 71 49 62 49C53 49 46 43 46 31V26C46 16 40 11 32 11C16 11 11 28 11 54C11 65 13 74 18 82C14 86 8 93 12 98C16 103 22 98 25 94C29 99 33 102 38 105C36 112 37 117 45 117C50 117 53 115 53 108C59 109 67 109 72 108C72 115 74 117 80 117C87 117 89 113 86 105C94 101 100 94 103 88C112 85 122 76 121 69C120 63 116 61 111 63C108 64 106 69 103 72"/>
-    <path d="M111 63Q107 65 103 72" fill="none"/>
-    <path d="M58 69C60 74 66 74 68 69" fill="none"/>
+  <style>
+    /* At rest the lettering and full stop line up with the lure.ai app icon. */
+    @media (prefers-reduced-motion: no-preference) {
+      .stem { transform-origin:18px 76px; animation:listen 6s ease-in-out infinite }
+      .curve { transform-origin:51px 77px; animation:peek 6s ease-in-out infinite }
+      .stop { transform-origin:80.4px 76.85px; animation:skip 6s infinite }
+    }
+    @keyframes listen {
+      0%, 7%, 47%, 68%, 87%, 100% { transform:none }
+      13%, 27% { transform:translateX(-1px) rotate(4deg) scaleY(.95) }
+      34% { transform:translateY(-3px) rotate(-2deg) }
+      39% { transform:scaleY(.96) }
+      75%, 80% { transform:rotate(-3deg) }
+    }
+    @keyframes peek {
+      0%, 11%, 45%, 72%, 91%, 100% { transform:none }
+      16% { transform:scaleY(.91) }
+      23% { transform:translateY(-3px) rotate(-3deg) }
+      31% { transform:scale(1.01,.94) }
+      37% { transform:translateY(-1px) rotate(2deg) }
+      79%, 84% { transform:translateX(-2px) rotate(-3deg) }
+    }
+    @keyframes skip {
+      0%, 15%, 43%, 100% { transform:none }
+      19% { transform:scale(1.14,.72); animation-timing-function:ease-out }
+      26% { transform:translate(1px,-24px); animation-timing-function:ease-in }
+      33% { transform:scale(1.12,.76); animation-timing-function:ease-out }
+      37% { transform:translateY(-8px); animation-timing-function:ease-in }
+      41% { transform:scale(1.06,.88) }
+    }
+  </style>
+  <rect width="96" height="96" rx="23" fill="#fff"/>
+  <g class="stem">
+    <path fill="#121315" transform="translate(10.5 18.6) scale(.184)" d="M10 32C10 14 16 8 34 8H48C66 8 72 14 72 32V288C72 306 66 312 48 312H34C16 312 10 306 10 288Z"/>
   </g>
-  <g fill="#121315"><circle cx="43" cy="66" r="4"/><circle cx="82" cy="66" r="4"/></g>
-  <circle cx="62" cy="26" r="12.6" fill="#ff640e"/>
+  <g class="curve">
+    <path fill="#121315" transform="translate(10.5 18.6) scale(.184)" d="M113 115C113 97 119 91 137 91H150C168 91 174 97 174 115V211C174 246 189 264 218 264S262 246 262 211V115C262 97 268 91 286 91H299C317 91 323 97 323 115V211C323 278 284 317 218 317S113 278 113 211Z"/>
+  </g>
+  <circle class="stop" fill="#ff640e" cx="80.4" cy="70.4" r="6.45"/>
 </svg>

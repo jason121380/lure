@@ -13,6 +13,8 @@
 .lulu-widget svg{display:block;flex:none;width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none}
 .lulu-widget :is(a,button){cursor:pointer}
 .lulu-widget :is(a,button):focus-visible{outline:2px solid #b64600;outline-offset:1px}
+#hero img.mascot,.lulu-mark{border-radius:24%}
+#hero img.mascot{background:white;box-shadow:0 0 0 1px #19191909,0 8px 23px -7px #13131521}
 #lulu-launcher{
   display:grid;
   place-items:center;
@@ -20,10 +22,10 @@
   height:var(--size);
   background:#fff;
   border:1px solid #19191910;
-  border-radius:50%;
+  border-radius:24%;
   box-shadow:0 2px 4px #1515150a,0 5px 20px #13131517;
-  transition:transform .2s;
 }
+#lulu-launcher .lulu-mark{width:100%;height:100%}
 #lulu-launcher[aria-expanded=true]{background:#151515;color:white}
 #lulu-launcher svg{width:23px;height:23px}
 #lulu-launcher[aria-expanded=true] img,#lulu-launcher[aria-expanded=false] svg{display:none}
@@ -60,17 +62,36 @@
 .lulu-support :is(a,button){padding-inline:0;gap:5px;font-size:14px}
 .lulu-support a{text-decoration:underline;text-underline-offset:4px}
 @media(hover:hover){
-  #lulu-launcher:hover{transform:translateY(-2px)}
+  #lulu-launcher:hover{box-shadow:0 2px 5px #1515150c,0 8px 24px #13131521}
   .lulu-close:hover,.lulu-list :is(a,button):hover{background:#f6f6f6}
   .lulu-line:hover{background:#333}
 }
 @media(max-width:560px){
   .lulu-widget{--size:48px;font-size:14px}
-  #lulu-launcher img{width:34px;height:34px}
   .lulu-head h2{font-size:15px}
 }
 @media(max-height:380px){
   #lulu-panel{bottom:0;right:calc(var(--size) + 12px);max-height:calc(100dvh - var(--dock,0px) - var(--bar,58px) - 2 * var(--gap));width:min(345px,100vw - 2 * var(--gap) - var(--size) - 12px)}
 }
-@media(prefers-reduced-motion:reduce){#lulu-launcher{transition:none}}
+@keyframes lulu-bob {
+  0%,16%,42%,100%{translate:0 0}
+  26%{translate:0 -5%}
+  33%{translate:0 1.5%}
+  37%{translate:0 -2%}
+}
+@media(prefers-reduced-motion:no-preference){
+  :root:not(.still) #hero img.mascot {
+    animation:lulu-bob 6s ease-in-out infinite;
+    transition:rotate .3s var(--ease),scale .3s var(--ease);
+  }
+  :root:not(.still) #lulu-launcher{transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+  :root:not(.still) #lulu-launcher[aria-expanded=false]{animation:lulu-bob 6s ease-in-out infinite}
+  :root:not(.still) #lulu-launcher[aria-expanded=false]:focus-visible{transform:translateY(-3px) rotate(-5deg) scale(1.06)}
+  @media(hover:hover){
+    :root:not(.still) #hero img.mascot:hover{rotate:-6deg;scale:1.05}
+    :root:not(.still) #lulu-launcher[aria-expanded=false]:hover{transform:translateY(-3px) rotate(-5deg) scale(1.06)}
+  }
+  :root:not(.still) #lulu-launcher[aria-expanded=false]:active{transform:scale(.94)}
+}
+.still #hero img.mascot{rotate:none}
 @media print{.lulu-widget{display:none}}

@@ -228,29 +228,34 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   @keyframes lu-hello{0%{opacity:0;translate:0 8px;rotate:-8deg}55%{rotate:6deg}100%{opacity:1;translate:none;rotate:0deg}}
 }
 
-/* Four continuous rows, each with six distinct customers. */
+/* Four continuous rows. Each starts with a featured customer. */
 #partners{margin-top:clamp(32px,4.6vw,68px);mix-blend-mode:multiply}
 .client-row{display:flex;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.client-logos{flex:0 0 100%;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:0;list-style:none;margin:0}
+.client-logos{flex:0 0 calc(700% / var(--across,6));display:grid;grid-template-columns:repeat(7,minmax(0,1fr));padding:0;list-style:none;margin:0}
 .client-logos img{display:block;width:100%;height:auto;filter:grayscale(1);opacity:.44;transition:opacity .25s}
 .client-logos img:hover{opacity:.72}
 .client-logos[aria-hidden]{display:none}
 @keyframes clients-slide{to{transform:translate3d(-100%,0,0)}}
 @media(prefers-reduced-motion:no-preference){
   :root:not(.still) .client-row.loop{overflow:hidden}
-  :root:not(.still) .loop .client-logos{display:grid;animation:clients-slide 46s linear -2s infinite}
-  :root:not(.still) .loop:nth-child(even) .client-logos{animation-direction:reverse;animation-delay:-10s}
+  :root:not(.still) .loop .client-logos{display:grid;animation:clients-slide 48s linear .8s infinite;animation-play-state:paused}
+  :root:not(.still) .loop:nth-child(even) .client-logos{animation-direction:reverse}
   :root:not(.still) .loop:nth-child(2) .client-logos{animation-duration:50s}
-  :root:not(.still) .loop:nth-child(3) .client-logos{animation-duration:52s;animation-delay:-13s}
-  :root:not(.still) .loop:nth-child(4) .client-logos{animation-delay:-6s}
-  :root:not(.still) .loop:active .client-logos{animation-play-state:paused}
+  :root:not(.still) .loop:nth-child(3) .client-logos{animation-duration:52s}
+  :root:not(.still) .loop:nth-child(4) .client-logos{animation-duration:46s}
+  :root:not(.still) #partners.moving .client-logos{animation-play-state:running}
+  :root:not(.still) #partners .loop:active .client-logos{animation-play-state:paused}
 }
-@media(hover:hover) and (pointer:fine){:root:not(.still) .loop:hover .client-logos{animation-play-state:paused}}
-@media(max-width:1050px){.client-logos{flex-basis:120%}}
-@media(max-width:850px){.client-logos{flex-basis:150%}}
-@media(max-width:640px){.client-logos{flex-basis:200%}}
-@media(max-width:450px){.client-logos{flex-basis:245%}}
-#partners+#tools{margin-top:clamp(42px,5vw,78px)}
+@media(hover:hover) and (pointer:fine){:root:not(.still) #partners .loop:hover .client-logos{animation-play-state:paused}}
+@media(max-width:1050px){#partners{--across:5}}
+@media(max-width:850px){#partners{--across:4}}
+@media(max-width:640px){#partners{--across:3}}
+@media(max-width:450px){#partners{--across:2.4}}
+.client-name{display:grid;place-items:center;line-height:1;letter-spacing:-.045em;white-space:nowrap;color:#858584;font-weight:700;font-size:clamp(22px,2vw,32px)}
+.client-row:nth-child(2) .client-name{font:italic 500 clamp(25px,2.25vw,36px)/1 Georgia,serif}
+.client-row:nth-child(3) .client-name{font-size:clamp(27px,2.75vw,42px);letter-spacing:-.075em}
+.client-row:nth-child(4) .client-name{font-weight:500;letter-spacing:.065em}
+#partners+#overview{margin-top:clamp(42px,5vw,78px)}
 /* Live website examples */
 #web-cases{margin-top:clamp(58px,6vw,100px);border-top:1px solid var(--line);padding-top:clamp(32px,3.6vw,62px)}
 .web-examples,.system-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,3.6vw,60px)}

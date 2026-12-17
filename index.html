@@ -11,11 +11,9 @@
 <link rel="stylesheet" href="assets/components.css">
 <script defer src="assets/components.js"></script>
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="film.css">
 <link rel="stylesheet" href="assets/agency.css">
-<link rel="stylesheet" href="assets/team.css">
 <link rel="stylesheet" href="assets/solutions.css">
-<link rel="stylesheet" href="assets/future.css">
+<link rel="stylesheet" href="assets/team.css">
 <link rel="stylesheet" href="assets/engagement.css">
   <title>lure.ai｜2027 為你的美業，打造一支 AI 團隊。</title>
   <meta name="description" content="從廣告投放、私訊回覆、顧客經營到營運分析，讓 AI 協助你經營每一天的生意。探索 lure.ai 的 4 款美業 AI 產品、門市預約系統、行銷服務與免費美業健檢。">
@@ -108,60 +106,10 @@
       "about": [
         {
           "@id": "https://lure.com.tw/#organization"
-        },
-        {
-          "@id": "https://lure.com.tw/#tools"
-        },
-        {
-          "@id": "https://lure.com.tw/#marketing"
-        },
-        {
-          "@id": "https://lure.com.tw/#designer"
         }
       ],
       "hasPart": {
         "@id": "https://lure.com.tw/#faq"
-      }
-    },
-    {
-      "@type": "Service",
-      "@id": "https://lure.com.tw/#tools",
-      "name": "美業 AI 工具月費訂閱",
-      "url": "https://lure.com.tw/#tools",
-      "description": "協助美業店家分析 Meta 廣告成效、回覆 Google 商家評論與 Messenger 私訊，以及處理 LINE 群組常見問題。",
-      "provider": {
-        "@id": "https://lure.com.tw/#organization"
-      }
-    },
-    {
-      "@type": "Service",
-      "@id": "https://lure.com.tw/#marketing",
-      "name": "數位行銷服務",
-      "url": "https://lure.com.tw/#marketing",
-      "description": "提供 Facebook、Instagram、Threads、Google、TikTok 廣告代操，FB 與 IG 社群經營，網站內容與 SEO 優化，品牌官網、一頁式網站及電商網站製作、改版和金流串接。",
-      "provider": {
-        "@id": "https://lure.com.tw/#organization"
-      }
-    },
-    {
-      "@type": "Service",
-      "@id": "https://lure.com.tw/#designer",
-      "name": "設計師一對一陪跑",
-      "url": "https://lure.com.tw/#designer",
-      "offers": {
-        "@type": "Offer",
-        "price": "9800",
-        "priceCurrency": "TWD",
-        "priceSpecification": {
-          "@type": "UnitPriceSpecification",
-          "price": "9800",
-          "priceCurrency": "TWD",
-          "unitText": "月"
-        }
-      },
-      "description": "從個人定位、社群版面與作品拍攝，到私訊回覆與廣告成效分析，由顧問一對一陪跑。",
-      "provider": {
-        "@id": "https://lure.com.tw/#organization"
       }
     },
     {
@@ -242,11 +190,12 @@
 <header class="site-header">
   <a href="#atTop" class="brand"><img class="logo" src="lure-ai.svg" width="1280" height="360" alt="lure.ai"></a>
   <nav id="nav" aria-label="主選單">
-      <a href="#tools">AI 產品</a>
-      <a href="#solutions">解決方案</a>
+      <a href="ai/">AI 工具</a>
+      <a href="marketing/">數位行銷</a>
+      <a href="systems/">店務及預約系統</a>
       <a href="pricing/">價格</a>
       <a href="cases/">成功案例</a>
-      <a href="#resources">資源中心</a>
+      <a href="blog/">知識庫</a>
     </nav>
   <div class="bar-actions">
     <button class="line-link login-trigger" type="button" aria-haspopup="dialog" aria-controls="products-login">登入</button>
@@ -262,7 +211,7 @@
   <div class="headline">
     <h1><span>2027 為你的美業，</span><span>打造一支 AI 團隊</span></h1>
     <p>從廣告投放、私訊回覆、顧客經營到營運分析，讓 AI 協助你經營每一天的生意。</p>
-    <div class="actions"><a class="pill" href="#tools">探索 AI 產品</a><a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">預約專人諮詢</a></div>
+    <div class="actions"><a class="pill" href="ai/">探索 AI 產品</a><a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">預約專人諮詢</a></div>
   </div>
   <div class="work-area" data-product="luredash">
     <div class="light" aria-hidden="true"><div data-shift="-80" data-side="-35"></div><div data-shift="65" data-side="60"></div></div>
@@ -273,6 +222,7 @@
 <section id="partners" aria-label="美業客戶">
   <div class="client-row">
     <ul class="client-logos" aria-label="客戶品牌，第 1 排">
+      <li class="client-name">Round2</li>
       <li><img src="assets/clients/1.webp" width="768" height="432" alt="VERSATILE"></li>
       <li><img src="assets/clients/2.webp" width="768" height="432" alt="MET.N"></li>
       <li><img src="assets/clients/3.webp" width="768" height="432" alt="POLY.ALI"></li>
@@ -283,6 +233,7 @@
   </div>
   <div class="client-row">
     <ul class="client-logos" aria-label="客戶品牌，第 2 排">
+      <li class="client-name">Una Hair</li>
       <li><img src="assets/clients/7.webp" width="768" height="432" alt="采立軒 KALEY XUAN"></li>
       <li><img src="assets/clients/8.webp" width="768" height="432" alt="JEAN CARE"></li>
       <li><img src="assets/clients/9.webp" width="768" height="432" alt="AT HAIR DESIGN"></li>
@@ -293,6 +244,7 @@
   </div>
   <div class="client-row">
     <ul class="client-logos" aria-label="客戶品牌，第 3 排">
+      <li class="client-name">O3O</li>
       <li><img src="assets/clients/13.webp" width="768" height="432" alt="The Holy Barber"></li>
       <li><img src="assets/clients/14.webp" width="768" height="432" alt="MOJI HAIR STUDIO"></li>
       <li><img src="assets/clients/15.webp" width="768" height="432" alt="空气概念髮舍 AIR &amp; HAIR"></li>
@@ -303,6 +255,7 @@
   </div>
   <div class="client-row">
     <ul class="client-logos" aria-label="客戶品牌，第 4 排">
+      <li class="client-name">裏 Hair</li>
       <li><img src="assets/clients/19.webp" width="768" height="432" alt="FLOW HAIR SPACE"></li>
       <li><img src="assets/clients/20.webp" width="768" height="432" alt="Swee Skin Aesthetic"></li>
       <li><img src="assets/clients/21.webp" width="768" height="432" alt="PS HAIR DESIGN"></li>
@@ -312,99 +265,35 @@
     </ul>
   </div>
 </section>
-<section id="tools" class="ruled" aria-labelledby="role-title">
+<section class="ruled paths-overview" id="overview" aria-labelledby="overview-title">
   <div class="intro">
-    <small>4 位 AI 工作夥伴</small>
-    <h2 id="role-title">如果今天能多一位員工，<br>你最需要誰？</h2>
+    <small>美業經營的 3 個日常難題</small>
+    <h2 id="overview-title">從哪件事開始，能讓店裡更順？</h2>
   </div>
-  <div class="role-switch">
-    <div role="tablist" aria-label="選擇 AI 角色">
-      <button type="button" id="tab-luredash" data-product="luredash" data-track="click_demo" data-demo="roles" role="tab" aria-selected="true" tabindex="0" aria-controls="role-luredash">AI 廣告專員</button>
-      <button type="button" id="tab-lurechat" data-product="lurechat" data-track="click_demo" data-demo="roles" role="tab" aria-selected="false" tabindex="-1" aria-controls="role-lurechat">AI 客服專員</button>
-      <button type="button" id="tab-lurebiz" data-product="lurebiz" data-track="click_demo" data-demo="roles" role="tab" aria-selected="false" tabindex="-1" aria-controls="role-lurebiz">AI 評論專員</button>
-      <button type="button" id="tab-lurebot" data-product="lurebot" data-track="click_demo" data-demo="roles" role="tab" aria-selected="false" tabindex="-1" aria-controls="role-lurebot">AI LINE 助理</button>
-    </div>
-    <article class="role-detail" role="tabpanel" id="role-luredash" data-product="luredash" aria-labelledby="tab-luredash">
-      <div>
-        <img src="assets/luredash.svg" alt="luredash" class="role-logo">
-        <h3>廣告費花在哪裡，哪一則帶來新客？</h3>
-        <ul><li>比較各帳號的花費與私訊成本</li><li>找出成本突然升高的廣告</li><li>參考 AI 建議，決定下一輪素材測試</li></ul>
-        <div class="actions">
-          <a class="pill" href="luredash/" aria-label="了解更多 luredash 功能">了解更多</a>
-          <a class="pill outline" href="https://luredash.lure.com.tw/" target="_blank" rel="noopener" aria-label="登入 luredash">登入 ↗</a>
-          <a class="plain-link" href="pricing/#luredash">查看價格</a>
-        </div>
-      </div>
-      <figure>
-        <a href="luredash/shots/dashboard.svg" target="_blank" rel="noopener" data-track="click_demo" data-demo="screen" aria-label="放大Meta 廣告成效總覽（另開分頁）"><img loading="lazy" src="luredash/shots/dashboard.svg" alt="Meta 廣告成效總覽操作畫面"></a>
-        <figcaption>Meta 廣告成效總覽 · 模擬資料</figcaption>
-      </figure>
-    </article>
-    <article class="role-detail" role="tabpanel" id="role-lurechat" data-product="lurechat" aria-labelledby="tab-lurechat" hidden>
-      <div>
-        <img src="assets/lurechat.svg" alt="lurechat" class="role-logo">
-        <h3>客人問了價格，下一句怎麼接？</h3>
-        <ul><li>集中查看 Messenger 廣告私訊</li><li>依照對話內容擬好回覆</li><li>確認服務需求，再邀請顧客預約</li></ul>
-        <div class="actions">
-          <a class="pill" href="lurechat/" aria-label="了解更多 lurechat 功能">了解更多</a>
-          <a class="pill outline" href="https://lurechat.zeabur.app/" target="_blank" rel="noopener" aria-label="登入 lurechat">登入 ↗</a>
-          <a class="plain-link" href="pricing/#lurechat">查看價格</a>
-        </div>
-      </div>
-      <figure>
-        <a href="lurechat/shots/03-inbox-ai-reply-desktop.svg" target="_blank" rel="noopener" data-track="click_demo" data-demo="screen" aria-label="放大Messenger 私訊與 AI 回覆建議（另開分頁）"><img loading="lazy" src="lurechat/shots/03-inbox-ai-reply-desktop.svg" alt="Messenger 私訊與 AI 回覆建議操作畫面"></a>
-        <figcaption>Messenger 私訊與 AI 回覆建議 · 模擬資料</figcaption>
-      </figure>
-    </article>
-    <article class="role-detail" role="tabpanel" id="role-lurebiz" data-product="lurebiz" aria-labelledby="tab-lurebiz" hidden>
-      <div>
-        <img src="assets/lurebiz.svg" alt="lurebiz" class="role-logo">
-        <h3>新評論來了，怎麼回才有溫度？</h3>
-        <ul><li>彙整各門市的 Google 評論</li><li>依顧客提到的細節草擬回覆</li><li>追蹤回覆率，找出常見的服務問題</li></ul>
-        <div class="actions">
-          <a class="pill" href="lurebiz/" aria-label="了解更多 lurebiz 功能">了解更多</a>
-          <a class="pill outline" href="https://lurebiz.lure.com.tw/" target="_blank" rel="noopener" aria-label="登入 lurebiz">登入 ↗</a>
-          <a class="plain-link" href="pricing/#lurebiz">查看價格</a>
-        </div>
-      </div>
-      <figure>
-        <a href="lurebiz/shots/desktop-reviews.svg" target="_blank" rel="noopener" data-track="click_demo" data-demo="screen" aria-label="放大Google 商家評論管理（另開分頁）"><img loading="lazy" src="lurebiz/shots/desktop-reviews.svg" alt="Google 商家評論管理操作畫面"></a>
-        <figcaption>Google 商家評論管理 · 模擬資料</figcaption>
-      </figure>
-    </article>
-    <article class="role-detail" role="tabpanel" id="role-lurebot" data-product="lurebot" aria-labelledby="tab-lurebot" hidden>
-      <div>
-        <img src="assets/lurebot.svg" alt="lurebot" class="role-logo">
-        <h3>群組太多，今天還有誰在等回覆？</h3>
-        <ul><li>集中查看 LINE 官方帳號的群組訊息</li><li>整理對話重點與待追蹤事項</li><li>依照設定自動處理常見問題</li></ul>
-        <div class="actions">
-          <a class="pill" href="lurebot/" aria-label="了解更多 lurebot 功能">了解更多</a>
-          <a class="pill outline" href="https://lurebot.lure.com.tw/" target="_blank" rel="noopener" aria-label="登入 lurebot">登入 ↗</a>
-          <a class="plain-link" href="pricing/#lurebot">查看價格</a>
-        </div>
-      </div>
-      <figure>
-        <a href="lurebot/shots/desktop-conversations.svg" target="_blank" rel="noopener" data-track="click_demo" data-demo="screen" aria-label="放大LINE 群組收件匣（另開分頁）"><img loading="lazy" src="lurebot/shots/desktop-conversations.svg" alt="LINE 群組收件匣操作畫面"></a>
-        <figcaption>LINE 群組收件匣 · 模擬資料</figcaption>
-      </figure>
-    </article>
+  <div class="home-paths">
+    <a href="ai/">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-9l-6 4v-4H4A1.5 1.5 0 0 1 2.5 15V5A1.5 1.5 0 0 1 4 3.5Z"/><path d="M7 8h10M7 12h6"/></svg>AI 工具</span>
+      <h3>忙著服務，沒空回私訊？</h3>
+      <p>讓 AI 先整理顧客的問題、擬好回覆，也幫你追蹤廣告和 Google 評論。</p>
+      <b>認識 4 位 AI 夥伴 <i>→</i></b>
+    </a>
+    <a href="marketing/">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 17v-5m6 5V9m6 8v-5M3 8l7-5 5 4 6-5m-4 0h4v4"/></svg>數位行銷</span>
+      <h3>作品很多人看，卻沒人約？</h3>
+      <p>從作品曝光到預約，讓專人規劃廣告、社群與網站，找出顧客在哪一步離開。</p>
+      <b>看 3 大行銷服務 <i>→</i></b>
+    </a>
+    <a href="systems/">
+      <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>店務及預約系統</span>
+      <h3>預約、排班、收款對不上？</h3>
+      <p>客人在手機選時段，設計師掌握行程，櫃台從接待到日結都能用 meimate 處理。</p>
+      <b>看 meimate 怎麼用 <i>→</i></b>
+    </a>
   </div>
-<details class="catalog" id="catalog"><summary>查看全部 10 款月費工具</summary>
-<p class="directory-hint">點選名稱查看產品介紹或開啟平台。想了解費用，請從清單下方選擇工具。</p>
-<div class="filters"></div><div class="list"></div><div class="row end"><select aria-label="選擇想了解的產品"></select><button class="pill" id="inquiry">詢問工具月費</button></div></details>
 </section>
-<section id="story" class="ruled">
-  <div class="intro headline">
-    <h2>從第一次看見，<br>到下一次回來。</h2>
-    <p><strong>一位客人看見法式美甲的廣告。</strong>她想問價格、約週六。從第一則私訊到四週後回訪，看看這 7 個步驟裡，AI 能幫上哪些忙。</p>
-  </div>
-  <div id="film"></div>
-</section>
-<section id="solutions" class="ruled" aria-labelledby="solutions-title">
-  <div class="intro">
-    <small>從 7 種需求找方案</small>
-    <h2 id="solutions-title">今天，你想解決什麼問題？</h2>
-  </div>
+<details id="solutions" class="needs-help">
+  <summary>還不確定怎麼選？從 7 種需求找方案</summary>
+  <h2 id="solutions-title">今天，你想解決什麼問題？</h2>
   <div class="needs-grid">
     <div class="needs-options" role="group" aria-label="選擇目前的需求" hidden></div>
     <div class="needs-results" aria-live="polite" aria-atomic="true">
@@ -487,114 +376,8 @@
     <a href="cases/scalp/">頭皮護理</a>
     <a href="cases/">全部案例 <span aria-hidden="true">→</span></a>
   </nav>
-</section>
-<section id="marketing" class="ruled">
-  <div class="intro headline">
-    <small>3 大數位行銷服務</small>
-    <h2>作品有人看，<br>為什麼沒人預約<span class="period">？</span></h2>
-    <p><strong>從客人看到廣告，到按下預約。</strong>我們幫你找出客人在哪一步離開，再決定該調整廣告、改善社群內容，還是讓網站更好用。</p>
-    <div class="actions">
-      <button class="pill" data-intent="marketing">洽詢數位行銷</button>
-      <a class="pill outline" href="services/marketing/">了解整合行銷</a>
-      <a class="plan-link" href="#designer">設計師一對一陪跑 <span aria-hidden="true">↓</span></a>
-    </div>
-  </div>
-  <div class="services">
-    <div id="ads">
-      <h3><a href="services/ads/">廣告代操 ↗</a></h3>
-      <p>想補平日的空檔？依商圈與主打服務挑選平台，測試素材和受眾，再比對私訊、預約與實際到店成本。</p>
-      <ul><li>Facebook、Instagram、Threads</li><li>Google、TikTok</li></ul>
-      <button class="pill outline" data-intent="ads">洽詢廣告代操</button>
-    </div>
-    <div id="content">
-      <h3><a href="services/social/">社群經營</a>與 <a href="services/seo/">SEO ↗</a></h3>
-      <p>客人逛完作品集，還是不知道該選哪個服務？把常見問題寫成貼文和網站內容，說清楚服務特色與預約方式。</p>
-      <ul><li>Facebook、Instagram 社群經營</li><li>網站內容與 SEO 優化</li></ul>
-      <a class="pill outline" href="#social">比較社群方案</a>
-    </div>
-    <div id="web">
-      <h3><a href="services/web/">網站製作與改版 ↗</a></h3>
-      <p>客人用手機看完介紹，找不到預約或結帳入口？從第一個畫面到送出訂單，幫你整理每一步。</p>
-      <ul><li>品牌官網、一頁式網站、電商網站</li><li>網站拉皮、金流串接</li></ul>
-      <a class="pill outline" href="#web-cases">看網站製作案例</a>
-    </div>
-  </div>
-
-  <section id="web-cases" aria-labelledby="web-title">
-    <div class="intro"><small>3 種網站製作案例</small><h2 id="web-title">你希望客人看完，<br>下一步做什麼？</h2></div>
-    <div class="web-examples">
-      <div class="web-group"><h3>品牌官網</h3><p>讓客人看見品牌風格，找到適合的服務。</p>
-        <a href="https://manor.tw/" target="_blank" rel="noopener noreferrer"><b>Manor Hair Space</b><span>髮型靈感</span><i aria-hidden="true">↗</i></a>
-        <a href="https://holybarber.tw/" target="_blank" rel="noopener noreferrer"><b>Holy Barber</b><span>團隊與價目</span><i aria-hidden="true">↗</i></a>
-        <a href="https://envystudio.tw/" target="_blank" rel="noopener noreferrer"><b>Envy Studio</b><span>作品與門市</span><i aria-hidden="true">↗</i></a>
-        <a href="https://www.mlgroup.io/at13/" target="_blank" rel="noopener noreferrer"><b>AT13 Hair Design</b><span>服務與預約</span><i aria-hidden="true">↗</i></a>
-        <button type="button" class="pill outline" data-intent="web" data-plan="品牌官網">洽詢品牌官網</button>
-      </div>
-      <div class="web-group"><h3>電商網站</h3><p>讓客人從認識產品、挑選商品，一路到結帳。</p>
-        <a href="https://www.jeancare.com.tw/" target="_blank" rel="noopener noreferrer"><b>Jean Care</b><span>品牌購物</span><i aria-hidden="true">↗</i></a>
-        <a href="https://www.relist.tw/" target="_blank" rel="noopener noreferrer"><b>RE:LIST</b><span>專業髮品選物</span><i aria-hidden="true">↗</i></a>
-        <button type="button" class="pill outline" data-intent="web" data-plan="電商網站">洽詢電商網站</button>
-      </div>
-      <div class="web-group" id="one-page"><h3>一頁式網站</h3><p>把主打服務、價格和預約入口放在同一頁。</p>
-        <a href="https://landing.lure.com.tw/kevin/web" target="_blank" rel="noopener noreferrer"><b>Kevin</b><span>男士燙髮</span><i aria-hidden="true">↗</i></a>
-        <a href="https://landing.lure.com.tw/monica/web" target="_blank" rel="noopener noreferrer"><b>Monica</b><span>羽毛接髮</span><i aria-hidden="true">↗</i></a>
-        <a href="https://o3o.my1shop.com/" target="_blank" rel="noopener noreferrer"><b>O3O</b><span>活動報名</span><i aria-hidden="true">↗</i></a>
-        <button type="button" class="pill outline" data-intent="web" data-plan="一頁式網站">洽詢一頁式網站</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="social" aria-labelledby="social-title">
-    <div class="intro">
-      <small>Facebook 與 Instagram</small>
-      <h2 id="social-title">3 種社群經營方案</h2>
-      <a class="plain-link" href="pricing/#social">比較每月交付內容、廣告費與合約條件 →</a>
-      <p>先從穩定發文開始。想讓客人看見店內環境，可以加入短影音。想透過搜尋帶來新客，則可搭配 SEO 文章。</p>
-    </div>
-    <div class="plan-common">
-      <h3>三種方案都包含</h3>
-      <ul><li>社群帳號健檢與市場定位</li><li>每月 3 篇靜態圖文貼文</li><li>每季 1 篇基礎口碑文代操</li><li>贈 1 小時專人一對一諮詢</li></ul>
-    </div>
-    <div class="social-plans">
-      <article>
-        <h3>潛力新星方案</h3>
-        <p class="monthly"><strong>NT$ 12,000</strong>／月</p>
-        <ul>
-          <li>口碑文 1 篇主文、3 則回覆</li>
-          <li>贈 Google 商家廣告金<br><b>每月 NT$ 2,000</b></li>
-        </ul>
-        <button class="pill outline" data-intent="social" data-plan="潛力新星方案" aria-label="洽詢潛力新星方案">洽詢方案</button>
-      </article>
-      <article>
-        <h3>進階 Plus 方案</h3>
-        <p class="monthly"><strong>NT$ 15,000</strong>／月</p>
-        <ul>
-          <li>口碑文 1 篇主文、6 則回覆</li>
-          <li>15 秒店家介紹短影音 1 支</li>
-          <li>贈 Google 商家廣告金<br><b>每月 NT$ 2,000</b></li>
-        </ul>
-        <button class="pill outline" data-intent="social" data-plan="進階 Plus 方案" aria-label="洽詢進階 Plus 方案">洽詢方案</button>
-      </article>
-      <article>
-        <h3>全方位達人方案</h3>
-        <p class="monthly"><strong>NT$ 20,000</strong>／月</p>
-        <ul>
-          <li>口碑文 1 篇主文、6 則回覆</li>
-          <li>15 秒店家介紹短影音 1 支</li>
-          <li>每季 1 篇 SEO 介紹文章</li>
-          <li>贈橫幅或海報設計 1 式</li>
-          <li>贈 Google 商家廣告金<br><b>每月 NT$ 3,000</b></li>
-        </ul>
-        <button class="pill outline" data-intent="social" data-plan="全方位達人方案" aria-label="洽詢全方位達人方案">洽詢方案</button>
-      </article>
-    </div>
-    <div class="social-foot">
-      <p>以上為社群方案參考月費。三種方案的 Facebook 廣告代操費均為 20%。廣告預算、計費方式與贈品適用條件，請先洽詢確認。</p>
-      <button class="pill" data-intent="content">洽詢社群與 SEO</button>
-    </div>
-  </section>
-
-  <section id="cases" aria-labelledby="case-title">
+</details>
+  <section id="cases" class="ruled" aria-labelledby="case-title">
     <div class="case-heading">
       <div class="intro"><small>整合行銷實績</small><h2 id="case-title">6 個美業合作案例</h2></div>
       <div class="case-controls" hidden>
@@ -603,6 +386,16 @@
       </div>
     </div>
     <ul id="case-list" tabindex="0" aria-label="六個合作案例，左右滑動或使用方向鍵切換">
+      <li>
+        <div class="case-brand"><img src="assets/cases/egroom.webp" width="54" height="54" alt="" loading="lazy"><div><h3>EG ROOM</h3><span>美髮沙龍</span></div></div>
+        <p>用社群企劃帶動顧客討論，再結合廣告投放與網路口碑，讓更多人認識品牌。</p>
+        <a class="plain-link" href="cases/egroom/" aria-label="查看 EG ROOM 合作案例">查看案例 →</a>
+      </li>
+      <li>
+        <div class="case-brand"><img src="assets/cases/garden.webp" width="54" height="54" alt="" loading="lazy"><div><h3>HAIR GARDEN</h3><span>美髮沙龍</span></div></div>
+        <p>結合社群企劃、廣告投放與顧客口碑，把對作品的興趣帶到服務諮詢。</p>
+        <a class="plain-link" href="cases/garden/" aria-label="查看 HAIR GARDEN 合作案例">查看案例 →</a>
+      </li>
       <li>
         <div class="case-brand"><img src="assets/cases/sweeskin.webp" width="54" height="54" alt="" loading="lazy"><div><h3>SWEESKIN</h3><span>美容 SPA</span></div></div>
         <p>淡季想多接幾組客人。團隊同步經營社群和投放廣告，讓更多人看見店裡的服務。</p>
@@ -623,16 +416,6 @@
         <p>搭配社群經營和廣告投放，由顧問和門市一起找出影響客人預約的原因。</p>
         <a class="plain-link" href="cases/scalp/" aria-label="查看 多加頭皮 合作案例">查看案例 →</a>
       </li>
-      <li>
-        <div class="case-brand"><img src="assets/cases/egroom.webp" width="54" height="54" alt="" loading="lazy"><div><h3>EG ROOM</h3><span>美髮沙龍</span></div></div>
-        <p>用社群企劃帶動顧客討論，再結合廣告投放與網路口碑，讓更多人認識品牌。</p>
-        <a class="plain-link" href="cases/egroom/" aria-label="查看 EG ROOM 合作案例">查看案例 →</a>
-      </li>
-      <li>
-        <div class="case-brand"><img src="assets/cases/garden.webp" width="54" height="54" alt="" loading="lazy"><div><h3>HAIR GARDEN</h3><span>美髮沙龍</span></div></div>
-        <p>結合社群企劃、廣告投放與顧客口碑，把對作品的興趣帶到服務諮詢。</p>
-        <a class="plain-link" href="cases/garden/" aria-label="查看 HAIR GARDEN 合作案例">查看案例 →</a>
-      </li>
     </ul>
     <div class="case-foot">
       <span role="status" aria-live="polite" aria-atomic="true" id="case-position"></span>
@@ -640,137 +423,6 @@
     </div>
   </section>
 
-  <section id="designer" aria-labelledby="designer-title">
-    <div class="intro">
-      <small>美髮設計師專屬方案</small>
-      <h2 id="designer-title">設計師 1 對 1 陪跑</h2>
-      <a class="plain-link" href="services/designer/">看陪跑內容 →</a>
-      <p>作品有人按讚，客人問完價格卻沒下文？帶著你的作品和去除個資的私訊紀錄，和專屬顧問一起找出原因。</p>
-      <ul class="plan-gifts">
-        <li><span>贈</span> IG／FB 社群健檢</li>
-        <li><span>贈</span> 廣告私訊回覆健檢</li>
-      </ul>
-    </div>
-    <dl>
-      <div><dt>找到你的招牌服務</dt><dd>評估個人經營現況，整理擅長的項目與目標客群，調整社群版面，讓新客一眼看出你的特色。</dd></div>
-      <div><dt>把作品拍得更清楚</dt><dd>顧問定期到店輔導，從基礎平面拍攝開始，實際練習取景、光線與構圖。</dd></div>
-      <div><dt>讓私訊接得上預約</dt><dd>逐則檢視廣告私訊，練習回覆問價、確認需求與邀約。一起規劃 LINE 官方帳號的服務說明與預約流程。</dd></div>
-      <div><dt>每週追蹤，每月分析</dt><dd>每週檢視社群和廣告表現，每月對照詢問與預約結果，決定接下來要調整的內容。</dd></div>
-    </dl>
-    <div class="plan-quote">
-      <p class="plan-price">月費 <strong>NT$ 9,800</strong></p>
-      <p>Facebook 廣告代操費 20%。如需代操，請先確認計費方式與廣告預算。</p>
-      <button type="button" class="pill" data-intent="designer">洽詢一對一陪跑</button>
-    </div>
-  </section>
-</section>
-<div id="revenue">
-<section id="calc"><div><small>營收試算</small><h2>用 3 個數字，<br>估算私訊帶來的營收</h2><p>用同一個月的數字試算。每位顧客只計一次私訊，到店率是其中實際到店消費的比例。</p><div id="inputs"></div>
-<a class="plain-link" href="audit/">試算到店成本與廣告投資報酬率 →</a></div>
-<div class="result"><div>預估每月營收</div><div class="money" aria-live="polite"></div><h3 id="extra"></h3><p id="formula"></p><p>預設數字為範例，試算金額尚未扣除廣告費、服務費與其他成本。</p><button class="pill" data-intent="ads">討論我的廣告預算</button></div></section>
-</div>
-<section id="systems" class="ruled" aria-labelledby="systems-title">
-  <div class="intro headline">
-    <small>BeautyOS · 整合規劃</small>
-    <h2 id="systems-title">BeautyOS，一個平台<br>管理你的美業生意<span class="period">。</span></h2>
-    <p>從 meimate 的店務與預約出發，規劃整合日常營運需要的 AI 工具，讓顧客、行銷與門市管理更簡單。</p>
-    <div class="actions"><button class="pill" data-intent="systems">洽詢店務及預約系統</button></div>
-  </div>
-  <div class="os-overview">
-    <figure class="os-network">
-      <figcaption>AI 產品整合規劃 · 開發中</figcaption>
-      <div class="os-map">
-        <svg viewBox="0 0 600 220" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M100 35H177Q202 35 202 60V85Q202 110 227 110H373Q398 110 398 85V60Q398 35 423 35H500M100 185H177Q202 185 202 160V135Q202 110 227 110M373 110Q398 110 398 135V160Q398 185 423 185H500"/>
-        </svg>
-        <a href="luredash/"><img src="assets/luredash.svg" alt="luredash"></a>
-        <a href="lurechat/"><img src="assets/lurechat.svg" alt="lurechat"></a>
-        <a href="pricing/#beautyos" class="os-center"><img src="assets/beautyos.svg" alt="BeautyOS"></a>
-        <a href="lurebot/"><img src="assets/lurebot.svg" alt="lurebot"></a>
-        <a href="lurebiz/"><img src="assets/lurebiz.svg" alt="lurebiz"></a>
-      </div>
-    </figure>
-    <div class="os-states">
-      <div>
-        <h3>meimate 現有功能</h3>
-        <p>管理門市與團隊，查詢顧客消費紀錄。從預約、結帳到日結，再用營運報表看門市收入與設計師業績。</p>
-      </div>
-      <div>
-        <h3>跨產品整合<span>開發中</span></h3>
-        <p>規劃用同一個帳號切換產品，整合顧客資料、訂閱及帳單，讓 AI 自動接手跨工具的工作流程。</p>
-      </div>
-    </div>
-  </div>
-  <h3 class="store-title" id="meimate">meimate 店務與預約</h3>
-  <div class="system-grid">
-    <a class="system-card" data-product="meimate-store" href="beautyos/">
-      <h3><img src="assets/meimate.svg" alt="meimate"><small>門市端</small></h3>
-      <strong>從接待到日結</strong>
-      <p>櫃台查看全店預約，服務中先掛單。打烊前，核對營收與應收現金。</p>
-      <span>看店務管理 <i aria-hidden="true">→</i></span>
-      <div><img src="beautyos/shots/dashboard.svg" loading="lazy" alt="" width="1440" height="900"></div>
-    </a>
-    <a class="system-card" data-product="meimate-b" href="meimate-b/">
-      <h3><img src="assets/meimate.svg" alt="meimate"><small>設計師端</small></h3>
-      <strong>掌握自己的行程</strong>
-      <p>確認今天的預約、安排休假。下位客人到店前，先看上次的服務紀錄。</p>
-      <span>看設計師行事曆 <i aria-hidden="true">→</i></span>
-      <div><img src="meimate-b/shots/calendar.svg" loading="lazy" alt="" width="780" height="1688"></div>
-    </a>
-    <a class="system-card" data-product="meimate-c" href="meimate-c/">
-      <h3><img src="assets/meimate.svg" alt="meimate"><small>顧客端</small></h3>
-      <strong>讓客人自己選時段</strong>
-      <p>顧客從門市連結挑選設計師、服務與時間。送出後，隨時查看預約進度。</p>
-      <span>看顧客預約流程 <i aria-hidden="true">→</i></span>
-      <div><img src="meimate-c/shots/booking.svg" loading="lazy" alt="" width="780" height="1688"></div>
-    </a>
-  </div>
-</section>
-<section id="future" class="ruled" aria-labelledby="future-title">
-  <div class="intro">
-    <small>BeautyOS · 產品開發計畫</small>
-    <h2 id="future-title">下一步，讓 AI 多做兩件事。</h2>
-    <p>以下為概念展示，功能尚未上線。所有資料均為模擬，不會錄音或傳送訊息。</p>
-  </div>
-  <div class="os-demos">
-    <article class="os-demo" data-concept="voice" aria-labelledby="voice-title">
-      <div class="os-label">語音 AI 助理<span>概念展示</span></div>
-      <h3 id="voice-title">動動嘴，就能完成工作。</h3>
-      <div class="os-options" role="group" aria-label="選擇語音指令" hidden>
-        <button type="button" aria-pressed="true">廣告成效</button>
-        <button type="button" aria-pressed="false">補染提醒</button>
-      </div>
-      <div class="os-sample">
-        <svg class="os-wave" width="112" height="30" viewBox="0 0 112 30" aria-hidden="true">
-          <path d="M2 13v4m6-8v12m6-14v16m6-20v24m6-16v8m6-10v12m6-16v20m6-23v26m6-19v12m6-10v8m6-6v4m6-9v14m6-18v22m6-19v16m6-14v12m6-8v4m6-9v14m6-11v8m6-7v6"/>
-        </svg>
-        <p>「幫我整理今天的廣告成效，找出每則私訊成本最高的 3 個廣告。」</p>
-      </div>
-      <div class="os-outcome" role="status" aria-atomic="true">
-        <strong>語音指令模擬</strong>
-        <p>看 AI 怎麼理解指令、整理數據，再排出成本最高的廣告。</p>
-      </div>
-      <button class="pill" type="button" data-track="click_demo" data-product="beautyos" data-demo="voice" hidden>模擬語音指令</button>
-    </article>
-    <article class="os-demo" data-concept="retention" aria-labelledby="retention-title">
-      <div class="os-label">AI 顧客回流<span>概念展示</span></div>
-      <h3 id="retention-title">在客人想起你之前，先記得他。</h3>
-      <div class="os-options" role="group" aria-label="選擇回訪情境" hidden>
-        <button type="button" aria-pressed="true">即將回訪</button>
-        <button type="button" aria-pressed="false">可能流失</button>
-      </div>
-      <div class="os-sample">
-        <div class="os-cycle" aria-hidden="true"><i></i></div>
-        <p>予晴通常每 6 週補染一次。上次到店是 5 週前，還沒有預約下一次。</p>
-      </div>
-      <div class="os-outcome" role="status" aria-atomic="true">
-        <strong>建議本週聯繫</strong>
-        <p>預計下週需要補染，提前詢問她偏好的週六下午是否方便。</p>
-      </div>
-      <button class="pill" type="button" data-track="click_demo" data-product="beautyos" data-demo="retention" hidden>產生回訪草稿</button>
-    </article>
-  </div>
-</section>
 <section id="resources" class="ruled" aria-labelledby="resources-title">
   <div class="intro"><small>資源中心</small><h2 id="resources-title">你的廣告費，真的有換來客人嗎？</h2>
     <p>輸入 5 個數字，看看多少人從私訊走到門市，算出每位新客的成本。免登入，結果可下載。</p>
@@ -801,9 +453,9 @@
 <footer class="site-footer">
   <div class="footer-main extended">
     <div><a href="#atTop" class="brand"><img class="logo" width="1280" height="360" src="lure-ai.svg" alt="lure.ai"></a><p>吸引力 AI 數位科技</p><p>美業的 AI 夥伴</p></div>
-    <div><b>AI 工具</b><a href="luredash/">luredash</a><a href="lurebiz/">lurebiz</a><a href="lurechat/">lurechat</a><a href="lurebot/">lurebot</a></div>
-    <div><b>數位行銷</b><a href="services/ads/">廣告代操</a><a href="#social">社群經營方案</a><a href="services/seo/">網站內容與 SEO</a><a href="services/web/">網站製作與改版</a><a href="#web-cases">3 種網站製作案例</a><a href="cases/">合作案例</a><a href="#designer">一對一陪跑</a><a href="#revenue">營收試算</a></div>
-    <div><b>店務及預約系統</b><a href="beautyos/">meimate 門市端</a><a href="meimate-b/">meimate 設計師端</a><a href="meimate-c/">meimate 顧客端</a></div>
+    <div><b><a href="ai/">AI 工具</a></b><a href="luredash/">luredash</a><a href="lurebiz/">lurebiz</a><a href="lurechat/">lurechat</a><a href="lurebot/">lurebot</a></div>
+    <div><b><a href="marketing/">數位行銷</a></b><a href="services/ads/">廣告代操</a><a href="marketing/#social">社群經營方案</a><a href="services/seo/">網站內容與 SEO</a><a href="services/web/">網站製作與改版</a><a href="marketing/#web-cases">3 種網站製作案例</a><a href="cases/">合作案例</a><a href="marketing/#designer">一對一陪跑</a><a href="marketing/#revenue">營收試算</a></div>
+    <div><b><a href="systems/">店務及預約系統</a></b><a href="beautyos/">meimate 門市端</a><a href="meimate-b/">meimate 設計師端</a><a href="meimate-c/">meimate 顧客端</a></div>
     <div><b>開始使用</b><a href="#partners">客戶</a><a href="pricing/">訂閱價格</a><a href="audit/">免費健檢</a><button data-intent="tools">詢問月費</button><a href="#faq">常見問題</a><a href="blog/">知識庫</a><a href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">LINE 諮詢 ↗</a></div>
   </div>
   <div class="footer-end"><span>© 2027 LURE AI MARTECH</span><a href="#atTop">回到頂部 ↑</a></div>
@@ -829,12 +481,10 @@
       <a href="https://customer.lure.com.tw/" target="_blank" rel="noopener"><img src="assets/meimate.svg" alt="meimate">顧客端</a>
   </div>
 </dialog>
+<script src="assets/inquiries.js"></script>
 <script src="main.js"></script>
-<script src="film.js"></script>
 <script src="assets/agency.js"></script>
-<script src="assets/team.js"></script>
 <script src="assets/solutions.js"></script>
-<script src="assets/future.js"></script>
 <script defer src="assets/engagement.js"></script>
 </body>
 </html>

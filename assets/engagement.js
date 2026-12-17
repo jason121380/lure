@@ -6,7 +6,8 @@
   const local = path => new URL(path, base).href;
   const line = 'https://lin.ee/DGhde7E';
   const svg = path => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg>';
-  const mascot = '<img width="40" height="40" alt="" src="' + local('assets/lu.svg') + '">';
+  const animatedMark = local('assets/lu.svg');
+  const mascot = '<img class="lulu-mark" width="56" height="56" alt="" src="' + animatedMark + '">';
   const next = svg('m9 5 7 7-7 7');
   const external = svg('M5 19 19 5M6 5h13v13');
   const close = svg('M6 6l12 12M18 6 6 18');
@@ -23,7 +24,7 @@
         <button type="button" class="lulu-close" aria-label="關閉諮詢選單">${close}</button>
       </div>
       <div class="lulu-list">
-        <a href="${local('#tools')}">${svg('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z')}我想了解 AI 產品${next}</a>
+        <a href="${local('ai/')}">${svg('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z')}我想了解 AI 產品${next}</a>
         <a href="${local('pricing/')}">${svg('M4 19V9m8 10V4m8 15v-7')}我想比較訂閱價格${next}</a>
         <a href="${local('services/ads/')}">${svg('M3 9h6l11-5v16L9 15H3zM9 9v6m-4 0 2 5h3l-1-5')}我想了解廣告代操${next}</a>
         <a href="${local('services/web/')}">${svg('M3 5h18v14H3zM3 9h18M6 7h.2m2.8 0h.2')}我想製作網站${next}</a>
@@ -38,6 +39,16 @@
       <a class="lulu-line" href="${line}" target="_blank" rel="noopener noreferrer">聯繫 LINE 真人顧問${external}</a>
     </section>`;
   document.body.append(lulu);
+  // CSS cannot pause animations inside a separate SVG image. Use the matching static mark.
+  if (document.getElementById('pause') || document.documentElement.classList.contains('still')) {
+    const marks = document.querySelectorAll('#hero img.mascot, .lulu-widget .lulu-mark');
+    const syncMotion = () => {
+      const src = document.documentElement.classList.contains('still') ? local('lure-app.svg') : animatedMark;
+      marks.forEach(mark => { if (mark.src !== src) mark.src = src; });
+    };
+    syncMotion();
+    new MutationObserver(syncMotion).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
+  }
   const launcher = lulu.querySelector('#lulu-launcher');
   const panel = lulu.querySelector('#lulu-panel');
   const list = lulu.querySelector('.lulu-list');
