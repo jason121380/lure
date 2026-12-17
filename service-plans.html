@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>方案與價格｜lure.ai</title>
+  <link rel="canonical" href="https://lure.com.tw/pricing/">
+  <script>
+    const pricing = new URL('/pricing/', location.origin);
+    pricing.search = location.search;
+    if (location.hash === '#ai-system') pricing.hash = 'products';
+    if (['#digital-marketing', '#consulting'].includes(location.hash)) pricing.hash = 'services';
+    location.replace(pricing.href);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=/pricing/"></noscript>
+</head>
+<body><a href="/pricing/">查看方案與價格</a></body>
+</html>
