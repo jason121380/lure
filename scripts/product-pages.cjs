@@ -110,9 +110,9 @@ function schema(html, product, title, description) {
       };
       if (plan.monthly != null) {
         offer.priceCurrency = 'TWD';
-        offer.price = String(plan.monthly);
+        if (!plan.minimum) offer.price = String(plan.monthly);
         offer.priceSpecification = {'@type':'UnitPriceSpecification', priceCurrency:offer.priceCurrency,
-          price:offer.price, unitCode:'MON'};
+          [plan.minimum ? 'minPrice' : 'price']:String(plan.monthly), unitCode:'MON'};
       }
       return offer;
     });

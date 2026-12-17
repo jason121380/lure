@@ -31,11 +31,17 @@ test('All static pages match the current catalog', () => {
 test('AI plan actions and indexed monthly prices agree on both pages', () => {
   for (const p of Object.values(rates.products)) {
     const detail = read(p.name + '/index.html');
+    const detailData = JSON.parse(detail.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    const productOffers = detailData['@graph'].find(row => row['@type'] === 'WebApplication').offers;
     assert.deepEqual(p.plans.map(t => t.id), ['solo','starter','pro','business','enterprise']);
     for (const t of p.plans) {
       const action = 'data-product="' + p.name + '" data-plan="' + t.id + '"';
       assert.ok(page.includes(action) && detail.includes(action), action);
       checkOffer(p.name + ' ' + t.name, t);
+      const offer = productOffers.find(row => row.name === p.name + ' ' + t.name);
+      assert.equal(offer.price, t.minimum ? undefined : String(t.monthly), offer.name);
+      if (t.monthly == null) assert.equal(offer.priceSpecification, undefined, offer.name);
+      else assert.equal(offer.priceSpecification[t.minimum ? 'minPrice' : 'price'], String(t.monthly), offer.name);
     }
   }
 });

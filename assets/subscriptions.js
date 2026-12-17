@@ -19,7 +19,7 @@
     lurebiz: product('lurebiz', 'AI Google 商家管理', '店長、門市管理者、企業總部', 'Google 商家', '間',
       standard, [1990, 4990, 12900, 36900, null]),
     luredash: product('luredash', 'AI 廣告分析與管理', '廣告主、設計師、店長、行銷公司', '廣告帳戶', '個',
-      [1, 3, 8, 25, null], [1990, 3990, 9900, 29900, 60000])
+      [1, 3, 8, 25, null], [1990, 4990, 12900, 36900, 79900])
   };
   products.lurebot.plans[0].provisional = true;
   products.luredash.plans.slice(1).forEach((plan, i) => {
