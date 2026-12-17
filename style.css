@@ -34,7 +34,8 @@ svg{display:block}
 header,nav,.bar-actions,.brand,.actions,.pill,.line-link,.eyebrow,.product-actions,.row,.ask-controls,.other-choices,summary,.list a,footer a,.filters,.lesson-options,#ask-options,.control,.who,.switchers{display:flex;align-items:center}
 header{height:var(--bar);position:sticky;top:0;z-index:15;justify-content:space-between;padding-inline:clamp(18px,1.7vw,50px);font-size:14px;background:var(--paper);transition:background .3s;isolation:isolate}
 header.frost{background:#fafaf9ec;backdrop-filter:blur(19px);-webkit-backdrop-filter:blur(19px);box-shadow:0 1px #1717120d}
-.logo{height:auto;display:block;width:96px;image-rendering:pixelated}
+.logo{height:auto;display:block;width:96px}
+@media(min-width:851px){header .logo{width:104px}}
 .brand{min-height:44px;width:fit-content}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(22px,2.27vw,52px);color:#676763;white-space:nowrap}
 nav a,.line-link{padding:9px 0;transition:color .25s}

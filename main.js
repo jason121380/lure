@@ -444,7 +444,7 @@ function setMotion(){
   motion=!(paused||reduced.matches);
   root.classList.toggle('still',!motion);
   const logo=$('header .logo');
-  const logoFile='lure-wordmark.png';
+  const logoFile='lure-ai.svg';
   if(logo.getAttribute('src')!==logoFile)logo.src=logoFile;
   toggle.hidden=reduced.matches;
   if(!motion)slides.forEach(el=>{el.classList.remove('staging');el.getAnimations().forEach(a=>a.cancel())});
