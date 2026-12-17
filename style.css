@@ -118,24 +118,8 @@ article:not(.waiting) .cost-chart .curve{animation:trace 1s .4s var(--ease) back
 .services>div{border-top:1px solid var(--line);padding-top:22px;counter-increment:service}
 .services>div:before{content:counter(service,decimal-leading-zero);font-size:13px;display:block;margin-bottom:20px;color:var(--sub)}
 .services h3,#extra,dialog h3{font-size:clamp(19px,1.6vw,28px);margin-bottom:10px}
-#comparison,#calc,#contact{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:8%}
-#comparison{margin-top:clamp(46px,4.9vw,86px);padding:var(--inset);background:var(--pane);border-radius:var(--edge);gap:6%}
-#comparison h2,#calc h2{font-size:clamp(28px,2.28vw,42px);line-height:1.34}
-#comparison p{font-size:clamp(14px,1.135vw,19px);line-height:1.75}
-.compare-view{padding:clamp(20px,2.4vw,48px);background:#fff;box-shadow:var(--shadow);border-radius:20px}
-.metric-choice{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--pane);border-radius:14px;padding:4px}
-.metric-choice button{min-height:41px;border-radius:11px;color:var(--body);font-size:14px;transition:color .3s,background .3s}
-.metric-choice button[aria-pressed=true]{color:var(--ink);background:#fff;box-shadow:0 2px 6px #1212120a;font-weight:700}
-.compare-rows>div{margin-top:22px}
-.compare-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
-.compare-top b{font-weight:700}
-.compare-top span,.compare-cost{font-size:14px;color:var(--body)}
-.compare-cost{font-variant-numeric:tabular-nums}
-.lower .compare-cost{color:#ad4900}
-.meter{height:7px;border-radius:5px;overflow:hidden;background:#f3f3f2;margin:9px 0 5px}
-.meter i{display:block;width:100%;height:100%;background:#bbbcbf;transform-origin:left;transition:transform .75s var(--ease);border-radius:inherit}
-.lower .meter i{background:var(--orange)}
-.insight{border-top:1px solid var(--line);padding-top:16px;margin-top:20px;min-height:6.5em}
+#calc,#contact{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:8%}
+#calc h2{font-size:clamp(28px,2.28vw,42px);line-height:1.34}
 #revenue{margin-top:clamp(68px,6.5vw,95px)}
 label{display:block;margin-top:15px;font-size:15px}
 output{float:right;font-variant-numeric:tabular-nums;color:var(--body)}
@@ -177,7 +161,6 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   .featured article{padding:21px 21px 0}
   .mini-note{width:91%}
   .mini-report{width:100%}
-  #comparison{gap:4%}
   .result{padding-left:9%}
 }
 @media(max-width:850px){
@@ -195,7 +178,7 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   .demo-content{gap:10px;font-size:15px}
   .receipt{max-width:400px}
   .services{gap:3.5%}
-  #comparison,#calc,#contact{grid-template-columns:1fr;gap:30px}
+  #calc,#contact{grid-template-columns:1fr;gap:30px}
   .result{border:0;border-top:1px solid var(--line);padding:26px 0 0}
   .featured{grid-template-columns:1fr}
   .featured article{padding:26px 26px 0}
@@ -204,8 +187,6 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   .mini-app{width:min(100%,500px);align-self:center}
   .mini-report{width:91%}
   .mini-note{width:80%}
-  .insight{min-height:0}
-  #comparison p{font-size:15px}
   .services{grid-template-columns:1fr;gap:25px}
   .services>div{display:grid;grid-template-columns:35px 1fr}
   .services p{grid-column:2;max-width:38em}
@@ -244,15 +225,10 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   .filters button{padding-inline:2px;font-size:13px}
   #ask-options button{padding:7px 11px;font-size:13px}
   .services h3{font-size:20px}
-  #comparison h2,#calc h2{font-size:clamp(24px,6.45vw,34px)}
-  .compare-view{padding:17px 13px}
-  .metric-choice{gap:1px}
-  .metric-choice button{font-size:13px}
-  .compare-top,.compare-top span{font-size:14px}
+  #calc h2{font-size:clamp(24px,6.45vw,34px)}
 }
 @media(max-width:365px){
   .demo-tabs a{font-size:12px}
-  #comparison{padding:17px 12px}
   .filters button{font-size:12px}
   .mini-note{width:96%}
   .mini-app{height:211px}

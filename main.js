@@ -8,7 +8,7 @@ const products=[
 [2,'lureline','LINE 官方帳號選單更換','lureline.lure.com.tw/'],
 [3,'luredash','Meta 廣告管理與 AI 投放建議','luredash.lure.com.tw/'],
 [3,'lurebiz','Google 商家管理、即時查看評論與 AI 回覆','lurebiz.lure.com.tw/'],
-[3,'designer_web','設計師一頁式網站前後台','landing.lure.com.tw/'],
+[3,'designer_web','設計師一頁式網站','#one-page'],
 [4,'lurevid','圖片與影片生成','lurevid.lure.com.tw/'],
 [4,'luremusic','音樂與配樂創作','luremusic.lure.com.tw/'],
 [5,'lurefin','外案回報管理','lurefin.lure.com.tw/'],
@@ -289,8 +289,8 @@ products.sort((a,b)=>{
 });
 const categories=['全部 13','預約與店務','私訊與群組','廣告與商家','影音製作','回報與簽約'];
 $('.list').innerHTML=products.map(([,name,description,url])=>{
-  const internal=landingPages.has(name);
-  const href=internal ? introPage(name) : 'https://'+url;
+  const internal=landingPages.has(name) || url.startsWith("#");
+  const href=url.startsWith('#') ? url : internal ? introPage(name) : 'https://'+url;
   const attrs=internal ? '' : ' target="_blank" rel="noopener"';
   return '<a href="'+href+'"'+attrs+' aria-label="'+(internal?'了解 ':'開啟 ')+name+' '+description+'"><div><b>'+name+'</b><span>'+description+'</span></div><i>'+arrow+'</i></a>';
 }).join('');
@@ -299,7 +299,7 @@ function filter(i){all('.filters button').forEach((b,k)=>b.setAttribute('aria-pr
 all('.filters button').forEach((b,i)=>b.onclick=()=>filter(i));filter(0);
 const inquiryTypes={
   systems:{title:'洽詢店務及預約系統',labels:Object.keys(systemPages),message:choices=>
-    '您好，我想了解'+(choices.length?choices.join('、'):'店務及預約系統')+'。請問適合我們門市的使用方式、費用及導入流程？'},
+    '您好，我想了解'+(choices.length?' '+choices.join('、'):'店務及預約系統')+'。請問適合我們門市的使用方式、費用及導入流程？'},
   tools:{title:'詢問訂閱月費',labels:featured.map(f=>f.name),message:choices=>{
     if(!choices.length)return '您好，我想找適合門市的美業 AI 工具。可以依照我的需求推薦工具，並說明月費和開通方式嗎？';
     const product=choices.length===1?featured.find(f=>f.name===choices[0]):null;
@@ -428,7 +428,7 @@ function setMotion(){
   requestRender();
 }
 toggle.onclick=()=>{paused=!paused;setMotion()};
-switchProduct(0,0,false);chooseLesson(0);
+switchProduct(0,0,false);
 reduced.addEventListener('change',setMotion);setMotion();
 const reveal=new IntersectionObserver(entries=>{
   for(const {target,isIntersecting,boundingClientRect:r} of entries){
@@ -472,24 +472,5 @@ all('.filters button').forEach(button=>button.addEventListener('click',()=>{
   requestRender();
 }));
 
-const comparison=[
-  {unit:'則私訊',count:[120,80],note:'只看私訊，A 每則少花 25 元。同樣的預算，多帶來 40 則詢問。'},
-  {unit:'筆預約',count:[20,24],note:'看到預約，B 反而多了 4 筆。可以回頭檢查，客人是否在看到價格後才決定要不要詢問。'},
-  {unit:'人到店',count:[12,20],note:'追到實際到店，B 多帶來 8 位客人，每位成本少了 200 元。若客單價和毛利相近，可以優先測試 B。'}
-];
-function selectMetric(i){
-  const metric=comparison[i],costs=metric.count.map(n=>6000/n);
-  all('.metric-choice button').forEach((el,k)=>el.setAttribute('aria-pressed',i===k));
-  all('.compare-rows>div').forEach((row,k)=>{
-    row.querySelector('.compare-top span').textContent=metric.count[k]+' '+metric.unit;
-    row.querySelector('.meter i').style.transform='scaleX('+costs[k]/Math.max(...costs)+')';
-    row.querySelector('.compare-cost').textContent='平均成本 NT$ '+costs[k];
-    row.classList.toggle('lower',costs[k]<costs[1-k]);
-  });
-  $('.insight').textContent=metric.note;
-}
-all('.metric-choice button').forEach((el,i)=>el.onclick=()=>selectMetric(i));
-selectMetric(0);
-stage('.compare-view','zoom');
 stage('#contact .actions','rise');
 stage('.answers details','rise',.04);
