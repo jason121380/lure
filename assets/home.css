@@ -48,6 +48,7 @@
 .home #resources{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .usage-proof{text-align:center}
 .usage-proof h2{font-size:clamp(28px,2.3vw,34px);text-wrap:balance}
+.usage-proof h2 span{display:inline-block}
 .usage-stats a>span{white-space:nowrap}
 .usage-stats{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;
