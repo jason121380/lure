@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#fafaf9">
   <title>Meimate 設計師端｜今日預約、排休與顧客紀錄｜lure.ai</title>
-  <meta name="description" content="Meimate 設計師端 讓你在手機上查看今天的行程、處理待審預約，還能在客人到店前，翻出上次的服務紀錄。">
-  <link rel="icon" href="../lure-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="../lure-symbol.svg" type="image/svg+xml">
+  <meta name="description" content="Meimate 設計師端 用手機查看下一位客人的服務和時間，處理待審核預約。客人到店前，還能回顧上次的服務紀錄。">
+  <link rel="icon" href="../lure-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="icon" href="../lure-app.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/type/dm-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/type/tc-400-1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/type/tc-700-1.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,6 +18,9 @@
 <link rel="stylesheet" href="../assets/landing.css">
   <link rel="stylesheet" href="../assets/systems.css">
   <script defer src="../assets/landing.js"></script>
+<link rel="manifest" href="../site.webmanifest">
+  <link rel="apple-touch-icon" href="../lure-touch.png?v=2" sizes="180x180">
+  <script defer src="../assets/systems.js"></script>
 </head>
 <body id="top" data-product="meimate-b">
   <a class="skip" href="#content">跳至主要內容</a>
@@ -42,21 +45,29 @@
     <section id="hero" class="hero" aria-labelledby="hero-title">
       <div class="eyebrow"><img class="product-wordmark" src="../assets/meimate.svg" alt="Meimate"><span>設計師端</span></div>
       <div class="headline">
-        <h1 id="hero-title"><span>接完這位客人，</span><span>下一位幾點到<span class="period">？</span></span></h1>
-        <p class="hero-intro"><strong>Meimate 設計師端</strong> 讓你在手機上查看今天的行程、處理待審預約，還能在客人到店前，翻出上次的服務紀錄。</p>
+        <h1 id="hero-title"><span>今天接幾位，</span><span>看行事曆就知道<span class="period">。</span></span></h1>
+        <p class="hero-intro"><strong>Meimate 設計師端</strong> 用手機查看下一位客人的服務和時間，處理待審核預約。客人到店前，還能回顧上次的服務紀錄。</p>
         <div class="actions">
           <a class="pill" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">用 LINE 諮詢</a>
           <a class="pill outline" href="https://designer.lure.com.tw/#/login" target="_blank" rel="noopener">設計師登入</a>
         </div>
       </div>
-      <p class="proof"><span>分享個人預約連結，讓顧客自行挑選時段。</span></p>
-      <figure class="hero-art work-area">
-        <div class="light" aria-hidden="true"><div></div><div></div></div>
-        <div class="handsets">
-          <div class="frame phone"><img src="shots/home.svg" width="780" height="1688" alt="今日重點｜下一位顧客、今日預約與待審查筆數" loading="eager" fetchpriority="high"></div>
-          <div class="frame phone"><img src="shots/calendar.svg" width="780" height="1688" alt="行事曆｜休假、已確認及待審查時段" loading="eager"></div>
+      <p class="proof"><span>分享「我的預約連結」，讓熟客直接預約你。</span></p>
+      <figure class="hero-art work-area walkthrough">
+        <div class="walk-controls" role="group" aria-label="切換產品畫面" hidden><button type="button" aria-pressed="true" aria-controls="step-0">今日行程</button><button type="button" aria-pressed="false" aria-controls="step-1">預約表</button><button type="button" aria-pressed="false" aria-controls="step-2">顧客紀錄</button></div>
+        <div class="walk-panel" id="step-0">
+          <div class="frame phone"><img src="shots/home.svg" width="780" height="1688" alt="今日重點｜下一位顧客、今日預約與待審查筆數" loading="eager" decoding="async"></div>
+          <div class="walk-note">開店前先看今日預約、待審核筆數和打卡狀態。</div>
         </div>
-        <figcaption><span>產品介面示意｜模擬資料</span></figcaption>
+        <div class="walk-panel" id="step-1" hidden>
+          <div class="frame phone"><img src="shots/calendar.svg" width="780" height="1688" alt="行事曆｜休假、已確認及待審查時段" loading="lazy" decoding="async"></div>
+          <div class="walk-note">選日期查看空檔，點進預約就能確認服務時間和顧客備註。</div>
+        </div>
+        <div class="walk-panel" id="step-2" hidden>
+          <div class="frame phone"><img src="shots/customer.svg" width="780" height="1688" alt="顧客資料｜髮質、消費紀錄與折價券" loading="lazy" decoding="async"></div>
+          <div class="walk-note">接單前核對顧客和服務內容，回訪時再參考過去的消費紀錄。</div>
+        </div>
+        <figcaption><span>介面示意・模擬資料</span></figcaption>
       </figure>
     </section>
 
@@ -80,7 +91,7 @@
 
     <section class="feature swap" id="home" aria-labelledby="home-title">
       <div class="lead">
-        <p class="kicker">今日概覽</p>
+        <p class="kicker">01　今日概覽</p>
         <h2 id="home-title">開始工作前，<br>先看今天的安排。</h2>
         <p>打開首頁，先看下一位客人幾點到、預約什麼服務。再檢查還有幾筆預約等你確認。</p>
       </div>
@@ -94,17 +105,18 @@
         <ul class="points">
           <li>查看今日預約筆數、待審查筆數與業績。</li>
           <li>從快捷入口找到個人預約連結，分享給客人。</li>
-          <li>依接客方式設定預約是否需要審核。</li>
+          <li>打開待審核的預約，確認時段後選擇接單或拒絕。</li>
         </ul>
         <div class="actions">
           <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">詢問預約設定<i class="arrow ext" aria-hidden="true"></i></a>
+          <a class="text-link" href="https://bos.lure.com.tw/manual/#m-d2" target="_blank" rel="noopener">今日行程教學<i class="arrow ext" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
 
     <section class="feature" id="calendar" aria-labelledby="calendar-title">
       <div class="lead">
-        <p class="kicker">預約與排休</p>
+        <p class="kicker">02　預約與排休</p>
         <h2 id="calendar-title">要留給自己的時間，<br>也排進行事曆。</h2>
         <p>午休、開會或排休時，先在行事曆安排好時間。接到臨時預約時，就能對照目前行程，找出適合的空檔。</p>
       </div>
@@ -122,13 +134,14 @@
         </ul>
         <div class="actions">
           <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">詢問排程方式<i class="arrow ext" aria-hidden="true"></i></a>
+          <a class="text-link" href="https://bos.lure.com.tw/manual/#m-d3" target="_blank" rel="noopener">預約表教學<i class="arrow ext" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
 
     <section class="feature swap" id="customer" aria-labelledby="customer-title">
       <div class="lead">
-        <p class="kicker">顧客紀錄</p>
+        <p class="kicker">03　顧客紀錄</p>
         <h2 id="customer-title">客人想跟上次一樣，<br>先看服務紀錄。</h2>
         <p>接待熟客時，從顧客資料查看髮質紀錄、上次的服務與消費日期，再和客人確認這次要保留或調整的地方。</p>
       </div>
@@ -146,6 +159,7 @@
         </ul>
         <div class="actions">
           <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">詢問顧客管理<i class="arrow ext" aria-hidden="true"></i></a>
+          <a class="text-link" href="https://bos.lure.com.tw/manual/#m-d4" target="_blank" rel="noopener">預約詳情教學<i class="arrow ext" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>

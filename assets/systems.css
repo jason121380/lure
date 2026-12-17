@@ -1,2 +1,33 @@
 /* Store and appointment pages use the standard landing layout. */
 .hero-art>.frame.browser{max-width:1040px;margin-inline:auto}
+#hero .period{color:var(--accent)}
+#hero .walkthrough{
+  background:radial-gradient(ellipse at bottom right,var(--glow),transparent 65%),var(--tint);
+  border:1px solid #14141209;border-radius:clamp(22px,3vw,44px);
+  text-align:center;padding:clamp(20px,2.5vw,40px) 4% 20px;
+}
+.walk-controls:not([hidden]){display:inline-flex;border-radius:40px;padding:4px;background:#ffffffcf;margin-bottom:24px}
+.walk-controls button{border-radius:32px;padding:0 clamp(12px,1.35vw,26px);font-size:14px;height:40px;color:var(--body);white-space:nowrap}
+.walk-controls button[aria-pressed=true]{background:var(--ink);color:white}
+.walk-panel .frame{margin:auto;max-width:1040px}
+.walk-panel .phone{width:clamp(212px,18vw,286px)}
+.walk-note{font-size:15px;line-height:1.65;max-width:36em;margin:22px auto 0;text-wrap:balance;min-height:3.3em}
+.walkthrough figcaption{margin-top:5px;font-size:12px}
+.feature .kicker{color:var(--accent);font-weight:600}
+@media(min-width:960px){
+  #hero:has(.walk-panel .phone){
+    display:grid;grid-template-columns:1fr 48%;column-gap:4%;grid-template-rows:1fr auto 1fr;
+  }
+  #hero:has(.walk-panel .phone) .eyebrow{align-self:end}
+  #hero:has(.walk-panel .phone) .headline{display:block}
+  #hero:has(.walk-panel .phone) h1{font-size:clamp(41px,4.35vw,76px)}
+  #hero:has(.walk-panel .phone) .hero-intro{margin-top:24px;max-width:26em}
+  #hero:has(.walk-panel .phone) .proof{align-self:start}
+  #hero:has(.walk-panel .phone) .walkthrough{grid-column:2;grid-row:1/4;margin-top:0}
+}
+@media(max-width:540px){
+  #hero .walkthrough{padding-inline:10px}
+  .walk-controls button{font-size:13px;padding-inline:10px}
+  .walk-note{font-size:14px;margin-inline:8px}
+  #hero h1{font-size:min(9vw,42px)}
+}

@@ -6,9 +6,9 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#fafaf9">
   <title>Meimate 顧客端｜選擇設計師、線上預約與會員紀錄｜lure.ai</title>
-  <meta name="description" content="Meimate 顧客端 讓客人從門市分享的連結查看設計師作品、服務價格和可約時段。送出後，隨時都能回來查預約進度。">
-  <link rel="icon" href="../lure-32.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="../lure-symbol.svg" type="image/svg+xml">
+  <meta name="description" content="Meimate 顧客端 從店家連結看作品、選服務，先確認價格和預計時間。送出後，到「我的預約」查詢店家是否已接單。">
+  <link rel="icon" href="../lure-32.png?v=2" type="image/png" sizes="32x32">
+  <link rel="icon" href="../lure-app.svg" type="image/svg+xml">
   <link rel="preload" href="../assets/type/dm-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/type/tc-400-1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/type/tc-700-1.woff2" as="font" type="font/woff2" crossorigin>
@@ -18,6 +18,9 @@
 <link rel="stylesheet" href="../assets/landing.css">
   <link rel="stylesheet" href="../assets/systems.css">
   <script defer src="../assets/landing.js"></script>
+<link rel="manifest" href="../site.webmanifest">
+  <link rel="apple-touch-icon" href="../lure-touch.png?v=2" sizes="180x180">
+  <script defer src="../assets/systems.js"></script>
 </head>
 <body id="top" data-product="meimate-c">
   <a class="skip" href="#content">跳至主要內容</a>
@@ -42,21 +45,29 @@
     <section id="hero" class="hero" aria-labelledby="hero-title">
       <div class="eyebrow"><img class="product-wordmark" src="../assets/meimate.svg" alt="Meimate"><span>顧客端</span></div>
       <div class="headline">
-        <h1 id="hero-title"><span>想預約，</span><span>還在等人回訊息<span class="period">？</span></span></h1>
-        <p class="hero-intro"><strong>Meimate 顧客端</strong> 讓客人從門市分享的連結查看設計師作品、服務價格和可約時段。送出後，隨時都能回來查預約進度。</p>
+        <h1 id="hero-title"><span>選好設計師，</span><span>自己挑預約時段<span class="period">。</span></span></h1>
+        <p class="hero-intro"><strong>Meimate 顧客端</strong> 從店家連結看作品、選服務，先確認價格和預計時間。送出後，到「我的預約」查詢店家是否已接單。</p>
         <div class="actions">
           <a class="pill" href="https://customer.lure.com.tw/" target="_blank" rel="noopener">會員登入</a>
           <a class="pill outline" href="#designer">看預約流程</a>
         </div>
       </div>
-      <p class="proof"><span>需要審核的預約，待設計師確認後才成立。</span></p>
-      <figure class="hero-art work-area">
-        <div class="light" aria-hidden="true"><div></div><div></div></div>
-        <div class="handsets">
-          <div class="frame phone"><img src="shots/designer.svg" width="780" height="1688" alt="選擇設計師｜自我介紹、作品集與不指定選項" loading="eager" fetchpriority="high"></div>
-          <div class="frame phone"><img src="shots/booking.svg" width="780" height="1688" alt="日期與時段｜服務起價、時間與預約備註" loading="eager"></div>
+      <p class="proof"><span>綁定 LINE，就能收到預約提醒與異動通知。</span></p>
+      <figure class="hero-art work-area walkthrough">
+        <div class="walk-controls" role="group" aria-label="切換產品畫面" hidden><button type="button" aria-pressed="true" aria-controls="step-0">選設計師</button><button type="button" aria-pressed="false" aria-controls="step-1">選時段</button><button type="button" aria-pressed="false" aria-controls="step-2">查進度</button></div>
+        <div class="walk-panel" id="step-0">
+          <div class="frame phone"><img src="shots/designer.svg" width="780" height="1688" alt="選擇設計師｜自我介紹、作品集與不指定選項" loading="eager" decoding="async"></div>
+          <div class="walk-note">看看設計師的作品，再選服務項目，確認預估時長與價格。</div>
         </div>
-        <figcaption><span>產品介面示意｜模擬資料</span></figcaption>
+        <div class="walk-panel" id="step-1" hidden>
+          <div class="frame phone"><img src="shots/booking.svg" width="780" height="1688" alt="日期與時段｜服務起價、時間與預約備註" loading="lazy" decoding="async"></div>
+          <div class="walk-note">點選可預約日期和時段，填寫備註，確認資料後送出。</div>
+        </div>
+        <div class="walk-panel" id="step-2" hidden>
+          <div class="frame phone"><img src="shots/record.svg" width="780" height="1688" alt="我的預約｜門市、時段與待確認狀態" loading="lazy" decoding="async"></div>
+          <div class="walk-note">到「我的預約」查看狀態。若顯示待確認，請等設計師接單。</div>
+        </div>
+        <figcaption><span>介面示意・模擬資料</span></figcaption>
       </figure>
     </section>
 
@@ -80,7 +91,7 @@
 
     <section class="feature swap" id="designer" aria-labelledby="designer-title">
       <div class="lead">
-        <p class="kicker">選擇設計師</p>
+        <p class="kicker">01　選擇設計師</p>
         <h2 id="designer-title">先看看作品，<br>再決定交給誰。</h2>
         <p>新客人不一定認識店裡的設計師。從預約連結進入後，可以先看設計師的介紹和作品，再挑喜歡的風格。</p>
       </div>
@@ -98,13 +109,14 @@
         </ul>
         <div class="actions">
           <a class="pill outline" href="../meimate-b/">了解設計師端<i class="arrow ext" aria-hidden="true"></i></a>
+          <a class="text-link" href="https://bos.lure.com.tw/manual/#m-c10" target="_blank" rel="noopener">選設計師教學<i class="arrow ext" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
 
     <section class="feature" id="booking" aria-labelledby="booking-title">
       <div class="lead">
-        <p class="kicker">線上預約</p>
+        <p class="kicker">02　線上預約</p>
         <h2 id="booking-title">剪髮要留一小時，<br>下午幾點有空？</h2>
         <p>選擇造型剪髮，先看服務時間和起價，再挑方便的日期與時段。只想修髮尾、保留髮長，也能在送出前先備註。</p>
       </div>
@@ -122,13 +134,14 @@
         </ul>
         <div class="actions">
           <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">詢問線上預約<i class="arrow ext" aria-hidden="true"></i></a>
+          <a class="text-link" href="https://bos.lure.com.tw/manual/#m-c11" target="_blank" rel="noopener">選時段教學<i class="arrow ext" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
 
     <section class="feature swap" id="record" aria-labelledby="record-title">
       <div class="lead">
-        <p class="kicker">預約紀錄</p>
+        <p class="kicker">03　預約紀錄</p>
         <h2 id="record-title">不用翻聊天紀錄，<br>打開就知道約哪天。</h2>
         <p>預約日期、時間、門市和設計師都放在「我的預約」。若畫面顯示「待確認」，請等設計師確認後再前往。</p>
       </div>
@@ -146,6 +159,7 @@
         </ul>
         <div class="actions">
           <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener">詢問預約通知<i class="arrow ext" aria-hidden="true"></i></a>
+          <a class="text-link" href="https://bos.lure.com.tw/manual/#m-c12" target="_blank" rel="noopener">查進度教學<i class="arrow ext" aria-hidden="true"></i></a>
         </div>
       </div>
     </section>
