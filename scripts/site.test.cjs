@@ -88,3 +88,74 @@ test('each article and case study shows its publication day, and search engines 
     assert.ok(story.dateModified >= story.datePublished, page + ' was changed before it was published');
   }
 });
+
+// A Chinese character takes the room of two Latin letters in a search result.
+const width = text => [...text].reduce((sum, char) => sum + (/[\u1100-\uffff]/.test(char) ? 2 : 1), 0);
+const meta = (html, pattern) => (html.match(pattern) || [])[1];
+
+test('search results can show every page title and description in full', () => {
+  for (const page of indexable) {
+    const html = read(page);
+    const title = meta(html, /<title>([^<]*)<\/title>/);
+    const description = meta(html, /<meta name="description" content="([^"]*)"/);
+    assert.ok(width(title) <= 60, `${page}: the title is ${width(title)} wide and will be cut off: ${title}`);
+    assert.ok(width(description) < 160, `${page}: the description is ${width(description)} wide and will be cut off`);
+  }
+});
+
+test('a shared link shows the same title and description as the search result', () => {
+  for (const page of indexable) {
+    const html = read(page);
+    const title = meta(html, /<title>([^<]*)<\/title>/);
+    const description = meta(html, /<meta name="description" content="([^"]*)"/);
+    assert.equal(meta(html, /<meta property="og:title" content="([^"]*)"/), title, page);
+    assert.equal(meta(html, /<meta name="twitter:title" content="([^"]*)"/), title, page);
+    assert.equal(meta(html, /<meta property="og:description" content="([^"]*)"/), description, page);
+    assert.equal(meta(html, /<meta name="twitter:description" content="([^"]*)"/), description, page);
+  }
+});
+
+test('every page describes the same organization and names its public profile', () => {
+  const described = indexable.map(page => [page, graph(read(page)).find(node => node['@type'] === 'Organization')])
+    .filter(([, organization]) => organization);
+  const [, first] = described[0];
+  assert.deepEqual(first.sameAs, ['https://www.instagram.com/lure_marketing/']);
+  for (const [page, organization] of described) assert.deepEqual(organization, first, page + ' describes the organization differently');
+});
+
+test('breadcrumbs lead through real pages: the section first, then the page itself', () => {
+  const sections = [[/^(lurechat|lurebot|lurebiz|luredash)\//, 'ai/'], [/^(beautyos|meimate-[bc])\//, 'systems/'],
+    [/^cases\/[a-z]+\//, 'cases/'], [/^blog\/(?!index\.html$).+\.html$/, 'blog/']];
+  for (const page of indexable) {
+    const trail = graph(read(page)).find(node => node['@type'] === 'BreadcrumbList');
+    if (!trail) continue;
+    const stops = trail.itemListElement.map(stop => stop.item);
+    for (const stop of stops) assert.ok(sitemap.has(stop), `${page}: the breadcrumb names ${stop}, which is not a page`);
+    assert.equal(stops.at(-1), address(page), page);
+    const section = sections.find(([pattern]) => pattern.test(page.split(path.sep).join('/')));
+    if (section) assert.equal(stops.at(-2), site + section[1], page + ' is not placed under its section');
+  }
+});
+
+test('each service says that it is offered in Taiwan', () => {
+  const services = indexable.flatMap(page => graph(read(page)).filter(node => node['@type'] === 'Service').map(node => [page, node]));
+  assert.ok(services.length >= 6);
+  for (const [page, service] of services) assert.equal(service.areaServed, 'TW', page + ': ' + service.name);
+});
+
+test('the free audit is marked as free for search engines', () => {
+  const tool = graph(read('audit/index.html')).find(node => node['@type'] === 'WebApplication');
+  assert.deepEqual(tool.offers, {'@type': 'Offer', price: '0', priceCurrency: 'TWD'});
+});
+
+test('headings in each page go down one level at a time, and none is empty before scripts run', () => {
+  for (const page of indexable) {
+    let last = 0;
+    for (const [, level, inner] of main(read(page)).matchAll(/<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1>/g)) {
+      const text = inner.replace(/<img\b[^>]*\balt="([^"]*)"[^>]*>/g, '$1').replace(/<[^>]+>/g, '').trim();
+      assert.ok(text, `${page} has an empty h${level}`);
+      assert.ok(Number(level) <= last + 1, `${page} jumps from h${last} to h${level} at "${text.slice(0, 20)}"`);
+      last = Number(level);
+    }
+  }
+});

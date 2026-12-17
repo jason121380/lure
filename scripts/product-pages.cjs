@@ -132,7 +132,8 @@ module.exports = function productPage(file, html, P) {
   const starting = `每月 ${P.money(solo.monthly)} 起`;
   const daily = P.daily(solo.monthly);
   const intro = html.match(/<p class="hero-intro">([^<]+)<\/p>/)[1];
-  const description = `${id} ${product.title}，適合${product.audience}。${intro}Solo 測試價格${starting}。`;
+  // Name, price, then the first sentence of the page's own introduction: short enough for a search result.
+  const description = `${id} ${product.title}，Solo 測試價格${starting}。${intro.match(/^[^。]+。/)[0]}`;
   const pricingFAQ = product.plans.map(plan =>
     `${plan.name}（${capacity(product, plan)}）${P.money(plan.monthly)}${plan.minimum && plan.monthly != null ? ' 起' : ''}`
   ).join('、');
