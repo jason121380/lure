@@ -300,7 +300,7 @@ function setMotion(){
 toggle.onclick=()=>{paused=!paused;setMotion()};
 switchProduct(0,0,false);
 reduced.addEventListener('change',setMotion);setMotion();
-// The duplicate half closes the loop and stays out of the accessibility tree.
+// The desktop marquee repeats each row. Mobile uses only the original list.
 for (const row of all('.client-logos')) {
   const copy = row.cloneNode(true);
   copy.removeAttribute('aria-label');
@@ -308,7 +308,46 @@ for (const row of all('.client-logos')) {
   row.after(copy);
   row.parentElement.classList.add('loop');
 }
-const wall = $('#partners');
-new IntersectionObserver(([entry]) => wall.classList.toggle('moving',entry.isIntersecting)).observe(wall);
+const wall = $('.client-wall');
+const clientRows = all('.client-row');
+const compactWall = matchMedia('(max-width:640px)');
+let wallTimer, wallFade, nextRow = 0, browsingLogos = false;
+function refreshWall() {
+  clearInterval(wallTimer);
+  wallFade?.cancel();
+  if (!compactWall.matches || !motion || browsingLogos || document.hidden ||
+      !wall.classList.contains('moving') || !wall.animate) return;
+  // Change one row at a time. Snap to whole logos, including the short last page.
+  wallTimer = setInterval(() => {
+    const row = clientRows[nextRow++ % clientRows.length];
+    const end = row.scrollWidth - row.clientWidth;
+    const left = row.scrollLeft >= end - 1 ? 0 : Math.min(end, row.scrollLeft + row.clientWidth);
+    wallFade = row.animate([{opacity:1},{opacity:0}], {duration:240, easing:'ease-in'});
+    wallFade.onfinish = () => {
+      row.scrollLeft = left;
+      wallFade = row.animate([{opacity:0},{opacity:1}], {duration:320, easing:'ease-out'});
+    };
+  }, 1600);
+}
+new IntersectionObserver(([entry]) => {
+  wall.classList.toggle('moving', entry.isIntersecting);
+  if (!entry.isIntersecting) browsingLogos = false;
+  refreshWall();
+}).observe(wall);
+function pauseWall() {
+  if (!compactWall.matches) return;
+  browsingLogos = true;
+  refreshWall();
+}
+wall.addEventListener('pointerdown', pauseWall);
+wall.addEventListener('focusin', pauseWall);
+compactWall.addEventListener('change', () => {
+  browsingLogos = false;
+  clientRows.forEach(row => { row.scrollLeft = 0; });
+  refreshWall();
+});
+document.addEventListener('visibilitychange', refreshWall);
+toggle.addEventListener('click', refreshWall);
+reduced.addEventListener('change', refreshWall);
 all('dialog').forEach(el=>el.addEventListener('close',restartClock));
 document.addEventListener('lure:dialog',restartClock);

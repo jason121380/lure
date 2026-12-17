@@ -223,8 +223,8 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   @keyframes lu-hello{0%{opacity:0;translate:0 8px;rotate:-8deg}55%{rotate:6deg}100%{opacity:1;translate:none;rotate:0deg}}
 }
 
-/* Four continuous rows. Each starts with a featured customer. */
-#partners{margin-top:clamp(32px,4.6vw,68px);mix-blend-mode:multiply}
+/* Composite the logos on a single white surface, including during animation. */
+#partners{margin-top:clamp(32px,4.6vw,68px)}
 .client-row{display:flex;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
 .client-logos{flex:0 0 calc(100% * var(--brands) / var(--across,6));display:grid;grid-template-columns:repeat(var(--brands),minmax(0,1fr));padding:0;list-style:none;margin:0}
 .client-logos li{display:grid;position:relative;place-items:center;aspect-ratio:16/9;min-width:0;overflow:hidden}
@@ -243,21 +243,25 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 .client-logos img:hover{opacity:.75}
 .client-logos[aria-hidden]{display:none}
 @keyframes clients-slide{to{transform:translate3d(-100%,0,0)}}
-@media(prefers-reduced-motion:no-preference){
+@media (min-width:641px) and (prefers-reduced-motion:no-preference){
   :root:not(.still) .client-row.loop{overflow:hidden}
   :root:not(.still) .loop .client-logos{display:grid;animation:clients-slide 69s linear .8s infinite;animation-play-state:paused}
   :root:not(.still) .loop:nth-child(even) .client-logos{animation-direction:reverse}
   :root:not(.still) .loop:nth-child(2) .client-logos{animation-duration:72s}
   :root:not(.still) .loop:nth-child(3) .client-logos{animation-duration:66s}
   :root:not(.still) .loop:nth-child(4) .client-logos{animation-duration:64s}
-  :root:not(.still) #partners.moving .client-logos{animation-play-state:running}
+  :root:not(.still) .client-wall.moving .client-logos{animation-play-state:running}
   :root:not(.still) #partners .loop:active .client-logos{animation-play-state:paused}
 }
 @media(hover:hover) and (pointer:fine){:root:not(.still) #partners .loop:hover .client-logos{animation-play-state:paused}}
 @media(max-width:1050px){#partners{--across:5}}
 @media(max-width:850px){#partners{--across:4}}
-@media(max-width:640px){#partners{--across:3}}
-@media(max-width:450px){#partners{--across:2.4}}
+@media(max-width:640px){
+  #partners{--across:3}
+  .client-row{mask-image:none;scroll-snap-type:x mandatory}
+  .client-logos li{scroll-snap-align:start;aspect-ratio:5/3}
+  .client-logos img{width:calc(var(--width,52%) * 1.12)}
+}
 #partners+#resources{margin-top:clamp(42px,5vw,78px)}
 /* Live website examples */
 #web-cases{margin-top:clamp(58px,6vw,100px);border-top:1px solid var(--line);padding-top:clamp(32px,3.6vw,62px)}
