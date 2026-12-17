@@ -1,6 +1,6 @@
 /* Product details and responsive screen presentations */
 :root{--screen-shadow:0 1px 3px #18181509,0 9px 23px -7px #27271c12,0 28px 65px -25px #322b2026;scroll-padding-bottom:calc(var(--dock) + 16px)}
-body{padding-bottom:var(--dock)}
+body{padding-bottom:var(--dock);background:linear-gradient(180deg,var(--paper),var(--tint) 72%,var(--paper)) no-repeat 0 0 / 100% clamp(650px,88vw,1430px),var(--paper)}
 main>section{margin-top:var(--space);position:relative}
 main>*,.hero>*,.feature>*,.duo>*,.headline>*,.plan,figure,.answers{min-width:0}
 ul,ol{list-style:none;padding:0}
@@ -12,8 +12,6 @@ h3{font-size:clamp(19px,1.6vw,28px)}
 .eyebrow img{margin-right:-10px;width:30px}
 .hero .actions .arrow,.closing .actions .arrow{display:none}
 .hero-art .light{inset:-25% -5% -22%;overflow:clip;filter:blur(12px);mask-image:linear-gradient(to right,transparent,#000 10% 90%,transparent)}
-.hero-art .light>div:before{background:radial-gradient(ellipse closest-side,#ffcca3a8,transparent)}
-.hero-art .light>div+div:before{background:radial-gradient(ellipse closest-side,#d2d9f7b3,transparent)}
 .text-link{
   gap:8px;
   color:var(--ink);
@@ -61,74 +59,26 @@ h3{font-size:clamp(19px,1.6vw,28px)}
 .hero-art{position:relative;isolation:isolate}
 .hero-art figcaption{justify-content:center;margin-top:32px;gap:18px}
 
-/* Device art is behind each live HTML image. Keep zoom tied to the original. */
+/* The interface sets its own height so every screenshot stays legible. */
 .frame{
-  min-width:0;
   position:relative;
-  isolation:isolate;
+  min-width:0;
   width:100%;
-  background-position:center;
-  background-repeat:no-repeat;
-  background-size:100% 100%;
+  overflow:hidden;
+  background:white;
+  border:1px solid #1b1c2029;
+  border-radius:clamp(7px,1vw,16px);
 }
-.frame::before{
-  content:"";
-  position:absolute;
-  pointer-events:none;
-  z-index:-1;
-  inset:99% -2% -3%;
-  background:radial-gradient(ellipse closest-side,#29231f61,#36322e30 61%,transparent);
-}
-.frame.browser{
-  aspect-ratio:1640/994;
-  background-image:url("macbook-frame.svg");
-  filter:drop-shadow(0 8px 7px #1a191311) drop-shadow(0 15px 19px #1717160a);
-}
-.frame.browser>img,.frame.browser>.biz-screen{
-  position:absolute;
-  top:4.59%;
-  left:50%;
-  transform:translateX(-50%);
-  width:85.45%;
-  height:auto;
-  border:0;
-}
-#activation .frame.browser{box-shadow:none}
-/* Keep the selected application crop and fit tall panels inside the display. */
-.frame.browser>.biz-screen{
-  width:min(85.45%,calc(53.34% * var(--shot-w) / var(--shot-h)));
-}
-.frame.phone{
-  flex:none;
-  aspect-ratio:436/966;
-  background-image:url("iphone-frame.svg");
-  border-radius:16% / 7.2%;
-  filter:drop-shadow(0 2px 2px #14121013) drop-shadow(0 12px 11px #17141016);
-}
-.frame.phone::before{inset:99.4% 3% -1.9%}
-.frame.phone>img{
-  position:absolute;
-  top:6.72%;
-  left:4.62%;
-  width:90.76%;
-  height:auto;
-  clip-path:inset(-5.7% 0 -3.27% round 13.8% / 6.37%);
-}
+.frame>img{width:100%;height:auto;display:block}
+.frame.phone{flex:none;border-radius:clamp(8px,1.2vw,18px)}
 .pair{
   display:grid;
-  grid-template-columns:minmax(0,1fr) 20.8%;
-  align-items:end;
-  column-gap:1.6%;
-  padding-bottom:2.5%;
+  grid-template-columns:minmax(0,1fr) 21.4%;
+  align-items:center;
+  gap:2.4%;
 }
-.pair .phone{transform:translateY(5%)}
-.hero-art .pair{
-  max-width:1190px;
-  margin-inline:auto;
-  grid-template-columns:minmax(0,1fr) 19.5%;
-  column-gap:1.2%;
-}
-.hero-art .phone{transform:translateY(6%)}
+.pair.shallow{grid-template-columns:minmax(0,1fr) 16%}
+.hero-art .pair{max-width:1190px;margin-inline:auto}
 .handsets{
   --offset:clamp(38px,5vw,78px);
   display:flex;
@@ -143,7 +93,7 @@ h3{font-size:clamp(19px,1.6vw,28px)}
   position:absolute;
   z-index:-1;
   inset:2% -5%;
-  background:radial-gradient(ellipse 53% 57% at 39% 47%,#ffdcc682,transparent),radial-gradient(ellipse 50% 50% at 62% 60%,#e4ebfcce,transparent);
+  background:radial-gradient(ellipse 53% 57% at 39% 47%,var(--glow),transparent),radial-gradient(ellipse 50% 50% at 62% 60%,var(--tint),transparent);
 }
 .handsets .phone{width:min(38%,242px)}
 .handsets .phone:first-child:not(:only-child){margin-bottom:var(--offset)}
@@ -161,7 +111,7 @@ figcaption{
 }
 .with-zoom figcaption::after{content:"點圖放大";flex:none;font-size:12px}
 .zoom-link{position:absolute;z-index:2;inset:0;border-radius:inherit;cursor:zoom-in}
-.frame:focus-within{outline:2px solid #b64600;outline-offset:5px}
+.frame:focus-within{outline:2px solid var(--accent);outline-offset:5px}
 .zoom-link:focus-visible{outline:none}
 #preview{
   position:fixed;
@@ -543,7 +493,7 @@ figcaption{
     gap:10px;
     padding:10px max(17px,env(safe-area-inset-right,0px)) calc(11px + env(safe-area-inset-bottom,0px)) max(17px,env(safe-area-inset-left,0px));
     border-top:1px solid #17171211;
-    background:#fffcf8ed;
+    background:#fafaf9ed;
     -webkit-backdrop-filter:blur(18px);
     backdrop-filter:blur(18px);
     box-shadow:0 -6px 24px #17171204;
@@ -554,8 +504,7 @@ figcaption{
 @media(max-width:640px){
   .hero .proof{margin-top:16px;font-size:13px;gap:9px}
   .actions .text-link{margin-left:3px}
-  .pair,.hero-art .pair{grid-template-columns:minmax(0,1fr) 22%;column-gap:1.4%}
-  .frame{filter:drop-shadow(0 6px 5px #1a191320)}
+  .pair .phone{border-radius:7px}
   .hero-art figcaption{margin-top:18px;gap:14px}
   figcaption{font-size:12px;margin-top:15px}
   .paths{margin-top:55px}

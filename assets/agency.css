@@ -70,3 +70,57 @@
   .case-controls{gap:4px}
   #marketing .headline h2{font-size:32px}
 }
+
+/* Keep the core services and monthly options comparable. */
+#marketing .services>div{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+#marketing .services>div:before{color:#aa4200;font-weight:700;margin-bottom:15px}
+#marketing .services p{line-height:1.78}
+#marketing ul:not(#case-list){list-style:none;padding:0}
+#marketing .services ul{margin:19px 0 24px;line-height:1.85;font-size:15px}
+#marketing .services .pill{margin-top:auto}
+#social{margin-top:clamp(58px,6vw,100px);border-top:1px solid var(--line);padding-top:clamp(32px,3.6vw,62px)}
+#social .intro p{max-width:39em}
+.plan-common{margin:28px 0 23px}
+.plan-common h3{font-size:16px;margin-bottom:9px}
+.plan-common ul{display:flex;flex-wrap:wrap;gap:5px 24px}
+.plan-common li,.social-plans li{font-size:15px;position:relative;padding-left:15px}
+.plan-common li:before,.social-plans li:before{position:absolute;content:"";left:0;top:.74em;width:5px;height:5px;border-radius:50%;background:var(--brand)}
+.social-plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.25vw,23px)}
+.social-plans article{border:1px solid var(--line);border-radius:var(--edge);padding:clamp(20px,2.2vw,38px);display:flex;flex-direction:column;min-width:0;background:linear-gradient(150deg,#fff9f4 0%,#fff 46%)}
+.social-plans h3{font-size:clamp(18px,1.42vw,24px)}
+.social-plans .monthly{font-size:14px;margin:13px 0 18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.social-plans strong{font-size:clamp(26px,2.45vw,44px);line-height:1.2;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+.social-plans ul{display:grid;gap:10px;color:var(--body);margin-bottom:28px}
+.social-plans li b{color:var(--ink)}
+.social-plans .pill{margin-top:auto;width:100%}
+.social-foot{margin-top:20px;display:flex;gap:16px;justify-content:space-between;align-items:center}
+.social-foot p{max-width:48em;font-size:14px}
+#designer .plan-gifts{margin-top:22px;display:grid;gap:9px}
+.plan-gifts li{display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700}
+.plan-gifts li span{display:inline-grid;place-items:center;border-radius:50%;width:26px;height:26px;background:#ffebda;color:#a93e00;font-size:13px}
+@media(max-width:950px){
+ .social-plans article{padding:18px}
+ .social-plans li{font-size:14px}
+}
+@media(max-width:850px){
+ #marketing .services>div{display:grid;grid-template-columns:32px 1fr}
+ #marketing .services>div:before{grid-row:1/5}
+ #marketing .services>div>*{grid-column:2}
+ #marketing .services ul{margin:12px 0 18px}
+ .social-plans{grid-template-columns:1fr}
+ .social-plans article{padding:23px;display:grid;grid-template-columns:1fr 1.2fr;gap:8px 20px}
+ .social-plans article ul{grid-column:2;grid-row:1/4;margin:0}
+ .social-plans .monthly{margin:0;padding:0;border:none}
+ .social-plans .pill{width:fit-content;margin-top:9px}
+ .social-plans li{font-size:15px}
+ .plan-common ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .plan-common ul{grid-template-columns:1fr}
+ .social-plans article{display:flex;gap:0;padding:20px}
+ .social-plans .monthly{margin:12px 0 16px;padding-bottom:15px;border-bottom:1px solid var(--line)}
+ .social-plans .pill{margin-top:19px;width:100%}
+ .social-foot{display:grid}
+ #marketing .services ul{font-size:14px}
+ #marketing .services>div{grid-template-columns:28px 1fr}
+}

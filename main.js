@@ -192,6 +192,7 @@ function switchProduct(index,direction=0,manual=true){
     }
   }
   const product=featured[current];
+  showcase.closest(".work-area").dataset.product=product.name;
   $('.demo-more').href=introPage(product.name);
   $('.demo-more').textContent='了解 '+product.name;
   $('.who').href=introPage(product.name);
@@ -301,10 +302,18 @@ const inquiryTypes={
     const product=choices.length===1?featured.find(f=>f.name===choices[0]):null;
     return '您好，我想了解 '+choices.join('、')+' 的月費訂閱方案。'+(product?product.interest:'')+'請問每月費用、方案內容與開通方式是什麼？';
   }},
-  ads:{title:'洽詢廣告代操',labels:['Meta','Google'],message:choices=>
-    '您好，我想了解 '+(choices.length?choices.join(' 和 '):'Meta 和 Google')+' 廣告代操。請問如何評估門市商圈與廣告預算？代操服務費怎麼計算？'},
-  designer:{title:'洽詢設計師一對一陪跑',labels:['個人定位與社群','作品拍攝','私訊回覆','廣告成效'],message:choices=>
-    '您好，我想了解每月 NT$ 9,800 的設計師一對一陪跑。'+(choices.length?'我想先改善'+choices.join('、')+'。':'')+'請問到店輔導的方式與時程如何安排？'}
+  marketing:{title:'洽詢數位行銷',labels:['廣告代操','社群經營','網站內容與 SEO','網站製作與改版','設計師一對一陪跑'],message:choices=>
+    '您好，我想了解'+(choices.length?choices.join('、'):'數位行銷服務')+'。可以依照我的需求，建議適合的服務和預算嗎？'},
+  ads:{title:'洽詢廣告代操',labels:['Facebook','Instagram','Threads','Google','TikTok'],message:choices=>
+    '您好，我想了解'+(choices.length?' '+choices.join('、')+' ':'')+'廣告代操。請問如何評估門市商圈、選擇投放平台與分配廣告預算？代操服務費怎麼計算？'},
+  content:{title:'洽詢社群與 SEO',labels:['Facebook 社群經營','Instagram 社群經營','網站內容','SEO 優化'],message:choices=>
+    '您好，我想了解'+(choices.length?choices.join('、'):'社群經營與網站內容優化')+'。請問服務項目、合作方式與報價？'},
+  social:{title:'洽詢社群經營方案',labels:['潛力新星方案','進階 Plus 方案','全方位達人方案'],message:choices=>
+    '您好，我想了解 Facebook 和 Instagram 社群經營的'+(choices.length?choices.join('、'):'方案')+'。請問目前月費、素材需求、廣告代操費和贈品條件？'},
+  web:{title:'洽詢網站製作',labels:['品牌官網','一頁式網站','電商網站','網站拉皮改版','金流串接'],message:choices=>
+    '您好，我想洽詢'+(choices.length?choices.join('、'):'網站製作與改版')+'。請問需要準備哪些資料？可以先評估製作時間和費用嗎？'},
+  designer:{title:'洽詢設計師一對一陪跑',labels:['定位與版面','作品拍攝','私訊回覆','LINE 經營','廣告成效','到店輔導'],message:choices=>
+    '您好，我想了解每月 NT$ 9,800 的設計師一對一陪跑。'+(choices.length?'我想先了解'+choices.join('、')+'。':'')+'請問兩項健檢和到店輔導如何安排？'}
 };
 function inquire(type,initial=[]){
   const cfg=inquiryTypes[type];
@@ -315,7 +324,7 @@ function inquire(type,initial=[]){
   slots.replaceChildren();
   slots.dataset.kind=type;
   const hint=document.createElement('p');
-  hint.textContent={tools:'選擇想了解的工具，可複選。',ads:'想在哪個平台投放？可複選。',designer:'想先改善哪些項目？可複選。'}[type];
+  hint.textContent={tools:'選擇想了解的工具，可複選。',marketing:'需要哪些服務？可複選。',ads:'想在哪個平台投放？可複選。',web:'想製作或調整哪些項目？可複選。',social:'想比較哪些方案？可複選。',content:'想把哪些工作交給我們？可複選。',designer:'想先改善哪些項目？可複選。'}[type];
   slots.append(hint);
   function refresh(){
     $('#brief').textContent=cfg.message([...selected]);
@@ -337,17 +346,29 @@ function inquire(type,initial=[]){
   restartClock();
 }
 $('dialog').addEventListener('close',()=>restartClock());
-all('[data-intent]').forEach(b=>b.onclick=()=>inquire(b.dataset.intent));
+all('[data-intent]').forEach(b=>b.onclick=()=>inquire(b.dataset.intent,b.dataset.plan?[b.dataset.plan]:[]));
 all('.product-actions button').forEach((b,i)=>b.onclick=()=>inquire('tools',[featured[i].name]));
 $('#inquiry').onclick=()=>inquire('tools',$('.catalog select').value?[$('.catalog select').value]:[]);
 $('#close').onclick=()=>$('dialog').close();$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#brief').textContent);$('#status').textContent='已複製，請開啟 LINE 貼上並送出。'}catch{$('#status').textContent='請手動選取上方文字，複製到 LINE。'}};
-const fields=[['每月有效私訊數',0,500,100,5,' 則'],['目前預約率',0,100,20,1,'%'],['目標預約率',20,100,30,1,'%'],['預約後到店率',0,100,80,1,'%'],['平均客單價',100,10000,2000,100,' 元']];
-fields.forEach(([n,min,max,val,step])=>$('#inputs').insertAdjacentHTML('beforeend','<label>'+n+'<output></output><input type="range" aria-label="'+n+'" min="'+min+'" max="'+max+'" value="'+val+'" step="'+step+'"></label>'));
-function update(){inputs[2].min=inputs[1].value;const [m,r,s,f,k]=inputs.map((x,i)=>{x.previousElementSibling.value=(+x.value).toLocaleString()+fields[i][5];return +x.value}),n=m*(s-r)*f/10000;
-$('.money').textContent='NT$ '+Math.round(n*k).toLocaleString();$('#extra').textContent='每月預估多 '+(+n.toFixed(2))+' 人次到店';$('#formula').textContent=m+' 則 × '+(s-r)+' 個百分點 × '+f+'% × '+k+' 元';
+const fields=[['私訊數',0,500,300,1,' 則'],['到店率',0,100,16,1,'%'],['平均客單價',100,10000,2000,100,' 元']];
+fields.forEach(([name,min,max,value,step])=>$('#inputs').insertAdjacentHTML('beforeend',
+  `<label>${name}<output aria-hidden="true"></output><input type="range" aria-label="${name}" min="${min}" max="${max}" value="${value}" step="${step}"></label>`));
+const inputs=all('#inputs input');
+function update(){
+  const [messages,rate,price]=inputs.map((input,i)=>{
+    const value=Number(input.value);
+    const label=value.toLocaleString('zh-TW')+fields[i][5];
+    input.previousElementSibling.value=label;
+    input.setAttribute('aria-valuetext',label);
+    return value;
+  });
+  const visits=messages*rate/100;
+  $('.money').textContent='NT$ '+Math.round(visits*price).toLocaleString('zh-TW');
+  $('#extra').textContent='預估每月到店 '+visits.toLocaleString('zh-TW',{maximumFractionDigits:2})+' 人';
+  $('#formula').textContent=inputs.map(input=>input.previousElementSibling.value).join(' × ');
 }
-const inputs=all('input');$('#inputs').oninput=update;update()
-
+$('#inputs').oninput=update;
+update();
 
 const root=document.documentElement,toggle=$('#pause');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)'),narrow=matchMedia('(max-width:850px)');
@@ -419,7 +440,9 @@ function stage(selector,type,stagger=0,groups=3){
 stage('.footer-main>div','rise',.04);
 stage('#film','zoom');
 stage('.intro>small,.intro>h2,.intro>p,.intro>button','rise',.065,4);
-stage('#marketing .services>div','side',.1);
+stage('#marketing .services>div','rise',.07);
+stage('.social-plans article','rise',.08);
+stage('.plan-common,.plan-gifts,.social-foot','rise');
 stage('#marketing .actions,.case-heading,.case-foot,#designer .plan-quote','rise');
 stage('#case-list','zoom');
 stage('#designer dl>div','rise',.06,4);

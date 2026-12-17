@@ -3,11 +3,16 @@
   const film = document.getElementById('film');
   if (!film || typeof wordmark !== 'function') return;
   const scenes = [
-    [0,'luredash','Meta 廣告','想主打法式美甲，<br>哪張照片更吸睛？','AI 建議用相同預算測試兩張作品照，比較每則私訊的成本。'],
+    [0,'luredash','Facebook 廣告','想主打法式美甲，<br>哪張照片更吸睛？','AI 建議用相同預算測試兩張作品照，比較每則私訊的成本。'],
     [2,'lurechat','Messenger 私訊','「這款要卸甲嗎？<br>大概多少錢？」','AI 建議回覆「方便傳張現在的指甲照嗎？我先幫你評估卸甲費用。」'],
-    [3,'lurebot','LINE 群組','「週六下午，<br>還能約美甲嗎？」','依設定自動回覆「想約幾點、做哪一款呢？請稍候，讓門市確認空檔。」'],
+    [3,'lurebot','LINE 官方帳號','「週六下午，<br>還能約美甲嗎？」','依設定自動回覆「想約幾點、做哪一款呢？請稍候，讓門市確認空檔。」'],
     [1,'lurebiz','Google 商家評論','「線條好細緻，<br>同事都問我在哪做！」','AI 回覆草稿「謝謝你喜歡這次的法式美甲！期待下次再見。」']
   ];
+  const channels = {
+    luredash:'facebook.svg', lurechat:'messenger.svg',
+    lurebot:'line-oa.png', lurebiz:'google-business.png'
+  };
+  const lockup = (id,name) => `<img class="platform-mark" src="assets/platforms/${channels[name]}" width="96" height="96" alt="">${wordmark(id)}`;
   const icon = path => '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="'+path+'"/></svg>';
   const play = icon('M6 4Q6 2.4 7.5 3.3L21 11Q22.5 12 21 13L7.5 20.7Q6 21.6 6 20Z');
   const pause = icon('M5 4h5v16H5zM14 4h5v16h-5z');
@@ -15,11 +20,11 @@
   film.setAttribute('role','group');
   film.setAttribute('aria-label','門市故事，20 秒動畫情境示範');
   film.innerHTML = `
-    <div class="film-cover" aria-hidden="true">${scenes.map(([id])=>'<div>'+wordmark(id)+'</div>').join('')}</div>
+    <div class="film-cover" aria-hidden="true">${scenes.map(([id,name])=>'<div>'+lockup(id,name)+'</div>').join('')}</div>
     <div class="film-stage" aria-live="polite"></div>
     <div class="film-controls">
       <button type="button" class="film-toggle">${play}<span>播放門市故事</span><time>0:20</time></button>
-      <div class="film-track" hidden>${scenes.map((s,i)=>'<button type="button" aria-label="播放第'+(i+1)+'幕，'+s[2]+'" title="'+s[2]+'"><span></span></button>').join('')}</div>
+      <div class="film-track" hidden>${scenes.map((s,i)=>'<button type="button" data-mark="'+s[1]+'" aria-label="播放第'+(i+1)+'幕，'+s[2]+'" title="'+s[2]+'"><span></span></button>').join('')}</div>
       <time class="film-clock" hidden></time>
       <button type="button" class="film-reset" aria-label="從頭重播" title="從頭重播" hidden>${replay}</button>
     </div>`;
@@ -33,8 +38,9 @@
     const index = Math.min(scenes.length-1,Math.floor(elapsed/shot));
     if(index!==current) {
       const [id,name,label,headline,caption] = scenes[index];
+      film.dataset.product = name;
       stage.innerHTML = `<div class="film-shot">
-        <div class="film-art" aria-hidden="true">${wordmark(id)}</div>
+        <div class="film-art" aria-hidden="true">${lockup(id,name)}</div>
         <div class="film-text"><div class="film-label"><b>${name}</b>${label}</div>
         <div class="film-head">${headline}</div><div class="film-caption">${caption}</div></div></div>`;
       current = index;

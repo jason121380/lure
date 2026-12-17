@@ -194,3 +194,14 @@ details[open] summary:after{transform:rotate(45deg)}
 /* Product wordmarks are paths. Keep their cap height consistent. */
 body[data-product] .eyebrow img.product-wordmark{height:clamp(22px,1.85vw,30px);width:auto;max-width:46%;object-fit:contain;margin:0}
 @media(max-width:590px){body[data-product] .eyebrow img.product-wordmark{height:clamp(18px,5.15vw,22px)}}
+
+/* A single product palette for the homepage, story and detail pages. */
+:is([data-product="luredash"],[data-mark="luredash"]){--accent:#f76210;--tint:#fff5eb;--glow:#ffad715e}
+:is([data-product="lurechat"],[data-mark="lurechat"]){--accent:#3168df;--tint:#eff5ff;--glow:#76b1ff57}
+:is([data-product="lurebot"],[data-mark="lurebot"]){--accent:#0a9e83;--tint:#eafaf4;--glow:#50d8ac47}
+:is([data-product="lurebiz"],[data-mark="lurebiz"]){--accent:#8254de;--tint:#f6f0ff;--glow:#ad82fb4d}
+[data-product]{--orange:var(--accent)}
+.work-area[data-product] .light>div::before,.hero-art .light>div::before{background:radial-gradient(ellipse closest-side,var(--glow),transparent)}
+.work-area[data-product] .light>div+div::before,.hero-art .light>div+div::before{background:radial-gradient(ellipse closest-side,var(--glow),transparent);opacity:.78}
+body[data-product] .site-header.frost .outline:hover{background:var(--tint);border-color:var(--accent)}
+body[data-product] :focus-visible,body[data-product] #consult-message:focus{outline-color:var(--accent)}
