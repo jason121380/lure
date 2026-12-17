@@ -1,5 +1,5 @@
 .ico{height:18px;width:18px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.product-actions,.row,.list a,.filters,.lesson-options,#ask-options,.control,.who,.switchers{display:flex;align-items:center}
+.product-actions,.row,.list a,.filters,#ask-options,.control,.who,.switchers{display:flex;align-items:center}
 main{overflow:visible}
 main>section,#revenue{margin-top:var(--space);position:relative}
 /* Interactive demonstration window */
@@ -77,7 +77,7 @@ main>section,#revenue{margin-top:var(--space);position:relative}
 .featured article h4{font-size:clamp(18px,1.45vw,24px);letter-spacing:var(--heading-tracking);margin:13px 0 7px}
 .featured article>p,.services p{font-size:clamp(14px,1.115vw,18px);line-height:1.7;max-width:31em}
 .product-actions{font-size:14px;gap:4px 17px;flex-wrap:wrap;margin:14px 0 27px}
-.product-actions button,.copy-prompt{border-radius:32px;border:1px solid #d6d6d4;transition:background .2s,color .2s,border .2s;min-height:37px;padding:6px 15px;background:#fff}
+.product-actions button{border-radius:32px;border:1px solid #d6d6d4;transition:background .2s,color .2s,border .2s;min-height:37px;padding:6px 15px;background:#fff}
 .product-actions a{display:flex;align-items:center;min-height:40px;gap:5px}
 /* One native link covers the card. Keep the pricing and login actions independent. */
 .product-actions .card-link::after{content:"";position:absolute;inset:0;z-index:2;border-radius:var(--edge)}
@@ -106,9 +106,9 @@ article:not(.waiting) .flow p:last-child{animation-delay:.88s}
 article:not(.waiting) .cost-chart .curve{animation:trace 1s .4s var(--ease) backwards;stroke-dasharray:1}
 .catalog{margin-top:42px;border-bottom:1px solid var(--line)}
 .directory-hint{font-size:15px}
-.filters,.lesson-options,#ask-options{gap:8px;flex-wrap:wrap;margin-top:25px}
-.filters button,.lesson-options button,#ask-options button{font-size:14px;min-height:40px;padding:7px 16px;line-height:1.4;border-radius:40px;border:1px solid #dcdcd9;transition:background .25s,color .25s}
-.filters [aria-pressed=true],.lesson-options [aria-pressed=true],#ask-options [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.filters,#ask-options{gap:8px;flex-wrap:wrap;margin-top:25px}
+.filters button,#ask-options button{font-size:14px;min-height:40px;padding:7px 16px;line-height:1.4;border-radius:40px;border:1px solid #dcdcd9;transition:background .25s,color .25s}
+.filters [aria-pressed=true],#ask-options [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
 .list{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;margin-top:20px}
 .list a{justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:18px 0}
 .list b{font-size:20px;letter-spacing:-.02em;font-weight:700}
@@ -119,11 +119,11 @@ article:not(.waiting) .cost-chart .curve{animation:trace 1s .4s var(--ease) back
 .services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;counter-reset:service}
 .services>div{border-top:1px solid var(--line);padding-top:22px;counter-increment:service}
 .services>div:before{content:counter(service,decimal-leading-zero);font-size:13px;display:block;margin-bottom:20px;color:var(--sub)}
-.services h3,.practice-list h3,#extra,dialog h3{font-size:clamp(19px,1.6vw,28px);margin-bottom:10px}
-#comparison,#calc,.practice,#contact{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:8%}
-#comparison,.practice{margin-top:clamp(46px,4.9vw,86px);padding:var(--inset);background:var(--pane);border-radius:var(--edge);gap:6%}
-#comparison h2,#calc h2,.practice h2{font-size:clamp(28px,2.28vw,42px);line-height:1.34}
-#comparison p,.practice p,.practice blockquote{font-size:clamp(14px,1.135vw,19px);line-height:1.75}
+.services h3,#extra,dialog h3{font-size:clamp(19px,1.6vw,28px);margin-bottom:10px}
+#comparison,#calc,#contact{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;gap:8%}
+#comparison{margin-top:clamp(46px,4.9vw,86px);padding:var(--inset);background:var(--pane);border-radius:var(--edge);gap:6%}
+#comparison h2,#calc h2{font-size:clamp(28px,2.28vw,42px);line-height:1.34}
+#comparison p{font-size:clamp(14px,1.135vw,19px);line-height:1.75}
 .compare-view{padding:clamp(20px,2.4vw,48px);background:#fff;box-shadow:var(--shadow);border-radius:20px}
 .metric-choice{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--pane);border-radius:14px;padding:4px}
 .metric-choice button{min-height:41px;border-radius:11px;color:var(--body);font-size:14px;transition:color .3s,background .3s}
@@ -147,17 +147,6 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 .result br{display:none}
 .result .pill{margin-top:26px}
 #calc .result p{font-size:14px}
-.practice{align-items:start}
-.practice .intro{position:sticky;top:calc(var(--bar) + 32px)}
-.practice-list{list-style:none;padding:0}
-.practice-list li{padding:20px 0;border-top:1px solid #ddd}
-.practice-list li:first-child{padding-top:0;border:0}
-.practice-list li:nth-child(2){border:0;border-radius:18px;background:#fff;padding:22px;box-shadow:var(--shadow)}
-.practice-list li:last-child{border:0;padding-bottom:0}
-.practice-list h3{font-size:18px}
-.practice-list blockquote{color:#444}
-.copy-prompt{margin-top:15px;font-size:14px}
-.prompt-status{display:block;font-size:13px;margin-top:8px;color:var(--body)}
 #contact{grid-template-columns:1.2fr auto}
 #contact .intro p{max-width:29em}
 #contact .actions{align-self:center}
@@ -174,7 +163,7 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 [data-motion=zoom].waiting{scale:.958;translate:none}
 [data-motion]:focus-within{opacity:1;translate:none;scale:1}
 @media(hover:hover) and (pointer:fine){
-  #ask-options button:hover,.filters button:hover,.lesson-options button:hover,.product-actions button:hover,.copy-prompt:hover{background:#292927;color:white;border-color:#292927}
+  #ask-options button:hover,.filters button:hover,.product-actions button:hover{background:#292927;color:white;border-color:#292927}
   .follow-up:hover svg{background:var(--orange);color:#111;border-color:var(--orange)}
   .switchers button:hover,#pause:hover,.demo-tabs a:hover,.threads button:hover,#close:hover{background:#f2f2f0}
   .list a:hover i,.product-actions a:hover .arrow{transform:translate(3px,-3px)}
@@ -190,8 +179,7 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   .featured article{padding:21px 21px 0}
   .mini-note{width:91%}
   .mini-report{width:100%}
-  .practice .lesson-options button{padding-inline:10px}
-  .practice,#comparison{gap:4%}
+  #comparison{gap:4%}
   .result{padding-left:9%}
 }
 @media(max-width:850px){
@@ -209,8 +197,7 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   .demo-content{gap:10px;font-size:15px}
   .receipt{max-width:400px}
   .services{gap:3.5%}
-  #comparison,#calc,.practice,#contact{grid-template-columns:1fr;gap:30px}
-  .practice .intro{position:static}
+  #comparison,#calc,#contact{grid-template-columns:1fr;gap:30px}
   .result{border:0;border-top:1px solid var(--line);padding:26px 0 0}
   .featured{grid-template-columns:1fr}
   .featured article{padding:26px 26px 0}
@@ -220,8 +207,7 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   .mini-report{width:91%}
   .mini-note{width:80%}
   .insight{min-height:0}
-  .practice .lesson-options button{padding-inline:16px}
-  #comparison p,.practice p,.practice blockquote{font-size:15px}
+  #comparison p{font-size:15px}
   .services{grid-template-columns:1fr;gap:25px}
   .services>div{display:grid;grid-template-columns:35px 1fr}
   .services p{grid-column:2;max-width:38em}
@@ -258,20 +244,17 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   .list{grid-template-columns:1fr}
   .filters{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .filters button{padding-inline:2px;font-size:13px}
-  #ask-options button,.lesson-options button,.practice .lesson-options button{padding:7px 11px;font-size:13px}
+  #ask-options button{padding:7px 11px;font-size:13px}
   .services h3{font-size:20px}
-  #comparison h2,#calc h2,.practice h2{font-size:clamp(24px,6.45vw,34px)}
+  #comparison h2,#calc h2{font-size:clamp(24px,6.45vw,34px)}
   .compare-view{padding:17px 13px}
   .metric-choice{gap:1px}
   .metric-choice button{font-size:13px}
   .compare-top,.compare-top span{font-size:14px}
-  .practice-list li:nth-child(2){padding:17px}
 }
 @media(max-width:365px){
   .demo-tabs a{font-size:12px}
-  #comparison,.practice{padding:17px 12px}
-  .practice .lesson-options button{padding-inline:9px}
-  .lesson-options{gap:5px}
+  #comparison{padding:17px 12px}
   .filters button{font-size:12px}
   .mini-note{width:96%}
   .mini-app{height:211px}

@@ -295,43 +295,6 @@ $('.list').innerHTML=products.map(([,name,description,url])=>{
 $('.filters').innerHTML=categories.map(n=>'<button>'+n+'</button>').join('');
 function filter(i){all('.filters button').forEach((b,k)=>b.setAttribute('aria-pressed',i===k));let delay=0;$('select').innerHTML='<option value="">請幫我推薦工具</option>';all('.list a').forEach((a,k)=>{a.hidden=!!i&&products[k][0]!==i;if(!a.hidden){a.style.setProperty('--lag',Math.min(delay++*.035,.18)+'s');$('select').add(new Option(products[k][1]))}})}
 all('.filters button').forEach((b,i)=>b.onclick=()=>filter(i));filter(0);
-const lessons=[
-  {topic:'社群貼文',
-    prompt:'你是美甲師。請用第一人稱寫一則 80 字內的 IG 貼文。顧客想讓指尖有變化，又不想太高調。這次選了細線法式美甲。語氣自然，最後邀請讀者傳照片諮詢。不要自行加入價格或保證效果。',
-    draft:'想讓指尖有點變化，又怕太高調？這次我用細細的白線勾勒指尖，搭配透粉底色。想試試看法式美甲嗎？傳張指甲照給我聊聊。',
-    check:'核對作品的款式和顏色，確認文字符合美甲師平常的口吻，也確認照片已取得顧客同意再發布。'},
-  {topic:'私訊問價',
-    prompt:'客人問「做照片裡的法式美甲要多少錢？」請用親切的繁體中文回覆，先問是否需要卸甲與延甲。說明要確認款式和服務項目才能估價。不要自行報價或安排時段。',
-    draft:'您好！請問您需要卸甲或延甲嗎？也想跟您確認，是要做照片裡的細線法式款嗎？確認款式和服務項目後，我再幫您估價。',
-    check:'對照店內收費標準，確認加價條件。客人回覆後再說明價格，並提供確實可約的時段。'},
-  {topic:'評論回覆',
-    prompt:'Google 商家收到評論「很喜歡這次的美甲，但預約後還是等了半小時。」請用店長的口吻寫一段公開回覆。謝謝客人、為等候致歉，邀請對方私下聯絡，不揭露個資，也不承諾補償。',
-    draft:'謝謝您喜歡這次的美甲。已經預約卻還要多等半小時，耽誤您的時間，真的很抱歉。方便的話，請私訊我們當天的預約時段，讓我了解是哪個環節讓您久等了。',
-    check:'確認回覆有提到顧客在意的等候問題。勿在公開評論中提及顧客姓名、電話或預約資料。'}
-];
-const lessonButtons=all('.lesson-options button');
-let lessonIndex=0;
-function chooseLesson(i){
-  lessonIndex=i;
-  lessonButtons.forEach((button,k)=>button.setAttribute('aria-pressed',String(i===k)));
-  const example=lessons[i];
-  $('#prompt-example').textContent=example.prompt;
-  $('#draft-example').textContent=example.draft;
-  $('#check-example').textContent=example.check;
-  $('.prompt-status').textContent='';
-  if(motion){
-    all('.practice-list li').forEach((el,k)=>el.animate(
-      [{opacity:.25,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],
-      {duration:340,delay:k*65,fill:'backwards',easing:'ease-out'}
-    ));
-  }
-}
-lessonButtons.forEach((button,i)=>button.onclick=()=>chooseLesson(i));
-$('.copy-prompt').onclick=async()=>{
-  try{await navigator.clipboard.writeText(lessons[lessonIndex].prompt);$('.prompt-status').textContent='已複製，可貼到 AI 工具使用。'}
-  catch{$('.prompt-status').textContent='請長按上方指令，手動複製。'}
-};
-
 const inquiryTypes={
   tools:{title:'詢問訂閱月費',labels:featured.map(f=>f.name),message:choices=>{
     if(!choices.length)return '您好，我想找適合門市的美業 AI 工具。可以依照我的需求推薦工具，並說明月費和開通方式嗎？';
@@ -340,10 +303,8 @@ const inquiryTypes={
   }},
   ads:{title:'洽詢廣告代操',labels:['Meta','Google'],message:choices=>
     '您好，我想了解 '+(choices.length?choices.join(' 和 '):'Meta 和 Google')+' 廣告代操。請問如何評估門市商圈與廣告預算？代操服務費怎麼計算？'},
-  designer:{title:'洽詢設計師一對一輔導',labels:['個人定位與社群','作品拍攝','私訊回覆','廣告成效'],message:choices=>
-    '您好，我想了解美髮設計師一對一輔導。'+(choices.length?'我想先改善'+choices.join('、')+'。':'')+'請問目前的月費、到店輔導方式與時程？Facebook 廣告代操費和廣告預算怎麼計算？'},
-  course:{title:'洽詢美業 AI 應用課',labels:lessons.map(t=>t.topic),message:choices=>
-    '您好，我想了解美業 AI 應用課。'+(choices.length?'我想練習用 AI 處理'+choices.join('、')+'。':'')+'請問課程內容、上課方式與費用如何安排？'}
+  designer:{title:'洽詢設計師一對一陪跑',labels:['個人定位與社群','作品拍攝','私訊回覆','廣告成效'],message:choices=>
+    '您好，我想了解每月 NT$ 9,800 的設計師一對一陪跑。'+(choices.length?'我想先改善'+choices.join('、')+'。':'')+'請問到店輔導的方式與時程如何安排？'}
 };
 function inquire(type,initial=[]){
   const cfg=inquiryTypes[type];
@@ -354,7 +315,7 @@ function inquire(type,initial=[]){
   slots.replaceChildren();
   slots.dataset.kind=type;
   const hint=document.createElement('p');
-  hint.textContent={tools:'選擇想了解的工具，可複選。',ads:'想在哪個平台投放？可複選。',designer:'想先改善哪些項目？可複選。',course:'想先學會哪些應用？可複選。'}[type];
+  hint.textContent={tools:'選擇想了解的工具，可複選。',ads:'想在哪個平台投放？可複選。',designer:'想先改善哪些項目？可複選。'}[type];
   slots.append(hint);
   function refresh(){
     $('#brief').textContent=cfg.message([...selected]);
@@ -376,7 +337,7 @@ function inquire(type,initial=[]){
   restartClock();
 }
 $('dialog').addEventListener('close',()=>restartClock());
-all('[data-intent]').forEach(b=>b.onclick=()=>inquire(b.dataset.intent,b.dataset.intent==='course'?[lessons[lessonIndex].topic]:[]));
+all('[data-intent]').forEach(b=>b.onclick=()=>inquire(b.dataset.intent));
 all('.product-actions button').forEach((b,i)=>b.onclick=()=>inquire('tools',[featured[i].name]));
 $('#inquiry').onclick=()=>inquire('tools',$('.catalog select').value?[$('.catalog select').value]:[]);
 $('#close').onclick=()=>$('dialog').close();$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#brief').textContent);$('#status').textContent='已複製，請開啟 LINE 貼上並送出。'}catch{$('#status').textContent='請手動選取上方文字，複製到 LINE。'}};
@@ -462,7 +423,6 @@ stage('#marketing .services>div','side',.1);
 stage('#marketing .actions,.case-heading,.case-foot,#designer .plan-quote','rise');
 stage('#case-list','zoom');
 stage('#designer dl>div','rise',.06,4);
-stage('#education .services>div','left',.1);
 stage('.featured article','rise',.085,2);
 stage('.filters,.end','zoom');
 stage('.list a','rise',.055,2);
@@ -494,6 +454,5 @@ function selectMetric(i){
 all('.metric-choice button').forEach((el,i)=>el.onclick=()=>selectMetric(i));
 selectMetric(0);
 stage('.compare-view','zoom');
-stage('.practice-list li','rise',.07);
-stage('.lesson-options,#contact .actions','rise');
+stage('#contact .actions','rise');
 stage('.answers details','rise',.04);
