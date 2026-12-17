@@ -17,10 +17,10 @@
   animation:film-drift 6s ease-in-out var(--delay) infinite alternate;
 }
 #film .mascot{display:block;width:100%;height:100%;transition:scale .8s var(--ease)}
-#film .film-cover>div:nth-child(1){width:34%;left:-6%;top:-21%;--tilt:-18deg;--delay:-5s}
-#film .film-cover>div:nth-child(2){width:23%;right:14%;top:-17%;--tilt:16deg;--delay:-1s}
-#film .film-cover>div:nth-child(3){width:27%;left:22%;bottom:-22%;--tilt:17deg;--delay:-3s}
-#film .film-cover>div:nth-child(4){width:30%;right:-5%;bottom:-15%;--tilt:-19deg;--delay:-4s}
+#film .film-cover>div:nth-child(1){width:24%;left:3%;top:6%;--tilt:-18deg;--delay:-5s}
+#film .film-cover>div:nth-child(2){width:18%;right:20%;top:4%;--tilt:16deg;--delay:-1s}
+#film .film-cover>div:nth-child(3){width:18%;left:24%;bottom:4%;--tilt:17deg;--delay:-3s}
+#film .film-cover>div:nth-child(4){width:22%;right:4%;bottom:3%;--tilt:-19deg;--delay:-4s}
 #film:not(.film-started):has(.film-toggle:hover) .mascot{scale:1.075}
 #film .film-controls{display:flex;align-items:center;position:absolute;inset:0;justify-content:center;gap:14px}
 #film .film-toggle,#film .film-reset{display:inline-flex;align-items:center;justify-content:center;flex:none;
@@ -55,32 +55,22 @@
   animation:film-rise .62s .82s var(--ease) both}
 #film .film-art{position:absolute;left:63%;width:25%;aspect-ratio:1;animation:film-arrive .88s var(--ease) both}
 #film .film-art .mascot{animation:film-sway 4.1s .9s ease-in-out both;transform-origin:50% 75%}
-#film .film-prop{position:absolute;line-height:1;font-weight:600;animation:film-pop .55s .48s var(--ease) both}
-#film .film-s0 .film-prop{width:45%;top:-8%;right:-11%;rotate:-12deg}
-#film .film-s0 .film-prop svg{display:block;width:100%;fill:none;stroke:currentColor;stroke-width:8;stroke-linejoin:round;stroke-linecap:round}
-#film .film-s1 .film-prop,#film .film-s2 .film-prop{right:-7%;top:-9%;font-size:7cqw;rotate:15deg}
-#film .film-s2 .film-prop{font-weight:400;rotate:0deg;right:1%}
-#film .film-s3 .film-prop{color:#ef9300;top:-8%;width:100%;font-size:2.5cqw;text-align:center;letter-spacing:.1em}
-#film .film-s3 .film-prop span{display:inline-block;animation:film-pop .5s calc(.46s + var(--k) * .075s) var(--ease) both}
 #film.film-started:not(.film-playing) .film-stage *{animation-play-state:paused!important}
 #film.film-started:not(.film-playing) :is(.film-caption,.film-head,.film-label){opacity:1!important;transform:none!important}
 @keyframes film-drift{from{transform:translateY(-3%) rotate(-4deg)}to{transform:translateY(4%) rotate(6deg)}}
 @keyframes film-rise{from{transform:translateY(.8em);opacity:0}to{transform:none;opacity:1}}
 @keyframes film-arrive{from{opacity:0;transform:translate(49%,-3%) rotate(38deg) scale(.7)}65%{opacity:1;transform:translateX(-4%) rotate(-14deg) scale(1.05)}to{opacity:1;transform:none}}
 @keyframes film-sway{0%,100%{rotate:0deg}25%{rotate:6deg;translate:0 -4%}70%{rotate:-7deg;translate:0 3%}}
-@keyframes film-pop{from{transform:scale(.4);opacity:0}70%{transform:scale(1.08);opacity:1}to{transform:none;opacity:1}}
 @container (max-width:620px){
-  #film .film-cover>div:nth-child(1){width:clamp(150px,42cqw,186px);top:-10%;left:-8%}
-  #film .film-cover>div:nth-child(2){width:clamp(118px,38cqw,153px);top:0;right:1%}
-  #film .film-cover>div:nth-child(3){width:clamp(144px,42cqw,180px);bottom:-9%;left:2%}
-  #film .film-cover>div:nth-child(4){width:clamp(129px,39cqw,166px);bottom:-3%;right:-7%}
+  #film .film-cover>div:nth-child(1){width:min(42cqw,144px);top:4%;left:2%}
+  #film .film-cover>div:nth-child(2){width:min(37cqw,137px);top:4%;right:5%}
+  #film .film-cover>div:nth-child(3){width:min(40cqw,141px);bottom:4%;left:5%}
+  #film .film-cover>div:nth-child(4){width:min(41cqw,145px);bottom:4%;right:4%}
   #film .film-controls{gap:3px}
   #film .film-clock{font-size:11px;margin-left:6px}
   #film .film-shot{align-items:flex-end;bottom:0}
   #film .film-text{width:88%;margin:0 6% 63px}
   #film .film-art{left:auto;right:10%;top:18px;width:clamp(80px,25cqw,103px)}
-  #film .film-s1 .film-prop,#film .film-s2 .film-prop{font-size:30px;right:-12%}
-  #film .film-s3 .film-prop{font-size:11px}
   #film .film-head{font-size:clamp(22px,7.4cqw,31px);margin:.5em 0}
   #film .film-caption{max-width:100%;min-height:4.8em;line-height:1.6}
   #film .film-label{font-size:12px;gap:8px;line-height:1.3}

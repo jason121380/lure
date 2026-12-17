@@ -31,17 +31,41 @@ const featured=[
 const icon=d=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 const arrow='<svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>';
 const getUrl=name=>'https://'+products.find(row=>row[1]===name)[3];
-// Four purpose-built silhouettes. The same cast appears across the product scenes.
+// Shared, ID-free artwork for the carousel, conversation, cards and film.
+const lMarks = [
+  // Dash — rising columns.
+  `<path fill="#ff7417" d="M20 18C22 9 28 5 37 6l9 1c8 1 12 7 10 15l-8 38h30c9 0 14 6 12 15-2 10-8 14-17 14H23C11 89 4 81 7 69Z"/>
+   <g transform="skewX(-12)" fill="#ff7417">
+     <rect class="l-column" x="66" y="33" width="12" height="21" rx="6" fill="#ffa447"/>
+     <rect class="l-column l-late" x="83" y="16" width="12" height="38" rx="6"/>
+   </g>`,
+  // Biz — a hand lifting a review star.
+  `<path fill="#13b493" d="M19 20C21 10 27 6 36 6c12 0 20 7 18 19l-7 32c-1 4 1 6 5 6 10 0 17-7 25-7 10 0 15 9 11 18-6 13-23 16-44 16H30C10 90 3 79 8 61Z"/>
+   <g transform="translate(10 5) scale(.9)"><path class="l-star" fill="#ffb317" d="M74 11c2-3.7 6-3.2 7.2.7l2.5 8 8 2.5c3.8 1.2 4.2 5 .9 7.6l-6.8 5 .1 8.2c0 4.1-3.7 5.5-7 3.1L72 41.5 64 44c-4 1.2-6.3-1.8-5-5.5l2.5-7.7-4.9-6.9c-2.4-3.5-.5-6.8 3.6-6.7l8.3.3Z"/></g>`,
+  // Chat — a speech tail and three typing dots.
+  `<path fill="#8b5cf6" d="M19 20C21 10 28 6 38 7l6 1c9 1 14 7 12 16l-8 31h29c10 0 15 6 13 14-2 9-8 14-19 14H55L41 94c-3 2-6 1-6-3v-8H24C10 83 4 76 7 63Z"/>
+   <circle class="l-dot" fill="#b69bff" cx="62.5" cy="41" r="5"/>
+   <circle class="l-dot l-mid" fill="#a17bff" cx="75.5" cy="41" r="5"/>
+   <circle class="l-dot l-late" fill="#8b5cf6" cx="88.5" cy="41" r="5"/>`,
+  // Bot — a scanning visor and a spring-loaded antenna.
+  `<g class="l-aerial">
+     <path d="M39 24 48 8" stroke="#337ff3" stroke-width="5" stroke-linecap="round"/>
+     <circle class="l-beacon" cx="48" cy="8" r="6.7" fill="#50cafa"/>
+   </g>
+   <path fill="#337ff3" d="M15 29q2-11 14-11h20c9 0 13 6 11 15l-6 27h25c9 0 13 5 11 14l-1 4q-2 11-14 11H19C9 89 4 83 6 73Z"/>
+   <path fill="#143f9f" d="M21 39c1-7 5-10 12-10h11c6 0 10 4 8 11l-1 5c-1 6-5 9-11 9H28c-6 0-10-4-8-11Z"/>`
+];
 function mascot(index){
-  const shapes=[
-    'M34 5Q41 -1 45 8L50 16 60 12Q69 9 68 19L67 29 75 34Q84 40 75 46L66 50 67 61Q68 72 57 68L48 64 42 74Q36 82 31 72L27 64 15 67Q6 69 10 57L13 49 4 43Q-3 37 7 32L15 28 13 18Q11 7 22 12L30 16Z',
-    'M40 13C60 -8 86 18 67 39C90 59 62 88 40 66C17 88 -9 59 13 39C-8 17 20 -8 40 13Z',
-    'M12 14C20 4 56 1 67 12C76 20 79 43 71 55C64 65 47 65 35 65L23 75Q17 79 17 71L17 62C2 55 1 26 12 14Z',
-    'M4 50L9 34C12 22 21 20 27 25L30 17C36 1 53 4 55 21L56 30C62 25 70 28 73 40L76 53Q80 70 61 70L22 70Q0 69 4 50Z'
-  ];
-  const colors=['#ff781c','#21b696','#9066f6','#4289f8'];
-  const turn=[-12,12,-10,7][index];
-  return '<svg aria-hidden="true" class="mascot mascot-'+index+'" viewBox="0 0 80 80"><g transform="rotate('+turn+' 40 40)"><path fill="'+colors[index]+'" d="'+shapes[index]+'"/><g class="face" fill="white"><rect x="29" y="30" width="7" height="16" rx="3.5"/><rect x="45" y="30" width="7" height="16" rx="3.5"/></g></g></svg>';
+  const bot=index===3;
+  const eye='<rect x="-3.5" y="-9" width="7" height="18" rx="3.5" transform="rotate(16)"/>';
+  const face=bot?'translate(36 41.5) scale(.87 .76)':'translate(34 33)';
+  return `<svg class="mascot mascot-${index}" viewBox="0 0 96 96" aria-hidden="true">
+    <g class="l-body">${lMarks[index]}
+      <g transform="${face}" fill="white"><g class="l-eyes">
+        <g transform="translate(-7 0)">${eye}</g><g transform="translate(7 0)">${eye}</g>
+      </g></g>
+    </g>
+  </svg>`;
 }
 const cases=[
   {job:'Meta 廣告',shortcut:'這週的私訊成本變高了',time:'09:30',
@@ -396,7 +420,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.conta
 const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)'),narrow=matchMedia('(max-width:850px)');
 let paused=false, motion=!reduced.matches, pending=0, mx=0, my=0, x=0, y=0;
 const progress=$('#progress');
-const steps=all('nav a').map(link=>({link,section:$(link.hash)}));
+const steps=all('nav a[href^="#"]')
+  .map(link=>({link,section:document.getElementById(link.hash.slice(1))}))
+  .filter(step=>step.section);
 const scenes=all('.light').map(art=>({art,items:[...art.children].map((el,k)=>({el,k,dy:+el.dataset.shift,dx:+el.dataset.side}))}));
 const bound=(n,a,b)=>Math.max(a,Math.min(b,n));
 let active=-1;

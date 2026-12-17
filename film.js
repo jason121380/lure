@@ -12,11 +12,6 @@
   const play = icon('M6 4Q6 2.4 7.5 3.3L21 11Q22.5 12 21 13L7.5 20.7Q6 21.6 6 20Z');
   const pause = icon('M5 4h5v16H5zM14 4h5v16h-5z');
   const replay = icon('M4.5 4v6h6M5 9a8.25 8.25 0 1 1-.7 5');
-  const props = [
-    '<svg viewBox="0 0 200 65"><path d="M5 59C31 57 43 25 76 36S121 53 193 7m-23 0h23v20"/></svg>',
-    '<span>?</span>', '<span>↗</span>',
-    Array.from({length:5},(_,i)=>'<span style="--k:'+i+'">★</span>').join('')
-  ];
   film.setAttribute('role','group');
   film.setAttribute('aria-label','門市故事，20 秒動畫情境示範');
   film.innerHTML = `
@@ -38,8 +33,8 @@
     const index = Math.min(scenes.length-1,Math.floor(elapsed/shot));
     if(index!==current) {
       const [id,name,label,headline,caption] = scenes[index];
-      stage.innerHTML = `<div class="film-shot film-s${index}">
-        <div class="film-art" aria-hidden="true">${mascot(id)}<div class="film-prop">${props[index]}</div></div>
+      stage.innerHTML = `<div class="film-shot">
+        <div class="film-art" aria-hidden="true">${mascot(id)}</div>
         <div class="film-text"><div class="film-label"><b>${name}</b>${label}</div>
         <div class="film-head">${headline}</div><div class="film-caption">${caption}</div></div></div>`;
       current = index;
