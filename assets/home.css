@@ -174,7 +174,8 @@
 }
 
 /* Role links use the shared card motion and the leading product's tint. */
-.home .chat-entry{display:block;color:var(--ink);font-weight:600}
+.home .entry-route .chat-entry{display:block;color:var(--ink);font-weight:600;white-space:normal;text-wrap:balance}
+.chat-entry strong{white-space:nowrap;font-weight:inherit}
 #roles .paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px}
 #roles .paths a{
   display:flex;flex-direction:column;align-items:flex-start;

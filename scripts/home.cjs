@@ -46,7 +46,7 @@ module.exports = function home(file, html, pricing) {
   const systems = `店家端每間門市每月 ${money(meimate.store.monthly)}，手機端每位設計師每月 ${money(meimate.mobile.monthly)}。顧客端搭配設計師端免費使用。`;
   const faq = `目前測試月費為 lurechat ${price('lurechat')} 起、lurebot ${price('lurebot')} 起、lurebiz ${price('lurebiz')} 起、luredash ${price('luredash')} 起。Designer Pro 每月 ${money(bundles.designer.monthly)}，Store Pro 每月 ${money(bundles.store.monthly)}。廣告預算與專人代操費另計。`;
   return html
-    .replace(/(<span class="chat-entry">).*?<\/span>/, (_, start) => `${start}lurechat 每月 ${price('lurechat')} 起</span>`)
+    .replace(/(<span class="chat-entry">).*?<\/span>/, (_, start) => `${start}lurechat <strong>每月 ${price('lurechat')} 起</strong></span>`)
     .replace(/(<nav class="paths" aria-label="依身分查看產品與價格">)[\s\S]*?<\/nav>/, (_, start) => `${start}\n${roles(pricing)}\n  </nav>`)
     .replace(/(id="system-preview-title".*?<\/h2>\s*<p>).*?<\/p>/, (_, start) => `${start}${systems}</p>`)
     .replace(/(<summary>每月要花多少錢？<\/summary><p>).*?<\/p>/, (_, start) => `${start}${faq}</p>`)

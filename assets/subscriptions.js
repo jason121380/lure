@@ -4,7 +4,7 @@
   'use strict';
   const tiers = ['Solo', 'Starter', 'Pro', 'Business', 'Enterprise'];
   const standard = [1, 3, 8, 25, 25];
-  const individualRates = [690, 1990, 4990, 14900, null];
+  const individualRates = [1490, 3990, 9900, 29900, null];
   function product(name, title, audience, unit, counter, limits, rates) {
     const plans = tiers.map((tier, i) => ({
       id: tier.toLowerCase(), name: tier, monthly: rates[i], limit: limits[i],
@@ -17,9 +17,9 @@
     lurebot: product('lurebot', 'AI LINE 顧客管理助理', '個人設計師', 'LINE 群組', '個',
       [3, 10, 30, 100, 100], individualRates),
     lurebiz: product('lurebiz', 'AI Google 商家管理', '店長、門市管理者、企業總部', 'Google 商家', '間',
-      standard, [1490, 3990, 9900, 24900, null]),
+      standard, [1990, 4990, 12900, 36900, null]),
     luredash: product('luredash', 'AI 廣告分析與管理', '廣告主、設計師、店長、行銷公司', '廣告帳戶', '個',
-      [1, 3, 8, 25, null], [990, 3990, 9900, 29900, 60000])
+      [1, 3, 8, 25, null], [1990, 3990, 9900, 29900, 60000])
   };
   products.lurebot.plans[0].provisional = true;
   products.luredash.plans.slice(1).forEach((plan, i) => {
@@ -38,8 +38,8 @@
     return { id, name, title, monthly, original, savings: original - monthly, products: items };
   }
   const bundles = {
-    designer: bundle('designer-pro', 'Designer Pro', '設計師成長方案', ['lurechat', 'lurebot', 'meimate-b'], 1490),
-    store: bundle('store-pro', 'Store Pro', '門市經營方案', ['meimate-store', 'lurebiz'], 2990),
+    designer: bundle('designer-pro', 'Designer Pro', '設計師成長方案', ['lurechat', 'lurebot', 'meimate-b'], 2990),
+    store: bundle('store-pro', 'Store Pro', '門市經營方案', ['meimate-store', 'lurebiz'], 3290),
     ads: bundle('marketing-solo', 'Marketing Solo', '廣告管理方案', ['luredash'])
   };
   const money = value => value == null ? '專人報價' : 'NT$' + value.toLocaleString('zh-TW');
