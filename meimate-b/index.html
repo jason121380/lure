@@ -37,10 +37,10 @@
   <meta name="twitter:description" content="美髮設計師用 meimate 在手機上分享個人預約連結、審核新預約、安排排休、記錄髮況和查看個人業績。設計師端＋顧客端，每位設計師每月 NT$680。">
   <meta name="twitter:image" content="https://lure.com.tw/assets/og/meimate-b.png">
   <meta name="twitter:image:alt" content="meimate 設計師端｜美髮預約表、排休、顧客髮況與業績分析｜lure.ai">
-  <link rel="icon" href="../favicon.ico?v=lu5" type="image/x-icon" sizes="16x16 32x32 48x48">
-  <link rel="icon" href="../lure-32.png?v=lu5" type="image/png" sizes="32x32">
-  <link rel="icon" href="../lure-favicon.svg?v=lu5" type="image/svg+xml" sizes="any">
-  <link rel="apple-touch-icon" href="../lure-touch.png?v=lu5" sizes="180x180">
+  <link rel="icon" href="../assets/icons/meimate-designer/favicon.ico?v=33" type="image/x-icon" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="../assets/icons/meimate-designer/favicon-32.png?v=33" type="image/png" sizes="32x32">
+  <link rel="icon" href="../assets/icons/meimate-designer/favicon.svg?v=33" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="../assets/icons/meimate-designer/apple-touch-icon.png?v=33" sizes="180x180">
   <link rel="manifest" href="../site.webmanifest?v=lu5">
   <script type="application/ld+json">
 {
@@ -257,11 +257,13 @@
 }
 </script>
 <link rel="stylesheet" href="../assets/consult.css">
+  <link rel="stylesheet" href="../assets/cards.css">
+  <script defer src="../assets/motion.js"></script>
 </head>
 <body id="top" data-product="meimate-b">
   <a class="skip" href="#content">跳至主要內容</a>
   <header class="site-header">
-  <a href="../" class="brand" aria-label="回到 lure.ai 首頁"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 324" width="1280" height="360" role="img" aria-label="lure.ai"><title>lure.ai</title><g fill="#121315" fill-rule="evenodd"><path d="M10 32C10 14 16 8 34 8H48C66 8 72 14 72 32V288C72 306 66 312 48 312H34C16 312 10 306 10 288Z"/><path d="M113 115C113 97 119 91 137 91H150C168 91 174 97 174 115V211C174 246 189 264 218 264S262 246 262 211V115C262 97 268 91 286 91H299C317 91 323 97 323 115V211C323 278 284 317 218 317S113 278 113 211Z"/><path d="M364 115C364 97 370 91 388 91H399C417 91 423 97 423 115V129C436 101 460 87 488 87C501 87 506 93 506 106V124C506 139 501 144 486 144C447 144 425 165 425 207V288C425 306 419 312 401 312H388C370 312 364 306 364 288Z"/><path d="M718 219H575C580 251 602 267 636 267C660 267 679 262 697 253C707 248 714 249 720 260L725 270C731 282 729 288 718 295C695 309 666 317 632 317C560 317 513 271 513 202C513 135 561 86 627 86C692 86 738 130 738 199C738 213 733 219 718 219ZM576 179H678C674 150 656 134 627 134C601 134 581 151 576 179Z"/><path d="M858 102C878 92 904 86 932 86C999 86 1036 117 1036 176V288C1036 306 1030 312 1012 312H1000C985 312 978 307 978 293V286C962 306 938 317 906 317C860 317 829 291 829 251C829 214 853 192 900 182L976 167C974 145 956 135 926 135C906 135 888 139 870 147C858 152 851 150 846 139L841 127C837 116 841 110 858 102ZM976 209L920 221C900 225 890 232 890 247C890 261 901 270 921 270C954 270 976 250 976 220Z"/><path d="M1076 115C1076 97 1082 91 1100 91H1113C1131 91 1137 97 1137 115V288C1137 306 1131 312 1113 312H1100C1082 312 1076 306 1076 288Z"/><circle class="dot-i" cx="1106.5" cy="35" r="32" fill="#ff640e"/></g><circle class="dot-period" cx="777" cy="281" r="33" fill="#ff640e"/></svg></a>
+  <a href="../" class="brand product-brand" aria-label="meimate，回到 lure.ai 首頁"><img class="logo" src="../assets/meimate.svg" width="1714" height="326" alt="meimate"></a>
   <nav id="nav" aria-label="頁內導覽">
     <a href="#home">今日概覽</a>
     <a href="#calendar">預約與排休</a>
@@ -280,7 +282,7 @@
 
   <main id="content">
     <section id="hero" class="hero" aria-labelledby="hero-title">
-      <div class="eyebrow"><img class="product-wordmark" src="../assets/meimate.svg" alt="meimate"><span>設計師端</span></div>
+      <div class="eyebrow"><span class="product-category">設計師端</span></div>
       <div class="headline">
         <h1 id="hero-title"><span>今天接幾位，</span><span>看行事曆就知道</span></h1>
         <p class="hero-intro">用 <strong>meimate 設計師端</strong> 分享個人預約連結，在手機上審核預約、安排排休。熟客說「跟上次一樣」時，就能翻出服務紀錄，核對髮況和染髮配方。</p>

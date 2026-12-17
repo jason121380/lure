@@ -1,0 +1,407 @@
+/* Shared surface and spacing scale. Keep controls and actual data grids distinct. */
+:root {
+  --card-surface:#fff;
+  --card-soft:#f3f3f1;
+  --card-radius:clamp(18px,2vw,26px);
+  --card-gap:clamp(14px,1.5vw,22px);
+  --card-pad:clamp(22px,2.2vw,36px);
+  --card-shadow:0 4px 20px #17171308,0 1px 3px #17171304;
+}
+.site-header .product-brand .logo {
+  height:clamp(20px,1.65vw,26px);width:auto;max-width:35vw;object-fit:contain;object-position:left;
+}
+body .hero .eyebrow .product-category {
+  display:inline-flex;align-items:center;gap:.65em;
+  border:0;padding:0;font-weight:500;color:var(--body);font-size:clamp(13px,1vw,16px);
+}
+.product-category::before {
+  content:"";width:.58em;aspect-ratio:1;background:var(--accent,#ff6875);border-radius:50%;
+}
+[data-product="lurebot"] #hero h1{font-size:clamp(40px,4.45vw,76px)}
+@media(max-width:850px){
+  [data-product="lurebot"] #hero h1{font-size:clamp(26px,9vw,58px)}
+}
+@media screen{
+  :root{--space:clamp(62px,6.5vw,102px);--paper:#f8f8f7}
+  main .ruled,.site-footer,main .paths,main .availability,.site-footer .footer-end,
+  #nav a,.login-items a{border:0}
+  main .ruled::before,.site-footer::before,main .paths::before{content:none}
+  main .ruled{padding-top:0}
+  main .system-grid{gap:var(--card-gap)}
+  main .ruled,:where(main .feature,.panel,.duo){min-width:0}
+  main :is(h1,h2,h3,p,li,dt,dd){line-break:strict}
+  .site-footer {
+    border-radius:var(--card-radius);
+    background:var(--card-soft);
+    padding:clamp(24px,3.4vw,56px);margin-block-end:calc(24px + var(--dock,0px));
+  }
+  .site-footer .footer-end{padding-top:0;margin-top:clamp(28px,3vw,54px)}
+  .site-footer .footer-main{column-gap:clamp(16px,2vw,34px)}
+  .site-footer a,.site-footer .footer-main>div{min-width:0}
+  .site-footer .footer-main a{overflow-wrap:anywhere}
+  .login-items a{padding-inline:14px;margin-top:8px;background:var(--card-soft);border-radius:14px}
+  main .answers{display:grid;align-content:start;min-width:0;gap:10px}
+  .answers details,.home #solutions,.usage-proof,.entry-routes .entry-route,.home-paths>a,
+  .managed-list a,#catalog .list a,main nav.paths>a,.value-flow>div,
+  .site-map section,.security-content>section,.security-index,.plan,
+  #advice :is(.forecast,.suggestion),.home #resources,.store-roles .rows>div {
+    min-width:0;background:var(--card-surface);border:0;
+    border-radius:var(--card-radius);box-shadow:var(--card-shadow);
+  }
+  main .answers details{border-radius:16px;padding-inline:clamp(17px,1.75vw,26px)}
+  main .answers details summary{min-height:64px;padding-block:17px}
+  main .answers details[open] summary{padding-bottom:10px}
+  main .answers details[open] p{padding-bottom:22px}
+  main .answers details[open]{box-shadow:0 6px 25px #1414080b}
+  .home #resources,main .closing,main .division-end,.home #solutions,
+  .site-map section,.security-content>section,.security-index,#advice :is(.forecast,.suggestion,.save),
+  .value-flow>div,.store-roles .rows>div {padding:var(--card-pad)}
+  main .closing,main .division-end,#advice .save{
+    border:0;background:var(--card-soft);border-radius:var(--card-radius)
+  }
+  main .closing,main .division-end,.home #resources{padding:clamp(25px,3.5vw,54px)}
+  .home #solutions{padding-block:4px}
+  .home #solutions[open]{padding-bottom:var(--card-pad)}
+  .home #solutions .needs-cases{border:none;padding-bottom:0}
+  .home .entry-routes .entry-route{padding:clamp(16px,1.5vw,24px);border-radius:18px}
+  .entry-route+.entry-route{margin-top:12px}
+  .home .entry-audit{margin-left:5px}
+  .home .usage-proof{padding:clamp(26px,3.3vw,50px) clamp(16px,2vw,36px)}
+  .usage-stats li{min-width:0}
+  .home .home-paths,.home .system-grid,#catalog .list,main .paths,.value-flow,.site-map nav{gap:var(--card-gap)}
+  main .managed-list,.store-roles .rows{display:grid;gap:12px}
+  main .managed-list a{padding:20px 54px 20px var(--card-pad);border-radius:18px}
+  main .managed-list a:after{right:21px}
+  main #catalog .list a,main nav.paths>a{padding:var(--card-pad);border:0}
+  main nav.paths{padding:0}
+  .value-flow>div+div{background:var(--tint,var(--card-soft));border:none}
+  .value-report [role=status],.value-report,main .value-estimate,.role-switch .role-detail,main .system-card,
+  main .plan dl,main .plan dl>div,.store-roles .rows>div+div{border:none}
+  main .value-report [role=status]{margin-bottom:0}
+  main .plan dl>div{padding:10px 12px;border-radius:10px}
+  main .plan dl>div:nth-child(odd){background:var(--card-soft)}
+  main .plan.featured{box-shadow:inset 0 0 0 2px var(--accent,var(--ink)),var(--card-shadow)}
+  .security-content>section+section{margin-top:var(--card-gap)}
+  .security-content>section:target{box-shadow:0 0 0 2px #ff640e52}
+  .security-index{padding-block:16px}
+  main .audit-panel,#audit-form,#numbers figure,main #advice{border:0}
+  #numbers figure{padding-block:0}
+  #advice{padding-top:0;gap:var(--card-gap)}
+  @media(max-width:850px){
+    :root{--space:60px}
+    .site-footer{padding-bottom:58px}
+    main .answers details summary{min-height:60px}
+    .entry-routes .entry-route .pill{flex-shrink:0}
+    .home .hero-split{gap:24px}
+  }
+  @media(max-width:600px){
+    :root{--card-pad:19px;--space:52px}
+    .home .entry-routes .entry-route{gap:6px;padding:14px}
+    .home .entry-route+.entry-route{margin-top:9px}
+    .home #resources,main .closing,main .division-end{padding:22px 19px}
+    main .closing .actions{flex-wrap:wrap}
+    .home .usage-stats strong{font-size:clamp(32px,9.9vw,48px)}
+    .home .usage-stats li{font-size:13px}
+    .home .usage-proof h2{text-wrap:balance}
+    .site-footer{padding-inline:18px}
+    .site-header .product-brand .logo{height:clamp(17px,4.9vw,21px);max-width:32vw}
+  }
+}
+/* Marketing, services, client work and the knowledge base */
+@media screen {
+  .division-page #marketing :is(.services, .web-examples, .social-plans),
+  main.portfolio :is(.port-web, .port-cases) {
+    gap: var(--card-gap);
+  }
+
+  .division-page #marketing #designer dl,
+  main.portfolio :is(.port-split > .port-steps, .coach-work, .coach-timing, .casebook-tools),
+  main.wrap :is(.post-list, .prose .pairs) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--card-gap);
+  }
+
+  .division-page #marketing :is(.services > div, .web-group, .social-plans article),
+  .division-page #marketing #designer dl > div,
+  .division-page #marketing + #revenue .result,
+  main.portfolio :is(.port-case, .port-web > div, .casebook-tools a, .port-split > .port-steps li),
+  main.coaching :is(.coach-work li, .coach-timing > div),
+  main.wrap :is(.post-list a, .related-link, .toc, .prose .pairs > div) {
+    min-width: 0;
+    border: 0;
+    padding: var(--card-pad);
+    border-radius: var(--card-radius);
+    background: var(--card-surface);
+    box-shadow: var(--card-shadow);
+  }
+
+  /* Each service or site type is a single card, including its links. */
+  .division-page #marketing :is(#web-cases, #social, #designer) {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .division-page #marketing .web-group a,
+  main.portfolio :is(.port-web a, .port-map a, .port-rates dl div, .port-rates a) {
+    border: 0;
+    padding-block: 10px;
+    min-height: 46px;
+  }
+  .division-page #marketing .web-group p strong { color: var(--ink); }
+  .division-page #marketing .web-group a b,
+  main.portfolio .port-web a { overflow-wrap: anywhere; }
+  .division-page #marketing .social-plans .monthly {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .division-page #marketing .plan-price { flex-wrap: wrap; row-gap: 3px; }
+  .division-page #marketing + #revenue .result { background: var(--card-soft); }
+
+  /* Keep illustrations and prices together, without a second frame. */
+  main.portfolio .port-art { background: var(--card-soft); border-radius: var(--card-radius); }
+  main.portfolio .port-art > div {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    box-shadow: none;
+  }
+  main.portfolio .port-rates dl div { flex-wrap: wrap; row-gap: 2px; }
+  main.portfolio .port-rates dd { margin-left: auto; }
+  main.portfolio :is(.port-logo, .port-tool, .port-name img) { border: 0; }
+  main.portfolio .port-tool { border-radius: var(--card-radius); }
+  main.portfolio :is(.port-split > .port-steps li, .coach-work li, .coach-timing > div) {
+    margin-top: 0;
+  }
+  main.portfolio .port-split > .port-steps li > span {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  main.portfolio .casebook-tools a { padding-block: 17px; }
+  main.portfolio .casebook-tools a span { text-align: right; }
+  main.coaching .coach-fees { background: var(--card-soft); border-radius: var(--card-radius); }
+  main.coaching .coach-gifts { padding: 0; background: transparent; }
+  main.coaching .coach-gifts .port-steps li + li { border: 0; padding-top: 0; }
+
+  /* The reading column stays open. Cards identify navigation and comparisons. */
+  main.wrap :is(.post-list, .post-list li, .reading, .related, .prose .pairs) { border: 0; }
+  main.wrap :is(.post-list, .reading, .related)::before { content: none; }
+  main.wrap :is(.reading, .related) { padding-top: 0; }
+  main.wrap .related-link + .related-link { margin-top: var(--card-gap); }
+  main.wrap .toc { padding: clamp(16px, 1.8vw, 28px); }
+  main.wrap .prose :is(.note, blockquote) {
+    background: var(--card-soft);
+    padding: var(--card-pad);
+    border: 0;
+    border-radius: var(--card-radius);
+  }
+}
+
+@media screen and (hover: hover) {
+  main.portfolio :is(.casebook-tools a, .port-case):hover,
+  main.wrap :is(.post-list a, .related-link):hover { background: #fff9f4; }
+}
+@media screen and (max-width: 1000px) {
+  main.portfolio .port-web,
+  .division-page #marketing .web-examples { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen and (max-width: 620px) {
+  main.portfolio .port-art { padding: var(--card-pad); }
+  main.portfolio .casebook-tools a { padding-inline: 16px; }
+  main.portfolio .port-split > .port-steps li { gap: 12px; }
+  main.portfolio .port-name b { overflow-wrap: anywhere; }
+}
+/* Pricing cards, comparisons and calculators */
+.prices :is(.price-cards,.service-list){
+  display:grid;
+  gap:var(--card-gap);
+}
+.prices :is(.price-cards article,.price-scroll,.service-list>div,.social-estimate){
+  min-width:0;
+  border:0;
+  border-radius:var(--card-radius);
+  background:var(--card-surface);
+  box-shadow:var(--card-shadow);
+}
+.prices .price-cards article{
+  padding:var(--card-pad);
+  background:linear-gradient(155deg,var(--tint,var(--card-soft)),var(--card-surface) 66%);
+}
+.prices .price-cards ul,
+.prices .rate-calc:not([hidden]),
+.prices .social-estimate .cost-total{
+  border-top:0;
+  padding-top:0;
+}
+.prices .price-cards .price-link+.price-link{margin-top:7px}
+.prices .social-estimate .cost-total{margin-top:22px}
+.prices .rate-detail{flex-wrap:wrap;justify-content:center;row-gap:0}
+
+/* Keep the first column opaque while the other columns scroll underneath. */
+.prices .price-scroll thead th{background:var(--tint,var(--card-soft))}
+.prices .price-scroll tr>:first-child{border-right:0}
+.prices .price-scroll tbody tr{--price-row:var(--card-surface)}
+.prices .price-scroll tbody tr:nth-child(even){--price-row:#f8f8f6}
+.prices .price-scroll tbody :is(th,td){background:var(--price-row);border-top:0}
+@media(hover:hover){
+  .prices .price-scroll tbody tr:hover{--price-row:var(--card-soft)}
+}
+
+/* Each service is a single card. The three website formats share one card. */
+.prices .service-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prices .tool-prices{grid-template-columns:repeat(4,minmax(0,1fr))}
+.prices .service-list>div{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:12px;
+  padding:var(--card-pad);
+}
+.prices .service-list dd{margin:0;min-width:0;text-align:left}
+.prices .service-list dt{font-size:clamp(19px,1.45vw,23px)}
+.prices .service-list>div:not(.web-options) dd:nth-of-type(2){
+  margin-top:auto;
+  padding-top:8px;
+  font-size:15px;
+  color:var(--body);
+}
+.prices .service-list dd b{color:var(--ink);font-size:clamp(19px,1.55vw,24px)}
+.prices .service-list dd br{display:none}
+.prices .service-list .pill{background:var(--card-soft);border-color:transparent}
+.prices .tool-prices+.price-link{margin-top:20px}
+.prices #services .web-options{
+  display:grid;
+  grid-column:span 2;
+  grid-template-columns:minmax(0,1fr);
+  align-content:space-between;
+  gap:20px;
+}
+.prices #services .web-options dd{
+  grid-column:1;
+  grid-template-columns:minmax(0,1fr) minmax(150px,25%) auto;
+  gap:12px;
+  margin:0;
+}
+.prices #services .web-options dd>span:first-child{font-weight:700}
+.prices #services .web-options small{font-weight:400;margin-top:2px}
+.prices #services .web-options dd>span:nth-child(2){white-space:nowrap;font-size:14px}
+.prices #services .web-options .pill{min-width:136px}
+@media(hover:hover){
+  .prices .service-list .pill:hover{background:var(--ink);color:white}
+}
+@media(max-width:1120px){
+  .prices .tool-prices{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:621px) and (max-width:960px){
+  .prices .service-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .prices #services .service-list>:is([data-product="ads"],[data-product="seo"]){
+    display:grid;
+    grid-column:1/-1;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:6px 16px;
+  }
+  .prices #services .service-list>:is([data-product="ads"],[data-product="seo"]) dd:nth-of-type(2){
+    margin:0;
+    padding:0;
+    text-align:right;
+  }
+}
+@media(max-width:620px){
+  .prices .service-list{grid-template-columns:minmax(0,1fr)}
+  .prices .service-list>div:not(.web-options){
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:8px;
+  }
+  .prices #services .service-list>div:not(.web-options) :is(dt,dd:first-of-type){
+    grid-column:1/-1;
+    grid-row:auto;
+  }
+  .prices #services .service-list>div:not(.web-options) dd:nth-of-type(2){
+    text-align:left;
+    align-self:center;
+    padding:0;
+    margin:0;
+  }
+  .prices .service-list dd br{display:revert}
+  .prices #services .web-options{grid-column:1/-1}
+  .prices #services .web-options dd{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:6px;
+  }
+  .prices #services .web-options dd>span:first-child{grid-column:1/-1}
+  .prices #services .web-options .pill{grid-column:auto;grid-row:auto;min-width:0}
+  .prices .tool-prices>div:not(.web-options) dd:nth-of-type(2){padding:0;margin:0}
+  .prices .tool-prices dd b{font-size:16px}
+  .prices .tool-prices dd:last-child{justify-self:end}
+}
+@media(max-width:365px){
+  .prices .tool-prices>div:not(.web-options){display:flex}
+}
+@media print{
+  .prices :is(.price-cards article,.price-scroll,.service-list>div,.social-estimate){box-shadow:none}
+}
+
+/* Keep all consultation actions and price baselines aligned in each row. */
+.prices .service-list dt a{text-decoration:none}
+.prices .service-list dt a:hover{text-decoration:underline}
+.prices .service-list>div:not(.web-options) dd:last-child{width:100%}
+.prices .service-list>div:not(.web-options) dd:nth-of-type(2){
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:0 .3em;line-height:1.6;
+}
+.prices .service-list>div:not(.web-options) .pill{width:100%;justify-content:center}
+.prices #services .web-options dd .pill{width:144px;justify-content:center}
+.prices #services .web-options dd{grid-template-columns:minmax(0,1fr) minmax(160px,26%) 144px}
+.prices .service-list .pill{min-height:44px}
+@media(max-width:620px){
+  .prices .service-list>div:not(.web-options),.prices #services .web-options dd{
+    grid-template-columns:minmax(0,1fr) min(47%,134px);align-items:center
+  }
+  .prices .service-list>div:not(.web-options) dd:nth-of-type(2){display:block}
+  .prices #services .web-options dd .pill{width:100%;padding-inline:6px}
+  .prices #services .web-options dd>span:nth-child(2){white-space:normal;font-size:13px}
+  .prices .service-list dd b,.prices #services .web-options dd b{font-size:clamp(15px,4.4vw,18px)}
+  .prices #services .web-options small{font-size:14px}
+  .prices .service-list>div:not(.web-options) .pill{padding-inline:6px}
+  .prices #services .service-list dd:last-child{justify-self:stretch}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.still) :is(.entry-route,.home-paths>a,.managed-list a,.system-card,.paths>a,
+  #catalog .list a,.post-list a,.port-cases a,.brand .logo,.pill){
+    transition:translate .25s var(--ease),scale .22s var(--ease),box-shadow .25s,
+      background-color .22s,border-color .22s,color .22s;
+  }
+  @media(hover:hover) and (pointer:fine){
+    html:not(.still) :is(.entry-route,.home-paths>a,.managed-list a,.system-card,.paths>a,
+    #catalog .list a,.port-cases a):hover {
+      translate:0 -3px;box-shadow:0 10px 30px #17171310;
+    }
+    html:not(.still) .brand:hover .logo{scale:1.035}
+  }
+  html:not(.still) :is(.pill,.entry-route,.system-card,summary):active{scale:.985}
+  html:not(.still) #solutions[open]>.needs-grid{animation:rise .35s var(--ease)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* Keep the soft background glows inside the page, including on narrow screens. */
+.home #hero .light { overflow:clip; inset:-12% -4%; }
+@media(max-width:850px){.division-page #designer::before{inset-inline:-5%}}
+main .availability .needs{border:0;padding-top:0}
+main .store-roles .rows>div{padding:var(--card-pad)}
+@media(min-width:621px) and (max-width:960px){
+  .prices #services .service-list>:is([data-product="ads"],[data-product="seo"]){
+    grid-template-columns:minmax(0,1fr) minmax(160px,26%) 144px;
+    gap:6px 12px;
+  }
+  .prices #services .service-list>:is([data-product="ads"],[data-product="seo"]) dd:nth-of-type(2){
+    grid-area:1/2/3/3;align-self:center;
+  }
+  .prices #services .service-list>:is([data-product="ads"],[data-product="seo"]) dd:last-child{
+    grid-area:1/3/3/4;align-self:center;
+  }
+}
+@media(max-width:365px) {
+  .prices #services .web-options dd>span:nth-child(2) b{display:block}
+}

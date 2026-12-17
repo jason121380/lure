@@ -1,4 +1,9 @@
 /* meimate 門市端 */
+.walkthrough .walk-controls { max-width: 100%; }
+@media (max-width: 540px) {
+  .walkthrough .walk-controls button { padding-inline: clamp(5px, 1.8vw, 10px); min-width: 40px; }
+  #payroll-example tfoot td { font-size: clamp(14px, 4vw, 18px); white-space: nowrap; }
+}
 .store-fees { margin-top: 24px; max-width: 27em; }
 .store-fees strong { color: var(--accent-text); white-space: nowrap; }
 .store-fees p + p, .store-fees .text-link { margin-top: 8px; }

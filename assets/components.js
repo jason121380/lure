@@ -1,4 +1,4 @@
-/* Shared navigation, reading progress, and section transitions. */
+/* Shared navigation, reading progress. */
 (() => {
   const bar = document.querySelector('.site-header');
   const nav = bar.querySelector('#nav');
@@ -56,14 +56,4 @@
   addEventListener('pageshow', () => { setOpen(false); queue(); });
   if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
   render();
-  if (document.getElementById('showcase') || matchMedia('(prefers-reduced-motion:reduce)').matches || !window.IntersectionObserver) return;
-  const entered = new IntersectionObserver(changes => {
-    for (const change of changes) {
-      if (!change.isIntersecting) continue;
-      change.target.animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],
-        {duration:660, easing:'cubic-bezier(.22,.78,.21,1)'});
-      entered.unobserve(change.target);
-    }
-  }, {rootMargin:'0px 0px -10px'});
-  document.querySelectorAll('main > section:not(#hero), main > .paths, .plan, .post-list li, .prose section, .footer-main > div').forEach(el => entered.observe(el));
 })();

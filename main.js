@@ -300,20 +300,6 @@ function setMotion(){
 toggle.onclick=()=>{paused=!paused;setMotion()};
 switchProduct(0,0,false);
 reduced.addEventListener('change',setMotion);setMotion();
-const reveal=new IntersectionObserver(entries=>{
-  for(const {target,isIntersecting,boundingClientRect:r} of entries){
-    if(isIntersecting)target.classList.remove('waiting');
-    else if(r.height && (r.top>innerHeight||r.bottom<0))target.classList.add('waiting');
-  }
-},{rootMargin:'0px 0px 0px 0px'});
-function stage(selector,type,stagger=0,groups=3){
-  all(selector).forEach((el,i)=>{
-    el.dataset.motion=type;
-    if(stagger)el.style.setProperty('--lag',(i%groups)*stagger+'s');
-    el.classList.add('waiting');reveal.observe(el);
-  });
-}
-stage('.footer-main>div','rise',.04);
 // The duplicate half closes the loop and stays out of the accessibility tree.
 for (const row of all('.client-logos')) {
   const copy = row.cloneNode(true);
@@ -324,9 +310,5 @@ for (const row of all('.client-logos')) {
 }
 const wall = $('#partners');
 new IntersectionObserver(([entry]) => wall.classList.toggle('moving',entry.isIntersecting)).observe(wall);
-stage('.intro>small,.intro>h2,.intro>p,.intro>button','rise',.065,4);
-stage('.casebook-heading,.footer-end','rise');
-stage('#contact .actions','rise');
-stage('.answers details','rise',.04);
 all('dialog').forEach(el=>el.addEventListener('close',restartClock));
 document.addEventListener('lure:dialog',restartClock);

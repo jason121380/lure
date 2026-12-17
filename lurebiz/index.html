@@ -227,12 +227,14 @@
   ]
 }
 </script>
+  <link rel="stylesheet" href="../assets/cards.css">
+  <script defer src="../assets/motion.js"></script>
 </head>
 <body id="top" data-product="lurebiz">
   <a class="skip" href="#content">跳至主要內容</a>
 
   <header class="site-header">
-    <a href="../" class="brand" aria-label="回到 lure.ai 首頁"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 324" width="1280" height="360" role="img" aria-label="lure.ai"><title>lure.ai</title><g fill="#121315" fill-rule="evenodd"><path d="M10 32C10 14 16 8 34 8H48C66 8 72 14 72 32V288C72 306 66 312 48 312H34C16 312 10 306 10 288Z"/><path d="M113 115C113 97 119 91 137 91H150C168 91 174 97 174 115V211C174 246 189 264 218 264S262 246 262 211V115C262 97 268 91 286 91H299C317 91 323 97 323 115V211C323 278 284 317 218 317S113 278 113 211Z"/><path d="M364 115C364 97 370 91 388 91H399C417 91 423 97 423 115V129C436 101 460 87 488 87C501 87 506 93 506 106V124C506 139 501 144 486 144C447 144 425 165 425 207V288C425 306 419 312 401 312H388C370 312 364 306 364 288Z"/><path d="M718 219H575C580 251 602 267 636 267C660 267 679 262 697 253C707 248 714 249 720 260L725 270C731 282 729 288 718 295C695 309 666 317 632 317C560 317 513 271 513 202C513 135 561 86 627 86C692 86 738 130 738 199C738 213 733 219 718 219ZM576 179H678C674 150 656 134 627 134C601 134 581 151 576 179Z"/><path d="M858 102C878 92 904 86 932 86C999 86 1036 117 1036 176V288C1036 306 1030 312 1012 312H1000C985 312 978 307 978 293V286C962 306 938 317 906 317C860 317 829 291 829 251C829 214 853 192 900 182L976 167C974 145 956 135 926 135C906 135 888 139 870 147C858 152 851 150 846 139L841 127C837 116 841 110 858 102ZM976 209L920 221C900 225 890 232 890 247C890 261 901 270 921 270C954 270 976 250 976 220Z"/><path d="M1076 115C1076 97 1082 91 1100 91H1113C1131 91 1137 97 1137 115V288C1137 306 1131 312 1113 312H1100C1082 312 1076 306 1076 288Z"/><circle class="dot-i" cx="1106.5" cy="35" r="32" fill="#ff640e"/></g><circle class="dot-period" cx="777" cy="281" r="33" fill="#ff640e"/></svg></a>
+    <a href="../" class="brand product-brand" aria-label="lurebiz，回到 lure.ai 首頁"><img class="logo" src="../assets/lurebiz.svg" width="1319" height="324" alt="lurebiz"></a>
     <nav id="nav" aria-label="頁內導覽">
       <a href="#stores">評論監控</a>
       <a href="#ai-reply">AI 回覆</a>
@@ -269,14 +271,14 @@
         <div class="pair">
           <div class="frame browser">
             <div data-preview-crop class="biz-screen">
-              <img src="shots/desktop-analytics.svg" width="1440" height="900" alt="lurebiz 電腦版數據分析，顯示回覆率、每日負評趨勢與各店負評排行" loading="eager" fetchpriority="high">
+              <img src="shots/desktop-analytics.webp" width="2880" height="1800" alt="lurebiz 電腦版數據分析，顯示回覆率、每日負評趨勢與各店負評排行" loading="eager" fetchpriority="high">
             </div>
           </div>
           <div class="frame phone">
-            <img src="shots/mobile-reviews.svg" width="780" height="1688" alt="lurebiz 手機版評論監控，評論卡片列出星級、問題標籤與 AI 回覆按鈕" loading="eager">
+            <img src="shots/mobile-reviews.webp" width="780" height="1688" alt="lurebiz 手機版評論監控，評論卡片列出星級、問題標籤與 AI 回覆按鈕" loading="eager">
           </div>
         </div>
-        <figcaption><span>數據分析與手機評論｜畫面為模擬資料</span></figcaption>
+        <figcaption><span>數據分析與手機評論｜範例資料</span></figcaption>
       </figure>
     </section>
 
@@ -363,10 +365,10 @@
       <figure>
         <div class="frame browser">
           <div data-preview-crop class="biz-screen stores">
-            <img src="shots/desktop-stores.svg" width="1440" height="900" alt="店家列表並排顯示各門市的平均分、星級分布、已回覆與未回覆筆數及回覆率" loading="lazy" decoding="async">
+            <img src="shots/desktop-stores.webp" width="2880" height="1800" alt="店家列表並排顯示各門市的平均分、星級分布、已回覆與未回覆筆數及回覆率" loading="lazy" decoding="async">
           </div>
         </div>
-        <figcaption><span>店家列表｜畫面為模擬資料</span></figcaption>
+        <figcaption><span>店家列表｜範例資料</span></figcaption>
       </figure>
       <div class="tail">
         <ul class="points" role="list">
@@ -386,10 +388,10 @@
       <figure>
         <div class="frame browser">
           <div data-preview-crop class="biz-screen reviews">
-            <img src="shots/desktop-reviews.svg" width="1440" height="900" alt="AI 評論監控頁面，上方可篩選評論，下方的評論卡片提供 AI 回覆、修改回覆與前往 Google 查看等操作" loading="lazy" decoding="async">
+            <img src="shots/desktop-reviews.webp" width="2880" height="1800" alt="AI 評論監控頁面，上方可篩選評論，下方的評論卡片提供 AI 回覆、修改回覆與前往 Google 查看等操作" loading="lazy" decoding="async">
           </div>
         </div>
-        <figcaption><span>AI 評論監控與回覆｜畫面為模擬資料</span></figcaption>
+        <figcaption><span>AI 評論監控與回覆｜範例資料</span></figcaption>
       </figure>
       <div class="tail">
         <ul class="points" role="list">
@@ -435,10 +437,10 @@
       <figure>
         <div class="frame browser">
           <div data-preview-crop class="biz-screen">
-            <img src="shots/desktop-analytics.svg" width="1440" height="900" alt="數據分析頁面，上方列出評論與回覆指標，下方顯示每日負評趨勢圖和各店家負評數量排行" loading="lazy" decoding="async">
+            <img src="shots/desktop-analytics.webp" width="2880" height="1800" alt="數據分析頁面，上方列出評論與回覆指標，下方顯示每日負評趨勢圖和各店家負評數量排行" loading="lazy" decoding="async">
           </div>
         </div>
-        <figcaption><span>負評趨勢與店家排行｜畫面為模擬資料</span></figcaption>
+        <figcaption><span>負評趨勢與店家排行｜範例資料</span></figcaption>
       </figure>
       <div class="tail">
         <ul class="points" role="list">
@@ -466,10 +468,10 @@
       <figure>
         <div class="frame browser">
           <div data-preview-crop class="biz-screen settings">
-            <img src="shots/desktop-settings.svg" width="1440" height="900" alt="設定關注店家頁面，左側以顏色區分資料夾，右側可勾選門市並查看關注狀態" loading="lazy" decoding="async">
+            <img src="shots/desktop-settings.webp" width="2880" height="1800" alt="設定關注店家頁面，左側以顏色區分資料夾，右側可勾選門市並查看關注狀態" loading="lazy" decoding="async">
           </div>
         </div>
-        <figcaption><span>關注清單與資料夾｜畫面為模擬資料</span></figcaption>
+        <figcaption><span>關注清單與資料夾｜範例資料</span></figcaption>
       </figure>
       <div class="tail">
         <ul class="points" role="list">
@@ -489,10 +491,10 @@
       <figure>
         <div class="frame browser">
           <div data-preview-crop class="biz-screen line">
-            <img src="shots/desktop-line.svg" width="1440" height="900" alt="LINE 推播設定，顯示監控狀態、掃描頻率、測試訊息按鈕、群組與個人選項及本月推播用量" loading="lazy" decoding="async">
+            <img src="shots/desktop-line.webp" width="2880" height="1800" alt="LINE 推播設定，顯示監控狀態、掃描頻率、測試訊息按鈕、群組與個人選項及本月推播用量" loading="lazy" decoding="async">
           </div>
         </div>
-        <figcaption><span>LINE 推播設定｜畫面為模擬資料</span></figcaption>
+        <figcaption><span>LINE 推播設定｜範例資料</span></figcaption>
       </figure>
       <div class="tail">
         <ul class="points" role="list">
@@ -512,13 +514,13 @@
       <figure>
         <div class="handsets">
           <div class="frame phone">
-            <img src="shots/mobile-reviews.svg" width="780" height="1688" alt="手機版評論頁，顯示評論內容、負評原因標籤、AI 回覆按鈕與底部導覽" loading="lazy" decoding="async">
+            <img src="shots/mobile-reviews.webp" width="780" height="1688" alt="手機版評論頁，顯示評論內容、負評原因標籤、AI 回覆按鈕與底部導覽" loading="lazy" decoding="async">
           </div>
           <div class="frame phone">
-            <img src="shots/mobile-analytics.svg" width="780" height="1688" alt="手機版數據分析頁，以指標卡片和長條圖顯示回覆率與每日負評趨勢" loading="lazy" decoding="async">
+            <img src="shots/mobile-analytics.webp" width="780" height="1688" alt="手機版數據分析頁，以指標卡片和長條圖顯示回覆率與每日負評趨勢" loading="lazy" decoding="async">
           </div>
         </div>
-        <figcaption><span>手機版評論與數據分析｜畫面為模擬資料</span></figcaption>
+        <figcaption><span>手機版評論與數據分析｜範例資料</span></figcaption>
       </figure>
       <div class="tail">
         <ul class="points" role="list">
@@ -536,7 +538,7 @@
         <p>lurebiz 由管理員人工開通，不提供線上付款。請洽您的聯繫窗口開通帳號。</p>
         <figure>
           <div class="frame browser">
-            <img src="shots/desktop-login.svg" width="1440" height="900" alt="lurebiz 登入頁，左側介紹評論管理功能，右側提供使用 Google 帳號登入的按鈕" loading="lazy" decoding="async">
+            <img src="shots/desktop-login.webp" width="2880" height="1800" alt="lurebiz 登入頁，左側介紹評論管理功能，右側提供使用 Google 帳號登入的按鈕" loading="lazy" decoding="async">
           </div>
           <figcaption><span>Google 登入｜模擬資料</span></figcaption>
         </figure>
@@ -690,7 +692,7 @@
     <a class="pill outline" href="#pricing">查看價格</a>
   </nav>
 
-  <dialog id="preview" data-caption="｜畫面為模擬資料" aria-labelledby="preview-title">
+  <dialog id="preview" data-caption="｜範例資料" aria-labelledby="preview-title">
     <div class="preview-bar">
       <span id="preview-title"></span>
       <button type="button" data-close aria-label="關閉放大畫面">關閉</button>

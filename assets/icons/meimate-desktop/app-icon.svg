@@ -1,13 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="Meimate desktop">
-  <title>Meimate desktop</title>
-  <defs>
-    <linearGradient id="meimate-desktop" x1="23%" y1="0%" x2="72%" y2="100%">
-      <stop stop-color="#FF89AF"/>
-      <stop offset=".46" stop-color="#ED448A"/>
-      <stop offset="1" stop-color="#B32980"/>
-    </linearGradient>
-  </defs>
-  <rect width="96" height="96" fill="url(#meimate-desktop)"/>
-  <path fill="#FFFFFF" fill-rule="evenodd" transform="translate(19 36) scale(0.174174) translate(0 -86)" d="M0 115Q0 91 24 91H36Q59 91 59 114V117C73 97 94 86 121 86C151 86 172 98 184 121C201 98 225 86 254 86C305 86 333 119 333 175V288Q333 312 309 312H296Q272 312 272 288V184C272 154 261 139 237 139C211 139 197 160 197 192V288Q197 312 173 312H160Q136 312 136 288V184C136 154 125 139 101 139C76 139 61 160 61 192V288Q61 312 37 312H24Q0 312 0 288Z"/>
-  <path fill="#FFFFFF" fill-rule="evenodd" transform="translate(60 34) scale(.076 -.076)" d="M0 32Q0 8 24 8H37Q61 8 61 32V114C76 96 97 86 124 86C184 86 222 131 222 201C222 271 183 317 123 317C94 317 72 305 58 285V291Q58 312 37 312H24Q0 312 0 288ZM60 201C60 240 79 265 111 265S161 241 161 201S142 138 111 138S60 162 60 201Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" role="img" aria-label="meimate 門市端"><rect width="96" height="96" fill="#19191B"/><path fill="#fff" transform="translate(0 1)" d="M19 71V38Q19 33 24 33H27Q30 33 32 36L48 59L64 36Q66 33 69 33H72Q77 33 77 38V71Q77 76 72 76H70Q65 76 65 71V53L53 70Q51 73 48 73Q45 73 43 70L31 53V71Q31 76 26 76H24Q19 76 19 71Z"/><path fill="#ff6b75" transform="translate(0 0)" d="M76.2 13.6Q75 16 72.8 14.9C69 13.1 65 13.4 65 15C65 17.3 77 15.6 77 23.3C77 28 73 30.2 67.5 30.2C64.5 30.2 61.8 29.6 59.9 28.2C58.9 27.5 58.9 26.3 59.8 25Q60.9 23 63 24.2C66.3 26.1 71 26.1 71 24C71 21.6 59 23.2 59 15.8C59 11.7 62.7 9.1 68.2 9.1C71.1 9.1 74.2 9.8 75.7 10.9Q77.2 11.8 76.2 13.6Z"/></svg>

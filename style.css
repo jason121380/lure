@@ -105,13 +105,13 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 #ask-options button[aria-pressed=true]:before{content:'✓ ';color:#ffaf70}
 #brief{padding:14px 16px;line-height:1.7;background:var(--pane);border-radius:14px;margin:20px 0}
 #status{margin-top:12px;font-size:14px}
-[data-motion]{translate:0 0;opacity:1;transition:translate .86s var(--ease) var(--lag,0s),opacity .65s ease var(--lag,0s)}
-[data-motion].waiting{translate:0 28px;opacity:0}
-[data-motion=side].waiting{translate:18px 18px}
-[data-motion=left].waiting{translate:-18px 18px}
-[data-motion=zoom]{scale:1;transition:scale .86s var(--ease) var(--lag,0s),opacity .65s ease var(--lag,0s)}
-[data-motion=zoom].waiting{scale:.958;translate:none}
-[data-motion]:focus-within{opacity:1;translate:none;scale:1}
+
+
+
+
+
+
+
 @media(hover:hover) and (pointer:fine){
   #ask-options button:hover{background:#292927;color:white;border-color:#292927}
   .follow-up:hover svg{background:var(--orange);color:#111;border-color:var(--orange)}
@@ -184,11 +184,11 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 }
 .still{scroll-behavior:auto}
 .still *:not(#film .film-stage *,#film .film-controls *),.still *:before,.still *:after{animation:none!important;transition:none!important}
-.still [data-motion].waiting{translate:none;opacity:1;scale:1}
+
 @media(prefers-reduced-motion:reduce){
   :root{scroll-behavior:auto}
   *,*:before,*:after{animation:none!important;transition:none!important}
-  [data-motion].waiting{translate:none;opacity:1;scale:1}
+
 }
 
 /* Keep the full product name in one tap target at every breakpoint. */
