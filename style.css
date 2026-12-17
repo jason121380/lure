@@ -214,22 +214,28 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 }
 @media(hover:hover){.demo-tabs a:hover img{transform:scale(1.045)}}
 
-#hero .mascot{position:absolute;right:1%;top:-2.3vw;width:clamp(70px,6.4vw,105px);height:auto;transform-origin:50% 90%}
-@media(min-width:851px){#hero .mascot{top:0;transform:translateY(-57%)}}
-@media(max-width:850px){#hero .mascot{width:clamp(48px,13vw,71px);top:-16px;right:1%}}
-@media(prefers-reduced-motion:no-preference){
-  #hero .mascot{animation:lu-hello .9s .2s var(--ease) both;transition:rotate .36s var(--ease)}
-  #hero .mascot:hover{rotate:9deg}
-  @keyframes lu-hello{0%{opacity:0;translate:0 8px;rotate:-8deg}55%{rotate:6deg}100%{opacity:1;translate:none;rotate:0deg}}
+/* One white surface behind the figures and both rows of original artwork. */
+#partners{
+  margin-top:clamp(48px,6vw,88px);padding-block:clamp(48px,6vw,88px) clamp(32px,4vw,64px);
+  background:#fff;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)
 }
-
-/* Composite the logos on a single white surface, including during animation. */
-#partners{margin-top:clamp(32px,4.6vw,68px)}
-.client-row{display:flex;overflow-x:auto;scrollbar-width:none;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
-.client-logos{flex:0 0 calc(100% * var(--brands) / var(--across,6));display:grid;grid-template-columns:repeat(var(--brands),minmax(0,1fr));padding:0;list-style:none;margin:0}
-.client-logos li{display:grid;position:relative;place-items:center;aspect-ratio:16/9;min-width:0;overflow:hidden}
-/* Size the visible artwork, allowing for each file’s internal margins. */
-.client-logos img{position:absolute;top:50%;left:50%;translate:calc(-50% + var(--x,0%)) calc(-50% + var(--y,0%));width:var(--width,52%);max-width:none;height:auto;filter:grayscale(1) var(--tone,contrast(1.12));opacity:var(--opacity,.45);transition:opacity .25s}
+.client-row{
+  display:flex;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;
+  mask-image:linear-gradient(90deg,transparent,#000 var(--fade,6%),#000 calc(100% - var(--fade,6%)),transparent)
+}
+.client-row:focus-visible{outline:2px solid #b64600;outline-offset:-2px}
+.client-logos{
+  display:grid;grid-auto-flow:column;grid-auto-columns:calc(100% / var(--across,6));
+  flex:0 0 100%;margin:0;padding:0;list-style:none
+}
+.client-logos li{position:relative;min-width:0;overflow:hidden;aspect-ratio:16/9;scroll-snap-align:start;border-radius:12px}
+/* Per-logo sizes compensate for margins in the source files. */
+.client-logos img{
+  position:absolute;top:50%;left:50%;translate:calc(-50% + var(--x,0%)) calc(-50% + var(--y,0%));
+  width:var(--width,52%);max-width:none;height:auto;border-radius:8px;
+  filter:grayscale(1) var(--tone,contrast(1.12));opacity:var(--opacity,.52);
+  transition:filter 300ms ease,opacity 300ms ease
+}
 .client-logos .mark-ink{--tone:brightness(0)}
 .client-logos .mark-soft{--tone:brightness(.46)}
 .client-logos .mark-dark{--tone:brightness(.2)}
@@ -240,26 +246,26 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 .client-logos .mark-tone{--tone:contrast(1.5)}
 .client-logos img[src$="/partner.jpg"]{clip-path:circle(46%)}
 .client-logos img[src$="/xu.jpg"]{clip-path:inset(2% 0 0)}
-.client-logos img:hover{opacity:.75}
 .client-logos[aria-hidden]{display:none}
-@keyframes clients-slide{to{transform:translate3d(-100%,0,0)}}
-@media (min-width:641px) and (prefers-reduced-motion:no-preference){
-  :root:not(.still) .client-row.loop{overflow:hidden}
-  :root:not(.still) .loop .client-logos{display:grid;animation:clients-slide 69s linear .8s infinite;animation-play-state:paused}
-  :root:not(.still) .loop:nth-child(even) .client-logos{animation-direction:reverse}
-  :root:not(.still) .loop:nth-child(2) .client-logos{animation-duration:72s}
-  :root:not(.still) .loop:nth-child(3) .client-logos{animation-duration:66s}
-  :root:not(.still) .loop:nth-child(4) .client-logos{animation-duration:64s}
-  :root:not(.still) .client-wall.moving .client-logos{animation-play-state:running}
-  :root:not(.still) #partners .loop:active .client-logos{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){
+  .client-logos li:hover img{filter:grayscale(0);opacity:1}
 }
-@media(hover:hover) and (pointer:fine){:root:not(.still) #partners .loop:hover .client-logos{animation-play-state:paused}}
+@keyframes clients-slide{to{transform:translate3d(-100%,0,0)}}
+@media(min-width:641px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :root:not(.still) .client-row.loop:not(:focus-visible){overflow:clip;scroll-snap-type:none}
+  :root:not(.still) .client-row.loop:not(:focus-visible) .client-logos{
+    display:grid;flex-basis:calc(100% * var(--brands) / var(--across,6));
+    grid-auto-columns:calc(100% / var(--brands));
+    animation:clients-slide var(--period,60s) linear infinite var(--direction,normal) paused
+  }
+  .client-row+.client-row{--direction:reverse;--period:64s}
+  :root:not(.still) .client-wall.moving:not(:hover) .client-row.loop:not(:focus-visible) .client-logos{animation-play-state:running}
+}
 @media(max-width:1050px){#partners{--across:5}}
 @media(max-width:850px){#partners{--across:4}}
 @media(max-width:640px){
-  #partners{--across:3}
-  .client-row{mask-image:none;scroll-snap-type:x mandatory}
-  .client-logos li{scroll-snap-align:start;aspect-ratio:5/3}
+  #partners{--across:3;--fade:3%}
+  .client-logos li{aspect-ratio:5/3}
   .client-logos img{width:calc(var(--width,52%) * 1.12)}
 }
 #partners+#resources{margin-top:clamp(42px,5vw,78px)}

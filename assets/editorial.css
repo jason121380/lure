@@ -1,0 +1,84 @@
+/* Beauty editorial spreads. All copy and controls stay outside the photos. */
+.studio-photo {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  aspect-ratio: 760/504;
+  object-fit: cover;
+  border-radius: var(--radius-md,18px);
+  background-color: var(--surface-soft,#f4f4f2);
+}
+.studio-lead, .studio-practice, .studio-topic, .studio-end {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  align-items: center;
+  gap: 6%;
+}
+.studio-lead, .portfolio .port-hero {
+  grid-template-columns: minmax(0,1fr) minmax(0,1.07fr);
+  column-gap: 5%;
+}
+.studio-lead > .studio-photo, .port-hero > .studio-photo {
+  aspect-ratio: 5/4;
+  border-radius: var(--radius-lg,24px);
+}
+.studio-lead .actions { margin-top: 26px }
+#marketing .studio-lead p { font-size: clamp(16px,1.25vw,20px); margin-top: 22px }
+.studio-work .port-art { margin-top: 26px; padding: clamp(18px,2.2vw,32px) }
+.studio-work .port-caption { flex-wrap: wrap; row-gap: 4px }
+.studio-work .port-art h2 { max-width: none }
+.studio-work .port-art h2 + p { margin: 0 }
+.studio-end { grid-template-columns: minmax(0,.85fr) minmax(0,1fr) }
+.studio-end .studio-photo { aspect-ratio: 2/1 }
+.studio-pair {
+  display: grid;
+  grid-template-columns: minmax(0,1.5fr) minmax(0,1fr);
+  gap: var(--card-gap);
+  margin-top: clamp(28px,3vw,48px);
+}
+.studio-pair .studio-photo { height: 100%; aspect-ratio: 2/1 }
+.studio-pair .studio-photo + .studio-photo { aspect-ratio: 4/3 }
+.coaching #schedule .studio-photo, .casebook #ai .studio-photo { margin-top: 28px }
+.coaching .studio-practice .studio-photo { aspect-ratio: 6/5 }
+.casebook .studio-pair { grid-template-columns: minmax(0,1.7fr) minmax(0,1fr) }
+.casebook .studio-pair .studio-photo:first-child { aspect-ratio: 2.15/1 }
+.casebook #ai .studio-photo { aspect-ratio: 2.5/1; object-position: 50% 38% }
+#marketing .studio-topic { grid-template-columns: minmax(0,1fr) minmax(0,.82fr) }
+#marketing .studio-topic .studio-photo { aspect-ratio: 2.25/1 }
+#marketing #social .studio-topic .studio-photo { order: -1 }
+#marketing #social .studio-topic { grid-template-columns: minmax(0,.82fr) minmax(0,1fr) }
+#marketing #designer .studio-photo { margin-top: 24px; aspect-ratio: 2/1; object-position: center 38% }
+#marketing #designer::before { content: none }
+@media (min-width:851px) and (max-width:1100px) {
+  .port-hero > .studio-photo, .studio-lead > .studio-photo, .coaching .studio-practice .studio-photo { aspect-ratio: 1 }
+  #marketing .studio-topic .studio-photo, .studio-end .studio-photo { aspect-ratio: 1.5 }
+}
+@media (max-width:850px) {
+  .studio-lead, .portfolio .port-hero, .studio-practice, .studio-end,
+  #marketing .studio-topic, #marketing #social .studio-topic {
+    grid-template-columns: minmax(0,1fr);
+    gap: 24px;
+  }
+  #marketing #social .studio-topic .studio-photo { order: 0 }
+  .studio-lead > .studio-photo, .port-hero > .studio-photo, .coaching .studio-practice .studio-photo,
+  #marketing .studio-topic .studio-photo, .studio-end .studio-photo, .casebook #ai .studio-photo {
+    aspect-ratio: 2;
+    border-radius: var(--radius-md,18px);
+  }
+  #marketing .studio-lead p, .studio-lead .actions { margin-top: 16px }
+  .studio-work .port-art { margin-top: 20px }
+  .studio-work .port-art > div { max-width: none }
+  .coaching #schedule .studio-photo, .casebook #ai .studio-photo { margin-top: 20px }
+  .studio-work .port-art h2 + p { margin-top: 8px }
+}
+@media (max-width:600px) {
+  .studio-lead > .studio-photo, .port-hero > .studio-photo, .coaching .studio-practice .studio-photo,
+  #marketing .studio-topic .studio-photo, .studio-end .studio-photo, .casebook #ai .studio-photo,
+  #marketing #designer .studio-photo { aspect-ratio: 760/504 }
+  .studio-pair, .casebook .studio-pair { grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 12px }
+  .studio-pair .studio-photo:first-child, .casebook .studio-pair .studio-photo:first-child { aspect-ratio: 1.1 }
+  .studio-pair .studio-photo + .studio-photo { aspect-ratio: 1 }
+  .portfolio .port-split .port-art, .portfolio .studio-practice .port-art { padding: 20px 16px }
+  .portfolio .pill { min-height: 48px }
+}

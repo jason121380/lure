@@ -6,8 +6,8 @@
   const local = path => new URL(path, base).href;
   const line = 'https://lin.ee/DGhde7E';
   const svg = path => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg>';
-  const animatedMark = local('assets/lu.svg');
-  const mascot = '<img class="lulu-mark" width="56" height="56" alt="" src="' + animatedMark + '">';
+  // Keep the mark still. The launcher itself responds to user actions.
+  const mascot = '<img class="lulu-mark" width="56" height="56" alt="" src="' + local('lure-app.svg') + '">';
   const next = svg('m9 5 7 7-7 7');
   const external = svg('M5 19 19 5M6 5h13v13');
   const close = svg('M6 6l12 12M18 6 6 18');
@@ -16,6 +16,7 @@
   lulu.innerHTML = `
     <button type="button" id="lulu-launcher" aria-expanded="false" aria-controls="lulu-panel" aria-label="開啟 Lulu 諮詢">
       ${mascot}${close}
+      <span class="lulu-dots" aria-hidden="true"><i></i><i></i><i></i></span>
     </button>
     <section id="lulu-panel" aria-label="Lulu 諮詢" hidden>
       <div class="lulu-head">
@@ -34,16 +35,6 @@
       <a class="lulu-line" data-source="lulu" data-consult href="${line}" target="_blank" rel="noopener noreferrer">聯繫真人顧問${external}</a>
     </section>`;
   document.body.append(lulu);
-  // CSS cannot pause animations inside a separate SVG image. Use the matching static mark.
-  if (document.getElementById('pause') || document.documentElement.classList.contains('still')) {
-    const marks = document.querySelectorAll('#hero img.mascot, .lulu-widget .lulu-mark');
-    const syncMotion = () => {
-      const src = document.documentElement.classList.contains('still') ? local('lure-app.svg') : animatedMark;
-      marks.forEach(mark => { if (mark.src !== src) mark.src = src; });
-    };
-    syncMotion();
-    new MutationObserver(syncMotion).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
-  }
   lulu.querySelectorAll('[data-trial],[data-consult]').forEach(link => {
     link.setAttribute('aria-haspopup','dialog');
     link.setAttribute('aria-controls','consult');
@@ -51,7 +42,21 @@
   const launcher = lulu.querySelector('#lulu-launcher');
   const panel = lulu.querySelector('#lulu-panel');
   const list = lulu.querySelector('.lulu-list');
+  function hop() {
+    if (panel.hidden && !document.documentElement.classList.contains('still') &&
+        !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      launcher.classList.add('lulu-hop');
+    }
+  }
+  function rest() { launcher.classList.remove('lulu-hop'); }
+  launcher.addEventListener('animationend', rest);
+  launcher.addEventListener('animationcancel', rest);
+  hop();
+  window.addEventListener('lure:track', ({detail}) => {
+    if (detail?.event === 'complete_audit') hop();
+  });
   function dismiss(restoreFocus) {
+    panel.inert = true;
     panel.hidden = true;
     launcher.setAttribute('aria-expanded', 'false');
     launcher.setAttribute('aria-label', '開啟 Lulu 諮詢');
@@ -59,6 +64,8 @@
   }
   launcher.onclick = () => {
     if (!panel.hidden) return dismiss(true);
+    rest();
+    panel.inert = false;
     panel.hidden = false;
     panel.scrollTop = 0;
     launcher.setAttribute('aria-expanded','true');
@@ -96,10 +103,14 @@
         .filter(box => box.right > rect.left - 6 && box.left < rect.right + 6)
         .sort((a,b) => b.bottom - a.bottom);
       for (const box of visible) {
-        if (box.bottom > bottom - rect.height - 8 && box.top < bottom + 8 && box.top > rect.height + 70) {
+        if (box.bottom > bottom - rect.height - 8 && box.top < bottom + 8) {
           bottom = box.top - 10;
         }
       }
+      // On short screens with stacked controls, yield until the menu has room.
+      const crowded = bottom < Math.max(rect.height + 180, baseline * .6) && bottom < baseline;
+      lulu.style.visibility = crowded ? 'hidden' : '';
+      if (crowded) bottom = baseline;
       if (lifted === baseline - bottom) return;
       lifted = baseline - bottom;
       lulu.style.setProperty('--lulu-lift', lifted + 'px');
@@ -112,10 +123,13 @@
         if (entry.isIntersecting) actions.add(entry.target);
         else actions.delete(entry.target);
       }
-      queuePosition();
-    });
-    document.querySelectorAll('main .pill,main [data-trial],main [data-consult],.footer-end a,.dock .pill').forEach(el=>monitor.observe(el));
-    window.addEventListener('scroll',queuePosition,{passive:true});
+      if (frame) cancelAnimationFrame(frame);
+      position();
+    }, {rootMargin:'180px 0px'});
+    document.querySelectorAll('main .pill,main [data-trial],main [data-consult],.footer-end a,.dock .pill,' +
+      '#tryout-hint,#showcase .control,#showcase .demo-tabs,.wf-title,.wf-alert,.wf-stars,.chat-actions,.tryout button,.tryout textarea,.tryout label,.entry input').forEach(el=>monitor.observe(el));
+    // Also follow the horizontally scrollable plan comparison tables.
+    document.addEventListener('scroll',queuePosition,{passive:true,capture:true});
     window.addEventListener('resize',queuePosition);
     new MutationObserver(queuePosition).observe(panel,{attributes:true,attributeFilter:['hidden']});
   }

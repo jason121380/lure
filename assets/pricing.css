@@ -3,7 +3,7 @@
 .prices #hero {text-align:center}
 .prices #hero p {margin:20px auto 25px;line-height:1.85;font-size:clamp(16px,1.28vw,20px);text-wrap:balance}
 .pricing-nav {display:inline-flex;align-items:center;background:#ededeb;padding:4px;border-radius:40px}
-.pricing-nav a {padding:9px 18px;line-height:1.45;border-radius:32px;font-weight:500;font-size:14px;transition:background .2s,color .2s}
+.pricing-nav a {padding:9px 18px;line-height:1.45;border-radius:32px;font-weight:500;font-size:14px;transition:background 180ms var(--ease-standard,ease),color 180ms var(--ease-standard,ease)}
 .pricing-nav a:after {content:'';display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg);vertical-align:3px;margin-left:11px}
 .price-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
 .prices #products {margin-top:clamp(54px,5.5vw,74px)}
@@ -27,20 +27,50 @@
 .trial-note strong {flex:none;color:var(--ink)}
 .trial-note p {font-size:inherit;line-height:inherit}
 .prices :is(#luredash,#social,#product-terms,.unit-pricing) {container-type:inline-size}
-.scroll-help {display:none}
-@container (max-width:791px) {
-  .scroll-help {display:block;font-size:13px;margin-top:18px}
-  .scroll-help span {margin-left:4px;font-size:16px}
-  .scroll-help+.price-scroll {margin-top:8px}
+.scroll-help {display:none;font-size:14px;margin-top:18px}
+.scroll-help span {margin-left:4px;font-size:16px}
+/* Keep a complete set of columns beside the pinned row names at every stop. */
+.price-scroll {
+  --plans:3;--visible:var(--plans);--label:clamp(130px,19cqw,230px);
+  --cell-pad:clamp(14px,1.45vw,24px);
+  margin-top:32px;overflow-x:auto;isolation:isolate;
+  border-radius:var(--radius-md,18px);background:white;scrollbar-width:thin;
+  scroll-padding-inline-start:var(--label);scroll-snap-type:x mandatory;
 }
-.price-scroll {margin-top:32px;overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:white;scrollbar-width:thin;scroll-padding-inline-start:160px}
-.prices table {width:100%;table-layout:fixed;border-spacing:0;min-width:790px;font-size:15px}
-.prices th,.prices td {padding:18px clamp(14px,1.45vw,24px);text-align:left;line-height:1.7}
+.prices :is(#luredash,#product-terms) .price-scroll {--plans:4}
+.prices .price-scroll:focus-visible {outline:2px solid #ac470d;outline-offset:3px}
+.prices table {width:100%;table-layout:fixed;border-spacing:0;font-size:15px}
+.prices th,.prices td {padding:18px var(--cell-pad);text-align:left;line-height:1.7;text-wrap:pretty}
 .prices th {font-weight:500}
 .prices tbody :is(th,td) {border-top:1px solid var(--line)}
-.prices th:first-child {position:sticky;left:0;background:#fbfbfa;color:var(--body);width:19%;font-size:14px;z-index:1;border-right:1px solid var(--line)}
-.prices thead th:not(:first-child) {font-weight:700;font-size:18px}
+.prices th:first-child {position:sticky;inset-inline-start:0;background:#fbfbfa;color:var(--body);width:var(--label);font-size:14px;z-index:1;text-wrap:balance}
+.prices thead th:not(:first-child) {font-weight:700;font-size:18px;scroll-snap-align:start}
 .prices td .pill {font-size:14px;padding-inline:13px}
+@container (width < 790px) {
+  .prices :is(#luredash,#product-terms) .scroll-help {display:block}
+  .prices .scroll-help+.price-scroll {margin-top:10px}
+  .prices table {width:calc(var(--label) + (100% - var(--label)) * var(--plans) / var(--visible));font-size:14px}
+  .prices .price-scroll {--visible:3;--label:clamp(88px,25cqw,120px);--cell-pad:clamp(8px,2.5cqw,14px)}
+  .prices th,.prices td {padding-block:14px}
+  .prices thead th:not(:first-child) {font-size:16px}
+  .prices .price-scroll td .pill {max-width:100%;min-height:48px;padding-inline:8px;white-space:normal;text-align:center;line-height:1.3}
+  .subscription-terms td[colspan]>span {
+    display:block;position:sticky;inset-inline-start:calc(var(--label) + var(--cell-pad));
+    width:calc(100cqw - var(--label) - 2 * var(--cell-pad));
+  }
+}
+@container (width < 540px) {
+  .prices .price-scroll {--visible:2;--cell-pad:clamp(7px,2.2cqw,10px)}
+  .prices .scroll-help {display:block}
+  .prices .price-scroll th:first-child {box-shadow:4px 0 8px -6px #10101035}
+}
+@container (width < 390px) {
+  .prices .price-scroll td .pill {font-size:13px;padding-inline:4px;width:100%}
+}
+@container (width < 325px) {
+  .prices .price-scroll {--visible:1}
+  .prices .price-scroll td .pill {width:fit-content;font-size:14px;padding-inline:12px}
+}
 .price-row td {font-size:clamp(16px,1.43vw,21px);font-weight:700;letter-spacing:-.03em}
 .price-note+.price-link {display:inline-block;margin-top:14px}
 .social-estimate {display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:7%;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,64px);background:white}
@@ -89,16 +119,13 @@
   .trial-note {display:block}
   .trial-note p {margin-top:5px}
   .prices #faq {grid-template-columns:1fr}
-  .price-scroll {margin-top:22px;scroll-padding-inline-start:136px}
-  .prices th:first-child {width:130px}
-  .prices table {font-size:14px}
-  .prices td,.prices th {padding:14px}
+  .price-scroll {margin-top:22px}
 }
 @media(max-width:620px){
   .pricing-nav {width:100%;justify-content:space-evenly;padding:3px 2px}
-  .pricing-nav a {padding:10px 4px;font-size:clamp(12px,3.45vw,14px)}
+  .pricing-nav a {display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 4px;font-size:14px}
   .pricing-nav a:after {margin-left:6px;width:5px;height:5px;vertical-align:3px}
-  .prices #hero p {font-size:15px;margin:14px auto 22px}
+  .prices #hero p {font-size:16px;margin:14px auto 22px}
   .prices #hero p br {display:none}
   .prices #products {margin-top:46px}
   .price-cards {grid-template-columns:1fr}
@@ -106,15 +133,9 @@
   .price-cards .quote {margin:18px 0}
   .quote strong {font-size:27px}
   .price-heading {gap:12px}
-  .prices :is(.price-heading,h2)+p {margin-top:10px;font-size:15px}
-  .prices .price-note {font-size:13px}
-  .price-scroll {border-radius:16px;scroll-padding-inline-start:106px}
-  .prices table {min-width:725px}
-  .prices #social table {min-width:600px}
-  .prices th:first-child {width:100px;font-size:13px}
-  .prices th,.prices td {padding:13px 11px}
-  .prices thead th:not(:first-child) {font-size:16px}
-  .prices td .pill {font-size:13px;min-height:38px}
+  .prices :is(.price-heading,h2)+p {margin-top:10px;font-size:16px}
+  .prices .price-note {font-size:14px}
+  .prices :is(.price-cards,.service-list,.social-estimate) .pill,.rate-calc input,.cost-controls :is(input,select) {min-height:48px}
   .social-estimate {padding:20px}
   .service-list>div {display:block;padding:22px 0}
   .service-list dd:first-of-type {margin:6px 0 16px}
@@ -127,7 +148,6 @@
   .tool-prices dd:first-of-type {font-size:14px}
   .tool-prices dd:nth-of-type(2),.tool-prices dd:last-child {font-size:13px;text-align:right}
   .tool-prices dd b {font-size:16px}
-  .tool-prices .pill {min-height:36px}
   .social-estimate {gap:32px}
   .cost-controls {grid-template-columns:1fr}
   .cost-controls input,.cost-controls select {padding-inline:10px}
@@ -143,7 +163,8 @@
 }
 @media print{
   .price-scroll {overflow:visible}
-  .prices table {min-width:0;font-size:11px}
+  .prices table {width:100%;font-size:11px}
+  .prices th:first-child,.prices .subscription-terms td[colspan]>span {position:static;width:auto}
   .prices td,.prices th {padding:6px}
   .prices .pill,.pricing-nav,.cost-controls {display:none}
 }
@@ -159,15 +180,6 @@
 @media (min-width:461px) and (max-width:750px) {
   .pricing-nav a {padding:10px 8px;font-size:13px}
   .pricing-nav a:after {display:none}
-}
-@container (max-width:791px) {
-  .subscription-terms td[colspan]>span {display:block;position:sticky;left:144px;width:calc(100cqw - 164px)}
-}
-@media (max-width:620px) {
-  .subscription-terms td[colspan]>span {left:111px;width:calc(100cqw - 128px)}
-}
-@media (max-width:990px) {
-  .prices #luredash td .pill {padding-inline:9px;font-size:13px}
 }
 
 .meimate-rates{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -191,12 +203,4 @@
   #services .web-options dd{grid-template-columns:1fr auto;gap:4px 8px;margin-top:16px}
   #services .web-options .pill{grid-column:2;grid-row:1/3;padding-inline:11px}
   #services .web-options dd b{font-size:16px}
-}
-.unit-pricing .price-scroll table{min-width:635px}
-.unit-pricing .price-scroll th:first-child{width:21%}
-.unit-pricing .price-scroll td .pill{padding-inline:11px;white-space:nowrap}
-@container (min-width:636px){.unit-pricing .scroll-help{display:none}}
-@media(max-width:620px){
-  .unit-pricing .price-scroll table{min-width:572px}
-  .unit-pricing .price-scroll th:first-child{width:102px}
 }

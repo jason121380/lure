@@ -148,3 +148,158 @@
   .tryout {--try-gap:15px}
   .tryout-tones label {padding-inline:7px;font-size:13px}
 }
+
+/* The home demo is the only full-width night scene. Keep its workspace light. */
+@media screen {
+  .home #ai-demo {
+    --demo-night:#111;
+    --demo-ease:var(--ease-out,cubic-bezier(.22,1,.36,1));
+    --demo-radius:var(--radius-xl,32px);
+    isolation:isolate;
+    padding-block:clamp(58px,6vw,96px);
+    background:var(--demo-night);
+    box-shadow:0 0 0 100vmax var(--demo-night);
+    clip-path:inset(0 -100vmax);
+  }
+  .home #ai-demo>.intro {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(280px,34%);
+    align-items:end;
+    gap:24px;
+  }
+  .home #ai-demo-title {
+    font-size:clamp(42px,4.5vw,70px);
+    letter-spacing:-.035em;
+    color:#fff;
+    line-height:1.17;
+  }
+  .home #ai-demo-title span {
+    display:block;
+    margin-top:12px;
+    font-size:.78em;
+    color:#cdcdcf;
+    line-height:1.25;
+  }
+  .home #ai-demo>.intro>p,.home #ai-demo noscript p {
+    margin:0;
+    font-size:16px;
+    color:#bfbfc3;
+    line-height:1.7;
+    text-wrap:balance;
+  }
+  .home #ai-demo>.intro strong {display:block;color:white;margin-bottom:6px;font-size:17px}
+  .home #ai-demo noscript p {margin-top:24px}
+  .home #ai-demo noscript a {color:#fff;text-decoration:underline}
+  .home .tryout {
+    --try-gap:clamp(24px,3vw,44px);
+    position:relative;
+    isolation:isolate;
+    margin-top:clamp(36px,4vw,60px);
+    color:var(--text-primary,#101010);
+  }
+  /* currentColor follows the active product. Gradients leave the panel white. */
+  .home .tryout::before {
+    content:"";
+    position:absolute;
+    z-index:-1;
+    inset:-24% 0 -14%;
+    pointer-events:none;
+    color:var(--accent);
+    opacity:.22;
+    background:
+      radial-gradient(ellipse 36% 36% at 36% 36%,currentColor,transparent),
+      radial-gradient(ellipse 32% 34% at 68% 66%,currentColor,transparent);
+    transition:color 800ms var(--ease-standard,ease);
+  }
+  .home .tryout-tabs {
+    gap:8px;
+    padding:0;
+    background:none;
+  }
+  .home .tryout-tabs button {
+    padding:16px 8px;
+    gap:8px 14px;
+    font-size:16px;
+    color:#ccccd0;
+    border-radius:var(--radius-md,18px);
+    background:transparent;
+    transition:color 180ms,background-color 180ms;
+  }
+  .home .tryout-tabs img {
+    height:clamp(18px,1.5vw,22px);
+    filter:brightness(0) invert(1);
+    opacity:.74;
+    transition:opacity 180ms;
+  }
+  .home .tryout-tabs button[aria-selected=true] {
+    background:#fff;
+    color:var(--ink);
+    font-weight:700;
+    box-shadow:none;
+  }
+  .home .tryout-tabs button[aria-selected=true] img {filter:none;opacity:1}
+  .home .tryout-tabs button:focus-visible {outline:2px solid #fff;outline-offset:3px}
+  .home #tryout-panel {
+    background:var(--surface,#fff);
+    border:0;
+    border-radius:var(--demo-radius);
+    margin-top:20px;
+  }
+  .home .tryout-output {
+    border-radius:0 var(--demo-radius) var(--demo-radius) 0;
+    background:linear-gradient(125deg,#ffffff80,transparent),var(--tint);
+    transition:background-color 350ms var(--demo-ease);
+  }
+  .home .tryout-tones label {min-height:44px;margin:0}
+  .home .tryout-tones label:has(input:focus-visible) {outline:2px solid var(--ink);outline-offset:2px}
+  .home .tryout .pill {min-height:48px;padding-inline:20px;font-size:15px}
+  .home .tryout-mode,.home #tryout-hint,.home .tryout-run small {font-size:14px}
+  .home .tryout-result p,.home .tryout-result li,.home .tryout-result label {font-size:16px}
+  .home .tryout-result li,.home #tryout-hint {text-wrap:balance}
+  .home .tryout-privacy {
+    margin-top:20px;
+    max-width:66em;
+    font-size:14px;
+    color:#b9b9bc;
+    text-wrap:pretty;
+  }
+}
+@media screen and (hover:hover) {
+  .home .tryout-tabs button[aria-selected=false]:hover {background:#ffffff10;color:white}
+  .home .tryout-tabs button:hover img {opacity:1}
+}
+@media screen and (prefers-reduced-motion:no-preference) {
+  @keyframes demo-change {from{opacity:.55;transform:translateY(8px)}}
+  html:not(.still) .home .tryout-result>* {animation:demo-change 350ms var(--demo-ease)}
+}
+@media screen and (max-width:850px) {
+  .home #ai-demo>.intro {grid-template-columns:1fr;gap:16px}
+  .home #ai-demo>.intro>p {max-width:32em}
+  .home #ai-demo>.intro strong {display:inline;margin-right:.55em;font-size:inherit}
+}
+@media screen and (max-width:780px) {
+  .home #ai-demo {--demo-radius:20px}
+  .home .tryout {--try-gap:clamp(16px,5.2vw,24px);margin-top:28px}
+  .home .tryout::before {opacity:.16}
+  .home .tryout-tabs {gap:4px}
+  .home .tryout-tabs button {font-size:14px;padding:14px 2px;gap:8px;border-radius:12px}
+  .home .tryout-tabs img {height:clamp(12px,3.6vw,18px)}
+  .home #tryout-panel {margin-top:14px}
+  .home .tryout-output {border-radius:0 0 var(--demo-radius) var(--demo-radius)}
+  .home .tryout-input textarea[rows="4"] {height:110px}
+  .home .tryout-run .pill {width:100%}
+  .home .tryout-run small {width:100%;text-align:center}
+  .home .tryout-links .pill {flex:1;padding-inline:8px}
+  .home .tryout-privacy {margin-top:16px}
+}
+@media screen and (max-width:540px) {
+  .home #ai-demo-title {font-size:clamp(30px,8.5vw,38px)}
+  .home #ai-demo-title span {margin-top:8px;font-size:.86em}
+}
+@media screen and (max-width:365px) {
+  .home #ai-demo-title span {font-size:.8em}
+  .home .tryout-input textarea {padding-inline:9px}
+  .home .tryout-label {column-gap:8px}
+  .home .tryout-label h3 {font-size:16px}
+  .home .tryout-tones label {font-size:14px;padding-inline:6px;gap:4px}
+}

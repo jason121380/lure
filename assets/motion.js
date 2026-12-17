@@ -4,13 +4,16 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   if (!window.IntersectionObserver || !Element.prototype.animate) return;
   const active = new Set();
+  const tokens = getComputedStyle(root);
+  const revealTime = parseFloat(tokens.getPropertyValue('--reveal-time')) || 550;
+  const easeOut = tokens.getPropertyValue('--ease-out').trim() || 'ease-out';
   const paused = () => reduced.matches || root.classList.contains('still');
   function enter(el, index = 0) {
     if (paused()) return;
     const anim = el.animate(
-      [{opacity:.35, translate:'0 14px'}, {opacity:1, translate:'0 0'}],
-      {id:'lure-enter', duration:520, delay:Math.min(index,3)*52, fill:'backwards',
-        easing:'cubic-bezier(.2,.75,.25,1)'}
+      [{opacity:.35, translate:'0 16px'}, {opacity:1, translate:'0 0'}],
+      {id:'lure-enter', duration:revealTime, delay:Math.min(index,3)*52, fill:'backwards',
+        easing:easeOut}
     );
     active.add(anim);
     anim.onfinish = anim.oncancel = () => active.delete(anim);
@@ -27,8 +30,8 @@
     }
   }, {rootMargin:'0px 0px -12px'});
   const parts = [
-    '.site-header .brand', 'main h1:not(#hero h1:has(>span))', '.entry-route',
-    'main section:not(#hero) > .intro', '.headline h2', '.usage-stats li', '.wall-title',
+    '.site-header .brand', 'main h1:not(#hero h1:has(>span))', '.studio-photo',
+    'main section:not(#hero) > .intro', '.headline h2', '.wall-title',
     '.home-paths>a', '.managed-list a', '.system-card', '.casebook-heading',
     '.casebook-links a', '#solutions>summary', '.tryout', '.role-switch [role=tab]',
     '#catalog .list a', '.answers details', 'main .closing h2', '.division-end h2',
@@ -42,6 +45,13 @@
     '.store-ledger', '.store-reports', '#results', '#advice>div', '.footer-main>div'
   ];
   document.querySelectorAll(parts.join(',')).forEach(el => observer.observe(el));
+  // Avoid compositing glows and screenshot callouts outside the viewport.
+  const visibility = new IntersectionObserver(entries => {
+    for (const {target,isIntersecting} of entries) {
+      target.classList.toggle('motion-idle', !isIntersecting);
+    }
+  });
+  document.querySelectorAll('.hero-art, .feature figure, .role-detail, .port-art').forEach(el => visibility.observe(el));
   function stop() {
     if (paused()) active.forEach(a => a.cancel());
   }

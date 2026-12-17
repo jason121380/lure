@@ -25,38 +25,61 @@ function wordmark(index) {
   return `<img class="product-wordmark" src="assets/${name}.svg" width="${logoWidths[name]}" height="324" alt="${name}">`;
 }
 const cases=[
-  {job:'Meta 廣告',shortcut:'這週的私訊成本變高了',time:'09:30',
-   lead:'店長早安！這週 Meta 廣告的每則私訊成本是 NT$86，比上週多了 NT$12。',
-   request:'先不加預算，可以怎麼調整？',
-   reply:'保留原本的預算，分成兩組。試試一張作品照、一張服務流程圖。',
-   other:'怎麼知道該留哪一張？',answer:'先比較兩張圖各帶來多少有效私訊，再對照預約和到店紀錄。把預算留給到店成本較低的那一張。',
-   label:'Meta 廣告成效',result:'每則私訊成本'},
-  {job:'Google 評論',shortcut:'收到一則新的五星評論',time:'11:05',
-   lead:'Google 商家有一則新評論。「第一次來就很安心，店員把每個步驟都講得好清楚！」',
-   request:'想回得親切一點，可以怎麼寫？',
-   reply:'客人特別提到說明清楚，可以從這個細節回覆。',
-   other:'改成店長的口吻',answer:'「謝謝你第一次來就願意分享！我會把這段話帶給今天接待你的同事。」',
-   label:'Google 評論回覆草稿',result:'很開心我們的說明讓你第一次來就覺得安心。還有想了解的細節，隨時都可以問我們！'},
-  {job:'Messenger 私訊',shortcut:'客人想知道體驗費用',time:'13:45',
-   lead:'廣告有新私訊。「請問第一次體驗多少錢？兩個人一起去可以嗎？」',
-   request:'報價前，先問什麼好？',
-   reply:'先確認想體驗的項目和門市，再提供對應的價目表。',
-   other:'兩個人想同一時段',answer:'「你們希望哪一天、幾點到店呢？我先幫你確認有沒有兩個人一起體驗的時段。」',
-   label:'Messenger 回覆建議',result:'你們想在哪間門市體驗哪個項目呢？我幫你確認兩人的費用和可預約時段。'},
-  {job:'LINE 群組',shortcut:'群組裡有人想預約週六',time:'16:20',
-   lead:'LINE 群組收到提問。「週六還有空嗎？想約兩個人。」',
-   request:'可以先幫我問清楚時段嗎？',
-   reply:'依照你設定的預約流程，先詢問時段，再由門市確認空檔。',
-   other:'有多間分店怎麼問？',answer:'可以在流程裡多問一句「想預約哪一間分店呢？」再由門市核對班表，確認可預約的時間。',
-   label:'LINE 群組自動回覆示例',result:'週六上午或下午，哪個時段比較方便呢？我們會幫你查看可預約的時間。'}
+  {job:'Meta 廣告管理', title:'染護體驗廣告', detail:'近 7 天', duration:10000,
+   question:'怎麼測試廣告素材？', undo:'返回成效分析',
+   reply:'每則私訊比上週多花 NT$12。先測試染髮作品照和短影片，暫時不用加預算。',
+   answer:'兩組廣告使用相同受眾和預算。比較每組帶來的預約數，再把預算移到每筆預約成本較低的一組。'},
+  {job:'Google 評論管理', title:'中山店的新評論', detail:'Google 商家', duration:8000,
+   question:'改用店長的口吻回覆',undo:'返回原草稿',
+   reply:'謝謝你第一次來就願意分享！很開心染前說明讓你放心，也喜歡這次的奶茶棕。',
+   answer:'我是中山店店長，謝謝你的鼓勵！我會把這份肯定轉達給 Mia，期待下次再為你服務。'},
+  {job:'顧客私訊回覆', title:'染護方案詢問', detail:'Messenger', duration:8000,
+   question:'確認草稿並模擬回覆',undo:'重新查看草稿',
+   reply:'長髮染護 NT$3,200 起。奶茶棕需不需要漂，要看目前的底色。方便傳一張自然光下的髮色照嗎？'},
+  {job:'LINE 群組自動化',title:'週六雙人染髮預約', detail:'LINE 私人群組', duration:10000,
+   question:'標記已回覆顧客',undo:'還原待辦狀態'}
 ];
-const chart=`<svg viewBox="0 0 210 42" class="cost-chart" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M1 36H210M1 20H210M1 4H210" stroke="#e4e4e3" stroke-dasharray="2 4"/>
-  <path class="curve" pathLength="1" d="M1 34C13 35 17 21 32 22S50 33 65 29S87 9 103 14S119 26 132 23S147 12 160 15S177 19 192 9L206 4" stroke="#ff7919" stroke-linecap="round" stroke-width="2.4" fill="none"/>
-  <circle cx="206" cy="4" r="3" fill="#ff7919"/></svg>`;
-const showcase=$('#showcase');
-const carouselDuration=6000;
+const trend="M0 82C45 82 55 60 100 60S157 74 200 74S260 47 300 47S360 54 400 54S455 30 500 30S556 8 600 8";
+const chart=`<svg viewBox="0 0 600 94" preserveAspectRatio="none" class="wf-chart" aria-hidden="true">
+  <defs><linearGradient id="cost-fill" x1="0" y1="0" x2="0" y2="1"><stop stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient>
+</defs>
+  <path d="M0 6H600 M0 38H600 M0 70H600" stroke="#eeeeec" stroke-width="1" fill="none" vector-effect="non-scaling-stroke"/>
+  <path class="wf-fill" d="${trend}V94H0Z" fill="url(#cost-fill)"/>
+  <path class="wf-curve" pathLength="1" d="${trend}" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"/>
+</svg>`;
+const checkIcon=icon('M5 12l4 4 10-10');
+const sparkIcon=icon('M11 3Q12 11 20 12Q12 13 11 21Q10 13 2 12Q10 11 11 3ZM19 2v6M16 5h6');
+const stageViews=[
+  `<div class="wf-metric">
+    <div><span>每則私訊成本</span>
+      <strong aria-label="NT$86"><span aria-hidden="true">NT$</span><span class="wf-counter" aria-hidden="true"><span>${Array.from({length:13},(_,i)=>74+i).join('<br>')}</span></span></strong>
+    </div>
+    <span class="wf-alert">${icon('M5 16l5-5 3 3 7-8M14 6h6v6')}比上週高 16.2%</span>
+   </div>
+   <div class="wf-plot">${chart}<i></i></div>
+   <div class="wf-days" aria-hidden="true">${['一','二','三','四','五','六','日'].map(day=>'<span>週'+day+'</span>').join('')}</div>
+   <div class="wf-totals"><span>廣告花費 <b>NT$8,600</b></span><span>私訊 <b>100 則</b></span></div>`,
+  `<div class="wf-review">
+     <div class="wf-review-by"><span class="wf-avatar">林</span><strong>林小姐</strong>
+       <span class="wf-stars" role="img" aria-label="5 顆星">${Array.from({length:5},(_,i)=>'<i style="--star:'+i+'">'+icon('M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.4-6.2 3.4 1.2-7-5-5 7-1Z')+'</i>').join('')}</span>
+     </div>
+     <div class="wf-review-text">第一次染髮有點緊張，Mia 很有耐心地解釋每個步驟。染完的奶茶棕好好看！</div>
+   </div>`,
+  `<div class="wf-incoming"><div class="wf-message-by">顧客 · 13:45</div>
+     <div class="wf-bubble">長髮想染奶茶棕，染加護多少錢？一定要漂嗎？</div>
+   </div>`,
+  `<div class="wf-incoming"><div class="wf-message-by">顧客 · 16:20</div><div class="wf-bubble">週六下午想跟朋友一起染髮，有兩個名額嗎？</div></div>
+   <div class="wf-incoming wf-staff"><div class="wf-message-by">店長 · 16:22</div><div class="wf-bubble">Mia 和 Yuki 下午兩點都有空，請櫃檯回覆。</div></div>`
+];
+const notices=['AI 優化建議','AI 回覆草稿','AI 回覆草稿','AI 整理的待辦事項'];
+const actions=['比較廣告成本','閱讀顧客評論','分析染護需求','整理群組對話'];
+const todoList=`<ul class="wf-tasks">
+  <li><span>${checkIcon}</span>確認週六 14:00 兩位設計師的空檔</li>
+  <li><span>${checkIcon}</span>請櫃檯回覆顧客，確認雙人預約</li>
+</ul>`;
+const showcase=$('#showcase'),workArea=showcase.closest('.work-area');
 const wrap=i=>(i+featured.length)%featured.length;
+const bound=(n,a,b)=>Math.max(a,Math.min(b,n));
 showcase.setAttribute('role','region');
 showcase.setAttribute('aria-roledescription','輪播');
 showcase.innerHTML=`
@@ -69,10 +92,9 @@ showcase.innerHTML=`
         <button id="next-demo" aria-label="下一項產品">${icon('M9 5l7 7-7 7')}</button>
       </div>
     </div>
-    <div class="demo-tabs" role="group" aria-label="產品介紹">
-      ${featured.map((f,i)=>`<a href="${introPage(f.name)}">${wordmark(i)}</a>`).join('')}
+    <div class="demo-tabs" role="group" aria-label="切換產品示範">
+      ${featured.map((f,i)=>`<button aria-controls="example-${i}" aria-label="${f.name}，${cases[i].job}" data-track="click_demo" data-mark="${f.name}">${wordmark(i)}<span>${cases[i].job}</span></button>`).join('')}
     </div>
-    <div class="threads">${cases.map((c,i)=>`<button aria-controls="example-${i}"><span>${c.job}<small>${c.shortcut}</small></span></button>`).join('')}</div>
     <a class="browse" href="ai/#catalog">${icon('M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z')}其他工具</a>
   </aside>
   <div class="conversation">
@@ -82,16 +104,13 @@ showcase.innerHTML=`
     </div>
     <div id="demo">${cases.map((c,i)=>`
       <div class="demo-content" id="example-${i}" role="group" aria-roledescription="產品情境" aria-label="${featured[i].name}，第 ${i+1} 項，共 4 項">
-        <div class="stamp">今天，${c.time}</div>
-        <div class="statement lead">${c.lead}</div>
-        <div class="statement outgoing">${c.request}</div>
-        <div class="reply">
-          <div class="thinking" aria-hidden="true"><i></i><i></i><i></i></div>
-          <div class="response">
-            <div class="statement suggestion">${c.reply}</div>
-            <div class="receipt"><div>${c.label}</div>
-              ${i===0?`<div class="cost"><span><b>NT$86</b>${c.result}</span>${chart}</div>`:`<p>${c.result}</p>`}
-            </div>
+        <div class="wf-title"><strong>${c.title}</strong><span>${c.detail}</span></div>
+        ${stageViews[i]}
+        <div class="wf-output">
+          <div class="wf-pending" aria-hidden="true"><i></i><i></i><i></i>${actions[i]}</div>
+          <div class="wf-result">
+            <div class="wf-caption">${sparkIcon}<b>${notices[i]}</b></div>
+            ${c.reply?`<p>${c.reply}</p>`:todoList}
           </div>
         </div>
       </div>`).join('')}
@@ -104,68 +123,90 @@ showcase.innerHTML=`
 </div>
 <div class="demo-time" aria-hidden="true"><span></span></div>
 <span class="assistive" aria-live="polite" aria-atomic="true"></span>`;
-const followUp=$('.follow-up');
-function populateSlide(i,extra=false){
-  const el=slides[i],item=cases[i];
-  el.querySelector('.outgoing').textContent=extra?item.other:item.request;
-  el.querySelector('.suggestion').textContent=extra?item.answer:item.reply;
-  el.querySelector('.receipt').hidden=extra;
+
+const followUp=$('.follow-up'),reader=$('.assistive'),timeBar=$('.demo-time span');
+const demo=$('#demo'),slides=all('.demo-content'),productLinks=all('.demo-tabs button');
+const root=document.documentElement,toggle=$('#pause');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=false, motion=!reduced.matches, manualHold=false, hovered=false;
+let current=0,clock,shown=false,gesture=null,keyboardFocus=false,extraOpen=false;
+
+// Pause the current progress animation without starting the reading time over.
+function restartClock(){
+  const visible=shown&&!document.hidden&&!$('dialog[open]');
+  workArea.classList.toggle('wf-visible',visible);
+  workArea.classList.toggle('wf-hold',manualHold||hovered||keyboardFocus);
+  if(!clock)return;
+  if(!motion||!visible||manualHold||hovered||keyboardFocus||gesture)clock.pause();
+  else if(clock.playState!=='running')clock.play();
+}
+function startClock(){
+  clock?.cancel();
+  clock=null;
+  if(motion&&!manualHold){
+    clock=timeBar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:cases[current].duration,fill:'forwards'});
+    clock.onfinish=()=>switchProduct(current+1,1,false);
+  }
+  restartClock();
+}
+function setPlayback(){
+  const stopped=paused||manualHold;
+  toggle.hidden=reduced.matches;
+  toggle.title=stopped?'播放自動輪播':'暫停輪播與動畫';
+  toggle.setAttribute('aria-label',toggle.title);
+  toggle.querySelector('path').setAttribute('d',stopped?'M8 5v14l11-7Z':'M8 5v14M16 5v14');
+}
+function populateSlide(extra=false){
+  const el=slides[current],item=cases[current],result=el.querySelector('.wf-result');
+  el.classList.remove('wf-stage');
+  el.classList.toggle('wf-answered',extra);
+  el.querySelector('.wf-caption b').textContent=extra&&current===2?'已回覆顧客（模擬）':notices[current];
+  if(item.answer)result.querySelector('p').textContent=extra?item.answer:item.reply;
   followUp.setAttribute('aria-pressed',String(extra));
-  followUp.querySelector('span').textContent=extra?'再看一次示範':item.other;
-  // Restart the whole conversation in sequence, including completed animations.
-  if(motion){
-    el.classList.remove('staging');
+  followUp.querySelector('span').textContent=extra?item.undo:item.question;
+  if(motion&&extra)result.animate([{opacity:.35,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:350,easing:'cubic-bezier(.22,1,.36,1)'});
+  else if(motion){
     void el.offsetWidth;
-    el.classList.add('staging');
+    el.classList.add('wf-stage');
   }
 }
-let extraOpen=false;
 followUp.onclick=()=>{
   extraOpen=!extraOpen;
-  populateSlide(current,extraOpen);
-  reader.textContent=extraOpen?cases[current].answer:cases[current].reply;
-  restartClock();
+  manualHold=true;
+  populateSlide(extraOpen);
+  reader.textContent=extraOpen?(cases[current].answer||['','','已模擬回覆顧客','兩項待辦事項已完成'][current]):'已返回原示範';
+  setPlayback();
+  startClock();
 };
-all('.threads button').forEach((el,i)=>el.onclick=()=>switchProduct(i));
-const demo=$('#demo'),slides=all('.demo-content'),productLinks=all('.demo-tabs a');
-let current=0,timer,shown=false,gesture=null,keyboardFocus=false;
-const reader=$('.assistive');
-const timeBar=$('.demo-time span');
-function restartClock(){
-  clearTimeout(timer);
-  timeBar.getAnimations().forEach(anim=>anim.cancel());
-  if(!motion||!shown||document.hidden||keyboardFocus||gesture||$('dialog[open]'))return;
-  const duration=extraOpen?11500:carouselDuration;
-  timeBar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,fill:'forwards'});
-  timer=setTimeout(()=>switchProduct(current+1,1,false),duration);
-}
+productLinks.forEach((el,i)=>el.onclick=()=>switchProduct(i));
 function switchProduct(index,direction=0,manual=true){
   const next=wrap(index),before=current;
   const sign=direction||Math.sign(next-before);
   const offset=gesture?.horizontal ? gesture.dx : 0;
   gesture=null;
+  if(manual)manualHold=true;
   current=next;
   slides.forEach((el,i)=>{
     el.getAnimations().forEach(animation=>animation.cancel());
     el.style.removeProperty('transform');
     el.style.removeProperty('visibility');
     el.classList.toggle('is-active',i===current);
-    if(i!==current)el.classList.remove('staging');
+    if(i!==current)el.classList.remove('wf-stage');
     el.setAttribute('aria-hidden',String(i!==current));
-    productLinks[i].dataset.active=String(i===current);
+    productLinks[i].setAttribute('aria-pressed',String(i===current));
   });
   if(motion&&(before!==current||offset)){
     const width=demo.clientWidth;
-    const duration=offset ? 360 : 560;
+    const duration=offset ? 350 : 600;
     const shift=(element,from,to,opacityFrom,opacityTo)=>{
       element.animate([
         {visibility:'visible',opacity:opacityFrom,transform:'translate3d('+from+'px,0,0)'},
         {visibility:'visible',opacity:opacityTo,transform:'translate3d('+to+'px,0,0)'}
-      ],{duration,easing:'cubic-bezier(.2,.78,.22,1)'});
+      ],{duration,easing:'cubic-bezier(.22,1,.36,1)'});
     };
     if(before!==current){
-      shift(slides[before],offset,-sign*width,1,.18);
-      shift(slides[current],sign*width+offset,0,offset?1:.38,1);
+      if(offset)shift(slides[before],offset,-sign*width,1,.15);
+      shift(slides[current],offset?sign*width+offset:sign*12,0,offset?1:0,1);
     }else{
       shift(slides[current],offset,0,1,1);
       const back=offset<0?1:-1;
@@ -173,17 +214,17 @@ function switchProduct(index,direction=0,manual=true){
     }
   }
   const product=featured[current];
-  showcase.closest(".work-area").dataset.product=product.name;
+  workArea.dataset.product=product.name;
   $('.demo-more').href=introPage(product.name);
   $('.demo-more').textContent='了解 '+product.name;
   $('.who').href=introPage(product.name);
   $('.who').innerHTML=wordmark(current);
-  all('.threads button').forEach((el,k)=>el.setAttribute('aria-pressed',String(k===current)));
   extraOpen=false;
-  populateSlide(current);
-  if(motion && before!==current) $('.who').animate([{opacity:.3,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:410});
+  populateSlide();
+  if(motion&&before!==current)$('.who').animate([{opacity:.3,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:350});
   if(manual)reader.textContent=product.name+'，'+product.title+'，第 '+(current+1)+' 項，共 4 項';
-  restartClock();
+  setPlayback();
+  startClock();
 }
 $('#prev-demo').onclick=()=>switchProduct(current-1,-1);
 $('#next-demo').onclick=()=>switchProduct(current+1,1);
@@ -246,108 +287,74 @@ new IntersectionObserver(([entry])=>{
   shown=entry.isIntersecting&&entry.intersectionRatio>=.25;
   restartClock();
 },{threshold:[0,.25]}).observe(showcase);
-const root=document.documentElement,toggle=$('#pause');
-const reduced=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(pointer:fine)'),narrow=matchMedia('(max-width:850px)');
-let paused=false, motion=!reduced.matches, pending=0, mx=0, my=0, x=0, y=0;
-const scenes=all('.light').map(art=>({art,items:[...art.children].map((el,k)=>({el,k,dy:+el.dataset.shift,dx:+el.dataset.side}))}));
-const bound=(n,a,b)=>Math.max(a,Math.min(b,n));
-
-function render(){
-  pending=0;
-  const h=innerHeight,st=scrollY;
-  const rects=scenes.map(s=>s.art.getBoundingClientRect());
-  if(!motion)return;
-  const phase=bound(st/Math.max(h*.44,240),0,1);
-  root.style.setProperty('--view-scale',String(1+.014*phase));
-  x+=(mx-x)*.1; y+=(my-y)*.1;
-  const factor=narrow.matches ? .44 : 1;
-  scenes.forEach(({art,items},j)=>{
-    let r=rects[j];
-    if(r.bottom < -200||r.top>h+200)return;
-    let p=j===0?bound(st/Math.max(h*.8,510),0,1.25):bound((h*.5-r.top-r.height*.5)/(h+r.height)*2,-1.1,1.1);
-    items.forEach(({el,k,dy,dx})=>{
-      const weight=j===0?(k%2?-1:1)*(17+k*4):0;
-      el.style.setProperty('--dx',(dx*factor*p+weight*x).toFixed(2)+'px');
-      el.style.setProperty('--dy',(dy*factor*p+weight*y).toFixed(2)+'px');
-      el.style.setProperty('--scale',(1+p*(k%2?-.16:.17)).toFixed(4));
-    });
-  });
-  if(Math.abs(mx-x)+Math.abs(my-y)>.008)requestRender();
-}
-function requestRender(){if(!pending)pending=requestAnimationFrame(render)}
-window.addEventListener('scroll',requestRender,{passive:true});
-window.addEventListener('resize',requestRender,{passive:true});
-new ResizeObserver(requestRender).observe(document.body);
-$('#hero').addEventListener('pointermove',e=>{
-  if(!fine.matches||!motion)return;
-  mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1;requestRender()
-},{passive:true});
-$('#hero').onpointerleave=()=>{mx=my=0;requestRender()};
+showcase.addEventListener('pointerenter',e=>{
+  if(e.pointerType==='mouse'){hovered=true;restartClock()}
+});
+showcase.addEventListener('pointerleave',()=>{hovered=false;restartClock()});
 function setMotion(){
-  if(!motion&&!paused&&!reduced.matches)root.classList.add('resumed');
   motion=!(paused||reduced.matches);
   root.classList.toggle('still',!motion);
-  toggle.hidden=reduced.matches;
-  if(!motion)slides.forEach(el=>{el.classList.remove('staging');el.getAnimations().forEach(a=>a.cancel())});
-  restartClock();
-  toggle.setAttribute('aria-label',motion?'暫停輪播與動畫':'播放輪播與動畫');
-  toggle.title=motion?'暫停輪播與動畫':'播放輪播與動畫';
-  toggle.querySelector('path').setAttribute('d',motion?'M8 5v14M16 5v14':'M6 4l13 8-13 8Z');
-  if(!motion)root.style.removeProperty('--view-scale');
-  if(reduced.matches)all('.light > div').forEach(el=>el.removeAttribute('style'));
-  requestRender();
+  if(!motion)slides.forEach(el=>{
+    el.classList.remove('wf-stage');
+    el.getAnimations().forEach(a=>a.cancel());
+  });
+  setPlayback();
+  if(motion&&!clock)startClock();
+  else restartClock();
 }
-toggle.onclick=()=>{paused=!paused;setMotion()};
+toggle.onclick=()=>{
+  paused=manualHold?false:!paused;
+  manualHold=false;
+  keyboardFocus=false;
+  setMotion();
+};
 switchProduct(0,0,false);
 reduced.addEventListener('change',setMotion);setMotion();
-// The desktop marquee repeats each row. Mobile uses only the original list.
+// The desktop marquee repeats each row. Touch and keyboard users scroll the original.
 for (const row of all('.client-logos')) {
   const copy = row.cloneNode(true);
-  copy.removeAttribute('aria-label');
   copy.setAttribute('aria-hidden','true');
+  row.parentElement.style.setProperty('--brands', row.children.length);
   row.after(copy);
   row.parentElement.classList.add('loop');
 }
 const wall = $('.client-wall');
-const clientRows = all('.client-row');
-const compactWall = matchMedia('(max-width:640px)');
-let wallTimer, wallFade, nextRow = 0, browsingLogos = false;
-function refreshWall() {
-  clearInterval(wallTimer);
-  wallFade?.cancel();
-  if (!compactWall.matches || !motion || browsingLogos || document.hidden ||
-      !wall.classList.contains('moving') || !wall.animate) return;
-  // Change one row at a time. Snap to whole logos, including the short last page.
-  wallTimer = setInterval(() => {
-    const row = clientRows[nextRow++ % clientRows.length];
-    const end = row.scrollWidth - row.clientWidth;
-    const left = row.scrollLeft >= end - 1 ? 0 : Math.min(end, row.scrollLeft + row.clientWidth);
-    wallFade = row.animate([{opacity:1},{opacity:0}], {duration:240, easing:'ease-in'});
-    wallFade.onfinish = () => {
-      row.scrollLeft = left;
-      wallFade = row.animate([{opacity:0},{opacity:1}], {duration:320, easing:'ease-out'});
-    };
-  }, 1600);
-}
 new IntersectionObserver(([entry]) => {
   wall.classList.toggle('moving', entry.isIntersecting);
-  if (!entry.isIntersecting) browsingLogos = false;
-  refreshWall();
 }).observe(wall);
-function pauseWall() {
-  if (!compactWall.matches) return;
-  browsingLogos = true;
-  refreshWall();
-}
-wall.addEventListener('pointerdown', pauseWall);
-wall.addEventListener('focusin', pauseWall);
-compactWall.addEventListener('change', () => {
-  browsingLogos = false;
-  clientRows.forEach(row => { row.scrollLeft = 0; });
-  refreshWall();
-});
-document.addEventListener('visibilitychange', refreshWall);
-toggle.addEventListener('click', refreshWall);
-reduced.addEventListener('change', refreshWall);
+
+// Leave the real values in the layout and accessibility tree during the one-off count.
+const statObserver = new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) return;
+  statObserver.disconnect();
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  if (reduce.matches || document.documentElement.classList.contains('still')) return;
+  const figures = Array.from(all('.usage-stats strong span'), number => {
+    const label = number.textContent;
+    const value = Number(label.replaceAll(',',''));
+    const decimals = label.split('.')[1]?.length || 0;
+    const format = new Intl.NumberFormat('en-US', {minimumFractionDigits:decimals, maximumFractionDigits:decimals});
+    const display = document.createElement('i');
+    display.setAttribute('aria-hidden', 'true');
+    number.append(display);
+    return {display, value, format};
+  });
+  const start = performance.now();
+  function count(time) {
+    const elapsed = time - start;
+    if (reduce.matches || document.documentElement.classList.contains('still') || elapsed >= 1200 + 80 * (figures.length - 1)) {
+      figures.forEach(({display}) => display.remove());
+      return;
+    }
+    figures.forEach(({display, value, format}, i) => {
+      const t = Math.min(1, Math.max(0, (elapsed - 80 * i) / 1200));
+      display.textContent = format.format(value * (1 - (1 - t) ** 3));
+    });
+    requestAnimationFrame(count);
+  }
+  count(start);
+}, {threshold:0.15});
+statObserver.observe($('.usage-stats'));
+
 all('dialog').forEach(el=>el.addEventListener('close',restartClock));
 document.addEventListener('lure:dialog',restartClock);

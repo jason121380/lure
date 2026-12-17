@@ -48,3 +48,18 @@
   .value-heading h2{font-size:clamp(24px,6.85vw,36px)}
   .value-heading h2+p{margin-top:12px}
 }
+
+/* A salon scene sets the context for each before/after comparison. */
+.value-heading .studio-photo{
+  width:100%;height:auto;aspect-ratio:1.68;object-fit:cover;border-radius:var(--radius-lg);
+  background:var(--surface-soft)
+}
+@media(min-width:881px){
+  .value-heading{grid-template-rows:1fr 1fr;row-gap:18px}
+  .value-heading>div{align-self:end}
+  .value-heading>p{grid-area:2/1;align-self:start}
+  .value-heading .studio-photo{grid-area:1/2/3/3}
+}
+@media(max-width:880px){
+  .value-heading .studio-photo{margin-top:6px;border-radius:var(--radius-md)}
+}

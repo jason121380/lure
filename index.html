@@ -187,7 +187,8 @@
 <link rel="stylesheet" href="assets/casebook.css">
 <link rel="stylesheet" href="assets/home.css">
 <link rel="stylesheet" href="assets/consult.css">
-  <link rel="stylesheet" href="assets/cards.css">
+<link rel="stylesheet" href="assets/workflows.css">
+<link rel="stylesheet" href="assets/cards.css">
   <script defer src="assets/motion.js"></script>
 </head>
 <body class="home">
@@ -212,7 +213,6 @@
 </header>
 <main id="main">
 <section id="hero">
-  <img class="mascot" src="assets/lu.svg" width="128" height="128" alt="lure.ai 吉祥物 Lulu">
   <div class="eyebrow"><b>lure.ai</b><span>美業 AI 營運平台</span></div>
   <div class="hero-split">
     <div class="hero-copy">
@@ -221,11 +221,11 @@
     </div>
     <div class="entry-routes" aria-label="選擇經營方式">
       <a class="entry-route" href="ai/" data-source="hero-self">
-        <div><h2>自己經營</h2><p>用 AI 工具分析廣告、回覆私訊。</p></div>
+        <div><h2>自己經營</h2><p>用 AI 工具<span>分析廣告、</span><span>回覆私訊。</span></p></div>
         <span class="pill">探索 AI 團隊 <i aria-hidden="true">→</i></span>
       </a>
       <a class="entry-route" href="marketing/" data-source="hero-managed">
-        <div><h2>交給我們</h2><p>由專人投放廣告、經營社群。</p></div>
+        <div><h2>交給我們</h2><p>由專人<span>投放廣告、</span><span>經營社群。</span></p></div>
         <span class="pill outline">數位行銷代操 <i aria-hidden="true">→</i></span>
       </a>
       <a class="entry-audit" href="audit/" data-source="hero-audit">免費美業健檢 <i aria-hidden="true">↗</i></a>
@@ -241,72 +241,64 @@
   <div class="usage-proof">
     <h2>我們每天都在使用自己開發的產品。</h2>
     <ul class="usage-stats">
-      <li><strong>1,247<span>+</span></strong>美業客戶</li>
-      <li><strong>252<span>+</span></strong>服務店家</li>
-      <li><a href="luredash/" aria-label="了解團隊如何用 luredash 管理 80 多個廣告帳戶"><strong>80<span>+</span></strong>luredash 管理的廣告帳戶</a></li>
-      <li><strong>5.0x</strong>廣告投資報酬率</li>
+      <li><strong><span>1,247</span>+</strong>美業客戶</li>
+      <li><strong><span>252</span>+</strong>服務店家</li>
+      <li><a href="luredash/" aria-label="了解團隊如何用 luredash 管理 80 多個廣告帳戶"><strong><span>80</span>+</strong>luredash <span>管理的廣告帳戶</span></a></li>
+      <li><strong><span>5.0</span>x</strong>廣告投資報酬率</li>
     </ul>
   </div>
   <div class="client-wall">
-  <h3 class="wall-title">合作品牌</h3>
-  <div class="client-row" style="--brands:11">
-    <ul class="client-logos" aria-label="客戶品牌，第 1 排">
-      <li class="mark-ink" style="--width:35.6%"><img src="assets/clients/round2.svg" width="82" height="82" alt="Round2" decoding="async"></li>
-      <li class="mark-clean" style="--width:65.6%;--y:2.6%"><img src="assets/clients/garden.jpg" width="720" height="720" alt="Hair Garden" decoding="async"></li>
-      <li style="--width:62.6%"><img src="assets/clients/chushengsheng.png" width="360" height="170" alt="初生生" decoding="async"></li>
-      <li class="mark-inverse" style="--width:51.1%;--y:3.6%"><img src="assets/clients/narciss.jpg" width="720" height="720" alt="Narciss Hair" decoding="async"></li>
-      <li class="mark-soft" style="--width:36.4%;--opacity:0.53"><img src="assets/clients/peigo.png" width="728" height="800" alt="騰加 Peigo" decoding="async"></li>
-      <li style="--width:45.9%;--x:1.6%;--opacity:0.39"><img src="assets/clients/fin-hair.png" width="126" height="65" alt="Fin Hair" decoding="async"></li>
-      <li class="mark-tone" style="--width:33%;--opacity:0.51"><img src="assets/clients/precision.png" width="500" height="500" alt="對應空間藝術髮型" decoding="async"></li>
-      <li class="mark-ink" style="--width:47.5%;--x:-2.5%;--opacity:0.53"><img src="assets/clients/sweevital.webp" width="240" height="271" alt="Swee Vital" decoding="async"></li>
-      <li style="--width:45.6%"><img src="assets/clients/kimloan.png" width="903" height="567" alt="Kim Loan Hair Salon" decoding="async"></li>
-      <li style="--width:77%"><img src="assets/clients/egroom.jpg" width="720" height="720" alt="EG room hair styling" decoding="async"></li>
-      <li class="mark-clean" style="--width:63.8%"><img src="assets/clients/senn.jpg" width="150" height="150" alt="Senn Haus Salon" decoding="async"></li>
-    </ul>
-  </div>
-  <div class="client-row" style="--brands:11">
-    <ul class="client-logos" aria-label="客戶品牌，第 2 排">
-      <li style="--width:68.9%;--x:-2.1%"><img src="assets/clients/una.webp" width="144" height="144" alt="Una Hair" decoding="async"></li>
-      <li class="mark-inverse" style="--width:93.6%"><img src="assets/clients/screen.jpg" width="720" height="720" alt="Screen Hair 斯古林" decoding="async"></li>
-      <li style="--width:97%"><img src="assets/clients/joetsu.png" width="768" height="432" alt="JOETSU 上越髮型" decoding="async"></li>
-      <li style="--width:42.9%;--y:-4.1%"><img src="assets/clients/one-corner.jpg" width="249" height="241" alt="ONE CORNER HAIR" decoding="async"></li>
-      <li style="--width:61.9%"><img src="assets/clients/hiroia.png" width="300" height="101" alt="Hiroia 喜羅亞" decoding="async"></li>
-      <li class="mark-dark" style="--width:52.8%"><img src="assets/clients/milan.png" width="450" height="450" alt="米蘭時尚髮型" decoding="async"></li>
-      <li class="mark-clean" style="--width:38.9%;--y:3.9%"><img src="assets/clients/xu.jpg" width="720" height="720" alt="序·Hair studio" decoding="async"></li>
-      <li class="mark-dark" style="--width:74.3%;--opacity:0.55"><img src="assets/clients/iii.svg" width="461" height="80" alt="資策會" decoding="async"></li>
-      <li class="mark-clean" style="--width:67.7%"><img src="assets/clients/spring.jpg" width="150" height="150" alt="春天髮型" decoding="async"></li>
-      <li style="--width:50.9%;--y:2.6%"><img src="assets/clients/eight.png" width="406" height="328" alt="8° Hair Salon 八度美學團隊" decoding="async"></li>
-      <li style="--width:65.5%"><img src="assets/clients/charming.svg" width="65" height="23" alt="喬米時尚美學 CHARMING" decoding="async"></li>
-    </ul>
-  </div>
-  <div class="client-row" style="--brands:10">
-    <ul class="client-logos" aria-label="客戶品牌，第 3 排">
-      <li style="--width:43.8%;--y:-3%;--opacity:0.39"><img src="assets/clients/o3o.png" width="1200" height="1200" alt="O3O" decoding="async"></li>
-      <li style="--width:87.9%;--y:3%"><img src="assets/clients/sweeskin.webp" width="768" height="432" alt="Swee Skin 斯薇" decoding="async"></li>
-      <li class="mark-reverse" style="--width:80.3%;--y:3.1%"><img src="assets/clients/amen.jpg" width="500" height="500" alt="Amen Barbershop 中壢" decoding="async"></li>
-      <li class="mark-faint" style="--width:177.7%;--opacity:0.67"><img src="assets/clients/envy.png" width="1080" height="209" alt="Envy Studio" decoding="async"></li>
-      <li style="--width:42%"><img src="assets/clients/lehieu.png" width="90" height="78" alt="Salon Lê Hiếu" decoding="async"></li>
-      <li class="mark-soft" style="--width:49.3%"><img src="assets/clients/pikki.svg" width="93" height="40" alt="Pikki" decoding="async"></li>
-      <li class="mark-clean" style="--width:74%;--x:-3.2%;--y:1.6%"><img src="assets/clients/m-hair.jpg" width="640" height="640" alt="M Hair Studio 澳門" decoding="async"></li>
-      <li class="mark-clean" style="--width:34%"><img src="assets/clients/bv.jpg" width="150" height="150" alt="BV Hair Salon" decoding="async"></li>
-      <li style="--width:60.6%;--y:-1.5%"><img src="assets/clients/city-diamond.png" width="827" height="298" alt="引雅珠寶" decoding="async"></li>
-      <li style="--width:46.3%;--y:-2.3%;--opacity:0.4"><img src="assets/clients/plhair.jpg" width="322" height="322" alt="PL Hair Salon 內湖店" decoding="async"></li>
-    </ul>
-  </div>
-  <div class="client-row" style="--brands:10">
-    <ul class="client-logos" aria-label="客戶品牌，第 4 排">
-      <li style="--width:51%"><img src="assets/clients/ri-hair.jpg" width="720" height="720" alt="裏 Hair" decoding="async"></li>
-      <li class="mark-inverse" style="--width:92.3%"><img src="assets/clients/moji.jpg" width="720" height="720" alt="Moji Hair Studio" decoding="async"></li>
-      <li class="mark-soft" style="--width:70.4%;--x:-3%;--y:-3.7%"><img src="assets/clients/sunyoung.png" width="252" height="107" alt="尚洋髮藝" decoding="async"></li>
-      <li class="mark-tone" style="--width:40%"><img src="assets/clients/partner.jpg" width="720" height="720" alt="Partner Hair Salon" decoding="async"></li>
-      <li class="mark-faint" style="--width:50.8%;--opacity:0.56"><img src="assets/clients/cimi.jpg" width="150" height="150" alt="Cimi Beauty" decoding="async"></li>
-      <li class="mark-ink" style="--width:56.9%"><img src="assets/clients/moshi.png" width="280" height="280" alt="Moshi" decoding="async"></li>
-      <li class="mark-clean" style="--width:35.6%;--opacity:0.56"><img src="assets/clients/nrvs.png" width="64" height="64" alt="能仁家商" decoding="async"></li>
-      <li class="mark-clean" style="--width:46.3%;--x:2.3%;--y:4%"><img src="assets/clients/homie.jpg" width="150" height="150" alt="宜蘭好朋友理髮廳" decoding="async"></li>
-      <li class="mark-reverse" style="--width:48.3%;--y:5.7%"><img src="assets/clients/hoar.jpg" width="150" height="150" alt="HOAR HAIR" decoding="async"></li>
-      <li style="--width:55.4%"><img src="assets/clients/uca-lab.avif" width="512" height="397" alt="UCA Lab" decoding="async"></li>
-    </ul>
-  </div>
+    <h3 class="wall-title">合作品牌</h3>
+    <div class="client-row" tabindex="0" role="group" aria-label="合作品牌，第 1 排">
+      <ul class="client-logos">
+        <li class="mark-ink" style="--width:35.6%"><img src="assets/clients/round2.svg" width="82" height="82" alt="Round2" decoding="async"></li>
+        <li style="--width:43.8%;--y:-3%;--opacity:0.39"><img src="assets/clients/o3o.png" width="1200" height="1200" alt="O3O" decoding="async"></li>
+        <li class="mark-clean" style="--width:65.6%;--y:2.6%"><img src="assets/clients/garden.jpg" width="720" height="720" alt="Hair Garden" decoding="async"></li>
+        <li style="--width:87.9%;--y:3%"><img src="assets/clients/sweeskin.webp" width="768" height="432" alt="Swee Skin 斯薇" decoding="async"></li>
+        <li style="--width:62.6%"><img src="assets/clients/chushengsheng.png" width="360" height="170" alt="初生生" decoding="async"></li>
+        <li class="mark-reverse" style="--width:80.3%;--y:3.1%"><img src="assets/clients/amen.jpg" width="500" height="500" alt="Amen Barbershop 中壢" decoding="async"></li>
+        <li class="mark-inverse" style="--width:51.1%;--y:3.6%"><img src="assets/clients/narciss.jpg" width="720" height="720" alt="Narciss Hair" decoding="async"></li>
+        <li class="mark-faint" style="--width:177.7%;--opacity:0.67"><img src="assets/clients/envy.png" width="1080" height="209" alt="Envy Studio" decoding="async"></li>
+        <li class="mark-soft" style="--width:36.4%;--opacity:0.53"><img src="assets/clients/peigo.png" width="728" height="800" alt="騰加 Peigo" decoding="async"></li>
+        <li style="--width:42%"><img src="assets/clients/lehieu.png" width="90" height="78" alt="Salon Lê Hiếu" decoding="async"></li>
+        <li style="--width:45.9%;--x:1.6%;--opacity:0.39"><img src="assets/clients/fin-hair.png" width="126" height="65" alt="Fin Hair" decoding="async"></li>
+        <li class="mark-soft" style="--width:49.3%"><img src="assets/clients/pikki.svg" width="93" height="40" alt="Pikki" decoding="async"></li>
+        <li class="mark-tone" style="--width:33%;--opacity:0.51"><img src="assets/clients/precision.png" width="500" height="500" alt="對應空間藝術髮型" decoding="async"></li>
+        <li class="mark-clean" style="--width:74%;--x:-3.2%;--y:1.6%"><img src="assets/clients/m-hair.jpg" width="640" height="640" alt="M Hair Studio 澳門" decoding="async"></li>
+        <li class="mark-ink" style="--width:47.5%;--x:-2.5%;--opacity:0.53"><img src="assets/clients/sweevital.webp" width="240" height="271" alt="Swee Vital" decoding="async"></li>
+        <li class="mark-clean" style="--width:34%"><img src="assets/clients/bv.jpg" width="150" height="150" alt="BV Hair Salon" decoding="async"></li>
+        <li style="--width:45.6%"><img src="assets/clients/kimloan.png" width="903" height="567" alt="Kim Loan Hair Salon" decoding="async"></li>
+        <li style="--width:60.6%;--y:-1.5%"><img src="assets/clients/city-diamond.png" width="827" height="298" alt="引雅珠寶" decoding="async"></li>
+        <li style="--width:77%"><img src="assets/clients/egroom.jpg" width="720" height="720" alt="EG room hair styling" decoding="async"></li>
+        <li style="--width:46.3%;--y:-2.3%;--opacity:0.4"><img src="assets/clients/plhair.jpg" width="322" height="322" alt="PL Hair Salon 內湖店" decoding="async"></li>
+        <li class="mark-clean" style="--width:63.8%"><img src="assets/clients/senn.jpg" width="150" height="150" alt="Senn Haus Salon" decoding="async"></li>
+      </ul>
+    </div>
+    <div class="client-row" tabindex="0" role="group" aria-label="合作品牌，第 2 排">
+      <ul class="client-logos">
+        <li style="--width:68.9%;--x:-2.1%"><img src="assets/clients/una.webp" width="144" height="144" alt="Una Hair" decoding="async"></li>
+        <li style="--width:51%"><img src="assets/clients/ri-hair.jpg" width="720" height="720" alt="裏 Hair" decoding="async"></li>
+        <li class="mark-inverse" style="--width:93.6%"><img src="assets/clients/screen.jpg" width="720" height="720" alt="Screen Hair 斯古林" decoding="async"></li>
+        <li class="mark-inverse" style="--width:92.3%"><img src="assets/clients/moji.jpg" width="720" height="720" alt="Moji Hair Studio" decoding="async"></li>
+        <li style="--width:97%"><img src="assets/clients/joetsu.png" width="768" height="432" alt="JOETSU 上越髮型" decoding="async"></li>
+        <li class="mark-soft" style="--width:70.4%;--x:-3%;--y:-3.7%"><img src="assets/clients/sunyoung.png" width="252" height="107" alt="尚洋髮藝" decoding="async"></li>
+        <li style="--width:42.9%;--y:-4.1%"><img src="assets/clients/one-corner.jpg" width="249" height="241" alt="ONE CORNER HAIR" decoding="async"></li>
+        <li class="mark-tone" style="--width:40%"><img src="assets/clients/partner.jpg" width="720" height="720" alt="Partner Hair Salon" decoding="async"></li>
+        <li style="--width:61.9%"><img src="assets/clients/hiroia.png" width="300" height="101" alt="Hiroia 喜羅亞" decoding="async"></li>
+        <li class="mark-faint" style="--width:50.8%;--opacity:0.56"><img src="assets/clients/cimi.jpg" width="150" height="150" alt="Cimi Beauty" decoding="async"></li>
+        <li class="mark-dark" style="--width:52.8%"><img src="assets/clients/milan.png" width="450" height="450" alt="米蘭時尚髮型" decoding="async"></li>
+        <li class="mark-ink" style="--width:56.9%"><img src="assets/clients/moshi.png" width="280" height="280" alt="Moshi" decoding="async"></li>
+        <li class="mark-clean" style="--width:38.9%;--y:3.9%"><img src="assets/clients/xu.jpg" width="720" height="720" alt="序·Hair studio" decoding="async"></li>
+        <li class="mark-clean" style="--width:35.6%;--opacity:0.56"><img src="assets/clients/nrvs.png" width="64" height="64" alt="能仁家商" decoding="async"></li>
+        <li class="mark-dark" style="--width:74.3%;--opacity:0.55"><img src="assets/clients/iii.svg" width="461" height="80" alt="資策會" decoding="async"></li>
+        <li class="mark-clean" style="--width:46.3%;--x:2.3%;--y:4%"><img src="assets/clients/homie.jpg" width="150" height="150" alt="宜蘭好朋友理髮廳" decoding="async"></li>
+        <li class="mark-clean" style="--width:67.7%"><img src="assets/clients/spring.jpg" width="150" height="150" alt="春天髮型" decoding="async"></li>
+        <li class="mark-reverse" style="--width:48.3%;--y:5.7%"><img src="assets/clients/hoar.jpg" width="150" height="150" alt="HOAR HAIR" decoding="async"></li>
+        <li style="--width:50.9%;--y:2.6%"><img src="assets/clients/eight.png" width="406" height="328" alt="8° Hair Salon 八度美學團隊" decoding="async"></li>
+        <li style="--width:55.4%"><img src="assets/clients/uca-lab.avif" width="512" height="397" alt="UCA Lab" decoding="async"></li>
+        <li style="--width:65.5%"><img src="assets/clients/charming.svg" width="65" height="23" alt="喬米時尚美學 CHARMING" decoding="async"></li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -327,18 +319,21 @@
   </div>
   <div class="home-paths">
     <a href="#ai-demo">
+      <div class="path-photo"><img class="path-image" src="assets/studio/manager.webp" width="760" height="504" alt="" loading="lazy" decoding="async"></div>
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5h-9l-6 4v-4H4A1.5 1.5 0 0 1 2.5 15V5A1.5 1.5 0 0 1 4 3.5Z"/><path d="M7 8h10M7 12h6"/></svg>你的 AI 員工</span>
       <h3>自己用 AI 工具</h3>
       <p>自己決定廣告預算和回覆內容。AI 幫你比成本、寫草稿、整理評論與群組訊息。</p>
       <b>認識 4 位 AI 夥伴 <i>→</i></b>
     </a>
     <a href="#marketing-overview">
+      <div class="path-photo"><img class="path-image" src="assets/studio/portrait.webp" width="760" height="504" alt="" loading="lazy" decoding="async"></div>
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5h18M5 17v-5m6 5V9m6 8v-5M3 8l7-5 5 4 6-5m-4 0h4v4"/></svg>數位行銷</span>
       <h3>交給專人代操</h3>
       <p>提供作品和營運目標，由我們規劃素材、操作廣告、經營社群，定期和你檢視成效。</p>
       <b>看數位行銷總覽 <i>→</i></b>
     </a>
     <a href="#meimate-overview">
+      <div class="path-photo"><img class="path-image" src="assets/studio/salon.webp" width="760" height="504" alt="" loading="lazy" decoding="async"></div>
       <span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>店務及預約系統</span>
       <h3>整合預約與店務</h3>
       <p>客人在手機選時段，設計師掌握行程，櫃台從接待到日結都能用 meimate 處理。</p>
@@ -437,9 +432,8 @@
 
 <section class="ruled" id="ai-demo" aria-labelledby="ai-demo-title">
   <div class="intro">
-    <small>免登入體驗</small>
-    <h2 id="ai-demo-title">交給 4 位 AI 員工試試看</h2>
-    <p>直接用範例，或改成你想試的情境。請勿輸入真實姓名、電話、地址或其他顧客個資。</p>
+    <h2 id="ai-demo-title">換你試試看。<span>讓 AI 完成你每天的工作。</span></h2>
+    <p><strong>免登入體驗</strong>選用範例或輸入模擬內容。請勿填寫顧客姓名、電話或地址等個資。</p>
   </div>
   <noscript><p>請啟用 JavaScript 以體驗互動示範，或先<a href="/pricing/">查看方案價格</a>。</p></noscript>
   <div class="tryout" data-product="lurechat" hidden>
@@ -506,6 +500,7 @@
     <h2 id="managed-title">你專心服務客人，<br>行銷交給我們。</h2>
     <p>想多接幾位平日染髮的客人？告訴我們可預約的時段和預算。我們幫你挑作品、投放廣告，再一起看哪些詢問變成了預約。</p>
     <div class="actions"><a class="pill" href="marketing/">看數位行銷服務</a><a class="pill outline" href="pricing/#services">查看費用</a></div>
+    <img class="studio-photo" src="assets/studio/camera.webp" width="760" height="504" alt="" loading="lazy" decoding="async">
   </div>
   <div class="managed-list">
     <a href="services/ads/"><h3>廣告代操</h3><p>測試不同染髮作品和商圈，比較每則私訊和每位到店新客的成本。</p></a>
@@ -557,14 +552,17 @@
     </div>
     <nav class="casebook-links" aria-label="依類別瀏覽成功案例">
       <a href="cases/#ai">
+        <img class="case-scene" src="assets/studio/stylist.webp" width="760" height="504" alt="" loading="lazy" decoding="async">
         <b>AI 導入案例</b>
         <span>先看 4 款 AI 工具的操作示範。</span>
       </a>
       <a href="cases/#marketing">
+        <img class="case-scene" src="assets/studio/nails.webp" width="760" height="504" alt="" loading="lazy" decoding="async">
         <b>數位行銷案例</b>
         <span>了解廣告、社群與 SEO，瀏覽網站作品。</span>
       </a>
       <a href="cases/#brands">
+        <img class="case-scene" src="assets/studio/spa.webp" width="760" height="504" alt="" loading="lazy" decoding="async">
         <b>合作品牌</b>
         <span>認識 6 個美業品牌和各自的合作內容。</span>
       </a>
