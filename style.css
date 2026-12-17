@@ -232,23 +232,16 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 /* Per-logo sizes compensate for margins in the source files. */
 .client-logos img{
   position:absolute;top:50%;left:50%;translate:calc(-50% + var(--x,0%)) calc(-50% + var(--y,0%));
-  width:var(--width,52%);max-width:none;height:auto;border-radius:8px;
-  filter:grayscale(1) var(--tone,contrast(1.12));opacity:var(--opacity,.52);
+  width:var(--width,52%);max-width:none;height:auto;
+  filter:grayscale(1) brightness(.28);opacity:var(--opacity,.52);
   transition:filter 300ms ease,opacity 300ms ease
 }
-.client-logos .mark-ink{--tone:brightness(0)}
-.client-logos .mark-soft{--tone:brightness(.46)}
-.client-logos .mark-dark{--tone:brightness(.2)}
-.client-logos .mark-clean{--tone:contrast(1.85)}
-.client-logos .mark-inverse{--tone:invert(1) contrast(1.95)}
-.client-logos .mark-reverse{--tone:invert(1) brightness(3.1) contrast(3)}
-.client-logos .mark-faint{--tone:brightness(.64) contrast(5.3)}
-.client-logos .mark-tone{--tone:contrast(1.5)}
-.client-logos img[src$="/partner.jpg"]{clip-path:circle(46%)}
-.client-logos img[src$="/xu.jpg"]{clip-path:inset(2% 0 0)}
+/* Keep the lettering inside the two round seals light. */
+.client-logos :is(img[src$="/precision.png"],img[src$="/nrvs.png"]){filter:grayscale(1) contrast(1.4)}
 .client-logos[aria-hidden]{display:none}
 @media(hover:hover) and (pointer:fine){
-  .client-logos li:hover img{filter:grayscale(0);opacity:1}
+  .client-logos li:hover img{filter:none;opacity:1}
+  .client-logos li:hover img[src$="/moshi.png"]{filter:brightness(.22)}
 }
 @keyframes clients-slide{to{transform:translate3d(-100%,0,0)}}
 @media(min-width:641px) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){

@@ -90,7 +90,7 @@ body[data-product] { --accent: #b64600; --tint: #fff8f2 }
   transition: border-color .25s, transform .25s var(--ease);
 }
 .port-name { display: flex; align-items: center; gap: 15px }
-.port-name img { width: clamp(48px,4.6vw,68px); height: auto; border-radius: 50%; border: 1px solid var(--line) }
+.port-name img { width: clamp(48px,4.6vw,68px); height: auto }
 .port-name svg { margin-left: auto }
 .port-name b { display: block; font-size: 17px; line-height: 1.4 }
 .port-name span { color: var(--body); font-size: 14px }
@@ -98,7 +98,7 @@ body[data-product] { --accent: #b64600; --tint: #fff8f2 }
 .port-case p { font-size: 15px }
 .port-case-hero { grid-template-columns: minmax(0,1.38fr) minmax(0,1fr) }
 .port-case-hero h2 { margin-bottom: 16px; font-size: clamp(21px,2vw,30px) }
-.port-logo { width: min(100%,390px); justify-self: end; border-radius: 24px; border: 1px solid var(--line) }
+.port-logo { width: min(100%,390px); justify-self: end }
 .port-note { margin-top: 42px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px }
 .port-end p { margin-top: 12px }
 .port-end .actions { gap: 12px 30px }
@@ -141,7 +141,7 @@ body[data-product] { --accent: #b64600; --tint: #fff8f2 }
   .port-web { gap: 28px }
   .port-case-hero { grid-template-columns: 1fr; position: relative }
   .port-case-hero h1 { padding-right: 78px; font-size: clamp(26px,7.3vw,40px) }
-  .port-case-hero .port-logo { position: absolute; right: 0; top: 0; margin: 0; width: 68px; border-radius: 14px }
+  .port-case-hero .port-logo { position: absolute; right: 0; top: 0; margin: 0; width: 68px }
   .port-case-hero h2 { margin-top: 25px }
   .port-case :is(h2,h3) { margin: 18px 0 8px }
   .port-row h2 { font-size: 24px }
