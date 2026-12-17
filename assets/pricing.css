@@ -25,6 +25,9 @@
 .price-link {text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aaa;color:var(--ink);font-size:14px}
 .price-cards .pill {width:100%;min-height:44px}
 .price-cards .price-link {margin-top:14px;align-self:center}
+.trial-note {display:flex;align-items:baseline;gap:18px;line-height:1.8}
+.trial-note strong {flex:none;color:var(--ink)}
+.trial-note p {font-size:inherit;line-height:inherit}
 .prices :is(#luredash,#social) {container-type:inline-size}
 .scroll-help {display:none}
 @container (max-width:791px) {
@@ -56,6 +59,9 @@
 .service-list dt a {text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ccc}
 .service-list dd:first-of-type {color:var(--body);font-size:15px}
 .service-list dd b {font-weight:700;font-size:18px;letter-spacing:-.02em}
+.tool-prices>div {padding-block:14px}
+.tool-prices dd:nth-of-type(2) {white-space:nowrap}
+.tool-prices+.price-link {display:inline-block;margin-top:10px}
 .social-estimate {margin-top:40px;gap:6%;grid-template-columns:1.1fr 1fr}
 .social-estimate h3+p {margin:12px 0 24px}
 .cost-controls {display:grid;grid-template-columns:1fr 1.25fr;gap:12px}
@@ -88,6 +94,8 @@
 }
 @media(max-width:850px){
   .prices {--price-space:70px}
+  .trial-note {display:block}
+  .trial-note p {margin-top:5px}
   .prices #faq {grid-template-columns:1fr}
   .prices #beautyos {grid-template-columns:1fr;gap:24px}
   .price-scroll {margin-top:22px;scroll-padding-inline-start:136px}
@@ -124,10 +132,20 @@
   .service-list dd:nth-of-type(2) {margin-right:14px}
   .service-list dd:last-child {margin-block:6px}
   .service-list .pill {font-size:13px}
+  .tool-prices>div {display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding-block:15px}
+  .tool-prices dd:first-of-type,.tool-prices dd:nth-of-type(2),.tool-prices dd:last-child {margin:0}
+  .tool-prices dd:first-of-type {font-size:14px}
+  .tool-prices dd:nth-of-type(2),.tool-prices dd:last-child {font-size:13px;text-align:right}
+  .tool-prices dd b {font-size:16px}
+  .tool-prices .pill {min-height:36px}
   .social-estimate {gap:32px}
   .cost-controls {grid-template-columns:1fr}
   .cost-controls input,.cost-controls select {padding-inline:10px}
   #consult-message {min-height:min(195px,34svh)}
+}
+@media(max-width:460px){
+  .pricing-nav {display:grid;grid-template-columns:1fr 1fr;border-radius:24px;padding:4px}
+  .pricing-nav a {font-size:14px}
 }
 @media(max-width:365px){
   .pricing-nav a:after {display:none}

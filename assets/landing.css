@@ -589,3 +589,5 @@ figcaption{
   .hero .three .text-link{margin-left:0}
   .hero .eyebrow{font-size:11px}
 }
+
+.proof .starting-price{white-space:nowrap;font-weight:700;color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}

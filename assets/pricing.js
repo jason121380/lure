@@ -68,7 +68,7 @@
   const status = dialog.querySelector('.consult-status');
   const launch = dialog.querySelector('a');
   const questions = {
-    luredash: '我們有＿位成員、＿個廣告帳戶，想設定＿個 LINE 推播群組。',
+    luredash: '我們有＿位成員、＿個廣告帳戶　想設定＿個 LINE 推播群組。',
     lurechat: '我們要管理＿個 Facebook 粉專。想確認 AI 回覆額度與試用資格。',
     lurebiz: '我們有＿間門市需要管理 Google 評論。想確認試用及正式開通方式。',
     lurebot: '我們有＿個 LINE 群組。想了解群組與 AI 摘要的用量限制。',
@@ -90,16 +90,18 @@
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      const product = link.closest('[data-product]')?.dataset.product || 'subscription';
+      const productBlock = link.closest('[data-product]');
+      const product = productBlock?.dataset.product || 'subscription';
       const plan = link.dataset.plan;
       const budget = link === estimateLink
-        ? '每月 Facebook 投放預算 ' + money(spend.valueAsNumber) + '，每月合計試算為 ' + cost.value + '。請協助確認報價。'
+        ? '每月 Facebook 投放預算 ' + money(spend.valueAsNumber) + '　每月合計試算為 ' + cost.value + '。請協助確認報價。'
         : '';
-      const annual = year && ['luredash','social','designer'].includes(product) ? '另外想確認能否年繳。' : '';
+      const annual = year && productBlock?.querySelector('[data-monthly]') ? '另外想確認能否年繳。' : '';
       dialog.querySelector('#consult-title').textContent = plan;
       launch.dataset.plan = plan;
       launch.dataset.product = product;
-      message.value = '您好，我想了解「' + plan + '」。' + budget + (questions[product] || '請問要怎麼辦理？') + annual;
+      const question = link.closest('#other-tools') ? '請問方案內容、使用額度與開通方式？' : questions[product];
+      message.value = '您好　我想了解「' + plan + '」。' + budget + (question || '請問要怎麼辦理？') + annual;
       resetCopy();
       dialog.showModal();
     });
@@ -112,11 +114,11 @@
       await navigator.clipboard.writeText(original);
       if (!dialog.open || original !== message.value) return;
       copy.textContent = '已複製';
-      status.textContent = '已複製，請到 LINE 貼上並傳送。';
+      status.textContent = '已複製　請到 LINE 貼上並傳送。';
     } catch {
       message.focus();
       message.select();
-      status.textContent = '請手動複製上方訊息，再到 LINE 貼上。';
+      status.textContent = '請手動複製上方訊息　再到 LINE 貼上。';
     }
   });
 })();
