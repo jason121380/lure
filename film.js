@@ -1,106 +1,199 @@
 (() => {
   'use strict';
   const film = document.getElementById('film');
-  if (!film || typeof wordmark !== 'function') return;
-  const scenes = [
-    [0,'luredash','Facebook 廣告','想主打法式美甲，<br>哪張照片更吸睛？','AI 建議用相同預算測試兩張作品照，比較每則私訊的成本。'],
-    [2,'lurechat','Messenger 私訊','「這款要卸甲嗎？<br>大概多少錢？」','AI 建議回覆「方便傳張現在的指甲照嗎？我先幫你評估卸甲費用。」'],
-    [3,'lurebot','LINE 官方帳號','「週六下午，<br>還能約美甲嗎？」','依設定自動回覆「想約幾點、做哪一款呢？請稍候，讓門市確認空檔。」'],
-    [1,'lurebiz','Google 商家評論','「線條好細緻，<br>同事都問我在哪做！」','AI 回覆草稿「謝謝你喜歡這次的法式美甲！期待下次再見。」']
-  ];
-  const channels = {
-    luredash:'facebook.svg', lurechat:'messenger.svg',
-    lurebot:'line-oa.png', lurebiz:'google-business.png'
-  };
-  const mark = name => `<img class="platform-mark" src="assets/platforms/${channels[name]}" width="96" height="96" alt="">`;
-  const icon = path => '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="'+path+'"/></svg>';
-  const play = icon('M6 4Q6 2.4 7.5 3.3L21 11Q22.5 12 21 13L7.5 20.7Q6 21.6 6 20Z');
-  const pause = icon('M5 4h5v16H5zM14 4h5v16h-5z');
-  const replay = icon('M4.5 4v6h6M5 9a8.25 8.25 0 1 1-.7 5');
-  film.setAttribute('role','group');
-  film.setAttribute('aria-label','門市故事，20 秒動畫情境示範');
-  film.innerHTML = `
-    <div class="film-cover" aria-hidden="true">${scenes.map(([id])=>'<div>'+wordmark(id)+'</div>').join('')}</div>
-    <div class="film-stage" aria-live="off"></div>
-    <div class="film-controls">
-      <button type="button" class="film-toggle">${play}<span>播放門市故事</span><time>0:20</time></button>
-      <div class="film-track" hidden>${scenes.map((s,i)=>'<button type="button" data-mark="'+s[1]+'" aria-label="播放第'+(i+1)+'幕，'+s[2]+'" title="'+s[2]+'"><span></span></button>').join('')}</div>
-      <time class="film-clock" hidden></time>
-      <button type="button" class="film-reset" aria-label="從頭重播" title="從頭重播" hidden>${replay}</button>
-    </div>`;
-  const find = s=>film.querySelector('.film-'+s);
-  const toggle = find('toggle'), stage = find('stage'), clock = find('clock'), reset = find('reset'), track = find('track');
-  const marks = Array.from(track.children);
-  const duration = 20000, shot = duration/scenes.length;
-  let playing = false, elapsed = 0, since = 0, current = -1, frame = 0;
-  function paint(ms) {
-    elapsed = Math.min(ms,duration);
-    const index = Math.min(scenes.length-1,Math.floor(elapsed/shot));
-    if(index!==current) {
-      const [id,name,label,headline,caption] = scenes[index];
-      film.dataset.product = name;
-      stage.innerHTML = `<div class="film-shot">
-        <div class="film-art" aria-hidden="true">${wordmark(id)}</div>
-        <div class="film-text"><div class="film-label"><b>${name}</b><span>${mark(name)}${label}</span></div>
-        <div class="film-head">${headline}</div><div class="film-caption">${caption}</div></div></div>`;
-      current = index;
-      marks.forEach((b,i)=>b.setAttribute('aria-current',String(i===index)));
+  if (!film) return;
+
+  const icon = d => `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
+  const play = icon('M7 4l12 8-12 8z');
+  const pause = icon('M8 5v14M16 5v14');
+  const replay = icon('M3 5v6h6M3 11a9 9 0 1 1 2 7');
+  const spark = icon('M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z');
+  const check = icon('M20 6L9 17l-5-5');
+  const brand = (file, text) => `<b class="film-app"><img src="assets/platforms/${file}" alt="">${text}</b>`;
+  const priceBar = (name, price, width) => `<div class="film-bar"><div class="film-line"><span>${name}</span><b>NT$ ${price}</b></div><div><i style="width:${width}%"></i></div></div>`;
+  const reply = text => `<div class="film-draft"><b>${spark} AI 回覆建議</b>${text}</div>`;
+  const steps = [
+    {
+      label:'看見廣告', product:'luredash', context:'Facebook 廣告',
+      title:'一張法式美甲照，<br>讓她停了下來。',
+      copy:'店長試了兩組廣告。AI 比較每則私訊的成本，建議保留帶來更多詢問的法式款。',
+      screen:`<div class="film-line">${brand('facebook.svg','每則私訊成本')}<small>近 7 天</small></div>
+        ${priceBar('法式美甲',62,65)}${priceBar('單色凝膠',95,100)}
+        <div class="film-note">${spark} 同樣預算，法式款每則少花 NT$ 33</div>`
+    },
+    {
+      label:'私訊詢問', product:'lurechat', context:'Messenger 私訊',
+      title:'「這款多少錢？<br>週六還能約嗎？」',
+      copy:'語晴從廣告點進 Messenger。店長在收件夾看見她的問題，知道她問的是哪一款。',
+      screen:`<div class="film-line">${brand('messenger.svg','廣告私訊')}<small>週五 19:10</small></div>
+        <div class="film-source"><small>來自廣告</small><b>週末限定・法式美甲</b></div>
+        <div class="film-message"><span>晴</span><div>我想做照片裡的法式，請問費用多少？週六下午有空嗎？</div></div>`
+    },
+    {
+      label:'AI 回覆', product:'lurechat', context:'AI 回覆建議',
+      title:'先說清楚價格，<br>再確認要不要卸甲。',
+      copy:'AI 參考店內價目表寫好草稿。店長核對內容，附上預約連結後再送出。',
+      screen:`<div class="film-line">${brand('messenger.svg','語晴')}<small>週五 19:11</small></div>
+        ${reply('法式美甲 NT$ 1,200，約 90 分鐘。妳需要先卸甲嗎？週六的時段可以從連結裡選喔。')}
+        <div class="film-note">${check} 店長已確認並傳送</div>`
+    },
+    {
+      label:'完成預約', product:'meimate-c', context:'線上預約',
+      title:'週六下午三點半，<br>剛好有空。',
+      copy:'語晴不需要卸甲。她選好美甲師和時段，送出預約，等美甲師接單後就能查到確認紀錄。',
+      screen:`<div class="film-line"><b>我的預約</b><small>${check} 預約成功</small></div>
+        <div class="film-time"><small>週六・中山店</small><strong>15:30 – 17:00</strong></div>
+        <div class="film-line"><span>法式美甲・90 分鐘</span><b>Mia</b></div>`
+    },
+    {
+      label:'到店消費', product:'beautyos', context:'門市結帳',
+      title:'美甲完成，<br>櫃檯核對這筆帳。',
+      copy:'櫃檯選好顧客和美甲師，確認服務項目與付款方式。日結時，店長能核對當天的實收金額。',
+      screen:`<div class="film-line"><b>中山店・消費明細</b><small>週六 17:00</small></div>
+        <div class="film-receipt"><div class="film-line"><span>法式美甲 × 1</span><b>NT$ 1,200</b></div>
+        <div class="film-line"><span>卸甲</span><span>無</span></div></div>
+        <div class="film-line"><span>現金實收</span><strong>NT$ 1,200</strong></div>`
+    },
+    {
+      label:'顧客評論', product:'lurebiz', context:'Google 商家',
+      title:'「線條好細緻，<br>同事都問我在哪做！」',
+      copy:'語晴給了五星。AI 把她提到的細節寫進回覆草稿，店長看過再發布。',
+      screen:`<div class="film-line">${brand('google-business.png','語晴')}<span class="film-stars" aria-label="5 星">★★★★★</span></div>
+        <div>法式線條好細緻，同事都問我在哪做！</div>
+        ${reply('謝謝語晴！很開心妳喜歡 Mia 畫的細線條，下次見。')}`
+    },
+    {
+      label:'再次回訪', product:'beautyos', context:'AI 回訪提醒', concept:true,
+      title:'四週後，<br>該換新款了嗎？',
+      copy:'未來，AI 可依服務週期建議回訪時間。店家確認顧客已同意接收訊息，再依平台規範發送邀請。',
+      screen:`<div class="film-line"><b>回訪邀請草稿</b><small>概念展示</small></div>
+        <div class="film-source"><small>上次服務</small><b>法式美甲・4 週前</b></div>
+        <div class="film-draft">語晴，最近指甲長得還好嗎？如果想換款，這週六可以再約 Mia 喔。</div>`
     }
-    marks.forEach((b,i)=>b.style.setProperty('--fill',Math.max(0,Math.min(1,elapsed/shot-i))));
-    const time = '0:'+String(Math.floor(elapsed/1000)).padStart(2,'0')+' / 0:20';
-    if(clock.textContent!==time) clock.textContent=time;
+  ];
+  const logos = {'meimate-c':'meimate'};
+  const names = {'meimate-c':'Meimate', beautyos:'BeautyOS'};
+  const number = i => String(i + 1).padStart(2, '0');
+  film.setAttribute('role', 'region');
+  film.setAttribute('aria-label', '美甲顧客旅程，7 個步驟');
+  film.innerHTML = `
+    <div class="film-track" role="group" aria-label="切換旅程步驟">
+      ${steps.map(({label,product},i)=>`<button type="button" data-mark="${product}" aria-controls="journey-${i}" aria-label="${number(i)} ${label}"><span>${label}</span><i></i></button>`).join('')}
+    </div>
+    <div class="film-stage" aria-live="off">
+      ${steps.map(({label,product,context,concept,title,copy,screen},i)=>`
+        <article id="journey-${i}" class="film-shot" data-product="${product}" aria-label="${number(i)} ${label}">
+          <div class="film-text">
+            <div class="film-brand"><img src="assets/${logos[product] || product}.svg" alt="${names[product] || product}"><span>${context}</span>${concept?'<b>開發中</b>':''}</div>
+            <h3>${title}</h3>
+            <p>${copy}</p>
+          </div>
+          <div class="film-screen">${screen}</div>
+        </article>`).join('')}
+    </div>
+    <div class="film-controls">
+      <button class="film-toggle" type="button"></button>
+      <time class="film-clock"></time>
+      <span class="film-disclosure">模擬資料</span>
+      <span class="film-swipe">上下滑動</span>
+      <button type="button" class="film-reset" aria-label="從頭重播" title="從頭重播">${replay}</button>
+    </div>`;
+
+  const stage = film.querySelector('.film-stage');
+  const shots = [...stage.children];
+  const track = film.querySelector('.film-track');
+  const marks = [...track.children];
+  const toggle = film.querySelector('.film-toggle');
+  const clock = film.querySelector('.film-clock');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const mobile = matchMedia('(max-width: 760px)');
+  const interval = 5000, duration = steps.length * interval;
+  let current = -1, elapsed = 0, frame = 0, since = 0;
+  let playing = false, inView = false, manual = false;
+  const automatic = () => !reduced.matches && !document.documentElement.classList.contains('still');
+  const time = ms => '0:' + String(Math.floor(ms / 1000)).padStart(2, '0');
+
+  function align() {
+    stage.scrollTop = mobile.matches ? shots[current].offsetTop : 0;
+  }
+  function paint(ms, fromScroll = false) {
+    elapsed = Math.min(duration, Math.max(ms, 0));
+    const index = Math.min(steps.length - 1, Math.floor(elapsed / interval));
+    if (index !== current) {
+      current = index;
+      film.dataset.product = steps[current].product;
+      marks.forEach((mark,i) => {
+        mark.setAttribute('aria-current', i === current ? 'step' : 'false');
+        mark.classList.toggle('film-past', i < current);
+        shots[i].classList.toggle('film-current', i === current);
+      });
+      if (!fromScroll) align();
+    }
+    marks[current].style.setProperty('--fill', elapsed / interval - current);
+    const reading = time(elapsed) + ' / ' + time(duration);
+    if (clock.textContent !== reading) clock.textContent = reading;
   }
   function tick(now) {
-    paint(Math.max(0,now-since));
-    if(elapsed>=duration) return setState(false);
-    frame=requestAnimationFrame(tick);
+    paint(now - since);
+    if (elapsed === duration) return setPlaying(false);
+    frame = requestAnimationFrame(tick);
   }
-  function setState(run,start=elapsed) {
+  function setPlaying(run) {
     cancelAnimationFrame(frame);
-    if(current<0) {
-      find('cover').hidden=true;
-      track.hidden=reset.hidden=clock.hidden=false;
-      film.classList.add('film-started');
-    }
-    playing=run;
-    film.classList.toggle('film-playing',playing);
-    paint(start);
-    const done=elapsed>=duration;
-    toggle.innerHTML=playing?pause:play;
-    toggle.title=playing?'暫停門市故事':done?'重播門市故事':'繼續播放門市故事';
+    playing = run;
+    film.classList.toggle('film-playing',run);
+    toggle.innerHTML = run ? pause : play;
+    toggle.title = run ? '暫停顧客旅程' : elapsed === duration ? '重播顧客旅程' : '播放顧客旅程';
     toggle.setAttribute('aria-label',toggle.title);
-    if(playing) {
-      since=performance.now()-elapsed;
-      frame=requestAnimationFrame(tick);
+    if (run) {
+      since = performance.now() - elapsed;
+      frame = requestAnimationFrame(tick);
     }
   }
-  toggle.onclick=()=>setState(!playing,elapsed>=duration?0:elapsed);
-  reset.onclick=()=>{current=-1; setState(true,0)};
-  marks.forEach((mark,i)=>mark.onclick=()=>{current=-1; setState(true,i*shot)});
-  film.addEventListener('keydown',event=>{
-    if(current<0 || !['ArrowLeft','ArrowRight'].includes(event.key))return;
+  function interact(index,run,fromScroll = false) {
+    manual = true;
+    if (index !== null) paint(index * interval, fromScroll);
+    setPlaying(run);
+    window.dispatchEvent(new CustomEvent('lure:track', {detail:{
+      event:'click_demo', product:steps[current].product, demo:'journey', step:current+1
+    }}));
+  }
+  toggle.onclick = () => interact(elapsed === duration ? 0 : null, !playing);
+  film.querySelector('.film-reset').onclick = () => interact(0, true);
+  marks.forEach((mark, i) => mark.onclick = () => interact(i, false));
+  film.addEventListener('keydown', event => {
+    const delta = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-1, ArrowDown:1};
+    if (!(event.key in delta) && !['Home','End'].includes(event.key)) return;
     event.preventDefault();
-    const i=Math.max(0, Math.min(scenes.length - 1,current+(event.key==='ArrowRight'?1:-1)));
-    marks[i].click();
-    marks[i].focus({preventScroll:true});
+    const next = event.key === 'Home' ? 0 : event.key === 'End' ? steps.length - 1 : current + delta[event.key];
+    const index = Math.min(steps.length - 1, Math.max(0,next));
+    interact(index,false);
+    marks[index].focus({preventScroll:true});
   });
-  // Only resume a pause caused by leaving the viewport or hiding the tab.
-  const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
-  let inView=false, resume=false;
-  function syncPlayback(){
-    if(!inView || document.hidden){
-      if(playing){
-        resume=true;
-        setState(false);
-      }
-    }else if(resume || (current<0 && !reducedMotion.matches)){
-      resume=false;
-      setState(true);
-    }
+
+  // Native vertical snapping lets the user scroll on to the next section at either end.
+  stage.addEventListener('scroll', () => {
+    if (!mobile.matches) return;
+    const nearest = shots.reduce((a,b) => Math.abs(a.offsetTop - stage.scrollTop) <= Math.abs(b.offsetTop - stage.scrollTop) ? a : b);
+    if (nearest !== shots[current]) interact(shots.indexOf(nearest), false, true);
+  }, {passive:true});
+  function layout() {
+    shots.forEach((shot,i) => shot.setAttribute('aria-hidden', String(!mobile.matches && i !== current)));
+    align();
   }
-  document.addEventListener('visibilitychange',syncPlayback);
-  new IntersectionObserver(([entry])=>{
-    inView=entry.isIntersecting && (inView || entry.intersectionRatio>=0.25);
-    syncPlayback();
-  },{threshold:[0,0.25]}).observe(film);
+  mobile.addEventListener('change',layout);
+  new ResizeObserver(align).observe(stage);
+  function sync() {
+    setPlaying(inView && !document.hidden && elapsed < duration && (manual ? playing : automatic()));
+  }
+  paint(0);
+  layout();
+  sync();
+  document.addEventListener('visibilitychange',sync);
+  reduced.addEventListener('change',sync);
+  new MutationObserver(sync).observe(document.documentElement, {attributes:true,attributeFilter:['class']});
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting && (inView || entry.intersectionRatio >= .25);
+    sync();
+  }, {threshold:[0,.25]}).observe(film);
 })();

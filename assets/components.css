@@ -208,7 +208,7 @@ body[data-product] :focus-visible,body[data-product] #consult-message:focus{outl
 
 
 [data-product="beautyos"]{--accent:#ff640e;--tint:#fff8f2;--glow:#ffad712b}
-[data-product="meimate-b"],[data-product="meimate-c"]{--accent:#b73e55;--tint:#fff6f6;--glow:#e5738526}
+[data-product="meimate-b"],[data-product="meimate-c"]{--accent:#ff6b75;--accent-text:#ba3343;--tint:#fff6f6;--glow:#ff6b7526}
 .footer-end{gap:12px;flex-wrap:wrap}
 .footer-end a{white-space:nowrap}
 .footer-main.extended{grid-template-columns:1.5fr .8fr 1fr 1.15fr .9fr}
