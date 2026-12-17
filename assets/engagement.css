@@ -1,0 +1,76 @@
+/* Sitewide help menu. Leave the bottom action bar available on mobile. */
+.lulu-widget{
+  --gap:clamp(14px,2vw,28px);
+  --size:56px;
+  position:fixed;
+  z-index:22;
+  right:max(var(--gap),env(safe-area-inset-right,0px));
+  bottom:calc(var(--gap) + max(var(--dock,0px),env(safe-area-inset-bottom,0px)));
+  font:400 15px/1.55 var(--font-sans);
+  color:#121315;
+}
+.lulu-widget [hidden]{display:none!important}
+.lulu-widget svg{display:block;flex:none;width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.lulu-widget :is(a,button){cursor:pointer}
+.lulu-widget :is(a,button):focus-visible{outline:2px solid #b64600;outline-offset:1px}
+#lulu-launcher{
+  display:grid;
+  place-items:center;
+  width:var(--size);
+  height:var(--size);
+  background:#fff;
+  border:1px solid #19191910;
+  border-radius:50%;
+  box-shadow:0 2px 4px #1515150a,0 5px 20px #13131517;
+  transition:transform .2s;
+}
+#lulu-launcher[aria-expanded=true]{background:#151515;color:white}
+#lulu-launcher svg{width:23px;height:23px}
+#lulu-launcher[aria-expanded=true] img,#lulu-launcher[aria-expanded=false] svg{display:none}
+#lulu-panel{
+  position:absolute;
+  right:0;
+  bottom:calc(var(--size) + 12px);
+  width:min(350px,100vw - 2 * var(--gap) - env(safe-area-inset-right,0px) - env(safe-area-inset-left,0px));
+  max-height:calc(100vh - var(--size) - 2 * var(--gap) - var(--bar,58px) - var(--dock,0px) - 12px);
+  max-height:calc(100dvh - var(--size) - 2 * var(--gap) - var(--bar,58px) - max(var(--dock,0px),env(safe-area-inset-bottom,0px)) - 12px);
+  padding:16px;
+  overflow:auto;
+  overscroll-behavior:contain;
+  border:1px solid #1616150d;
+  border-radius:22px;
+  background:#fff;
+  box-shadow:0 4px 12px #15151506,0 14px 54px #17171a1c;
+}
+.lulu-head{display:flex;align-items:center;gap:10px;padding:3px 0 16px 6px;border-bottom:1px solid #eeeeee}
+.lulu-head h2{font-size:16px;line-height:1.55;letter-spacing:-.02em;font-weight:700}
+.lulu-head img{width:38px;height:38px}
+.lulu-close{margin-left:auto;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#585858}
+.lulu-list{padding-block:8px}
+.lulu-list :is(a,button),.lulu-line,.lulu-support :is(a,button){
+  display:flex;align-items:center;gap:13px;min-height:46px;
+  width:100%;padding:9px 11px;border-radius:12px;line-height:1.5;text-align:left;
+}
+.lulu-list :is(a,button) svg:last-child{margin-left:auto;width:14px;color:#777}
+.lulu-widget .lulu-line{justify-content:center;background:#121315;color:white;font-weight:700;border-radius:30px}
+.lulu-line svg,.lulu-support svg{width:15px}
+.lulu-support{padding:6px 6px 15px}
+.lulu-support h3{font-size:17px}
+.lulu-support p{font-size:14px;line-height:1.75;color:#555;margin-top:7px}
+.lulu-support :is(a,button){padding-inline:0;gap:5px;font-size:14px}
+.lulu-support a{text-decoration:underline;text-underline-offset:4px}
+@media(hover:hover){
+  #lulu-launcher:hover{transform:translateY(-2px)}
+  .lulu-close:hover,.lulu-list :is(a,button):hover{background:#f6f6f6}
+  .lulu-line:hover{background:#333}
+}
+@media(max-width:560px){
+  .lulu-widget{--size:48px;font-size:14px}
+  #lulu-launcher img{width:34px;height:34px}
+  .lulu-head h2{font-size:15px}
+}
+@media(max-height:380px){
+  #lulu-panel{bottom:0;right:calc(var(--size) + 12px);max-height:calc(100dvh - var(--dock,0px) - var(--bar,58px) - 2 * var(--gap));width:min(345px,100vw - 2 * var(--gap) - var(--size) - 12px)}
+}
+@media(prefers-reduced-motion:reduce){#lulu-launcher{transition:none}}
+@media print{.lulu-widget{display:none}}

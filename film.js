@@ -46,7 +46,7 @@
         <div class="film-line"><span>法式美甲・90 分鐘</span><b>Mia</b></div>`
     },
     {
-      label:'到店消費', product:'beautyos', context:'門市結帳',
+      label:'到店消費', product:'meimate-store', context:'門市端・結帳',
       title:'美甲完成，<br>櫃檯核對這筆帳。',
       copy:'櫃檯選好顧客和美甲師，確認服務項目與付款方式。日結時，店長能核對當天的實收金額。',
       screen:`<div class="film-line"><b>中山店・消費明細</b><small>週六 17:00</small></div>
@@ -59,20 +59,20 @@
       title:'「線條好細緻，<br>同事都問我在哪做！」',
       copy:'語晴給了五星。AI 把她提到的細節寫進回覆草稿，店長看過再發布。',
       screen:`<div class="film-line">${brand('google-business.png','語晴')}<span class="film-stars" aria-label="5 星">★★★★★</span></div>
-        <div>法式線條好細緻，同事都問我在哪做！</div>
+        <div>Mia 畫的法式線條好細緻，同事都問我在哪做！</div>
         ${reply('謝謝語晴！很開心妳喜歡 Mia 畫的細線條，下次見。')}`
     },
     {
       label:'再次回訪', product:'beautyos', context:'AI 回訪提醒', concept:true,
-      title:'四週後，<br>該換新款了嗎？',
-      copy:'未來，AI 可依服務週期建議回訪時間。店家確認顧客已同意接收訊息，再依平台規範發送邀請。',
+      title:'四週後，語晴回來<br>換了新款式。',
+      copy:'未來，AI 可依服務週期提醒店長。確認顧客同意接收訊息後，店長再依平台規範發出邀請。',
       screen:`<div class="film-line"><b>回訪邀請草稿</b><small>概念展示</small></div>
         <div class="film-source"><small>上次服務</small><b>法式美甲・4 週前</b></div>
         <div class="film-draft">語晴，最近指甲長得還好嗎？如果想換款，這週六可以再約 Mia 喔。</div>`
     }
   ];
-  const logos = {'meimate-c':'meimate'};
-  const names = {'meimate-c':'Meimate', beautyos:'BeautyOS'};
+  const logos = {'meimate-c':'meimate', 'meimate-store':'meimate'};
+  const names = {'meimate-c':'Meimate', 'meimate-store':'meimate', beautyos:'BeautyOS'};
   const number = i => String(i + 1).padStart(2, '0');
   film.setAttribute('role', 'region');
   film.setAttribute('aria-label', '美甲顧客旅程，7 個步驟');
@@ -93,7 +93,7 @@
     </div>
     <div class="film-controls">
       <button class="film-toggle" type="button"></button>
-      <time class="film-clock"></time>
+      <span class="film-clock"></span>
       <span class="film-disclosure">模擬資料</span>
       <span class="film-swipe">上下滑動</span>
       <button type="button" class="film-reset" aria-label="從頭重播" title="從頭重播">${replay}</button>
@@ -191,8 +191,15 @@
   layout();
   sync();
   document.addEventListener('visibilitychange',sync);
-  reduced.addEventListener('change',sync);
-  new MutationObserver(sync).observe(document.documentElement, {attributes:true,attributeFilter:['class']});
+  let lastAutomatic = automatic();
+  function motionChanged() {
+    if (automatic() === lastAutomatic) return;
+    lastAutomatic = automatic();
+    if (manual === true) manual = null;
+    sync();
+  }
+  reduced.addEventListener('change',motionChanged);
+  new MutationObserver(motionChanged).observe(document.documentElement, {attributes:true,attributeFilter:['class']});
   new IntersectionObserver(([entry]) => {
     inView = entry.isIntersecting && (inView || entry.intersectionRatio >= .25);
     sync();

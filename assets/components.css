@@ -1,10 +1,10 @@
 /* lure.ai — foundations and shared components */
 :root{
-  --page-width:min(84.2%,1370px);--brand:#ff640e;--dock:0px;
+  --page-width:min(84.2%,1260px);--brand:#ff640e;--dock:0px;
   --ink:#101010;--body:#646461;--sub:#6f6f6d;--paper:#fafaf9;--pane:#f2f2f0;
   --line:#e6e6e3;--orange:#ff7417;--ease:cubic-bezier(.22,.78,.21,1);
-  --bar:58px;--space:clamp(100px,9.6vw,158px);--inset:clamp(26px,3.25vw,55px);
-  --edge:clamp(16px,2vw,30px);--shadow:0 2px 5px #15151304,0 7px 22px -8px #27271c17;
+  --bar:58px;--space:clamp(100px,9.6vw,138px);--inset:clamp(26px,3.25vw,55px);
+  --edge:clamp(16px,2vw,24px);--shadow:0 2px 5px #15151304,0 7px 22px -8px #27271c17;
   --font-sans:"DM Sans","Noto Sans CJK TC","PingFang TC","Microsoft JhengHei",sans-serif;
   --display-tracking:-.032em;--heading-tracking:-.022em;
   font:400 16px/1.7 var(--font-sans);font-kerning:normal;line-break:strict;
@@ -208,7 +208,7 @@ body[data-product] :focus-visible,body[data-product] #consult-message:focus{outl
 
 
 [data-product="beautyos"]{--accent:#ff640e;--tint:#fff8f2;--glow:#ffad712b}
-[data-product="meimate-b"],[data-product="meimate-c"]{--accent:#ff6b75;--accent-text:#ba3343;--tint:#fff6f6;--glow:#ff6b7526}
+[data-product="meimate-store"],[data-product="meimate-b"],[data-product="meimate-c"]{--accent:#ff6b75;--accent-text:#ba3343;--tint:#fff6f6;--glow:#ff6b7526}
 .footer-end{gap:12px;flex-wrap:wrap}
 .footer-end a{white-space:nowrap}
 .footer-main.extended{grid-template-columns:1.5fr .8fr 1fr 1.15fr .9fr}
@@ -217,3 +217,9 @@ body[data-product] :focus-visible,body[data-product] #consult-message:focus{outl
   .extended>div:first-child{grid-column:1/-1}
 }
 @media(max-width:640px){.footer-main.extended{grid-template-columns:1fr 1fr;row-gap:30px}}
+.login-items{margin-top:22px}
+.login-items a{display:flex;align-items:center;gap:16px;min-height:58px;border-top:1px solid var(--line);color:var(--body);font-size:14px}
+.login-items img{height:19px;width:105px;object-fit:contain;object-position:left}
+.login-items a:after{content:'↗';margin-left:auto}
+.login-items a:hover{color:var(--ink);background:var(--paper)}
+@media(max-width:360px){.login-items a{gap:9px;font-size:13px}.login-items img{width:87px}}

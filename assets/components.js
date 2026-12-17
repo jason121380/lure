@@ -4,6 +4,11 @@
   const nav = bar.querySelector('#nav');
   const menu = bar.querySelector('#menu');
   const progress = bar.querySelector('#progress');
+  const login = document.getElementById("products-login");
+  if (login) {
+    bar.querySelector(".login-trigger")?.addEventListener("click", () => login.showModal());
+    login.addEventListener("click", e => { if (e.target === login) login.close(); });
+  }
   const links = [...nav.querySelectorAll('a[href^="#"]')].map(link => ({
     link, section: document.getElementById(link.hash.slice(1))
   })).filter(item => item.section);

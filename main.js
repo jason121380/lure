@@ -27,12 +27,11 @@ const featured=[
 ];
 const icon=d=>'<svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
 const arrow='<svg aria-hidden="true" class="ico arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>';
-const systemPages = {'BeautyOS':'beautyos','Meimate 設計師端':'meimate-b','Meimate 顧客端':'meimate-c'};
+const systemPages = {'meimate 門市端':'beautyos','meimate 設計師端':'meimate-b','meimate 顧客端':'meimate-c'};
 const landingPages = new Set([...featured.map(product => product.name), ...Object.keys(systemPages)]);
 const introPage = name => (systemPages[name] || name) + '/';
 // Backlinks to the former homepage card now open the full product page.
 if (location.hash === '#lurebiz') location.replace(introPage('lurebiz') + location.search);
-const getUrl=name=>'https://'+products.find(row=>row[1]===name)[3];
 // Preserve the vector outlines and advance widths across platforms.
 const logoWidths={"luredash":1678,"lurebot":1418,"lurechat":1604,"lurebiz":1319};
 function wordmark(index) {
@@ -142,7 +141,6 @@ followUp.onclick=()=>{
   restartClock();
 };
 all('.threads button').forEach((el,i)=>el.onclick=()=>switchProduct(i));
-$('.catalog').id='catalog';
 $('.browse').onclick=()=>{$('.catalog').open=true};
 const demo=$('#demo'),slides=all('.demo-content'),productLinks=all('.demo-tabs a');
 let current=0,timer,shown=false,gesture=null,keyboardFocus=false;
@@ -151,7 +149,7 @@ const timeBar=$('.demo-time span');
 function restartClock(){
   clearTimeout(timer);
   timeBar.getAnimations().forEach(anim=>anim.cancel());
-  if(!motion||!shown||document.hidden||keyboardFocus||gesture||$('dialog').open)return;
+  if(!motion||!shown||document.hidden||keyboardFocus||gesture||$('dialog[open]'))return;
   const duration=extraOpen?11500:carouselDuration;
   timeBar.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration,fill:'forwards'});
   timer=setTimeout(()=>switchProduct(current+1,1,false),duration);
@@ -263,22 +261,6 @@ new IntersectionObserver(([entry])=>{
   shown=entry.isIntersecting&&entry.intersectionRatio>=.25;
   restartClock();
 },{threshold:[0,.25]}).observe(showcase);
-const previews=[
-  `<div class="mini-report"><div>每則私訊成本 <span>近 7 天</span></div><div class="cost"><span><b>NT$86</b>比上週多 NT$12</span>${chart}</div></div>
-    <div class="mini-note"><div><b>AI 投放建議</b><p>維持預算，測試作品照和服務流程圖。</p></div></div>`,
-  `<div class="mini-report"><div>Google 商家 <span class="stars" aria-label="五星">★★★★★</span></div><p>第一次來，店員說明得很清楚！</p></div>
-    <div class="mini-note"><div><b>AI 回覆草稿</b><p>很開心我們的說明讓你第一次來就覺得安心！</p></div></div>`,
-  `<div class="inbox"><div>Messenger · 體驗廣告</div><span>請問兩個人體驗多少錢？</span></div>
-    <div class="mini-note"><div><b>AI 建議先確認需求</b><p>想在哪間門市體驗哪個項目呢？</p></div></div>`,
-  `<div class="flow"><div>LINE 官方帳號 <span>預約流程</span></div>
-    ${['收到群組提問','AI 辨識預約需求','依設定詢問時段'].map(s=>`<p>${icon('M4 12l5 5 11-11')}${s}</p>`).join('')}</div>`
-];
-$('.featured').innerHTML=featured.map((f,i)=>`<article id="${f.name}" data-product="${f.name}">
-  <a class="product-title" href="${introPage(f.name)}"><h3>${wordmark(i)}</h3></a>
-  <h4>${f.question}</h4><p>${f.desc}</p>
-  <div class="product-actions"><button aria-label="詢問 ${f.name} 月費">詢問月費</button><a class="card-link" href="${introPage(f.name)}" aria-label="了解 ${f.name} 功能">看功能</a><a href="${getUrl(f.name)}" target="_blank" rel="noopener" aria-label="開啟 ${f.name}">開啟平台 ${arrow}</a></div>
-  <div class="mini-app" aria-hidden="true">${previews[i]}</div>
-</article>`).join('');
 const featureOrder=featured.map(f=>f.name);
 products.sort((a,b)=>{
   const priority=p=>featureOrder.includes(p[1])?featureOrder.indexOf(p[1]):featureOrder.length;
@@ -345,9 +327,8 @@ function inquire(type,initial=[]){
   $('dialog').showModal();
   restartClock();
 }
-$('dialog').addEventListener('close',()=>restartClock());
+all('dialog').forEach(el=>el.addEventListener('close',restartClock));
 all('[data-intent]').forEach(b=>b.onclick=()=>inquire(b.dataset.intent,b.dataset.plan?[b.dataset.plan]:[]));
-all('.product-actions button').forEach((b,i)=>b.onclick=()=>inquire('tools',[featured[i].name]));
 $('#inquiry').onclick=()=>{
   const name=$('.catalog select').value;
   inquire(systemPages[name]?'systems':'tools',name?[name]:[]);
@@ -442,61 +423,17 @@ function stage(selector,type,stagger=0,groups=3){
 }
 stage('.footer-main>div','rise',.04);
 stage('#film','zoom');
-stage('#partners','rise');
 stage('.system-card','rise',.075);
 stage('.web-group','rise',.06);
 stage('#systems .actions','rise');
-function setupClients(){
-  const list=$('.client-logos');
-  const [prev,play,next]=all('.client-controls button');
-  let direction=1, stopped=false, visible=false, hovering=false, frame, last, position;
-  const limit=()=>list.scrollWidth-list.clientWidth;
-  function tick(time){
-    position+=direction*Math.min(time-last,64)*.022;
-    last=time;
-    const end=limit();
-    if(position>=end || position<=0){
-      position=Math.max(0,Math.min(end,position));
-      direction=position===0?1:-1;
-    }
-    list.scrollLeft=position;
-    frame=requestAnimationFrame(tick);
-  }
-  function update(){
-    cancelAnimationFrame(frame);
-    play.hidden=!motion;
-    play.setAttribute('aria-label',stopped?'開始輪播':'暫停輪播');
-    play.querySelector('path').setAttribute('d',stopped?'M6 4l13 8-13 8Z':'M8 5v14M16 5v14');
-    if(visible && !hovering && !stopped && motion && !document.hidden){
-      position=list.scrollLeft;
-      last=performance.now();
-      frame=requestAnimationFrame(tick);
-    }
-  }
-  function stop(){stopped=true;update()}
-  function move(step){
-    stop();
-    direction=step;
-    let target=list.scrollLeft+step*list.firstElementChild.getBoundingClientRect().width;
-    if(step<0 && list.scrollLeft<=1)target=limit();
-    if(step>0 && list.scrollLeft>=limit()-1)target=0;
-    list.scrollTo({left:target,behavior:reduced.matches?'instant':'smooth'});
-  }
-  prev.onclick=()=>move(-1);
-  next.onclick=()=>move(1);
-  play.onclick=()=>{stopped=!stopped;update()};
-  list.onmouseenter=()=>{hovering=true;update()};
-  list.onmouseleave=()=>{hovering=false;update()};
-  list.ontouchstart=list.onfocus=stop;
-  list.addEventListener('wheel',e=>{if(e.deltaX)stop()},{passive:true});
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;update()}).observe(list);
-  new ResizeObserver(update).observe(list);
-  document.addEventListener('visibilitychange',update);
-  reduced.addEventListener('change',update);
-  toggle.addEventListener('click',update);
-  update();
+// The duplicate half closes the loop and stays out of the accessibility tree.
+for (const row of all('.client-logos')) {
+  const copy = row.cloneNode(true);
+  copy.removeAttribute('aria-label');
+  copy.setAttribute('aria-hidden','true');
+  row.after(copy);
+  row.parentElement.classList.add('loop');
 }
-setupClients();
 stage('.intro>small,.intro>h2,.intro>p,.intro>button','rise',.065,4);
 stage('#marketing .services>div','rise',.07);
 stage('.social-plans article','rise',.08);
@@ -504,7 +441,6 @@ stage('.plan-common,.plan-gifts,.social-foot','rise');
 stage('#marketing .actions,.case-heading,.case-foot,#designer .plan-quote','rise');
 stage('#case-list','zoom');
 stage('#designer dl>div','rise',.06,4);
-stage('.featured article','rise',.085,2);
 stage('.filters,.end','zoom');
 stage('.list a','rise',.055,2);
 stage('.catalog summary,#calc>div,.footer-end','rise',.05);

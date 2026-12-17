@@ -1,0 +1,49 @@
+/* Home product switcher */
+#hero .light{opacity:.46}
+#hero .example-note{font-size:12px;color:var(--sub);margin-top:12px;text-align:center}
+.role-switch{margin-top:clamp(26px,3.2vw,46px)}
+.role-switch [role=tablist]{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.role-switch [role=tab]{display:flex;gap:.65em;align-items:center;justify-content:center;line-height:1.35;font-size:clamp(15px,1.19vw,18px);padding:17px 5px;color:var(--body);border-radius:14px;border:1px solid transparent;transition:background .2s}
+.role-switch [role=tab]:before,.role-detail li:before{content:'';flex:none;width:.52em;height:.52em;background:var(--accent);border-radius:50%}
+.role-switch [role=tab][aria-selected=true]{font-weight:700;color:var(--ink);background:#fff;border-color:var(--line);box-shadow:0 1px 4px #16161108}
+.role-detail{display:grid;grid-template-columns:minmax(295px,.95fr) minmax(0,1.65fr);gap:4%;align-items:center;min-height:clamp(405px,35vw,492px);padding:clamp(26px,3vw,48px);border-radius:var(--edge);background:var(--tint);border:1px solid #1111}
+.role-logo{height:clamp(26px,2.3vw,35px);width:auto}
+.role-detail h3,.store-title{font-size:clamp(22px,1.95vw,30px);line-height:1.45}
+.role-detail h3{margin:24px 0 16px}
+.role-detail ul{padding:0;list-style:none;font-size:clamp(14px,1.1vw,17px);color:#4e4f50}
+.role-detail li{display:flex;align-items:baseline;gap:.7em;margin-block:7px}
+.role-detail li:before{width:5px;height:5px;transform:translateY(-.15em)}
+.role-detail .actions,#resources .actions{margin-top:26px}
+.role-detail .actions .outline{border-color:#10101030}
+.role-detail figure a{display:block;cursor:zoom-in}
+.role-detail figure img{width:100%;height:auto;border-radius:13px;box-shadow:0 12px 32px -8px #0001;border:1px solid #1010100c}
+.role-detail figcaption{color:var(--body);font-size:12px;text-align:center;margin-top:14px}
+.plain-link{display:inline-flex;align-items:center;padding-block:8px;font-weight:600;font-size:14px;line-height:1.55;min-height:40px}
+.actions .plain-link{padding-inline:10px}
+#case-list .plain-link{margin-top:10px}
+.store-title{margin-top:clamp(38px,5vw,70px)}
+.store-title+.system-grid{margin-top:20px}
+@media(hover:hover){
+  .plain-link:hover,.services h3 a:hover{text-decoration:underline;text-underline-offset:4px}
+  .role-switch [role=tab]:hover{background:var(--tint)}
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not(.still) .role-detail:not([hidden])>*{animation:team-in .38s var(--ease)}
+}
+@keyframes team-in{from{opacity:.4;transform:translateY(5px)}}
+@media(max-width:900px){
+  .role-detail{grid-template-columns:1fr;gap:24px}
+  .role-detail figure img{max-width:640px;margin-inline:auto}
+  .role-detail figure{display:grid;align-content:center}
+}
+@media(max-width:640px){
+  .role-switch [role=tablist]{grid-template-columns:repeat(2,1fr);gap:4px}
+  .role-switch [role=tab]{padding-block:12px;font-size:14px}
+  .role-detail{padding:22px 5%}
+  .role-detail h3{margin:15px 0 12px}
+  .role-detail .actions{margin-top:18px;gap:6px}
+  .role-detail .pill{padding:8px 12px;font-size:13px}
+  .role-detail .plain-link{font-size:13px;padding-inline:6px}
+  .role-detail figure{min-height:46vw}
+  #hero h1{font-size:min(9.86vw,53px)}
+}

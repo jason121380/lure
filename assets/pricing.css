@@ -1,0 +1,142 @@
+.prices {max-width:1260px;--price-space:clamp(90px,8.7vw,130px);font-variant-numeric:tabular-nums}
+.prices > section+section {margin-top:var(--price-space)}
+.prices #hero {text-align:center}
+.prices #hero h1 {padding-left:.5em}
+.prices #hero p {margin:20px auto 25px;line-height:1.85;font-size:clamp(16px,1.28vw,20px);text-wrap:balance}
+.pricing-nav,.price-period {display:inline-flex;align-items:center;background:#ededeb;padding:4px;border-radius:40px}
+.pricing-nav a,.price-period button {padding:9px 18px;line-height:1.45;border-radius:32px;font-weight:500;font-size:14px;transition:background .2s,color .2s}
+.pricing-nav a:after {content:'';display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 1.4px 1.4px 0;transform:rotate(45deg);vertical-align:3px;margin-left:11px}
+.price-period button[aria-pressed="true"] {background:var(--ink);color:white}
+.price-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.prices #products {margin-top:clamp(54px,5.5vw,74px)}
+.prices h3 {font-size:clamp(19px,1.7vw,25px)}
+.prices :is(.price-heading,h2)+p {margin-top:14px;line-height:1.8}
+.prices .price-note {margin-top:16px;font-size:14px;color:var(--body)}
+.price-cards {display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.35vw,18px);margin-top:26px}
+.price-cards article {border:1px solid #17171311;border-radius:22px;display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:clamp(17px,1.85vw,29px);background:linear-gradient(165deg,var(--tint),white 62%)}
+.price-cards h3 img {height:clamp(22px,1.91vw,28px);width:auto}
+.price-cards h3+p {font-size:14px;margin-top:11px}
+.price-cards .quote {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 6px;margin:20px 0 22px;line-height:1.4;font-size:14px;color:var(--body)}
+.quote strong {color:var(--ink);font-size:clamp(23px,2vw,31px);letter-spacing:-.04em}
+.price-cards ul {align-self:stretch;list-style:none;border-top:1px solid var(--line);padding:18px 0 25px;margin-bottom:auto}
+.price-cards li {font-size:14px;line-height:1.6;position:relative;padding-left:17px;text-wrap:pretty}
+.price-cards li+li {margin-top:9px}
+.price-cards li:before {content:"";position:absolute;left:0;top:.55em;width:9px;height:5px;transform:rotate(-45deg);border:solid var(--accent);border-width:0 0 1.6px 1.6px}
+.price-link {text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aaa;color:var(--ink);font-size:14px}
+.price-cards .pill {width:100%;min-height:44px}
+.price-cards .price-link {margin-top:14px;align-self:center}
+.prices :is(#luredash,#social) {container-type:inline-size}
+.scroll-help {display:none}
+@container (max-width:791px) {
+  .scroll-help {display:block;font-size:13px;margin-top:18px}
+  .scroll-help span {margin-left:4px;font-size:16px}
+  .scroll-help+.price-scroll {margin-top:8px}
+}
+.price-scroll {margin-top:32px;overflow-x:auto;border:1px solid var(--line);border-radius:20px;background:white;scrollbar-width:thin;scroll-padding-inline-start:160px}
+.prices table {width:100%;table-layout:fixed;border-spacing:0;min-width:790px;font-size:15px}
+.prices th,.prices td {padding:18px clamp(14px,1.45vw,24px);text-align:left;line-height:1.7}
+.prices th {font-weight:500}
+.prices tbody :is(th,td) {border-top:1px solid var(--line)}
+.prices th:first-child {position:sticky;left:0;background:#fbfbfa;color:var(--body);width:19%;font-size:14px;z-index:1;border-right:1px solid var(--line)}
+.prices thead th:not(:first-child) {font-weight:700;font-size:18px}
+.prices td .pill {font-size:14px;padding-inline:13px}
+.price-row td {font-size:clamp(16px,1.43vw,21px);font-weight:700;letter-spacing:-.03em}
+.price-note+.price-link {display:inline-block;margin-top:14px}
+.prices #beautyos,.social-estimate {display:grid;grid-template-columns:1.12fr 1fr;align-items:center;gap:7%;border:1px solid var(--line);border-radius:24px;padding:clamp(24px,4vw,64px);background:white}
+.prices #beautyos h2 {display:flex;align-items:center;gap:14px;font-size:clamp(22px,2vw,32px);flex-wrap:wrap}
+.prices #beautyos h2 img {width:auto;height:1.06em}
+.prices #beautyos .actions {margin-top:24px}
+.bundle-status {padding:24px clamp(20px,2.75vw,40px);background:var(--tint);border-radius:16px}
+.bundle-status h3 {font-size:15px;font-weight:500}
+.bundle-status p:first-of-type {font-size:22px;font-weight:700;color:var(--ink);margin:4px 0 12px}
+.bundle-status p:last-child,.social-estimate p {font-size:15px}
+.service-list {margin-top:28px}
+.service-list > div {display:grid;grid-template-columns:minmax(146px,1fr) 2fr minmax(165px,1fr) auto;gap:20px;align-items:center;border-top:1px solid var(--line);padding:24px 0}
+.service-list dt {font-weight:700;font-size:18px}
+.service-list dt a {text-decoration:underline;text-underline-offset:5px;text-decoration-color:#ccc}
+.service-list dd:first-of-type {color:var(--body);font-size:15px}
+.service-list dd b {font-weight:700;font-size:18px;letter-spacing:-.02em}
+.social-estimate {margin-top:40px;gap:6%;grid-template-columns:1.1fr 1fr}
+.social-estimate h3+p {margin:12px 0 24px}
+.cost-controls {display:grid;grid-template-columns:1fr 1.25fr;gap:12px}
+.cost-controls label {font-size:14px;min-width:0}
+.cost-controls :is(input,select) {margin-top:6px;display:block;width:100%;min-height:45px;min-width:0;border:1px solid #d5d5d2;border-radius:12px;font-size:16px;background:white;padding:0 12px}
+.cost-controls input {cursor:text}
+.social-estimate dl>div,.cost-total {display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.social-estimate dt {color:var(--body);font-size:15px}
+.social-estimate dl>div+div {margin-top:7px}
+.social-estimate .cost-total {border-top:1px solid var(--line);padding-top:14px;margin:14px 0;color:var(--ink);font-weight:700}
+.cost-total output {font-size:clamp(22px,2.1vw,32px);letter-spacing:-.03em;overflow-wrap:anywhere}
+#cost-error {color:#a62819}
+.prices #faq {grid-template-columns:1fr 1.8fr}
+.prices #faq summary {padding-inline-end:11px}
+@media(hover:hover){
+  .pricing-nav a:hover,.price-period button[aria-pressed="false"]:hover {background:white}
+  .price-link:hover,.service-list dt a:hover {text-decoration-color:currentColor}
+  .prices tbody tr:hover {background:#fbfbfa}
+}
+@media(max-width:1120px){
+  .price-cards {grid-template-columns:repeat(2,1fr);gap:16px}
+  .price-cards article {padding:24px}
+  .price-cards .quote {margin:15px 0}
+}
+@media(max-width:960px){
+  .service-list>div {grid-template-columns:1fr auto;gap:12px 22px}
+  .service-list dd:first-of-type {grid-column:1;grid-row:2}
+  .service-list dd:nth-of-type(2),.service-list dd:last-child {text-align:right}
+  .social-estimate {grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:850px){
+  .prices {--price-space:70px}
+  .prices #faq {grid-template-columns:1fr}
+  .prices #beautyos {grid-template-columns:1fr;gap:24px}
+  .price-scroll {margin-top:22px;scroll-padding-inline-start:136px}
+  .prices th:first-child {width:130px}
+  .prices table {font-size:14px}
+  .prices td,.prices th {padding:14px}
+}
+@media(max-width:620px){
+  .pricing-nav {width:100%;justify-content:space-evenly;padding:3px 2px}
+  .pricing-nav a {padding:10px 4px;font-size:clamp(12px,3.45vw,14px)}
+  .pricing-nav a:after {margin-left:6px;width:5px;height:5px;vertical-align:3px}
+  .prices #hero p {font-size:15px;margin:14px auto 22px}
+  .prices #hero p br {display:none}
+  .prices #products {margin-top:46px}
+  .price-cards {grid-template-columns:1fr}
+  .price-cards article {padding:24px}
+  .price-cards .quote {margin:18px 0}
+  .quote strong {font-size:27px}
+  .price-heading {gap:12px}
+  .price-period button {font-size:13px;padding:9px 13px}
+  .prices :is(.price-heading,h2)+p {margin-top:10px;font-size:15px}
+  .prices .price-note {font-size:13px}
+  .price-scroll {border-radius:16px;scroll-padding-inline-start:106px}
+  .prices table {min-width:725px}
+  .prices #social table {min-width:600px}
+  .prices th:first-child {width:100px;font-size:13px}
+  .prices th,.prices td {padding:13px 11px}
+  .prices thead th:not(:first-child) {font-size:16px}
+  .prices td .pill {font-size:13px;min-height:38px}
+  .prices #beautyos,.social-estimate {padding:20px}
+  .service-list>div {display:block;padding:22px 0}
+  .service-list dd:first-of-type {margin:6px 0 16px}
+  .service-list dd:nth-of-type(2),.service-list dd:last-child {display:inline-block;vertical-align:middle;text-align:left}
+  .service-list dd:nth-of-type(2) {margin-right:14px}
+  .service-list dd:last-child {margin-block:6px}
+  .service-list .pill {font-size:13px}
+  .social-estimate {gap:32px}
+  .cost-controls {grid-template-columns:1fr}
+  .cost-controls input,.cost-controls select {padding-inline:10px}
+  #consult-message {min-height:min(195px,34svh)}
+}
+@media(max-width:365px){
+  .pricing-nav a:after {display:none}
+  .prices #beautyos h2 {gap:8px}
+  .prices #beautyos,.price-cards article,.social-estimate {padding:17px}
+}
+@media print{
+  .price-scroll {overflow:visible}
+  .prices table {min-width:0;font-size:11px}
+  .prices td,.prices th {padding:6px}
+  .prices .pill,.pricing-nav,.price-period,.cost-controls {display:none}
+}
