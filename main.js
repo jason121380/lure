@@ -350,7 +350,7 @@ all('[data-intent]').forEach(b=>b.onclick=()=>inquire(b.dataset.intent,b.dataset
 all('.product-actions button').forEach((b,i)=>b.onclick=()=>inquire('tools',[featured[i].name]));
 $('#inquiry').onclick=()=>inquire('tools',$('.catalog select').value?[$('.catalog select').value]:[]);
 $('#close').onclick=()=>$('dialog').close();$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#brief').textContent);$('#status').textContent='已複製，請開啟 LINE 貼上並送出。'}catch{$('#status').textContent='請手動選取上方文字，複製到 LINE。'}};
-const fields=[['私訊數',0,500,300,1,' 則'],['到店率',0,100,16,1,'%'],['平均客單價',100,10000,2000,100,' 元']];
+const fields=[['私訊數',0,500,100,1,' 則'],['到店率',0,100,20,1,'%'],['平均客單價',100,10000,2000,100,' 元']];
 fields.forEach(([name,min,max,value,step])=>$('#inputs').insertAdjacentHTML('beforeend',
   `<label>${name}<output aria-hidden="true"></output><input type="range" aria-label="${name}" min="${min}" max="${max}" value="${value}" step="${step}"></label>`));
 const inputs=all('#inputs input');
