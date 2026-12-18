@@ -10,7 +10,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { execFileSync } = require('node:child_process');
 const root = path.join(__dirname, '..');
-const site = 'https://lure.com.tw/';
+const site = 'https://www.lure.com.tw/';
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 // Keep leading spaces: in git's status list, they are part of the first line.
 const git = (...args) => execFileSync('git', args, {cwd: root, encoding: 'utf8'}).trimEnd();
