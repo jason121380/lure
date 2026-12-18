@@ -6,7 +6,7 @@
   const switches = [...page.querySelectorAll('[data-rate]')];
   const guides = page.querySelectorAll('[data-guide]');
   const panels = page.querySelectorAll('.rate-panel');
-  const preferred = {designer:'lurechat',store:'lurebiz',ads:'luredash',enterprise:'lurebiz'};
+  const preferred = {designer:'lurechat',store:'lurebiz',ads:'luredash',enterprise:'lurebiz',agency:'lurechat'};
   const select = (el, active) => {
     if (active) el.setAttribute('aria-current','true');
     else el.removeAttribute('aria-current');

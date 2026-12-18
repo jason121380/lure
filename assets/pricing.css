@@ -319,6 +319,7 @@
 @media(max-width:740px) {
   .role-options {width:100%;display:grid;grid-template-columns:1fr 1fr;border-radius:24px}
   .role-options a {display:flex;justify-content:center;align-items:center;min-height:46px;padding:6px}
+  .role-options a:last-child:nth-child(odd) {grid-column:1/-1}
   .role-guidance strong {display:block;margin:0 auto 3px}
   .role-guidance p {line-height:1.8}
   .prices #hero h1 {font-size:clamp(30px,9vw,44px)}
