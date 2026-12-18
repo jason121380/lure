@@ -22,6 +22,7 @@ function setup(o: { failPush?: boolean; failRecord?: boolean } = {}) {
     async push(to: string, m: any[]) { if (o.failPush) throw new Error("push 429"); pushes.push({ to, text: JSON.stringify(m[0]), msg: m[0] }); },
     async displayName() { return "王小美"; },
     async groupName(id: string) { return id === GROUP ? "lure 業務群" : "陌生群組"; },
+    async quota() { return { limit: 3000, used: 120 }; },
   };
   const notifier = createNotifier({ store, line, now: () => t });
   const handle = createHandler({ store, line, salt: "s", screens: createScreens(DEFAULT_BASE), onCase: notifier.onCase, onGroup: notifier.onGroup,
@@ -32,7 +33,7 @@ function setup(o: { failPush?: boolean; failRecord?: boolean } = {}) {
   const group = (text: string, groupId = GROUP) => ev({ type: "group", groupId, userId: USER }, text);
   const join = (groupId = GROUP) => handle({ type: "join", webhookEventId: "j" + ++n, replyToken: "r" + n, mode: "active", source: { type: "group", groupId } });
   const leave = (groupId = GROUP) => handle({ type: "leave", webhookEventId: "l" + ++n, mode: "active", source: { type: "group", groupId } });
-  const backstage = createBackstage({ password: PASSWORD, store, notifier, now: () => t });
+  const backstage = createBackstage({ password: PASSWORD, store, notifier, now: () => t, line });
   return { store, replies, pushes, notifier, customer, group, join, leave, backstage, tick: (ms: number) => { t += ms; } };
 }
 
@@ -308,5 +309,68 @@ describe("後台選單", () => {
     expect(html).toContain("首頁・1 個問題");
     expect(html).toContain("頁面：首頁");
     expect(html).not.toContain("頁面：/<");
+  });
+});
+
+describe("後台回覆框", () => {
+  // 真人在 OA Manager 回的訊息 LINE 不會送來；從後台回覆，才能留下完整對話。回覆用推播，會用掉訊息額度，所以畫面要顯示用量。
+  const req = (path: string, init: RequestInit = {}) => new Request("http://x" + path, init);
+  async function signIn(c: ReturnType<typeof setup>) {
+    const l = await c.backstage(req("/backstage/login", { method: "POST", body: new URLSearchParams({ password: PASSWORD }), headers: { "content-type": "application/x-www-form-urlencoded" } }));
+    return l.headers.get("set-cookie")!.split(";")[0];
+  }
+  const send = (c: ReturnType<typeof setup>, cookie: string, code: string, text: string) =>
+    c.backstage(req(`/backstage/oa/${code}/reply`, { method: "POST", body: new URLSearchParams({ text }), headers: { cookie, "content-type": "application/x-www-form-urlencoded" } }));
+
+  test("送出後：推播給這位顧客，對話紀錄多一則［真人］訊息，畫面顯示本月用量", async () => {
+    const c = setup();
+    await c.customer("請問價格");
+    const code = (await c.store.listOaMessages(10))[0].friend_code;
+    await c.store.saveContact(code, USER);
+    const cookie = await signIn(c);
+    const page = await (await c.backstage(req("/backstage/oa/" + code, { headers: { cookie } }))).text();
+    expect(page).toContain(`action="/backstage/oa/${code}/reply"`);
+    expect(page).toContain("本月訊息已用 120／3,000 則");
+    const before = c.pushes.length;
+    const r = await send(c, cookie, code, "您好，我是業務小林");
+    expect(decodeURIComponent(r.headers.get("location")!)).toContain("已送出");
+    expect(c.pushes.length).toBe(before + 1);
+    expect(c.pushes.at(-1)!.to).toBe(USER);
+    expect(c.pushes.at(-1)!.msg).toEqual({ type: "text", text: "您好，我是業務小林" });
+    expect((await c.store.oaThread(code)).at(-1)).toMatchObject({ direction: "out", text: "［真人］您好，我是業務小林" });
+  });
+
+  test("沒有 userId 的顧客：不顯示回覆框，硬送也不推播", async () => {
+    const c = setup();
+    await c.customer("請問價格");
+    const code = (await c.store.listOaMessages(10))[0].friend_code;
+    const cookie = await signIn(c);
+    const page = await (await c.backstage(req("/backstage/oa/" + code, { headers: { cookie } }))).text();
+    expect(page).not.toContain("/reply\"");
+    expect(page).toContain("還不能從後台回覆");
+    const before = c.pushes.length;
+    await send(c, cookie, code, "hi");
+    expect(c.pushes.length).toBe(before);
+  });
+
+  test("推播失敗（例如額度用完）：告訴業務沒送出，不寫進紀錄", async () => {
+    const c = setup({ failPush: true });
+    await c.customer("請問價格");
+    const code = (await c.store.listOaMessages(10))[0].friend_code;
+    await c.store.saveContact(code, USER);
+    const cookie = await signIn(c);
+    const r = await send(c, cookie, code, "您好");
+    expect(decodeURIComponent(r.headers.get("location")!)).toContain("LINE 沒有送出");
+    expect((await c.store.oaThread(code)).some((m) => m.text.startsWith("［真人］"))).toBe(false);
+  });
+
+  test("沒登入不能送", async () => {
+    const c = setup();
+    await c.customer("請問價格");
+    const code = (await c.store.listOaMessages(10))[0].friend_code;
+    await c.store.saveContact(code, USER);
+    const before = c.pushes.length;
+    await c.backstage(req(`/backstage/oa/${code}/reply`, { method: "POST", body: new URLSearchParams({ text: "x" }), headers: { "content-type": "application/x-www-form-urlencoded" } }));
+    expect(c.pushes.length).toBe(before);
   });
 });
