@@ -9,6 +9,7 @@ import { parsePostback, V1_ACTS } from "../src/postback";
 import { COPY, createScreens, DEFAULT_BASE, PRICE_IMAGES, RAW, SCREEN_IDS, sanitize } from "../src/screens";
 import { memoryStore, postgresStore, sslFor } from "../src/store";
 import { allMessages } from "../scripts/export-all-messages";
+import { allMessages } from "../scripts/export-all-messages";
 
 const SECRET = "test-secret-0123456789abcdef";
 const SALT = "test-salt";
@@ -162,6 +163,13 @@ describe("畫面與文案", () => {
     expect(p[0].quickReply.items.slice(1)).toEqual(e9[0].quickReply.items);
   });
 
+  test("顧客看到的價格是月費，不是測試價或暫定的上限", () => {
+    // The site shows final monthly fees. The bot must not tell customers that a price or a limit is only for a trial.
+    const text = JSON.stringify(allMessages());
+    expect(text).not.toContain("測試月費");
+    expect(text).not.toContain("暫定");
+    expect(text).toContain("Solo 月費 NT$1,490／月");
+  });
   test("6 張工具功能卡、7 張價目圖", () => {
     for (const k of ["chat", "bot", "booking", "dash", "biz", "store"]) {
       const m = S.feature(k);
