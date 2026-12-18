@@ -37,10 +37,6 @@ export type OaMessage = { id: number; friend_code: string; name: string | null; 
 /** 官網的一次瀏覽。visitor 是瀏覽器產生的隨機 id（存在訪客的 localStorage）。 */
 export type Hit = { id: number; visitor: string; page: string; referrer: string | null; utm_source: string | null; utm_medium: string | null; utm_campaign: string | null; device: string; created_at: string };
 
-/** 客戶追蹤：每位詢問過的顧客一筆（以 friend_code 識別）。 */
-export type LeadStatus = "new" | "contacting" | "won" | "lost";
-export type Lead = { friend_code: string; status: LeadStatus; note: string; follow_up: string | null; updated_at: string };
-
 export interface Store {
   kind: "postgres" | "memory";
   init(): Promise<void>;
@@ -71,9 +67,6 @@ export interface Store {
   listOaMessages(limit: number): Promise<OaMessage[]>;
   /** 一位顧客的所有訊息，舊的在前。 */
   oaThread(code: string): Promise<OaMessage[]>;
-  /** 客戶追蹤。 */
-  listLeads(): Promise<Lead[]>;
-  saveLead(l: Omit<Lead, "updated_at">): Promise<void>;
   /** 官網流量：永久保留。 */
   addHit(h: Omit<Hit, "id" | "created_at">): Promise<void>;
   /** since 之後的瀏覽，舊的在前。 */
@@ -152,13 +145,6 @@ export const SCHEMA = [
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`,
   `CREATE INDEX IF NOT EXISTS oa_hits_created_idx ON oa_hits (created_at)`,
-  `CREATE TABLE IF NOT EXISTS oa_leads (
-    friend_code TEXT PRIMARY KEY,
-    status TEXT NOT NULL DEFAULT 'new',
-    note TEXT NOT NULL DEFAULT '',
-    follow_up DATE,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-  )`,
 ];
 
 const caseRow = (r: any): CaseRow => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString(), pinged_at: r.pinged_at ? new Date(r.pinged_at).toISOString() : null, pings: Number(r.pings ?? 0) });
@@ -166,18 +152,17 @@ const luluRow = (r: any): LuluTurn => ({ ...r, id: Number(r.id), created_at: new
 const oaRow = (r: any): OaMessage => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() });
 const hitRow = (r: any): Hit => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() });
 
-export function memoryStore(): Store & { events: Map<string, number>; states: Map<string, State>; cases: CaseRow[]; settings: Map<string, string>; lulu: LuluTurn[]; oa: OaMessage[]; hits: Hit[]; leads: Map<string, Lead> } {
+export function memoryStore(): Store & { events: Map<string, number>; states: Map<string, State>; cases: CaseRow[]; settings: Map<string, string>; lulu: LuluTurn[]; oa: OaMessage[]; hits: Hit[] } {
   const settings = new Map<string, string>();
   const lulu: LuluTurn[] = [];
   const oa: OaMessage[] = [];
   const hits: Hit[] = [];
-  const leads = new Map<string, Lead>();
   const events = new Map<string, number>();
   const states = new Map<string, State>();
   const cases: CaseRow[] = [];
   return {
     kind: "memory",
-    events, states, cases, settings, lulu, oa, hits, leads,
+    events, states, cases, settings, lulu, oa, hits,
     async init() {},
     async ping() { return true; },
     async markEvent(id) {
@@ -219,8 +204,6 @@ export function memoryStore(): Store & { events: Map<string, number>; states: Ma
     async addOaMessage(m) { oa.push({ ...m, id: oa.length + 1, created_at: new Date().toISOString() }); },
     async listOaMessages(limit) { return oa.slice().reverse().slice(0, limit); },
     async oaThread(code) { return oa.filter((m) => m.friend_code === code); },
-    async listLeads() { return [...leads.values()].map((l) => ({ ...l })); },
-    async saveLead(l) { leads.set(l.friend_code, { ...l, updated_at: new Date().toISOString() }); },
     async addHit(h) { hits.push({ ...h, id: hits.length + 1, created_at: new Date().toISOString() }); },
     async listHits(since) { return hits.filter((h) => h.created_at >= since); },
   };
@@ -330,14 +313,6 @@ export function postgresStore(url: string, opts: { max?: number } = {}): Store {
     async oaThread(code) {
       const rows = await sql`SELECT * FROM oa_messages WHERE friend_code = ${code} ORDER BY id`;
       return rows.map(oaRow);
-    },
-    async listLeads() {
-      const rows = await sql`SELECT friend_code, status, note, to_char(follow_up, 'YYYY-MM-DD') AS follow_up, updated_at FROM oa_leads`;
-      return rows.map((r: any) => ({ ...r, updated_at: new Date(r.updated_at).toISOString() }));
-    },
-    async saveLead(l) {
-      await sql`INSERT INTO oa_leads (friend_code, status, note, follow_up) VALUES (${l.friend_code}, ${l.status}, ${l.note}, ${l.follow_up})
-        ON CONFLICT (friend_code) DO UPDATE SET status = EXCLUDED.status, note = EXCLUDED.note, follow_up = EXCLUDED.follow_up, updated_at = NOW()`;
     },
     async addHit(h) {
       await sql`INSERT INTO oa_hits (visitor, page, referrer, utm_source, utm_medium, utm_campaign, device)
