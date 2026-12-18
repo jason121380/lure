@@ -14,6 +14,13 @@
   <script src="../assets/subscriptions.js"></script>
   <script defer src="../assets/components.js"></script>
   <script defer src="../assets/pricing.js"></script>
+  <script>
+    // Old service-plans.html anchors: the server 301 keeps the #hash, so move it to the matching section here.
+    addEventListener('DOMContentLoaded', () => {
+      const to = {'#ai-system': '#products', '#digital-marketing': '#services', '#consulting': '#services'}[location.hash];
+      if (to) location.replace(to);
+    });
+  </script>
   <script defer src="../assets/consult.js"></script>
 <link rel="stylesheet" href="../assets/engagement.css">
   <title>方案與價格｜美業 AI 訂閱、meimate 與社群經營｜lure.ai</title>
