@@ -4,7 +4,7 @@
 import crypto from "node:crypto";
 import { LULU_MODELS, luluModel } from "./lulu";
 import { caseLabel, OA_CHAT, type Group } from "./notify";
-import type { CaseRow, LuluTurn, OaMessage, Store } from "./store";
+import type { CaseRow, Hit, LuluTurn, OaMessage, Store } from "./store";
 
 const COOKIE = "lure_bs";
 const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -17,6 +17,7 @@ const NAV = [
   { path: "/backstage", label: "詢問" },
   { path: "/backstage/lulu", label: "官網 AI 對話" },
   { path: "/backstage/oa", label: "LINE 對話" },
+  { path: "/backstage/traffic", label: "流量" },
   { path: "/backstage/settings", label: "設定" },
 ];
 
@@ -90,6 +91,7 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       if (!turns.length) return new Response("Not found", { status: 404 });
       return html(shell(p, open, "官網 AI 對話", msg, luluConversation(turns)));
     }
+    if (p === "/backstage/traffic") return html(shell(p, open, "流量", msg, trafficPage(await store.listHits(new Date(now() - 30 * 86400_000).toISOString()), now())));
     if (p === "/backstage/oa") return html(shell(p, open, "LINE 對話", msg, oaPage(await store.listOaMessages(5000), now())));
     const thread = /^\/backstage\/oa\/(f_[0-9a-f]{20}|C[0-9a-f]{32})$/.exec(p);
     if (thread) {
@@ -178,6 +180,50 @@ function luluConversation(turns: LuluTurn[]) {
     <div class="bubble bot">${esc(t.answer)}<small>${esc(taipei(t.created_at))}・${esc(RESULT[t.result] ?? t.result)}${t.model ? "・" + esc(t.model) : ""}</small></div>`).join("")}</section>`;
 }
 
+/** 台北時間的日期（YYYY-MM-DD）。 */
+const dayOf = (t: number) => new Date(t + 8 * 3600_000).toISOString().slice(0, 10);
+const DEVICE: Record<string, string> = { mobile: "手機", desktop: "電腦", tablet: "平板" };
+
+/** 依 key 統計瀏覽數和訪客數，瀏覽多的在前。 */
+function rank(hs: Hit[], key: (h: Hit) => string | null, n = 15): [string, number, number][] {
+  const m = new Map<string, { views: number; people: Set<string> }>();
+  for (const h of hs) {
+    const k = key(h);
+    if (k === null) continue;
+    const e = m.get(k) ?? m.set(k, { views: 0, people: new Set() }).get(k)!;
+    e.views++; e.people.add(h.visitor);
+  }
+  return [...m].map(([k, e]): [string, number, number] => [k, e.views, e.people.size]).sort((a, b) => b[1] - a[1]).slice(0, n);
+}
+
+function rankTable(title: string, head: string, rows: [string, number, number][], note = "") {
+  return `<section class="card"><h2>${title}</h2>${note ? `<p class="muted">${note}</p>` : ""}${rows.length ? `<div class="table"><table><thead><tr><th>${head}</th><th>瀏覽</th><th>訪客</th></tr></thead><tbody>
+    ${rows.map(([k, v, p]) => `<tr><td>${esc(k)}</td><td>${v}</td><td>${p}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">還沒有資料。</p>`}</section>`;
+}
+
+function trafficPage(hs: Hit[], now: number) {
+  const today = dayOf(now);
+  const week = hs.filter((h) => now - Date.parse(h.created_at) < 7 * 86400_000);
+  const days: [string, number][] = [];
+  for (let i = 29; i >= 0; i--) days.push([dayOf(now - i * 86400_000), 0]);
+  const idx = new Map(days.map(([d], i) => [d, i]));
+  for (const h of hs) { const i = idx.get(dayOf(Date.parse(h.created_at))); if (i !== undefined) days[i][1]++; }
+  const max = Math.max(1, ...days.map(([, n]) => n));
+  const source = (h: Hit) => h.utm_source ?? h.referrer ?? "直接進站";
+  return `<div class="stats">
+    <div class="card stat"><span>今天瀏覽</span><b>${hs.filter((h) => dayOf(Date.parse(h.created_at)) === today).length}</b></div>
+    <div class="card stat"><span>最近 7 天瀏覽</span><b>${week.length}</b></div>
+    <div class="card stat"><span>最近 7 天訪客</span><b>${new Set(week.map((h) => h.visitor)).size}</b></div>
+    <div class="card stat"><span>最近 30 天訪客</span><b>${new Set(hs.map((h) => h.visitor)).size}</b></div></div>
+  <section class="card"><h2>每日瀏覽（最近 30 天）</h2><div class="bars">${days.map(([d, n]) => `<div class="bar" title="${d.slice(5).replace("-", "/")}：${n}"><i style="height:${Math.round((n / max) * 100)}%"></i></div>`).join("")}</div>
+    <div class="bars-axis"><span>${days[0][0].slice(5).replace("-", "/")}</span><span>今天</span></div></section>
+  ${rankTable("熱門頁面（最近 30 天）", "頁面", rank(hs, (h) => h.page))}
+  ${rankTable("來源（最近 30 天）", "來源", rank(hs, source), "有 UTM 的用 utm_source，沒有的用來源網站，都沒有的算「直接進站」。")}
+  ${rankTable("廣告活動（最近 30 天）", "utm_campaign", rank(hs, (h) => h.utm_campaign))}
+  ${rankTable("裝置（最近 30 天）", "裝置", rank(hs, (h) => DEVICE[h.device] ?? h.device))}
+  <p class="note">訪客＝同一個瀏覽器（存在訪客的瀏覽器，清除資料或換裝置會算成新訪客）。不記錄 IP。機器人不計。</p>`;
+}
+
 function oaPage(ms: OaMessage[], now: number) {
   const week = ms.filter((m) => now - Date.parse(m.created_at) < 7 * 86400_000);
   const isGroup = (m: OaMessage) => m.friend_code.startsWith("C");
@@ -249,7 +295,7 @@ a{color:#2563eb;text-decoration:none}a:hover{color:#1d4ed8}
 .page-title{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:0}
 .card{background:var(--card);border-radius:20px;box-shadow:var(--ring);padding:20px 22px;margin-bottom:16px}
 h2{font-size:15px;font-weight:700;margin:0 0 10px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.bars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:12px}.bar{flex:1;height:100%;display:flex;align-items:flex-end}.bar i{display:block;width:100%;min-height:2px;background:#0d0d0d;border-radius:4px 4px 0 0}.bars-axis{display:flex;justify-content:space-between;font-size:12px;color:#8a8a8a;margin-top:6px}
 .stat{margin:0;display:flex;flex-direction:column;gap:4px}.stat span{color:var(--gray);font-size:12px}.stat b{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .btn{font:600 13px/1 inherit;padding:9px 16px;border-radius:9999px;border:0;background:var(--fill);color:var(--ink);cursor:pointer;transition:transform .1s}
 .btn:active{transform:scale(.97)}.btn.sm{font-size:12px;padding:7px 12px}
@@ -280,7 +326,7 @@ label input:not([type=checkbox]):not([type=radio]){font:inherit;display:block;wi
   #drawer:checked~.side{transform:none}#drawer:checked~.scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:10}
   .content{margin-left:0;padding:calc(env(safe-area-inset-top) + .75rem) 16px 24px}
   .menu{display:grid}.page-title{font-size:28px}
-  .stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:14px}.stat b{font-size:20px}
+  .stats{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.stat{padding:14px}.stat b{font-size:20px}
   td:nth-child(1),th:nth-child(1),td:nth-child(5),th:nth-child(5){display:none}
 }
 </style></head><body>${body}</body></html>`;

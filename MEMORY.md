@@ -23,7 +23,7 @@
   - 定價頁的說明改成「開通前請確認可用群組和自動回覆範圍。」（寫在 `scripts/pricing-page.cjs`）
 - **2026-12-18**：確認網站部署在 Railway，不是 GitHub Pages。Railpack 用 Caddy 提供檔案（線上 header 和 Railpack 的預設 Caddyfile 相同）。
 - **2026-12-18**：加入根目錄的 `Caddyfile`。內容是 Railpack 的預設設定，再加上一條規則：`*.md` 和 `Caddyfile` 回傳 404。
-- **2026-12-18**：後台改成 luredash design2 外殼（左側選單）。規劃 5 個階段：1 外殼（完成）、2 Lulu 對話紀錄（完成）、3 官方 OA 對話紀錄（完成）、4 進站流量（官網自己記錄，存 Postgres，不用 GA）、5 潛在／後續客戶追蹤。Lulu 對話紀錄永久保留，對話框不顯示提示（使用者決定）。
+- **2026-12-18**：後台改成 luredash design2 外殼（左側選單）。規劃 5 個階段：1 外殼（完成）、2 Lulu 對話紀錄（完成）、3 官方 OA 對話紀錄（完成）、4 進站流量（官網自己記錄，存 Postgres，不用 GA；流量頁完成，GSC 關鍵字待接）、5 潛在／後續客戶追蹤。Lulu 對話紀錄永久保留，對話框不顯示提示（使用者決定）。
   原因：Railway 會公開 repo 裡的所有檔案（例如 `/scripts/site.test.cjs` 回傳 200）。
   `scripts/` 和 `CNAME` 仍然公開。
 - 免費健檢的結果用 LINE 傳出。LINE 訊息會帶上來源代碼（頁面和按鈕），用來追蹤詢問的來源。

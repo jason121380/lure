@@ -31,6 +31,9 @@ export type LuluTurn = { id: number; conversation: string; page: string | null; 
 /** 官方帳號的一則訊息。in＝顧客傳來，out＝官方帳號自動回覆。以 friend_code 識別，不存 userId。 */
 export type OaMessage = { id: number; friend_code: string; name: string | null; direction: "in" | "out"; text: string; created_at: string };
 
+/** 官網的一次瀏覽。visitor 是瀏覽器產生的隨機 id（存在訪客的 localStorage）。 */
+export type Hit = { id: number; visitor: string; page: string; referrer: string | null; utm_source: string | null; utm_medium: string | null; utm_campaign: string | null; device: string; created_at: string };
+
 export interface Store {
   kind: "postgres" | "memory";
   init(): Promise<void>;
@@ -59,6 +62,10 @@ export interface Store {
   listOaMessages(limit: number): Promise<OaMessage[]>;
   /** 一位顧客的所有訊息，舊的在前。 */
   oaThread(code: string): Promise<OaMessage[]>;
+  /** 官網流量：永久保留。 */
+  addHit(h: Omit<Hit, "id" | "created_at">): Promise<void>;
+  /** since 之後的瀏覽，舊的在前。 */
+  listHits(since: string): Promise<Hit[]>;
   close?(): Promise<void>;
 }
 
@@ -119,21 +126,35 @@ export const SCHEMA = [
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`,
   `CREATE INDEX IF NOT EXISTS oa_messages_friend_idx ON oa_messages (friend_code, id)`,
+  `CREATE TABLE IF NOT EXISTS oa_hits (
+    id BIGSERIAL PRIMARY KEY,
+    visitor TEXT NOT NULL,
+    page TEXT NOT NULL,
+    referrer TEXT,
+    utm_source TEXT,
+    utm_medium TEXT,
+    utm_campaign TEXT,
+    device TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`,
+  `CREATE INDEX IF NOT EXISTS oa_hits_created_idx ON oa_hits (created_at)`,
 ];
 
 const luluRow = (r: any): LuluTurn => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() });
 const oaRow = (r: any): OaMessage => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() });
+const hitRow = (r: any): Hit => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() });
 
-export function memoryStore(): Store & { events: Map<string, number>; states: Map<string, State>; cases: CaseRow[]; settings: Map<string, string>; lulu: LuluTurn[]; oa: OaMessage[] } {
+export function memoryStore(): Store & { events: Map<string, number>; states: Map<string, State>; cases: CaseRow[]; settings: Map<string, string>; lulu: LuluTurn[]; oa: OaMessage[]; hits: Hit[] } {
   const settings = new Map<string, string>();
   const lulu: LuluTurn[] = [];
   const oa: OaMessage[] = [];
+  const hits: Hit[] = [];
   const events = new Map<string, number>();
   const states = new Map<string, State>();
   const cases: CaseRow[] = [];
   return {
     kind: "memory",
-    events, states, cases, settings, lulu, oa,
+    events, states, cases, settings, lulu, oa, hits,
     async init() {},
     async ping() { return true; },
     async markEvent(id) {
@@ -170,6 +191,8 @@ export function memoryStore(): Store & { events: Map<string, number>; states: Ma
     async addOaMessage(m) { oa.push({ ...m, id: oa.length + 1, created_at: new Date().toISOString() }); },
     async listOaMessages(limit) { return oa.slice().reverse().slice(0, limit); },
     async oaThread(code) { return oa.filter((m) => m.friend_code === code); },
+    async addHit(h) { hits.push({ ...h, id: hits.length + 1, created_at: new Date().toISOString() }); },
+    async listHits(since) { return hits.filter((h) => h.created_at >= since); },
   };
 }
 
@@ -273,6 +296,14 @@ export function postgresStore(url: string, opts: { max?: number } = {}): Store {
     async oaThread(code) {
       const rows = await sql`SELECT * FROM oa_messages WHERE friend_code = ${code} ORDER BY id`;
       return rows.map(oaRow);
+    },
+    async addHit(h) {
+      await sql`INSERT INTO oa_hits (visitor, page, referrer, utm_source, utm_medium, utm_campaign, device)
+        VALUES (${h.visitor}, ${h.page}, ${h.referrer}, ${h.utm_source}, ${h.utm_medium}, ${h.utm_campaign}, ${h.device})`;
+    },
+    async listHits(since) {
+      const rows = await sql`SELECT * FROM oa_hits WHERE created_at >= ${since} ORDER BY id LIMIT 200000`;
+      return rows.map(hitRow);
     },
     async close() { await sql.end({ timeout: 5 }); },
   };
