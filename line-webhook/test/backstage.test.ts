@@ -177,4 +177,19 @@ describe("後台", () => {
     expect(luluModel("claude-opus-4-1")).toBe(LULU_MODEL);
     expect(LULU_MODEL).toBe("claude-haiku-5-5");
   });
+
+  test("Lulu 對話：登入後看得到對話列表和完整內容；沒登入看不到；內容會被跳脫", async () => {
+    const c = setup();
+    const conv = "3f2a9c1e-5b7d-4e2a-9c1f-0a1b2c3d4e5f";
+    await c.store.addLuluTurn({ conversation: conv, page: "/lurebot/", question: "lurebot 多少錢？", answer: "<b>NT$1,490</b>", result: "ok", model: "claude-haiku-5-5" });
+    await c.store.addLuluTurn({ conversation: conv, page: "/lurebot/", question: "可以退費嗎？", answer: "請問真人客服", result: "refusal", model: "claude-haiku-5-5" });
+    expect(await (await c.backstage(req("/backstage/lulu/" + conv))).text()).not.toContain("lurebot 多少錢");
+    const { cookie } = await login(c);
+    const list = await (await c.backstage(req("/backstage/lulu", { headers: { cookie } }))).text();
+    expect(list).toContain("lurebot 多少錢？");
+    expect(list).toContain("可以退費嗎？");
+    const detail = await (await c.backstage(req("/backstage/lulu/" + conv, { headers: { cookie } }))).text();
+    expect(detail).toContain("&lt;b&gt;NT$1,490&lt;/b&gt;");
+    expect(detail.indexOf("lurebot 多少錢？")).toBeLessThan(detail.indexOf("可以退費嗎？"));
+  });
 });

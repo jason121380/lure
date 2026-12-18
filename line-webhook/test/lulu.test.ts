@@ -101,3 +101,46 @@ describe("Lulu 對話", () => {
     expect(await load()).toBe("v1");
   });
 });
+
+// 對話紀錄：業務要在後台看到訪客問了什麼、Lulu 怎麼回答、哪些問題答不出來。
+describe("Lulu 對話紀錄", () => {
+  function recorded(answer: string | null | Error = "Solo 每月 NT$1,490。") {
+    const rows: any[] = [];
+    const lulu = createLulu({
+      ask: async () => { if (answer instanceof Error) throw answer; return answer; },
+      knowledge: async () => "知識",
+      record: async (t) => { rows.push(t); },
+    });
+    return { lulu, rows };
+  }
+  const CONV = "3f2a9c1e-5b7d-4e2a-9c1f-0a1b2c3d4e5f";
+
+  test("每一問一答都存下來：同一段對話的 id、頁面、問題、回答", async () => {
+    const { lulu, rows } = recorded();
+    await lulu(ask({ ...q("lurebot 多少錢？"), conversation: CONV, page: "/lurebot/" }));
+    expect(rows).toEqual([{ conversation: CONV, page: "/lurebot/", question: "lurebot 多少錢？", answer: "Solo 每月 NT$1,490。", result: "ok" }]);
+  });
+
+  test("答不出來（拒答或出錯）也要存，後台才看得到要補的內容", async () => {
+    const refused = recorded(null);
+    await refused.lulu(ask({ ...q("幫我寫作業"), conversation: CONV }));
+    expect(refused.rows[0].result).toBe("refusal");
+    const broken = recorded(new Error("boom"));
+    await broken.lulu(ask({ ...q("你好"), conversation: CONV }));
+    expect(broken.rows[0].result).toBe("error");
+  });
+
+  test("瀏覽器送來奇怪的 id 或頁面，不會原樣存進資料庫", async () => {
+    const { lulu, rows } = recorded();
+    await lulu(ask({ ...q("hi"), conversation: "<script>", page: "javascript:alert(1)" }));
+    expect(rows[0].conversation).toMatch(/^anon-[0-9a-f-]{36}$/);
+    expect(rows[0].page).toBeNull();
+  });
+
+  test("存紀錄失敗，訪客照常拿到回答", async () => {
+    const lulu = createLulu({ ask: async () => "答案", knowledge: async () => "知識", record: async () => { throw new Error("db down"); } });
+    const res = await lulu(ask(q("hi")));
+    expect(res.status).toBe(200);
+    expect((await res.json()).answer).toBe("答案");
+  });
+});

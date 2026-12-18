@@ -25,6 +25,9 @@ export type CaseRow = {
   display_name?: string | null;
 };
 
+/** 官網 Lulu 的一問一答。conversation 是瀏覽器產生的隨機 id，用來把同一段對話串起來。 */
+export type LuluTurn = { id: number; conversation: string; page: string | null; question: string; answer: string; result: string; model: string | null; created_at: string };
+
 export interface Store {
   kind: "postgres" | "memory";
   init(): Promise<void>;
@@ -41,6 +44,12 @@ export interface Store {
   setCaseName(id: number, name: string): Promise<void>;
   getSetting(key: string): Promise<string | null>;
   setSetting(key: string, value: string | null): Promise<void>;
+  /** Lulu 對話紀錄：永久保留（使用者決定）。 */
+  addLuluTurn(t: Omit<LuluTurn, "id" | "created_at">): Promise<void>;
+  /** 最新的在前。 */
+  listLuluTurns(limit: number): Promise<LuluTurn[]>;
+  /** 一段對話的所有問答，舊的在前。 */
+  luluConversation(conversation: string): Promise<LuluTurn[]>;
   close?(): Promise<void>;
 }
 
@@ -81,16 +90,30 @@ export const SCHEMA = [
     value TEXT NOT NULL,
     updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`,
+  `CREATE TABLE IF NOT EXISTS oa_lulu (
+    id BIGSERIAL PRIMARY KEY,
+    conversation TEXT NOT NULL,
+    page TEXT,
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    result TEXT NOT NULL,
+    model TEXT,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`,
+  `CREATE INDEX IF NOT EXISTS oa_lulu_conversation_idx ON oa_lulu (conversation, id)`,
 ];
 
-export function memoryStore(): Store & { events: Map<string, number>; states: Map<string, State>; cases: CaseRow[]; settings: Map<string, string> } {
+const luluRow = (r: any): LuluTurn => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() });
+
+export function memoryStore(): Store & { events: Map<string, number>; states: Map<string, State>; cases: CaseRow[]; settings: Map<string, string>; lulu: LuluTurn[] } {
   const settings = new Map<string, string>();
+  const lulu: LuluTurn[] = [];
   const events = new Map<string, number>();
   const states = new Map<string, State>();
   const cases: CaseRow[] = [];
   return {
     kind: "memory",
-    events, states, cases, settings,
+    events, states, cases, settings, lulu,
     async init() {},
     async ping() { return true; },
     async markEvent(id) {
@@ -121,6 +144,9 @@ export function memoryStore(): Store & { events: Map<string, number>; states: Ma
     async setCaseName(id, name) { const c = cases.find((x) => x.id === id); if (c) c.display_name = name; },
     async getSetting(key) { return settings.get(key) ?? null; },
     async setSetting(key, value) { if (value === null) settings.delete(key); else settings.set(key, value); },
+    async addLuluTurn(t) { lulu.push({ ...t, id: lulu.length + 1, created_at: new Date().toISOString() }); },
+    async listLuluTurns(limit) { return lulu.slice().reverse().slice(0, limit); },
+    async luluConversation(conversation) { return lulu.filter((t) => t.conversation === conversation); },
   };
 }
 
@@ -201,6 +227,18 @@ export function postgresStore(url: string, opts: { max?: number } = {}): Store {
       if (value === null) await sql`DELETE FROM oa_settings WHERE key = ${key}`;
       else await sql`INSERT INTO oa_settings (key, value) VALUES (${key}, ${value})
         ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
+    },
+    async addLuluTurn(t) {
+      await sql`INSERT INTO oa_lulu (conversation, page, question, answer, result, model)
+        VALUES (${t.conversation}, ${t.page}, ${t.question}, ${t.answer}, ${t.result}, ${t.model})`;
+    },
+    async listLuluTurns(limit) {
+      const rows = await sql`SELECT * FROM oa_lulu ORDER BY id DESC LIMIT ${limit}`;
+      return rows.map(luluRow);
+    },
+    async luluConversation(conversation) {
+      const rows = await sql`SELECT * FROM oa_lulu WHERE conversation = ${conversation} ORDER BY id`;
+      return rows.map(luluRow);
     },
     async close() { await sql.end({ timeout: 5 }); },
   };

@@ -42,7 +42,7 @@ Postgres 的 SSL 設定：
 - `GET /healthz`、`GET /`：回 `{"ok":true,"service":"lure-line-webhook","version":"2.0.0","db":"postgres"|"memory","dbOk":true}`。Postgres 模式會執行 `SELECT 1`。
 - `GET /assets/price-list.png`：回 `01-lurechat.png`。
 - `GET /assets/<7 張價目圖>`：也接受 `*-preview.png`，回同一張圖，每張都小於 1 MB。只允許白名單內的檔名。
-- `/backstage`：後台（`src/backstage.ts`）。用 `BACKSTAGE_PASSWORD` 登入。
+- `/backstage`：後台（`src/backstage.ts`）。用 `BACKSTAGE_PASSWORD` 登入。外觀照 luredash 的 design2。頁面：詢問、Lulu 對話（`/backstage/lulu`，含常見問題、沒有正常回答的問題、完整對話）、設定。
   - 看待處理和已處理的詢問（案件），標記已處理。
   - 新詢問通知：列出官方帳號加入的群組，勾選要推播的群組（可以多選）。官方帳號加入群組（join）或群組裡有人傳訊息時會記下群組，離開（leave）時移除。只加入群組不會收到通知，要在後台勾選。
   - Lulu 模型：選 Claude Haiku 5.5（預設）、Sonnet 5.5 或 Opus 5.5，存在 `oa_settings` 的 `lulu_model`。下一個問題就生效。
@@ -79,6 +79,7 @@ Postgres 的 SSL 設定：
 
 - 狀態表、案件表與日誌都不存原始 `userId`，只用 friend_code。
 - 案件表存顧客的 LINE 顯示名稱（`display_name`），讓業務在後台和通知裡認得是誰。只有登入後台的人和通知群組看得到。
+- Lulu 對話紀錄（`oa_lulu`）：存每一問一答、頁面、結果、模型，和瀏覽器產生的隨機對話 id。不存 IP、姓名或 cookie。**永久保留，對話框不顯示提示**（2026-12-18 使用者決定）。訪客可能在對話裡輸入個資；要降低風險，可以在官網隱私權政策加一句說明。
 - 健檢的 5 個數字只在作答時暫存在 `oa_state.answers.audit`。送出結果卡後立即清除；中途離開健檢流程也會清除。
 - 好友選「分享建議類別給顧問」時，`oa_cases` 只存建議類別，例如 `unbooked`。
 - 日誌是 stdout 的 JSON，只記事件類型、act 和結果，不記 userId、訊息全文、健檢數字、token 或 secret。

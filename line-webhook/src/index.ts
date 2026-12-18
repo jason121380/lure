@@ -40,8 +40,10 @@ export async function main() {
   if (!env.BACKSTAGE_PASSWORD) log("warn_missing_env", { backstage: false });
   const backstage = createBackstage({ password: env.BACKSTAGE_PASSWORD, store, notifier });
   if (!env.ANTHROPIC_API_KEY) log("warn_missing_env", { anthropic: false });
+  const luluModelNow = async () => luluModel(await store.getSetting("lulu_model"));
   const lulu = createLulu({
-    ask: env.ANTHROPIC_API_KEY ? claudeAsk(env.ANTHROPIC_API_KEY, log, async () => luluModel(await store.getSetting("lulu_model"))) : undefined,
+    ask: env.ANTHROPIC_API_KEY ? claudeAsk(env.ANTHROPIC_API_KEY, log, luluModelNow) : undefined,
+    record: async (t) => store.addLuluTurn({ ...t, model: t.result === "ok" || t.result === "refusal" ? await luluModelNow() : null }),
     knowledge: knowledgeLoader(env.LULU_KNOWLEDGE_URL || "https://www.lure.com.tw/lulu.txt"),
     log,
   });

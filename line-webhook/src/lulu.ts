@@ -1,6 +1,7 @@
 // POST /lulu：官網 Lulu 對話。用 Claude Haiku 回答訪客對 lure.ai 的問題。
 // 知識來源：官網產生的 lulu.txt（全站頁面、FAQ、價格）。只回答知識檔裡有的事。
 // 日誌只記結果和用量；不記訪客的問題、回答或 IP。
+import crypto from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
 import type { Log } from "./handler";
 
@@ -107,7 +108,17 @@ export function knowledgeLoader(url: string, fetchText = async (u: string) => {
   };
 }
 
-export function createLulu(opts: { ask?: Ask; knowledge: () => Promise<string>; log?: Log; allow?: (ip: string) => boolean }) {
+/** 每一問一答存下來，後台看得到。只存問題、回答、頁面和結果，不存 IP。 */
+export type LuluRecord = (t: { conversation: string; page: string | null; question: string; answer: string; result: string }) => Promise<void>;
+
+/** 瀏覽器送來的對話 id 和頁面：格式不對就不用。 */
+export function parseMeta(body: any): { conversation: string; page: string | null } {
+  const c = typeof body?.conversation === "string" && /^[A-Za-z0-9-]{8,64}$/.test(body.conversation) ? body.conversation : "anon-" + crypto.randomUUID();
+  const p = typeof body?.page === "string" && /^\/[\w\-./%]{0,200}$/.test(body.page) ? body.page : null;
+  return { conversation: c, page: p };
+}
+
+export function createLulu(opts: { ask?: Ask; knowledge: () => Promise<string>; log?: Log; allow?: (ip: string) => boolean; record?: LuluRecord }) {
   const log: Log = opts.log ?? (() => {});
   const allow = opts.allow ?? rateLimiter();
   const cors = (origin: string | null): Record<string, string> =>
@@ -133,17 +144,25 @@ export function createLulu(opts: { ask?: Ask; knowledge: () => Promise<string>; 
       log("lulu", { result: "rate_limited" });
       return reply(429, { ok: false, answer: `今天問的問題有點多，請稍後再試，或直接問真人客服：${LINE}` }, origin);
     }
+    const meta = parseMeta(body);
+    const question = turns[turns.length - 1].content;
+    const save = async (answer: string, result: string) => {
+      try { await opts.record?.({ ...meta, question, answer, result }); } catch { log("lulu_record_failed"); }
+    };
     const knowledge = await opts.knowledge();
     if (!knowledge) {
       log("lulu", { result: "no_knowledge" });
+      await save(FALLBACK, "no_knowledge");
       return reply(503, { ok: false, answer: FALLBACK }, origin);
     }
     try {
       const answer = await opts.ask(systemPrompt(knowledge), turns);
       log("lulu", { result: answer ? "ok" : "refusal", turns: turns.length });
+      await save(answer ?? FALLBACK, answer ? "ok" : "refusal");
       return reply(200, { ok: true, answer: answer ?? FALLBACK }, origin);
     } catch (e: any) {
       log("lulu", { result: "error", err: e instanceof Anthropic.APIError ? `${e.status}` : String(e?.name ?? "error") });
+      await save(FALLBACK, "error");
       return reply(502, { ok: false, answer: FALLBACK }, origin);
     }
   };
