@@ -21,7 +21,6 @@ function setup(o: { failPush?: boolean } = {}) {
     async loading() {},
     async push(to: string, m: any[]) { if (o.failPush) throw new Error("push 429"); pushes.push({ to, text: JSON.stringify(m[0]), msg: m[0] }); },
     async displayName() { return "王小美"; },
-    async botUserId() { return "U" + "a".repeat(32); },
     async groupName(id: string) { return id === GROUP ? "lure 業務群" : "陌生群組"; },
   };
   const notifier = createNotifier({ store, line, now: () => t });
@@ -52,7 +51,7 @@ describe("新詢問通知", () => {
     expect(c.pushes[0].msg.type).toBe("flex");
     expect(c.pushes[0].msg.altText).toContain("官網詢問");
     // 「回覆顧客」直接打開這位顧客在 OA Manager 的對話框，業務不用在收件夾裡找人。
-    expect(c.pushes[0].text).toContain(`https://chat.line.biz/U${"a".repeat(32)}/chat/${USER}`);
+    expect(c.pushes[0].text).toContain(`https://chat.line.biz/U5f4693af9b10f97be975a5df9e0d99ba/chat/${USER}`);
     expect(c.store.cases[0].display_name).toBe("王小美");
     expect(c.replies.at(-1)!.length).toBeGreaterThan(0);
   });
