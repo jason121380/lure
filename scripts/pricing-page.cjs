@@ -31,7 +31,7 @@ function planCard(P,role) {
   return `<article id="${b.id}" class="offer-card" data-for="${role}" aria-labelledby="${b.id}-name">
           <div class="offer-heading"><span class="pick-label">${badge}</span><span>${b.title}</span></div>
           <h2 id="${b.id}-name">${b.name}</h2>
-          <p class="offer-rate"><strong data-monthly="${b.monthly}">${P.money(b.monthly)}</strong>／月<span>測試價</span></p>
+          <p class="offer-rate"><strong data-monthly="${b.monthly}">${P.money(b.monthly)}</strong>／月</p>
           <p class="offer-saving">${b.savings ? `單訂 ${P.money(b.original)} <b>每月省 ${P.money(b.savings)}</b>` : '與 luredash Solo 同價'}</p>
           <p class="offer-reason">${daily(P,b)}，${reason}</p>
           <div class="offer-logos">${b.products.map(key=>`<a href="../${page(key)}/" aria-label="了解 ${labels(key)}">${logo(key)}<small>${labels(key).split(' ')[1]}</small></a>`).join('')}</div>
@@ -77,7 +77,7 @@ function recommendations(P) {
       <div class="offer-grid">
         ${Object.keys(P.bundles).map(key=>planCard(P,key)).join('\n        ')}
       </div>
-      <p class="price-note offer-terms">以上為測試月費，每日費用按 30 天換算。僅開放試用申請與諮詢，既有客戶沿用原訂閱條件。</p>
+      <p class="price-note offer-terms">以上為月費，每日費用按 30 天換算。僅開放試用申請與諮詢，既有客戶沿用原訂閱條件。</p>
       ${matrix(P)}
       <nav class="pricing-nav" aria-label="更多方案">
         <a href="#products">單一產品</a><a href="#meimate-plans">meimate</a><a href="#enterprise">企業方案</a><a href="#services">專人服務</a>
@@ -127,7 +127,7 @@ function single(P) {
   const products=Object.values(P.products);
   return `<section id="products" aria-labelledby="products-title">
       <div class="price-heading"><h2 id="products-title">單一產品訂閱</h2><a class="price-link" href="#other-tools">其他工具 →</a></div>
-      <p>選擇產品，比較 Solo 到 Enterprise 的使用範圍與測試月費。</p>
+      <p>選擇產品，比較 Solo 到 Enterprise 的使用範圍與月費。</p>
       <nav class="rate-options" aria-label="比較單一產品">
         ${products.map(p=>`<a href="#${p.name}" data-rate="${p.name}">${logo(p.name)}<span>${P.money(p.plans[0].monthly)} 起</span></a>`).join('\n        ')}
       </nav>
@@ -211,9 +211,9 @@ function updateSchema(graph, P, description, questions) {
   };
   const items=[
     ...Object.entries(P.bundles).map(([role,b])=>offer(b.name,base+'?role='+role+'#recommendations',b,
-      '測試月費，'+b.title+'。'+benefits(P)[role].join('、')+'。'+(role==='store'?'設計師手機端另計。':''))),
+      b.title+'。'+benefits(P)[role].join('、')+'。'+(role==='store'?'設計師手機端另計。':''))),
     ...Object.values(P.products).flatMap(p=>p.plans.map(t=>offer(p.name+' '+t.name,base+'#'+p.name,t,
-      '測試方案，'+p.title+'。'+full(p,t)+'，'+monthly(P,t)+'。'))),
+      p.title+'。'+full(p,t)+'，'+monthly(P,t)+'。'))),
     ...Object.values(P.meimate).map(t=>offer(t.name,base+'#meimate-plans',t,t.unit+(t.monthly?'每月 '+P.money(t.monthly):'，免費'))),
     ...Object.entries(P.tools).map(([name,monthly])=>offer(name,base+'#'+name,{monthly,minimum:true},'其他工具月費'))
   ];
@@ -223,7 +223,7 @@ function updateSchema(graph, P, description, questions) {
 }
 
 module.exports = function pricingPage(html,P) {
-  const description=`比較個人設計師、店長、廣告主與連鎖企業的 AI 訂閱方案。lurechat 每月 ${P.money(P.products.lurechat.plans[0].monthly)} 起，Designer Pro ${P.money(P.bundles.designer.monthly)}，Store Pro ${P.money(P.bundles.store.monthly)}。測試月費，開放試用申請與諮詢。`;
+  const description=`比較個人設計師、店長、廣告主與連鎖企業的 AI 訂閱方案。lurechat 每月 ${P.money(P.products.lurechat.plans[0].monthly)} 起，Designer Pro ${P.money(P.bundles.designer.monthly)}，Store Pro ${P.money(P.bundles.store.monthly)}。開放試用申請與諮詢。`;
   const questions=faq(P);
   const main=html.indexOf('<section id="hero"');
   const other=html.indexOf('<section id="other-tools"');

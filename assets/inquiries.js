@@ -19,7 +19,7 @@ const inquiryTypes={
   tools:{title:'詢問訂閱月費',labels:featured.map(f=>f.name),message:choices=>{
     if(!choices.length)return '您好，請依照我的需求推薦適合的 AI 工具，並說明單一產品與整合方案的月費。';
     const product=choices.length===1?featured.find(f=>f.name===choices[0]):null;
-    const info = choices.map(name => name+'（測試月費 '+rates.money(rates.products[name].plans[0].monthly)+' 起）');
+    const info = choices.map(name => name+'（月費 '+rates.money(rates.products[name].plans[0].monthly)+' 起）');
     return '您好，我想了解 '+info.join('、')+'。'+(product?product.interest:'')+'請問使用額度、試用條件與正式報價？';
   }},
   marketing:{title:'洽詢數位行銷',labels:['廣告代操','社群經營','網站內容與 SEO','網站製作與改版','設計師一對一陪跑'],message:choices=>

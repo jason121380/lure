@@ -90,7 +90,7 @@
     const bundle = bundles[role];
     const system = route === 'beautyos' ? meimate.store : meimate.mobile;
     const item = products[route];
-    const rate = item ? item.name + ' Solo 測試月費 ' + money(item.plans[0].monthly) :
+    const rate = item ? item.name + ' Solo 月費 ' + money(item.plans[0].monthly) :
       system.name + '，' + system.unit + '每月 ' + money(system.monthly);
     const context = {
       designer:'也要管理私訊、LINE 群組和預約，可選 ',
@@ -99,7 +99,7 @@
     };
     text('suggested-rate', rate);
     text('suggested-bundle', (route === 'meimate-c' ? '顧客搭配使用免費。' : '') + context[role] +
-      bundle.name + (role === 'ads' ? '（含 luredash Solo）。' : '，測試月費 ' + money(bundle.monthly) + '。'));
+      bundle.name + (role === 'ads' ? '（含 luredash Solo）。' : '，月費 ' + money(bundle.monthly) + '。'));
     const compare = byId('suggested-plan');
     compare.textContent = '查看 ' + bundle.name + ' →';
     compare.href = '../pricing/?role=' + role + '#recommendations';

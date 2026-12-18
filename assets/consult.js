@@ -49,7 +49,7 @@
     const bundle = product === 'bundle' && packages.find(p => p.id === plan);
     if (bundle) {
       const includes = bundle.products.map(id => products[id] ? id + ' Solo' : systems[id].name);
-      return request + bundle.name + ' ' + bundle.title + '（測試月費 ' + money(bundle.monthly) +
+      return request + bundle.name + ' ' + bundle.title + '（月費 ' + money(bundle.monthly) +
         '），包含 ' + includes.join('、') + '。請問試用條件、使用額度與正式報價？';
     }
     const item = products[product];
@@ -58,7 +58,7 @@
       const unit = (/^[a-z]/i.test(item.unit) ? ' ' : '') + item.unit;
       const quantity = tier.limit == null ? item.unit + '不限' :
         (tier.provisional ? '暫定 ' : '') + tier.limit + ' ' + item.counter + (tier.minimum ? '以上的' : '') + unit;
-      const rate = tier.monthly == null ? money(null) : '測試月費 ' + money(tier.monthly) + (tier.minimum ? ' 起' : '');
+      const rate = tier.monthly == null ? money(null) : '月費 ' + money(tier.monthly) + (tier.minimum ? ' 起' : '');
       return request + item.name + ' ' + tier.name + '（' + quantity + '，' + rate + '）。請協助確認使用額度與' +
         (trial ? '試用條件。' : '正式報價。');
     }
@@ -112,7 +112,7 @@
     <h2 id="consult-title" class="dialog-title">用 LINE 諮詢</h2>
     <p id="consult-guide">開啟 LINE 後確認訊息再送出</p>
     <div class="consult-choice">
-      <label for="consult-product">想試用的產品或方案<span>測試月費</span></label>
+      <label for="consult-product">想試用的產品或方案<span>月費</span></label>
       <select id="consult-product"><option value="">請顧問推薦</option></select>
     </div>
     <label for="consult-message">諮詢訊息<span>可自行修改</span></label>
