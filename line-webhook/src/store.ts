@@ -1,5 +1,5 @@
 // 狀態儲存：Postgres（DATABASE_URL）或記憶體（單元測試、未設定 DATABASE_URL）。
-// 只存 friend_code（HMAC），不存原始 userId。
+// 只存 friend_code（HMAC），不存原始 userId；例外是 oa_contacts，後台回覆顧客時要用 userId 推播。
 import postgres from "postgres";
 
 export type State = {
@@ -67,6 +67,9 @@ export interface Store {
   listOaMessages(limit: number): Promise<OaMessage[]>;
   /** 一位顧客的所有訊息，舊的在前。 */
   oaThread(code: string): Promise<OaMessage[]>;
+  /** 後台回覆要推播給顧客，所以記下 friend_code 對應的 LINE userId（只有後台用得到）。 */
+  saveContact(code: string, userId: string): Promise<void>;
+  contactUserId(code: string): Promise<string | null>;
   /** 官網流量：永久保留。 */
   addHit(h: Omit<Hit, "id" | "created_at">): Promise<void>;
   /** since 之後的瀏覽，舊的在前。 */
@@ -124,6 +127,11 @@ export const SCHEMA = [
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`,
   `CREATE INDEX IF NOT EXISTS oa_lulu_conversation_idx ON oa_lulu (conversation, id)`,
+  `CREATE TABLE IF NOT EXISTS oa_contacts (
+    friend_code TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`,
   `CREATE TABLE IF NOT EXISTS oa_messages (
     id BIGSERIAL PRIMARY KEY,
     friend_code TEXT NOT NULL,
@@ -156,6 +164,7 @@ export function memoryStore(): Store & { events: Map<string, number>; states: Ma
   const settings = new Map<string, string>();
   const lulu: LuluTurn[] = [];
   const oa: OaMessage[] = [];
+  const contacts = new Map<string, string>();
   const hits: Hit[] = [];
   const events = new Map<string, number>();
   const states = new Map<string, State>();
@@ -204,6 +213,8 @@ export function memoryStore(): Store & { events: Map<string, number>; states: Ma
     async addOaMessage(m) { oa.push({ ...m, id: oa.length + 1, created_at: new Date().toISOString() }); },
     async listOaMessages(limit) { return oa.slice().reverse().slice(0, limit); },
     async oaThread(code) { return oa.filter((m) => m.friend_code === code); },
+    async saveContact(code, userId) { contacts.set(code, userId); },
+    async contactUserId(code) { return contacts.get(code) ?? null; },
     async addHit(h) { hits.push({ ...h, id: hits.length + 1, created_at: new Date().toISOString() }); },
     async listHits(since) { return hits.filter((h) => h.created_at >= since); },
   };
@@ -313,6 +324,14 @@ export function postgresStore(url: string, opts: { max?: number } = {}): Store {
     async oaThread(code) {
       const rows = await sql`SELECT * FROM oa_messages WHERE friend_code = ${code} ORDER BY id`;
       return rows.map(oaRow);
+    },
+    async saveContact(code, userId) {
+      await sql`INSERT INTO oa_contacts (friend_code, user_id) VALUES (${code}, ${userId})
+        ON CONFLICT (friend_code) DO UPDATE SET user_id = EXCLUDED.user_id, updated_at = now()`;
+    },
+    async contactUserId(code) {
+      const rows = await sql`SELECT user_id FROM oa_contacts WHERE friend_code = ${code}`;
+      return rows[0]?.user_id ?? null;
     },
     async addHit(h) {
       await sql`INSERT INTO oa_hits (visitor, page, referrer, utm_source, utm_medium, utm_campaign, device)

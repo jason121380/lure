@@ -24,6 +24,15 @@ export function lineClient(token: string, fetchImpl: typeof fetch = fetch): Line
       });
       if (!r.ok) throw new Error("push " + r.status);
     },
+    async quota() {
+      const [a, b] = await Promise.all([
+        fetchImpl("https://api.line.me/v2/bot/message/quota", { headers }),
+        fetchImpl("https://api.line.me/v2/bot/message/quota/consumption", { headers }),
+      ]);
+      if (!a.ok || !b.ok) return null;
+      const q: any = await a.json(); const c: any = await b.json();
+      return { limit: q?.type === "limited" && typeof q.value === "number" ? q.value : null, used: Number(c?.totalUsage) || 0 };
+    },
     async groupName(groupId) {
       const r = await fetchImpl("https://api.line.me/v2/bot/group/" + encodeURIComponent(groupId) + "/summary", { headers });
       if (!r.ok) return null;

@@ -14,6 +14,8 @@ export type LineApi = {
   displayName?(userId: string): Promise<string | null>;
   groupName?(groupId: string): Promise<string | null>;
   groupMemberName?(groupId: string, userId: string): Promise<string | null>;
+  /** 本月訊息則數：limit 是上限（null＝沒有上限），used 是已用。 */
+  quota?(): Promise<{ limit: number | null; used: number } | null>;
 };
 export type Log = (event: string, fields?: Record<string, unknown>) => void;
 export type EventResult = { result: string; act?: string };

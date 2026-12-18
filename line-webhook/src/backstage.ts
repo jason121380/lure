@@ -6,6 +6,7 @@ import { LULU_MODELS, luluModel } from "./lulu";
 import { caseLabel, OA_CHAT, type Group } from "./notify";
 import type { GscResult, GscRow } from "./gsc";
 import type { CaseRow, Hit, LuluTurn, OaMessage, Store } from "./store";
+import type { LineApi } from "./handler";
 
 const COOKIE = "lure_bs";
 const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -23,7 +24,7 @@ const NAV: { path: string; label: string; also?: string[] }[] = [
 /** 收件夾的分頁：LINE（官方帳號）和官網 AI（Lulu）。 */
 const tabs = (on: "oa" | "lulu") => `<nav class="tabs" aria-label="收件夾分頁"><a class="tab${on === "oa" ? " on" : ""}" href="/backstage/oa">LINE</a><a class="tab${on === "lulu" ? " on" : ""}" href="/backstage/lulu">官網 AI</a></nav>`;
 
-export function createBackstage(opts: { password?: string; store: Store; notifier: Notifier; now?: () => number; gsc?: () => Promise<GscResult> }) {
+export function createBackstage(opts: { password?: string; store: Store; notifier: Notifier; now?: () => number; gsc?: () => Promise<GscResult>; line?: Pick<LineApi, "push" | "quota"> }) {
   const { password, store, notifier } = opts;
   const now = opts.now ?? (() => Date.now());
   const token = password ? crypto.createHmac("sha256", password).update("lure-backstage").digest("hex") : "";
@@ -73,6 +74,21 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
         const sent = await notifier.test().catch(() => 0);
         return back("/backstage/settings", sent ? `已傳送測試通知到 ${sent} 個群組。` : "沒有傳出測試通知：請先勾選推播群組並儲存。");
       }
+      const r = /^\/backstage\/oa\/(f_[0-9a-f]{20}|C[0-9a-f]{32})\/reply$/.exec(p);
+      if (r) {
+        const code = r[1];
+        const to = `/backstage/oa/${code}`;
+        const text = String((await req.formData()).get("text") ?? "").trim();
+        if (!text) return back(to, "沒有輸入內容。");
+        if (text.length > 2000) return back(to, "訊息太長，最多 2000 字。");
+        const target = code.startsWith("C") ? code : await store.contactUserId(code);
+        if (!target || !opts.line) return back(to, "這位顧客還不能從後台回覆，請到 LINE 官方帳號聊天回覆。");
+        try { await opts.line.push(target, [{ type: "text", text }]); }
+        catch { return back(to, "LINE 沒有送出（可能是本月訊息則數用完），請到 LINE 官方帳號聊天回覆。"); }
+        const name = (await store.oaThread(code)).reverse().find((m) => m.name)?.name ?? null;
+        await store.addOaMessage({ friend_code: code, name, direction: "out", text: "［真人］" + text });
+        return back(to, "已送出。");
+      }
       const m = /^\/backstage\/cases\/(\d+)$/.exec(p);
       if (m) {
         const status = String((await req.formData()).get("status")) === "done" ? "done" : "open";
@@ -102,7 +118,9 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       const code = thread?.[1] ?? all[0]?.friend_code ?? null;
       const ms = code ? await store.oaThread(code) : [];
       if (thread && !ms.length) return new Response("Not found", { status: 404 });
-      return html(shell(p, open, "收件夾", msg, tabs("oa") + oaInbox(all, code, ms, !!thread)));
+      const canReply = !!code && !!opts.line && (code.startsWith("C") || !!(await store.contactUserId(code)));
+      const quota = canReply ? await opts.line!.quota?.().catch(() => null) ?? null : null;
+      return html(shell(p, open, "收件夾", msg, tabs("oa") + oaInbox(all, code, ms, !!thread, { canReply, quota })));
     }
     if (p === "/backstage/settings") {
       const [groups, model] = await Promise.all([notifier.groups(), store.getSetting("lulu_model")]);
@@ -247,7 +265,7 @@ function gscSection(g: GscResult) {
 }
 
 /** LINE 對話收件夾：左邊是顧客和群組（最新的在上），右邊是選到的對話。 */
-function oaInbox(all: OaMessage[], selected: string | null, thread: OaMessage[], picked: boolean) {
+function oaInbox(all: OaMessage[], selected: string | null, thread: OaMessage[], picked: boolean, r: { canReply: boolean; quota: { limit: number | null; used: number } | null } = { canReply: false, quota: null }) {
   const byCode = new Map<string, OaMessage[]>();
   for (const m of all) (byCode.get(m.friend_code) ?? byCode.set(m.friend_code, []).get(m.friend_code)!).push(m);
   const isGroup = (code: string) => code.startsWith("C");
@@ -257,10 +275,21 @@ function oaInbox(all: OaMessage[], selected: string | null, thread: OaMessage[],
   const name = thread.length ? nameOf(thread.slice().reverse()) : "";
   const pane = thread.length ? `<header class="pane-head"><a class="back" href="/backstage/oa">←</a><b>${esc(name)}</b>
       ${isGroup(thread[0].friend_code) ? "" : `<a class="btn sm" href="${OA_CHAT}" target="_blank" rel="noopener">到 LINE 官方帳號聊天回覆</a>`}</header>
-    <div class="chat">${thread.map((m) => `<div class="bubble ${m.direction === "in" ? "bot" : "user"}">${esc(m.text)}<small>${esc(taipei(m.created_at))}</small></div>`).join("")}</div>`
+    <div class="chat">${thread.map((m) => `<div class="bubble ${m.direction === "in" ? "bot" : "user"}">${esc(m.text)}<small>${esc(taipei(m.created_at))}</small></div>`).join("")}</div>
+    ${replyBox(thread[0].friend_code, r.canReply, r.quota)}`
     : `<p class="muted">選一段對話。</p>`;
   if (!items) return `<p class="msg">還沒有對話紀錄。顧客傳訊息給官方帳號（@622mpcjb）之後，會出現在這裡。</p>`;
   return inbox(items, pane, picked) + ``;
+}
+
+/** 後台回覆框：用 LINE 推播送出，每則都算進官方帳號本月的訊息則數。 */
+function replyBox(code: string, canReply: boolean, quota: { limit: number | null; used: number } | null) {
+  if (!canReply) return `<p class="note">這位顧客還不能從後台回覆：回覆框上線後，顧客再傳一次訊息就可以。現在請到 LINE 官方帳號聊天回覆。</p>`;
+  const q = quota ? `本月訊息已用 ${quota.used.toLocaleString("en-US")}${quota.limit === null ? "（沒有上限）" : `／${quota.limit.toLocaleString("en-US")} 則`}。` : "";
+  return `<form class="reply" method="post" action="/backstage/oa/${code}/reply">
+    <textarea name="text" rows="3" maxlength="2000" required placeholder="輸入要回覆的訊息"></textarea>
+    <div class="reply-foot"><small>從官方帳號推播送出，每則會用掉 1 則本月訊息額度。${q}</small><button class="btn primary">送出</button></div>
+  </form>`;
 }
 
 function settings(groups: Group[], model: string) {
@@ -323,7 +352,7 @@ summary{cursor:pointer;font-weight:700;font-size:15px}details[open] summary{marg
 label input:not([type=checkbox]):not([type=radio]){font:inherit;display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card)}
 .scrim{display:none}
 .tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:9999px;background:var(--fill);color:var(--muted)}.tag.warn{background:var(--orange-bg);color:#b07a50}
-.chat{display:flex;flex-direction:column;gap:10px}
+.chat{display:flex;flex-direction:column;gap:10px}.reply{position:sticky;bottom:-20px;margin:16px 0 -20px;background:var(--card);border-top:1px solid var(--line,#eee);padding:14px 0 20px}.reply textarea{width:100%;box-sizing:border-box;font:inherit;font-size:14px;padding:10px 12px;border-radius:12px;border:1px solid #ddd;resize:vertical}.reply-foot{display:flex;align-items:center;gap:12px;margin-top:8px}.reply-foot small{color:#8a8a8a;font-size:12px}.reply-foot .btn{margin-left:auto;flex-shrink:0}
 .bubble{max-width:80%;padding:10px 14px;border-radius:16px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px}
 .bubble.user{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:5px}
 .bubble.bot{align-self:flex-start;background:var(--fill);border-bottom-left-radius:5px}

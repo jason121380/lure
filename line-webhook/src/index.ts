@@ -50,13 +50,16 @@ export async function main() {
         await store.addOaMessage({ ...m, name: names.get(groupId) ?? null, text: who ? who + "：" + m.text : m.text });
         return;
       }
-      if (!names.has(m.friend_code)) names.set(m.friend_code, (await line.displayName?.(userId)?.catch(() => null)) ?? null);
+      if (!names.has(m.friend_code)) {
+        names.set(m.friend_code, (await line.displayName?.(userId)?.catch(() => null)) ?? null);
+        if (/^U[0-9a-f]{32}$/.test(userId)) await store.saveContact(m.friend_code, userId).catch(() => {});
+      }
       await store.addOaMessage({ ...m, name: names.get(m.friend_code) ?? null });
     },
   });
   if (!env.BACKSTAGE_PASSWORD) log("warn_missing_env", { backstage: false });
   const gsc = createGsc({ credentials: env.GSC_CREDENTIALS, site: env.GSC_SITE, log });
-  const backstage = createBackstage({ password: env.BACKSTAGE_PASSWORD, store, notifier, gsc });
+  const backstage = createBackstage({ password: env.BACKSTAGE_PASSWORD, store, notifier, gsc, line });
   if (!env.ANTHROPIC_API_KEY) log("warn_missing_env", { anthropic: false });
   const luluModelNow = async () => luluModel(await store.getSetting("lulu_model"));
   const lulu = createLulu({
