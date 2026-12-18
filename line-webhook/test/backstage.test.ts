@@ -24,7 +24,7 @@ function setup(o: { failPush?: boolean; failRecord?: boolean } = {}) {
     async groupName(id: string) { return id === GROUP ? "lure 業務群" : "陌生群組"; },
   };
   const notifier = createNotifier({ store, line, now: () => t });
-  const handle = createHandler({ store, line, salt: "s", screens: createScreens(DEFAULT_BASE), onCase: notifier.onCase, onGroup: notifier.onGroup,
+  const handle = createHandler({ store, line, salt: "s", screens: createScreens(DEFAULT_BASE), onCase: notifier.onCase, onRepeat: notifier.onRepeat, onGroup: notifier.onGroup,
     record: async ({ userId: _u, groupId: _g, ...m }) => { if (o.failRecord) throw new Error("db down"); await store.addOaMessage({ ...m, name: await line.displayName() }); } });
   let n = 0;
   const ev = (source: any, text: string) => handle({ type: "message", webhookEventId: "e" + ++n, replyToken: "r" + n, mode: "active", source, message: { type: "text", text } });
@@ -248,5 +248,43 @@ describe("LINE 對話紀錄", () => {
     expect(list).toContain("官方帳號加入的群組");
     expect(list).toMatch(/所有顧客<\/span><b>0</);
     expect(await (await c.backstage(req("/backstage/oa/" + GROUP, { headers }))).text()).toContain("大家好");
+  });
+});
+
+describe("顧客再次催促", () => {
+  const HUMAN = "真人";
+  const req = (path: string, init: RequestInit = {}) => new Request("http://x" + path, init);
+
+  test("同一件事還沒處理、顧客隔了一段時間再按「找真人」：不建新詢問，但原詢問標出催促，群組再收到一次通知", async () => {
+    const c = setup();
+    await c.join();
+    await c.notifier.setTargets([GROUP]);
+    await c.customer(HUMAN);
+    expect(c.store.cases).toHaveLength(1);
+    expect(c.pushes).toHaveLength(1);
+    c.store.cases[0].created_at = new Date(Date.now() - 2 * 3600_000).toISOString(); // 兩小時前按的
+
+    await c.customer(HUMAN);
+    expect(c.store.cases).toHaveLength(1);
+    expect(c.store.cases[0].pings).toBe(1);
+    expect(c.pushes).toHaveLength(2);
+    expect(c.pushes[1].text).toContain("顧客再次催促");
+    expect(c.pushes[1].text).toContain(`https://chat.line.biz/U5f4693af9b10f97be975a5df9e0d99ba/chat/${USER}`);
+
+    const login = await c.backstage(req("/backstage/login", { method: "POST", body: new URLSearchParams({ password: PASSWORD }), headers: { "content-type": "application/x-www-form-urlencoded" } }));
+    const page = await (await c.backstage(req("/backstage", { headers: { cookie: login.headers.get("set-cookie")!.split(";")[0] } }))).text();
+    expect(page).toContain("再次催促");
+  });
+
+  test("10 分鐘內連按好幾次：只記次數，不再洗版通知", async () => {
+    const c = setup();
+    await c.join();
+    await c.notifier.setTargets([GROUP]);
+    await c.customer(HUMAN);
+    await c.customer(HUMAN);
+    await c.customer(HUMAN);
+    expect(c.store.cases).toHaveLength(1);
+    expect(c.store.cases[0].pings).toBe(2);
+    expect(c.pushes).toHaveLength(1);
   });
 });

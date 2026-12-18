@@ -23,6 +23,9 @@ export type CaseRow = {
   status: string;
   created_at: string;
   display_name?: string | null;
+  /** 顧客對同一件事再按一次（催促）的最後時間和次數。 */
+  pinged_at?: string | null;
+  pings?: number;
 };
 
 /** 官網 Lulu 的一問一答。conversation 是瀏覽器產生的隨機 id，用來把同一段對話串起來。 */
@@ -48,6 +51,8 @@ export interface Store {
   listCases(limit: number): Promise<CaseRow[]>;
   setCaseStatus(id: number, status: "open" | "done"): Promise<void>;
   setCaseName(id: number, name: string): Promise<void>;
+  /** 顧客再次催促：記下時間、次數加 1，回傳更新後的案件。 */
+  pingCase(id: number): Promise<CaseRow>;
   getSetting(key: string): Promise<string | null>;
   setSetting(key: string, value: string | null): Promise<void>;
   /** Lulu 對話紀錄：永久保留（使用者決定）。 */
@@ -101,6 +106,8 @@ export const SCHEMA = [
   )`,
   `CREATE INDEX IF NOT EXISTS oa_cases_open_idx ON oa_cases (friend_code, intent) WHERE status = 'open'`,
   `ALTER TABLE oa_cases ADD COLUMN IF NOT EXISTS display_name TEXT`,
+  `ALTER TABLE oa_cases ADD COLUMN IF NOT EXISTS pinged_at TIMESTAMPTZ`,
+  `ALTER TABLE oa_cases ADD COLUMN IF NOT EXISTS pings INT NOT NULL DEFAULT 0`,
   `CREATE TABLE IF NOT EXISTS oa_settings (
     key TEXT PRIMARY KEY,
     value TEXT NOT NULL,
@@ -140,6 +147,7 @@ export const SCHEMA = [
   `CREATE INDEX IF NOT EXISTS oa_hits_created_idx ON oa_hits (created_at)`,
 ];
 
+const caseRow = (r: any): CaseRow => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString(), pinged_at: r.pinged_at ? new Date(r.pinged_at).toISOString() : null, pings: Number(r.pings ?? 0) });
 const luluRow = (r: any): LuluTurn => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() });
 const oaRow = (r: any): OaMessage => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() });
 const hitRow = (r: any): Hit => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() });
@@ -183,6 +191,11 @@ export function memoryStore(): Store & { events: Map<string, number>; states: Ma
     async listCases(limit) { return cases.slice().reverse().slice(0, limit); },
     async setCaseStatus(id, status) { const c = cases.find((x) => x.id === id); if (c) c.status = status; },
     async setCaseName(id, name) { const c = cases.find((x) => x.id === id); if (c) c.display_name = name; },
+    async pingCase(id) {
+      const c = cases.find((x) => x.id === id)!;
+      c.pinged_at = new Date().toISOString(); c.pings = (c.pings ?? 0) + 1;
+      return { ...c };
+    },
     async getSetting(key) { return settings.get(key) ?? null; },
     async setSetting(key, value) { if (value === null) settings.delete(key); else settings.set(key, value); },
     async addLuluTurn(t) { lulu.push({ ...t, id: lulu.length + 1, created_at: new Date().toISOString() }); },
@@ -250,21 +263,25 @@ export function postgresStore(url: string, opts: { max?: number } = {}): Store {
       const rows = plan === null
         ? await sql`SELECT * FROM oa_cases WHERE friend_code = ${code} AND intent = ${intent} AND plan IS NULL AND status = 'open' LIMIT 1`
         : await sql`SELECT * FROM oa_cases WHERE friend_code = ${code} AND intent = ${intent} AND plan = ${plan} AND status = 'open' LIMIT 1`;
-      return rows.length ? ({ ...rows[0], id: Number(rows[0].id) } as any) : null;
+      return rows.length ? caseRow(rows[0]) : null;
     },
     async createCase(c) {
       const rows = await sql`
         INSERT INTO oa_cases (friend_code, intent, plan, category, summary)
         VALUES (${c.friend_code}, ${c.intent}, ${c.plan ?? null}, ${c.category ?? null}, ${sql.json(c.summary ?? {})})
         RETURNING *`;
-      return { ...rows[0], id: Number(rows[0].id) } as any;
+      return caseRow(rows[0]);
     },
     async listCases(limit) {
       const rows = await sql`SELECT * FROM oa_cases ORDER BY id DESC LIMIT ${limit}`;
-      return rows.map((r: any) => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() }));
+      return rows.map(caseRow);
     },
     async setCaseStatus(id, status) { await sql`UPDATE oa_cases SET status = ${status} WHERE id = ${id}`; },
     async setCaseName(id, name) { await sql`UPDATE oa_cases SET display_name = ${name} WHERE id = ${id}`; },
+    async pingCase(id) {
+      const rows = await sql`UPDATE oa_cases SET pinged_at = NOW(), pings = pings + 1 WHERE id = ${id} RETURNING *`;
+      return caseRow(rows[0]);
+    },
     async getSetting(key) {
       const rows = await sql`SELECT value FROM oa_settings WHERE key = ${key}`;
       return rows.length ? String(rows[0].value) : null;

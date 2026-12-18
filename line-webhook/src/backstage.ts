@@ -131,7 +131,7 @@ function inquiries(cases: CaseRow[], now: number) {
   const open = cases.filter((c) => c.status === "open");
   const week = cases.filter((c) => now - Date.parse(c.created_at) < 7 * 86400_000).length;
   const rows = (list: CaseRow[]) => list.map((c) => `<tr class="${c.status}">
-      <td>#${c.id}</td><td>${esc(taipei(c.created_at))}</td><td>${esc(caseLabel(c))}</td>
+      <td>#${c.id}</td><td>${esc(taipei(c.created_at))}</td><td>${esc(caseLabel(c))}${c.pinged_at ? ` <span class="tag warn">再次催促 ${esc(taipei(c.pinged_at))}${(c.pings ?? 0) > 1 ? `（${c.pings} 次）` : ""}</span>` : ""}</td>
       <td>${esc(c.display_name ?? "—")}</td><td>${esc(c.summary?.source ?? (c.summary?.category ? "健檢：" + c.summary.category : "LINE"))}</td>
       <td class="act"><form method="post" action="/backstage/cases/${c.id}"><input type="hidden" name="status" value="${c.status === "open" ? "done" : "open"}">
       <button class="btn sm${c.status === "open" ? " primary" : ""}">${c.status === "open" ? "標記已處理" : "重新打開"}</button></form></td></tr>`).join("");

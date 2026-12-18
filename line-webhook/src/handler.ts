@@ -30,6 +30,7 @@ const HUMAN_WORDS = new Set(["真人", "聯繫客服", "我想聯繫客服"]);
 /** 官網的 LINE 草稿結尾會帶「（來源代碼：頁面/按鈕）」。 */
 const WEB_SOURCE = /來源代碼[：:]\s*([A-Za-z0-9/_-]{1,60})/;
 const STACK_MAX = 15;
+const REPEAT_GAP = 10 * 60_000;
 const QUOTE_KEYS = ["service", "goal", "budget", "timeline"];
 const CUSTOM_MAX = 100;
 
@@ -44,6 +45,8 @@ export function createHandler(opts: {
   store: Store; line: LineApi; salt: string; screens: Screens; sendFollowWelcome?: boolean; log?: Log;
   /** 新案件建立後呼叫（通知員工群組）。失敗不影響回覆顧客。 */
   onCase?: (c: CaseRow, userId: string) => Promise<void>;
+  /** 顧客對還沒處理的同一件事再按一次（催促）。距離上次聯絡不到 10 分鐘就不呼叫，避免洗版。 */
+  onRepeat?: (c: CaseRow, userId: string) => Promise<void>;
   /** 群組事件（記下官方帳號在哪些群組）。 */
   onGroup?: (ev: any) => Promise<EventResult>;
   /** 對話紀錄（後台「OA 對話」）。失敗不影響回覆顧客。 */
@@ -112,7 +115,14 @@ export function createHandler(opts: {
   async function handoff(s: State, userId: string, intent: string, o: { plan?: string | null; category?: string | null; summary?: Record<string, any> } = {}): Promise<Msg[]> {
     const plan = o.plan ?? null;
     try {
-      if (await store.findOpenCase(s.friend_code, intent, plan)) return V.handoff("pending");
+      const open = await store.findOpenCase(s.friend_code, intent, plan);
+      if (open) {
+        const last = open.pinged_at ?? open.created_at;
+        const c = await store.pingCase(open.id);
+        const gap = Date.parse(c.pinged_at!) - Date.parse(last);
+        if (opts.onRepeat && gap >= REPEAT_GAP) await opts.onRepeat(c, userId).catch((e: any) => log("notify_failed", { err: String(e?.message ?? e).slice(0, 120) }));
+        return V.handoff("pending");
+      }
       const created = await store.createCase({ friend_code: s.friend_code, intent, plan, category: o.category ?? null, summary: o.summary ?? {} });
       s.handed_off = true;
       if (opts.onCase) await opts.onCase(created, userId).catch((e: any) => log("notify_failed", { err: String(e?.message ?? e).slice(0, 120) }));
