@@ -30,7 +30,12 @@ const button = (label: string, uri: string, primary = false) => ({
 });
 
 /** 員工群組的通知卡片（Flex）。altText 是不支援 Flex 時（例如通知列預覽）看到的文字。 */
-export function notifyFlex(c: CaseRow, name: string | null, base = DEFAULT_BASE) {
+/** OA Manager 裡這位顧客的對話框。拿不到官方帳號 id 或顧客 id 時，開收件夾。 */
+export function chatUrl(botUserId: string | null, userId: string | null): string {
+  return botUserId && userId && /^U[0-9a-f]{32}$/.test(userId) ? `${OA_CHAT}${botUserId}/chat/${userId}` : OA_CHAT;
+}
+
+export function notifyFlex(c: CaseRow, name: string | null, base = DEFAULT_BASE, reply = OA_CHAT) {
   const time = new Date(c.created_at).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false, month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
   return {
     type: "flex", altText: `新詢問 #${c.id}：${caseLabel(c)}｜${name ?? "顧客"}`.slice(0, 400),
@@ -49,7 +54,7 @@ export function notifyFlex(c: CaseRow, name: string | null, base = DEFAULT_BASE)
         row("時間", time),
       ] },
       footer: { type: "box", layout: "vertical", spacing: "sm", contents: [
-        button("回覆顧客", OA_CHAT, true),
+        button("回覆顧客", reply, true),
         button("打開後台", base + "/backstage"),
       ] },
     },
@@ -68,6 +73,7 @@ export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; n
     await store.setSetting("groups", JSON.stringify(Object.fromEntries(list.map((g) => [g.id, g]))));
   }
 
+  let botId: string | null = null;
   async function pushAll(message: any): Promise<number> {
     const targets = (await groups()).filter((g) => g.notify);
     if (!line.push) return 0;
@@ -82,7 +88,9 @@ export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; n
   async function onCase(c: CaseRow, userId: string) {
     const name = (await line.displayName?.(userId).catch(() => null)) ?? null;
     if (name) await store.setCaseName(c.id, name);
-    const sent = await pushAll(notifyFlex(c, name, opts.base));
+    let bot = botId;
+    if (!bot) bot = botId = (await line.botUserId?.().catch(() => null)) ?? null;
+    const sent = await pushAll(notifyFlex(c, name, opts.base, chatUrl(bot, userId)));
     if (sent) log("notified", { case: c.id, intent: c.intent, groups: sent });
   }
 
