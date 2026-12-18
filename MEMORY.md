@@ -53,3 +53,4 @@
 - `directory/` 刻意不列在選單上。
 - **2026-12-18**：使用者決定官網做多語系（英、日、韓、越），用靜態翻譯頁、全站 36 頁、價格加當地幣別約略金額、LINE bot 維持中文、Lulu 用訪客語言回答。計畫在 `I18N.md`，還沒開始實作。
 - **2026-12-18**：正式網址改成 `https://www.lure.com.tw/`（canonical、sitemap、OG、JSON-LD、robots.txt）。原因：沒有 www 的 `lure.com.tw` 由網域商的轉址服務提供（AWS IP 15.197.225.128／3.33.251.168），只把首頁轉到 www，其他路徑都是 404。Lulu 的 CORS 仍接受兩個網址。待辦（使用者）：在 Google Search Console 重新提交 sitemap；可在網域商把轉址改成「保留路徑」轉到 www。
+- **2026-12-18**：Caddyfile 加 301：`/service-plans.html` → `/pricing/`、`/services`(`/`) → `/marketing/`（保留網址參數），取代原本的 JavaScript 轉址，讓搜尋排名跟著轉移。也加了 `lure.com.tw`（不帶 www）→ `https://www.lure.com.tw{同路徑}` 的 301，只在不帶 www 的網域接到 Railway 網站服務時才會生效；目前不帶 www 的網域仍由 GoDaddy 轉址（只轉首頁）。定價頁把舊錨點 #ai-system、#digital-marketing、#consulting 轉到 #products、#services。
