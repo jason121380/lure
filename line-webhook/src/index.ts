@@ -39,7 +39,7 @@ export async function main() {
   const names = new Map<string, string | null>();
   const handleEvent = createHandler({
     store, line, salt, screens: createScreens(base), sendFollowWelcome, log,
-    onCase: notifier.onCase, onGroup: notifier.onGroup,
+    onCase: notifier.onCase, onRepeat: notifier.onRepeat, onGroup: notifier.onGroup,
     record: async ({ userId, groupId, ...m }) => {
       if (groupId) {
         // 群組：名稱是群組名稱，文字前面加上發言人。
