@@ -22,6 +22,7 @@ export type CaseRow = {
   summary: Record<string, any>;
   status: string;
   created_at: string;
+  display_name?: string | null;
 };
 
 export interface Store {
@@ -34,6 +35,12 @@ export interface Store {
   saveState(s: State): Promise<void>;
   findOpenCase(code: string, intent: string, plan: string | null): Promise<CaseRow | null>;
   createCase(c: { friend_code: string; intent: string; plan?: string | null; category?: string | null; summary?: Record<string, any> }): Promise<CaseRow>;
+  /** 後台：最新的案件在前。 */
+  listCases(limit: number): Promise<CaseRow[]>;
+  setCaseStatus(id: number, status: "open" | "done"): Promise<void>;
+  setCaseName(id: number, name: string): Promise<void>;
+  getSetting(key: string): Promise<string | null>;
+  setSetting(key: string, value: string | null): Promise<void>;
   close?(): Promise<void>;
 }
 
@@ -68,15 +75,22 @@ export const SCHEMA = [
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`,
   `CREATE INDEX IF NOT EXISTS oa_cases_open_idx ON oa_cases (friend_code, intent) WHERE status = 'open'`,
+  `ALTER TABLE oa_cases ADD COLUMN IF NOT EXISTS display_name TEXT`,
+  `CREATE TABLE IF NOT EXISTS oa_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`,
 ];
 
-export function memoryStore(): Store & { events: Map<string, number>; states: Map<string, State>; cases: CaseRow[] } {
+export function memoryStore(): Store & { events: Map<string, number>; states: Map<string, State>; cases: CaseRow[]; settings: Map<string, string> } {
+  const settings = new Map<string, string>();
   const events = new Map<string, number>();
   const states = new Map<string, State>();
   const cases: CaseRow[] = [];
   return {
     kind: "memory",
-    events, states, cases,
+    events, states, cases, settings,
     async init() {},
     async ping() { return true; },
     async markEvent(id) {
@@ -102,6 +116,11 @@ export function memoryStore(): Store & { events: Map<string, number>; states: Ma
       cases.push(row);
       return row;
     },
+    async listCases(limit) { return cases.slice().reverse().slice(0, limit); },
+    async setCaseStatus(id, status) { const c = cases.find((x) => x.id === id); if (c) c.status = status; },
+    async setCaseName(id, name) { const c = cases.find((x) => x.id === id); if (c) c.display_name = name; },
+    async getSetting(key) { return settings.get(key) ?? null; },
+    async setSetting(key, value) { if (value === null) settings.delete(key); else settings.set(key, value); },
   };
 }
 
@@ -167,6 +186,21 @@ export function postgresStore(url: string, opts: { max?: number } = {}): Store {
         VALUES (${c.friend_code}, ${c.intent}, ${c.plan ?? null}, ${c.category ?? null}, ${sql.json(c.summary ?? {})})
         RETURNING *`;
       return { ...rows[0], id: Number(rows[0].id) } as any;
+    },
+    async listCases(limit) {
+      const rows = await sql`SELECT * FROM oa_cases ORDER BY id DESC LIMIT ${limit}`;
+      return rows.map((r: any) => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() }));
+    },
+    async setCaseStatus(id, status) { await sql`UPDATE oa_cases SET status = ${status} WHERE id = ${id}`; },
+    async setCaseName(id, name) { await sql`UPDATE oa_cases SET display_name = ${name} WHERE id = ${id}`; },
+    async getSetting(key) {
+      const rows = await sql`SELECT value FROM oa_settings WHERE key = ${key}`;
+      return rows.length ? String(rows[0].value) : null;
+    },
+    async setSetting(key, value) {
+      if (value === null) await sql`DELETE FROM oa_settings WHERE key = ${key}`;
+      else await sql`INSERT INTO oa_settings (key, value) VALUES (${key}, ${value})
+        ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = NOW()`;
     },
     async close() { await sql.end({ timeout: 5 }); },
   };

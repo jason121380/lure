@@ -1,4 +1,4 @@
-// HTTP 路由：/healthz、/assets/*、/lulu、/webhook。
+// HTTP 路由：/healthz、/assets/*、/lulu、/backstage、/webhook。
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -38,6 +38,7 @@ const json = (status: number, body: unknown) =>
 export function createFetch(opts: {
   secret?: string; store: Store; handleEvent: (ev: any) => Promise<EventResult>; log?: Log; maxBody?: number;
   lulu?: (req: Request) => Promise<Response>;
+  backstage?: (req: Request) => Promise<Response>;
 }) {
   const log: Log = opts.log ?? (() => {});
   const maxBody = opts.maxBody ?? 1024 * 1024;
@@ -58,6 +59,7 @@ export function createFetch(opts: {
         headers: { "content-type": "image/png", "cache-control": "public, max-age=86400", "content-length": String(body.byteLength) },
       });
     }
+    if ((p === "/backstage" || p.startsWith("/backstage/")) && opts.backstage) return opts.backstage(req);
     if (p === "/lulu" && opts.lulu && (req.method === "POST" || req.method === "OPTIONS")) return opts.lulu(req);
     if (req.method !== "POST" || (p !== "/webhook" && p !== "/")) return json(404, { ok: false });
     const raw = new Uint8Array(await req.arrayBuffer());

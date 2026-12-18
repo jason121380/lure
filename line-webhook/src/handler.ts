@@ -3,12 +3,14 @@ import crypto from "node:crypto";
 import { AUDIT_KEYS, checkAnswer, computeAudit, parseNumber, type AuditInput } from "./audit";
 import { parsePostback, type Postback } from "./postback";
 import { COPY, PLAN_NAMES, type Screens } from "./screens";
-import { emptyState, type State, type Store } from "./store";
+import { emptyState, type CaseRow, type State, type Store } from "./store";
 import type { Msg } from "./flex";
 
 export type LineApi = {
   reply(replyToken: string, messages: Msg[]): Promise<void>;
   loading(chatId: string, seconds?: number): Promise<void>;
+  push?(to: string, messages: Msg[]): Promise<void>;
+  displayName?(userId: string): Promise<string | null>;
 };
 export type Log = (event: string, fields?: Record<string, unknown>) => void;
 export type EventResult = { result: string; act?: string };
@@ -23,6 +25,8 @@ type Desc = { k: string; [p: string]: any };
 const WEBSITE_TRIAL = /^您好[，,]\s*我想申請試用/;
 const EXPLICIT_BUY = /^(我想|我要|想要|我)(直接)?訂閱/;
 const HUMAN_WORDS = new Set(["真人", "聯繫客服", "我想聯繫客服"]);
+/** 官網的 LINE 草稿結尾會帶「（來源代碼：頁面/按鈕）」。 */
+const WEB_SOURCE = /來源代碼[：:]\s*([A-Za-z0-9/_-]{1,60})/;
 const STACK_MAX = 15;
 const QUOTE_KEYS = ["service", "goal", "budget", "timeline"];
 const CUSTOM_MAX = 100;
@@ -36,6 +40,10 @@ const FEATURE_KEY: Record<string, string> = {
 
 export function createHandler(opts: {
   store: Store; line: LineApi; salt: string; screens: Screens; sendFollowWelcome?: boolean; log?: Log;
+  /** 新案件建立後呼叫（通知員工群組）。失敗不影響回覆顧客。 */
+  onCase?: (c: CaseRow, userId: string) => Promise<void>;
+  /** 群組裡的訊息（綁定通知群組）。 */
+  onGroup?: (ev: any) => Promise<EventResult>;
 }) {
   const { store, line, salt, screens: V } = opts;
   const log: Log = opts.log ?? (() => {});
@@ -97,13 +105,14 @@ export function createHandler(opts: {
     return render(d, s);
   }
 
-  async function handoff(s: State, intent: string, o: { plan?: string | null; category?: string | null; summary?: Record<string, any> } = {}): Promise<Msg[]> {
+  async function handoff(s: State, userId: string, intent: string, o: { plan?: string | null; category?: string | null; summary?: Record<string, any> } = {}): Promise<Msg[]> {
     const plan = o.plan ?? null;
     try {
       if (await store.findOpenCase(s.friend_code, intent, plan)) return V.handoff("pending");
-      await store.createCase({ friend_code: s.friend_code, intent, plan, category: o.category ?? null, summary: o.summary ?? {} });
+      const created = await store.createCase({ friend_code: s.friend_code, intent, plan, category: o.category ?? null, summary: o.summary ?? {} });
       s.handed_off = true;
-      const kind = intent === "trial" || intent === "buy" || intent === "human" ? intent : "ticket";
+      if (opts.onCase) await opts.onCase(created, userId).catch((e: any) => log("notify_failed", { err: String(e?.message ?? e).slice(0, 120) }));
+      const kind = intent === "trial" || intent === "buy" || intent === "human" ? intent : intent === "inquiry" ? "human" : "ticket";
       const name = plan === "website" ? "官網選定的方案" : plan ? PLAN_NAMES[plan] ?? plan : undefined;
       return V.handoff(kind as any, name);
     } catch (e: any) {
@@ -166,8 +175,8 @@ export function createHandler(opts: {
       switch (pb.act) {
         case "tab": return null;
         case "guide": return go({ k: "guide", tab });
-        case "trial": case "buy": return handoff(s, pb.act, { plan: pb.plan });
-        case "ticket": return handoff(s, "ticket");
+        case "trial": case "buy": return handoff(s, userId, pb.act, { plan: pb.plan });
+        case "ticket": return handoff(s, userId, "ticket");
         case "audit": return go({ k: "audit_intro" });
         case "grow": return go({ k: "grow" });
         case "shop": return go({ k: "shop" });
@@ -196,7 +205,7 @@ export function createHandler(opts: {
         if (!prev) return go({ k: "guide", tab: "home" });
         return show(prev, s, false);
       }
-      case "human": case "handoff": return handoff(s, "human");
+      case "human": case "handoff": return handoff(s, userId, "human");
       case "stop": return stop(s);
       case "profile":
         s.segment = pb.seg!;
@@ -214,7 +223,7 @@ export function createHandler(opts: {
         const category = s.answers.audit_insight;
         if (!category) return go({ k: "audit_intro" });
         // 只存建議類別，不存原始數字或分數
-        return handoff(s, "audit", { category, summary: { category } });
+        return handoff(s, userId, "audit", { category, summary: { category } });
       }
       case "audit_share_no":
         delete s.answers.audit_insight;
@@ -226,12 +235,12 @@ export function createHandler(opts: {
       case "apply":
         if (!pb.plan) return go({ k: "prices" });
         return go({ k: "apply", plan: pb.plan, tab: pb.tab ?? "home" });
-      case "trial": case "buy": return handoff(s, pb.act, { plan: pb.plan });
+      case "trial": case "buy": return handoff(s, userId, pb.act, { plan: pb.plan });
       case "ticket": {
         const confirmed = pb.confirm && s.answers.quote && QUOTE_KEYS.every((k) => s.answers.quote[k] !== undefined);
         if (pb.confirm && !confirmed) return go({ k: "quote_intro" });
         const summary = confirmed ? quoteSummaryFields(s) : {};
-        const out = await handoff(s, "ticket", { category: confirmed ? summary.service : null, summary });
+        const out = await handoff(s, userId, "ticket", { category: confirmed ? summary.service : null, summary });
         if (confirmed && s.handed_off) { s.flow = null; s.step = null; }
         return out;
       }
@@ -282,10 +291,13 @@ export function createHandler(opts: {
       await line.loading(userId).catch(() => {});
       return { act: t === "價格" ? "kw_prices" : "kw_trial", msgs: withText(t, show({ k: "prices" }, s)) };
     }
-    if (HUMAN_WORDS.has(t)) return { act: "kw_human", msgs: await handoff(s, "human") };
+    if (HUMAN_WORDS.has(t)) return { act: "kw_human", msgs: await handoff(s, userId, "human") };
     if (t === "停止") return { act: "kw_stop", msgs: stop(s) };
-    if (WEBSITE_TRIAL.test(t)) return { act: "web_trial", msgs: await handoff(s, "trial", { plan: "website" }) };
-    if (EXPLICIT_BUY.test(t)) return { act: "web_buy", msgs: await handoff(s, "buy", { plan: "website" }) };
+    const source = WEB_SOURCE.exec(t)?.[1];
+    const web = source ? { source } : {};
+    if (WEBSITE_TRIAL.test(t)) return { act: "web_trial", msgs: await handoff(s, userId, "trial", { plan: "website", summary: web }) };
+    if (EXPLICIT_BUY.test(t)) return { act: "web_buy", msgs: await handoff(s, userId, "buy", { plan: "website", summary: web }) };
+    if (source) return { act: "web_inquiry", msgs: await handoff(s, userId, "inquiry", { summary: web }) };
 
     if (s.flow === "audit" && s.step && s.step >= 1 && s.step <= 5) {
       return { act: "audit_input", msgs: await auditAnswer(s, parseNumber(t), userId) };
@@ -306,6 +318,7 @@ export function createHandler(opts: {
   }
 
   return async function handleEvent(ev: any): Promise<EventResult> {
+    if (ev?.source?.type === "group" && opts.onGroup) return opts.onGroup(ev);
     if (ev?.source?.type !== "user" || !ev.source.userId) return { result: "ignored-source" };
     if (ev.mode && ev.mode !== "active") return { result: "ignored-standby" };
     if (!ev.webhookEventId) return { result: "ignored-noid" };
