@@ -1,0 +1,44 @@
+# CLAUDE.md
+
+給 AI agent 的工作規則。先讀 `README.md`，了解架構。風格規則在 `STYLE.md`，背景與決策在 `MEMORY.md`。
+
+## 網站是什麼
+
+- 純靜態 HTML/CSS/原生 JS，沒有 build step。HTML 檔就是上線的檔案。
+- 部署在 Railway，部署 main 分支。不要直接推送到 main，用 PR。
+
+## 一定要遵守的規則
+
+1. **價格的唯一來源是 `assets/subscriptions.js`。**
+   不要直接改 HTML 裡的價格、方案上限或「暫定」之類的標記。
+   改 `assets/subscriptions.js`，再執行 `node scripts/sync-subscriptions.cjs`。
+2. **不在 catalog 裡的文案寫在產生器裡。**
+   例如定價頁的方案說明，寫在 `scripts/pricing-page.cjs`。
+   HTML 裡由產生器輸出的區塊，不要手動改，否則下次 sync 會被蓋掉。
+3. **改了頁面，就更新 sitemap**：`node scripts/sitemap.cjs`。
+4. **commit 前，跑完所有檢查**：
+
+```bash
+node scripts/sync-subscriptions.cjs --check && node scripts/subscriptions.test.cjs && node scripts/site.test.cjs && node scripts/funnel.test.cjs
+```
+
+5. **不要加 framework、bundler 或 npm 依賴。** 網站刻意保持零依賴。
+6. **網站上的文案一律用繁體中文。**
+
+## 測試在檢查什麼
+
+- `subscriptions.test.cjs`：價格 catalog 的規則。
+- `site.test.cjs`：沒有壞掉的連結、sitemap 正確、title 和 description 的長度、OG、結構化資料、標題層級、footer 的地址和電話。
+- `funnel.test.cjs`（需要 Playwright）：訪客走到 LINE 詢問的路徑、LINE 草稿裡的來源代碼、UTM 歸因、404 頁、首頁延後載入 logo。
+
+## 新增頁面時
+
+1. 照現有頁面的結構寫：`<head>` 的 meta、OG、JSON-LD、breadcrumb、footer。
+2. OG 圖片放在 `assets/og/`。
+3. 如果頁面有價格，就接進 `scripts/sync-subscriptions.cjs`。
+4. 執行 `node scripts/sitemap.cjs`，再跑測試。
+
+## Commit 訊息
+
+- 用英文，一行，祈使句，寫出讀者看得到的結果。
+- 範例：`Remove the provisional label from the lurebot Solo LINE group limit`

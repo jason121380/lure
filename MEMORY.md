@@ -1,0 +1,35 @@
+# MEMORY
+
+這個專案已確認的事實與決策。新的決策寫在最上面。
+
+## 決策紀錄
+
+- **2026-12-18**：移除 lurebot Solo 方案「3 個 LINE 群組」的「暫定」字樣。
+  - 做法：刪除 `assets/subscriptions.js` 裡的 `provisional = true`。
+  - 定價頁的說明改成「開通前請確認可用群組和自動回覆範圍。」（寫在 `scripts/pricing-page.cjs`）
+- **2026-12-18**：確認網站部署在 Railway，不是 GitHub Pages。
+- 免費健檢的結果用 LINE 傳出。LINE 訊息會帶上來源代碼（頁面和按鈕），用來追蹤詢問的來源。
+- 首頁的區塊名稱是「合作客戶」。Lulu 按鈕是圓形的。
+
+## 目前的價格（測試月費）
+
+| 產品 | Solo 起價 | 計費單位 |
+|---|---|---|
+| lurechat | NT$1,490 | Facebook 粉專 |
+| lurebot | NT$1,490 | LINE 群組（Solo 3 個） |
+| lurebiz | NT$1,990 | Google 商家 |
+| luredash | NT$1,990 | Meta 廣告帳戶 |
+| meimate 手機端 | NT$680 | 每位設計師 |
+| meimate 店家端 | NT$1,980 | 每間門市 |
+| meimate 顧客端 | 免費 | — |
+| Designer Pro / Store Pro | NT$2,990 / NT$3,290 | 組合方案 |
+
+確切的數字一律以 `assets/subscriptions.js` 為準。這張表只是摘要，可能會過期。
+
+## 背景
+
+- 目標客群：個人設計師、店長和門市管理者、廣告主、連鎖企業。
+- LINE 官方帳號：`@622mpcjb`（`assets/consult.js`）。
+- `style.css`、`styles.css`、`script.js`、`main.js` 看起來是舊檔案，但還有頁面引用它們。不要刪除。
+- `service-plans.html` 沒有其他檔案連到它。刪除前先確認舊連結是否還需要它。
+- `directory/` 刻意不列在選單上。
