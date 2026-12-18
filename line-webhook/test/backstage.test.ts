@@ -390,3 +390,37 @@ describe("潛在客戶的看對話按鈕", () => {
     expect(thread).toContain("代理商方案");
   });
 });
+
+describe("通知卡片的打開後台", () => {
+  // 業務在 LINE 群組按「打開後台」，要直接看到這位顧客的對話；網址要是服務現在的網址，不是舊網域。
+  test("連到這位顧客的對話，用傳入的網址", async () => {
+    const { notifyFlex } = await import("../src/notify");
+    const card = notifyFlex({ id: 4, friend_code: "f_0123456789abcdef0123", intent: "trial", plan: "lurebot", created_at: new Date().toISOString(), summary: {} } as any, "Jason C", "https://lure-master.up.railway.app");
+    const uris = JSON.stringify(card).match(/https:\/\/lure-master[^"]*/g);
+    expect(uris).toContain("https://lure-master.up.railway.app/backstage/oa/f_0123456789abcdef0123");
+  });
+
+  test("沒登入時先登入，登入後回到原本要看的對話", async () => {
+    const c = setup();
+    const page = await (await c.backstage(new Request("http://x/backstage/oa/f_0123456789abcdef0123"))).text();
+    expect(page).toContain('name="next" value="/backstage/oa/f_0123456789abcdef0123"');
+    const ok = await c.backstage(new Request("http://x/backstage/login", { method: "POST", body: new URLSearchParams({ password: PASSWORD, next: "/backstage/oa/f_0123456789abcdef0123" }), headers: { "content-type": "application/x-www-form-urlencoded" } }));
+    expect(ok.headers.get("location")).toBe("/backstage/oa/f_0123456789abcdef0123");
+    const evil = await c.backstage(new Request("http://x/backstage/login", { method: "POST", body: new URLSearchParams({ password: PASSWORD, next: "//evil.example/x" }), headers: { "content-type": "application/x-www-form-urlencoded" } }));
+    expect(evil.headers.get("location")).toBe("/backstage");
+  });
+});
+
+describe("群組回覆的額度提示", () => {
+  // 推播到群組，LINE 依群組人數計算則數；業務送出前要知道會用掉幾則。
+  test("群組顯示人數和會用掉的則數", async () => {
+    const store = memoryStore();
+    await store.addOaMessage({ friend_code: GROUP, name: "lure 業務群", direction: "in", text: "Jason C：嗨" });
+    const b = createBackstage({ password: PASSWORD, store, notifier: { groups: async () => [], setTargets: async () => {}, test: async () => 0 } as any,
+      line: { push: async () => {}, quota: async () => ({ limit: 200, used: 4 }), groupMemberCount: async () => 3 } });
+    const l = await b(new Request("http://x/backstage/login", { method: "POST", body: new URLSearchParams({ password: PASSWORD }), headers: { "content-type": "application/x-www-form-urlencoded" } }));
+    const cookie = l.headers.get("set-cookie")!.split(";")[0];
+    const html = await (await b(new Request("http://x/backstage/oa/" + GROUP, { headers: { cookie } }))).text();
+    expect(html).toContain("群組有 3 人，每則會用掉 3 則本月訊息額度。");
+  });
+});

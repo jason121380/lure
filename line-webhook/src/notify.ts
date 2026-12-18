@@ -37,6 +37,7 @@ export function chatUrl(userId: string | null): string {
 }
 
 export function notifyFlex(c: CaseRow, name: string | null, base = DEFAULT_BASE, reply = OA_CHAT) {
+  const admin = base + (/^f_[0-9a-f]{20}$/.test(c.friend_code ?? "") ? "/backstage/oa/" + c.friend_code : "/backstage");
   const fmt = (iso: string) => new Date(iso).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false, month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
   const time = fmt(c.created_at);
   return {
@@ -57,13 +58,14 @@ export function notifyFlex(c: CaseRow, name: string | null, base = DEFAULT_BASE,
       ] },
       footer: { type: "box", layout: "vertical", spacing: "sm", contents: [
         button("回覆顧客", reply, true),
-        button("打開後台", base + "/backstage"),
+        button("打開後台", admin),
       ] },
     },
   };
 }
 
-export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; now?: () => number; base?: string }) {
+export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; now?: () => number; base?: string | (() => string) }) {
+  const baseNow = () => (typeof opts.base === "function" ? opts.base() : opts.base);
   const { store, line } = opts;
   const log: Log = opts.log ?? (() => {});
   const now = opts.now ?? (() => Date.now());
@@ -89,7 +91,7 @@ export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; n
   async function onCase(c: CaseRow, userId: string) {
     const name = (await line.displayName?.(userId).catch(() => null)) ?? null;
     if (name) await store.setCaseName(c.id, name);
-    const sent = await pushAll(notifyFlex(c, name, opts.base, chatUrl(userId)));
+    const sent = await pushAll(notifyFlex(c, name, baseNow(), chatUrl(userId)));
     if (sent) log("notified", { case: c.id, intent: c.intent, groups: sent });
   }
 
@@ -119,7 +121,7 @@ export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; n
   }
 
   async function test(): Promise<number> {
-    return pushAll(notifyFlex({ id: 0, intent: "測試通知", plan: null, created_at: new Date(now()).toISOString(), summary: {} } as any, "（測試）", opts.base));
+    return pushAll(notifyFlex({ id: 0, intent: "測試通知", plan: null, created_at: new Date(now()).toISOString(), summary: {} } as any, "（測試）", baseNow()));
   }
 
   return { onCase, onGroup, groups, setTargets, test };
