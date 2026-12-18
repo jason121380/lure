@@ -151,6 +151,8 @@
   const field = form.querySelector('textarea');
   const send = form.querySelector('button');
   const history = [];
+  // One random id per chat, so backstage can show the whole conversation. No name, IP or cookie.
+  const conversation = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/[^A-Za-z0-9-]/g, '');
   function bubble(role, text) {
     const item = document.createElement('p');
     item.className = 'lulu-msg ' + role;
@@ -192,7 +194,7 @@
     track('ask_lulu', {source:'lulu'});
     let answer = '暫時連不上 Lulu。你可以直接問真人客服：' + line;
     try {
-      const res = await fetch(endpoint, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({messages:history})});
+      const res = await fetch(endpoint, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({messages:history, conversation, page:location.pathname})});
       const data = await res.json();
       if (data.answer) answer = data.answer;
       if (res.ok && data.answer) history.push({role:'assistant', content:answer});
