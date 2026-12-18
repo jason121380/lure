@@ -1,0 +1,43 @@
+// lure-line-webhook v2 — @622mpcjb（LURE 吸引力科技）互動版。
+// 日誌只記事件類型、act、結果；不記 userId、訊息全文、健檢數字、token、secret。
+import crypto from "node:crypto";
+import { createFetch, VERSION } from "./app";
+import { createHandler } from "./handler";
+import { lineClient } from "./line";
+import { createScreens, DEFAULT_BASE } from "./screens";
+import { memoryStore, postgresStore, type Store } from "./store";
+
+export const log = (event: string, fields: Record<string, unknown> = {}) =>
+  console.log(JSON.stringify({ t: new Date().toISOString(), event, ...fields }));
+
+export async function main() {
+  const env = process.env;
+  const secret = env.LINE_CHANNEL_SECRET;
+  const token = env.LINE_CHANNEL_ACCESS_TOKEN;
+  const salt = env.FRIEND_KEY_SALT || crypto.randomBytes(16).toString("hex");
+  const base = (env.PUBLIC_BASE_URL || DEFAULT_BASE).replace(/\/+$/, "");
+  const sendFollowWelcome = env.SEND_FOLLOW_WELCOME === "true";
+  if (!secret || !token) log("warn_missing_env", { secret: !!secret, token: !!token });
+  if (!env.FRIEND_KEY_SALT) log("warn_random_salt");
+
+  let store: Store = memoryStore();
+  if (env.DATABASE_URL) {
+    store = postgresStore(env.DATABASE_URL);
+    await store.init();
+  } else {
+    log("warn_memory_store");
+  }
+
+  const handleEvent = createHandler({ store, line: lineClient(token || ""), salt, screens: createScreens(base), sendFollowWelcome, log });
+  const fetchHandler = createFetch({ secret, store, handleEvent, log });
+  const port = Number(env.PORT ?? 8080);
+  Bun.serve({ port, hostname: "0.0.0.0", fetch: fetchHandler });
+  log("listening", { port, version: VERSION, db: store.kind, sendFollowWelcome });
+}
+
+if (import.meta.main) {
+  main().catch((e) => {
+    log("fatal", { err: String(e?.message ?? e).slice(0, 200) });
+    process.exit(1);
+  });
+}

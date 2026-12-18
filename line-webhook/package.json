@@ -1,0 +1,18 @@
+{
+  "name": "lure-line-webhook",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "bun": ">=1.4.4"
+  },
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "test": "bun test",
+    "export": "bun run scripts/export-all-messages.ts"
+  },
+  "dependencies": {
+    "postgres": "^3.4.5"
+  }
+}

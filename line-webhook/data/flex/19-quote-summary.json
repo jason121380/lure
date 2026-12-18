@@ -1,0 +1,243 @@
+[
+  {
+    "type": "flex",
+    "altText": "請確認你的需求",
+    "contents": {
+      "type": "bubble",
+      "size": "kilo",
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "18px",
+        "contents": [
+          {
+            "type": "text",
+            "text": "需求評估 · 確認",
+            "size": "xs",
+            "color": "#FF640E",
+            "weight": "bold"
+          },
+          {
+            "type": "text",
+            "text": "請確認你的需求",
+            "weight": "bold",
+            "size": "lg",
+            "color": "#101010",
+            "wrap": true,
+            "margin": "sm"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "margin": "sm",
+            "contents": [
+              {
+                "type": "text",
+                "text": "服務",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "廣告代操",
+                "size": "sm",
+                "color": "#101010",
+                "flex": 5,
+                "wrap": true,
+                "weight": "bold"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "margin": "sm",
+            "contents": [
+              {
+                "type": "text",
+                "text": "目標",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "增加預約",
+                "size": "sm",
+                "color": "#101010",
+                "flex": 5,
+                "wrap": true,
+                "weight": "bold"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "margin": "sm",
+            "contents": [
+              {
+                "type": "text",
+                "text": "預算",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "3 萬至未滿 10 萬元",
+                "size": "sm",
+                "color": "#101010",
+                "flex": 5,
+                "wrap": true,
+                "weight": "bold"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "margin": "sm",
+            "contents": [
+              {
+                "type": "text",
+                "text": "時程",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "下個月",
+                "size": "sm",
+                "color": "#101010",
+                "flex": 5,
+                "wrap": true,
+                "weight": "bold"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "margin": "sm",
+            "contents": [
+              {
+                "type": "text",
+                "text": "店型",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "沙龍門市",
+                "size": "sm",
+                "color": "#101010",
+                "flex": 5,
+                "wrap": true,
+                "weight": "bold"
+              }
+            ]
+          },
+          {
+            "type": "separator",
+            "margin": "lg",
+            "color": "#E8E8E6"
+          },
+          {
+            "type": "text",
+            "text": "確認送出後，Lulu 會把這些內容交給顧問。",
+            "size": "sm",
+            "color": "#626262",
+            "wrap": true,
+            "margin": "md"
+          }
+        ]
+      },
+      "footer": {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "sm",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "14px",
+        "paddingTop": "4px",
+        "contents": [
+          {
+            "type": "button",
+            "style": "primary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "確認送出",
+              "data": "v=2&act=ticket&tab=team&confirm=1",
+              "displayText": "確認送出需求"
+            },
+            "color": "#101010"
+          },
+          {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "修改",
+              "data": "v=2&act=quote_edit",
+              "displayText": "修改"
+            }
+          },
+          {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "找真人",
+              "data": "v=2&act=human",
+              "displayText": "找真人"
+            }
+          }
+        ]
+      }
+    },
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "重來",
+            "data": "v=2&act=restart"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "回選單",
+            "data": "v=2&act=menu"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

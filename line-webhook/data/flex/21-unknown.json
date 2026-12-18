@@ -1,0 +1,91 @@
+[
+  {
+    "type": "text",
+    "text": "Lulu 還不確定你的意思。你想先了解哪一項？",
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "免費健檢",
+            "data": "v=2&act=audit&tab=home",
+            "displayText": "免費健檢"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "增加預約",
+            "data": "v=2&act=grow&tab=home",
+            "displayText": "增加預約"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "管理門市",
+            "data": "v=2&act=shop&tab=home",
+            "displayText": "管理門市"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "看工具",
+            "data": "v=2&act=tools_all&tab=home",
+            "displayText": "看工具"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "直接看價格",
+            "data": "v=2&act=prices&tab=home",
+            "displayText": "直接看價格"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "申請試用",
+            "data": "v=2&act=apply&tab=home",
+            "displayText": "申請試用"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "交給我們",
+            "data": "v=2&act=team_all&tab=home",
+            "displayText": "交給我們"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "我的服務",
+            "data": "v=2&act=support&tab=home",
+            "displayText": "我的服務"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]
