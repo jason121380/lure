@@ -27,6 +27,8 @@ bun run scripts/export-all-messages.ts > messages.json   # 匯出所有訊息，
 | `PUBLIC_BASE_URL` | 價目圖網址前綴，預設 `https://line-webhook-production-2c27e2d7.up.railway.app` |
 | `SEND_FOLLOW_WELCOME` | 預設 `false`，歡迎訊息由 OA 後台發送。設為 `true` 時，加入好友會回 01-welcome |
 | `PG_POOL_MAX` | 連線池大小，預設 5 |
+| `ANTHROPIC_API_KEY` | 官網 Lulu 對話用的 Claude API key。未設定時 `/lulu` 回真人客服連結 |
+| `LULU_KNOWLEDGE_URL` | Lulu 的網站知識，預設 `https://www.lure.com.tw/lulu.txt`（官網 `scripts/lulu-knowledge.cjs` 產生） |
 
 Postgres 的 SSL 設定：
 
@@ -39,6 +41,12 @@ Postgres 的 SSL 設定：
 - `GET /healthz`、`GET /`：回 `{"ok":true,"service":"lure-line-webhook","version":"2.0.0","db":"postgres"|"memory","dbOk":true}`。Postgres 模式會執行 `SELECT 1`。
 - `GET /assets/price-list.png`：回 `01-lurechat.png`。
 - `GET /assets/<7 張價目圖>`：也接受 `*-preview.png`，回同一張圖，每張都小於 1 MB。只允許白名單內的檔名。
+- `POST /lulu`：官網 Lulu 對話（`src/lulu.ts`）。
+  - 只接受 `https://www.lure.com.tw` 和 `https://lure.com.tw` 的請求（CORS）。
+  - 請求：`{"messages":[{"role":"user","content":"..."}]}`，最多 12 則，每則問題最多 500 字。
+  - 用 `claude-haiku-5-5` 只根據 `lulu.txt` 回答。知識檔每小時重讀，讀不到時沿用上一份。
+  - 每個 IP 每 10 分鐘 20 次，全站每天 3000 次（記憶體計數）。
+  - 出錯、拒答或超過次數時，回答改成真人客服連結。日誌只記結果和 token 用量，不記問題、回答或 IP。
 - `POST /webhook`、`POST /`：
   - 驗簽失敗回 401。
   - 只處理一對一聊天。
