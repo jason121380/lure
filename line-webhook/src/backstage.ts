@@ -99,21 +99,24 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
     const cases = await store.listCases(200);
     const open = cases.filter((c) => c.status === "open").length;
     if (p === "/backstage") return html(shell(p, open, "詢問", msg, inquiries(cases, now())));
-    if (p === "/backstage/lulu") return html(shell(p, open, "官網 AI 對話", msg, luluPage(await store.listLuluTurns(3000), now())));
-    const conv = /^\/backstage\/lulu\/([A-Za-z0-9-]{8,80})$/.exec(p);
-    if (conv) {
-      const turns = await store.luluConversation(conv[1]);
-      if (!turns.length) return new Response("Not found", { status: 404 });
-      return html(shell(p, open, "官網 AI 對話", msg, luluConversation(turns)));
+    const conv = p === "/backstage/lulu" ? null : /^\/backstage\/lulu\/([A-Za-z0-9-]{8,80})$/.exec(p);
+    if (p === "/backstage/lulu" || conv) {
+      const all = await store.listLuluTurns(3000);
+      const id = conv?.[1] ?? all[0]?.conversation ?? null;
+      const turns = id ? await store.luluConversation(id) : [];
+      if (conv && !turns.length) return new Response("Not found", { status: 404 });
+      return html(shell(p, open, "官網 AI 對話", msg, luluInbox(all, id, turns, !!conv)));
     }
     if (p === "/backstage/leads") return html(shell(p, open, "客戶追蹤", msg, leadsPage(await store.listCases(2000), await store.listLeads(), now())));
     if (p === "/backstage/traffic") return html(shell(p, open, "流量", msg, trafficPage(await store.listHits(new Date(now() - 30 * 86400_000).toISOString()), now(), gscSection(opts.gsc ? await opts.gsc() : { ok: false, reason: "not_configured" }))));
-    if (p === "/backstage/oa") return html(shell(p, open, "LINE 對話", msg, oaPage(await store.listOaMessages(5000), now())));
-    const thread = /^\/backstage\/oa\/(f_[0-9a-f]{20}|C[0-9a-f]{32})$/.exec(p);
-    if (thread) {
-      const ms = await store.oaThread(thread[1]);
-      if (!ms.length) return new Response("Not found", { status: 404 });
-      return html(shell(p, open, "LINE 對話", msg, oaThread(ms)));
+    const thread = p === "/backstage/oa" ? null : /^\/backstage\/oa\/(f_[0-9a-f]{20}|C[0-9a-f]{32})$/.exec(p);
+    if (p === "/backstage/oa" || thread) {
+      const all = await store.listOaMessages(5000);
+      // 沒選對話時，桌機右邊打開最新的一段；手機只顯示列表。
+      const code = thread?.[1] ?? all[0]?.friend_code ?? null;
+      const ms = code ? await store.oaThread(code) : [];
+      if (thread && !ms.length) return new Response("Not found", { status: 404 });
+      return html(shell(p, open, "LINE 對話", msg, oaInbox(all, code, ms, !!thread)));
     }
     if (p === "/backstage/settings") {
       const [groups, model] = await Promise.all([notifier.groups(), store.getSetting("lulu_model")]);
@@ -163,37 +166,29 @@ function inquiries(cases: CaseRow[], now: number) {
 const RESULT: Record<string, string> = { ok: "已回答", refusal: "拒答", error: "連線錯誤", no_knowledge: "讀不到知識檔" };
 const short = (s: string, n: number) => (s.length > n ? s.slice(0, n) + "…" : s);
 
-/** Lulu 對話：統計、常見問題、答不出來的問題、最近的對話。 */
-function luluPage(turns: LuluTurn[], now: number) {
-  const week = turns.filter((t) => now - Date.parse(t.created_at) < 7 * 86400_000);
-  const failed = turns.filter((t) => t.result !== "ok");
-  const convs = new Map<string, LuluTurn[]>();
-  for (const t of turns) (convs.get(t.conversation) ?? convs.set(t.conversation, []).get(t.conversation)!).push(t);
-  const freq = new Map<string, number>();
-  for (const t of turns) { const k = t.question.trim().replace(/[？?！!。.\s]+$/u, ""); freq.set(k, (freq.get(k) ?? 0) + 1); }
-  const top = [...freq].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 10);
-  const list = [...convs.values()].slice(0, 100).map((ts) => {
-    const first = ts[ts.length - 1], last = ts[0];
-    return `<tr><td>${esc(taipei(last.created_at))}</td><td><a href="/backstage/lulu/${esc(first.conversation)}">${esc(short(first.question, 60))}</a></td>
-      <td>${ts.length}</td><td>${esc(first.page ?? "—")}</td><td>${ts.some((t) => t.result !== "ok") ? `<span class="tag warn">有未回答</span>` : ""}</td></tr>`;
-  }).join("");
-  return `<div class="stats">
-    <div class="card stat"><span>最近 7 天對話</span><b>${new Set(week.map((t) => t.conversation)).size}</b></div>
-    <div class="card stat"><span>最近 7 天問題</span><b>${week.length}</b></div>
-    <div class="card stat"><span>沒有正常回答</span><b>${failed.length}</b></div></div>
-  ${turns.length ? "" : `<p class="msg">還沒有對話紀錄。訪客在官網右下角問 Lulu 之後，會出現在這裡。</p>`}
-  ${top.length ? `<section class="card"><h2>常見問題</h2><div class="table"><table><thead><tr><th>問題</th><th>次數</th></tr></thead><tbody>
-    ${top.map(([q, n]) => `<tr><td>${esc(short(q, 80))}</td><td>${n}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
-  ${failed.length ? `<section class="card"><h2>沒有正常回答的問題</h2><p class="muted">Lulu 拒答或連線錯誤的問題。常出現的話，可以補進官網內容（lulu.txt 會跟著更新）。</p><div class="table"><table><thead><tr><th>時間</th><th>問題</th><th>原因</th></tr></thead><tbody>
-    ${failed.slice(0, 20).map((t) => `<tr><td>${esc(taipei(t.created_at))}</td><td><a href="/backstage/lulu/${esc(t.conversation)}">${esc(short(t.question, 80))}</a></td><td>${esc(RESULT[t.result] ?? t.result)}</td></tr>`).join("")}</tbody></table></div></section>` : ""}
-  ${list ? `<section class="card"><h2>最近的對話</h2><div class="table"><table><thead><tr><th>最後時間</th><th>第一個問題</th><th>問題數</th><th>頁面</th><th></th></tr></thead><tbody>${list}</tbody></table></div></section>` : ""}`;
+/** 收件夾外殼：左邊列表、右邊對話。手機上沒選對話只看列表，選了只看對話（← 回列表）。 */
+function inbox(items: string, pane: string, picked: boolean) {
+  return `<div class="inbox${picked ? " picked" : ""}"><nav class="card convs">${items}</nav><section class="card pane">${pane}</section></div>`;
 }
+const convItem = (href: string, on: boolean, title: string, time: string, last: string, tag = "") =>
+  `<a class="conv${on ? " on" : ""}" href="${href}"><span class="conv-top"><b>${esc(title)}</b>${tag}<time>${esc(time)}</time></span><span class="conv-last">${esc(last)}</span></a>`;
 
-function luluConversation(turns: LuluTurn[]) {
-  const first = turns[0];
-  return `<p class="muted"><a href="/backstage/lulu">← 所有對話</a>　開始於 ${esc(taipei(first.created_at))}　頁面：${esc(first.page ?? "—")}</p>
-  <section class="card chat">${turns.map((t) => `<div class="bubble user">${esc(t.question)}</div>
-    <div class="bubble bot">${esc(t.answer)}<small>${esc(taipei(t.created_at))}・${esc(RESULT[t.result] ?? t.result)}${t.model ? "・" + esc(t.model) : ""}</small></div>`).join("")}</section>`;
+/** 官網 AI 對話收件夾：左邊每段對話（第一個問題），右邊整段問答；下面是常見問題。 */
+function luluInbox(all: LuluTurn[], selected: string | null, turns: LuluTurn[], picked: boolean) {
+  if (!all.length) return `<p class="msg">還沒有對話紀錄。訪客在官網右下角問 Lulu 之後，會出現在這裡。</p>`;
+  const convs = new Map<string, LuluTurn[]>();
+  for (const t of all) (convs.get(t.conversation) ?? convs.set(t.conversation, []).get(t.conversation)!).push(t);
+  const items = [...convs].slice(0, 300).map(([id, ts]) => convItem("/backstage/lulu/" + id, id === selected, short(ts[ts.length - 1].question, 30),
+    taipei(ts[0].created_at), `${ts[0].page ?? "—"}・${ts.length} 個問題`, ts.some((t) => t.result !== "ok") ? `<span class="tag warn">有未回答</span>` : "")).join("");
+  const pane = turns.length ? `<header class="pane-head"><a class="back" href="/backstage/lulu">←</a><b>${esc(short(turns[0].question, 40))}</b><span class="muted">頁面：${esc(turns[0].page ?? "—")}</span></header>
+    <div class="chat">${turns.map((t) => `<div class="bubble user">${esc(t.question)}</div>
+      <div class="bubble bot">${esc(t.answer)}<small>${esc(taipei(t.created_at))}・${esc(RESULT[t.result] ?? t.result)}${t.model ? "・" + esc(t.model) : ""}</small></div>`).join("")}</div>`
+    : `<p class="muted">選一段對話。</p>`;
+  const freq = new Map<string, number>();
+  for (const t of all) { const k = t.question.trim().replace(/[？?！!。.\s]+$/u, ""); freq.set(k, (freq.get(k) ?? 0) + 1); }
+  const top = [...freq].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  return inbox(items, pane, picked) + (top.length ? `<section class="card"><h2>常見問題</h2><div class="table"><table><thead><tr><th>問題</th><th>次數</th></tr></thead><tbody>
+    ${top.map(([q, n]) => `<tr><td>${esc(short(q, 80))}</td><td>${n}</td></tr>`).join("")}</tbody></table></div><p class="note">標「有未回答」的對話，Lulu 拒答或連線錯誤。常出現的話，可以補進官網內容（lulu.txt 會跟著更新）。</p></section>` : "");
 }
 
 const LEAD_STATUS: Record<LeadStatus, string> = { new: "新進", contacting: "聯繫中", won: "成交", lost: "流失" };
@@ -293,36 +288,22 @@ function gscSection(g: GscResult) {
   <section class="card"><h2>從 Google 搜尋進來的頁面</h2>${gscTable("頁面", d.pages, path)}</section>`;
 }
 
-function oaPage(ms: OaMessage[], now: number) {
-  const week = ms.filter((m) => now - Date.parse(m.created_at) < 7 * 86400_000);
-  const isGroup = (m: OaMessage) => m.friend_code.startsWith("C");
+/** LINE 對話收件夾：左邊是顧客和群組（最新的在上），右邊是選到的對話。 */
+function oaInbox(all: OaMessage[], selected: string | null, thread: OaMessage[], picked: boolean) {
   const byCode = new Map<string, OaMessage[]>();
-  for (const m of ms) (byCode.get(m.friend_code) ?? byCode.set(m.friend_code, []).get(m.friend_code)!).push(m);
-  const people = new Map([...byCode].filter(([, xs]) => !isGroup(xs[0])));
-  const groupRows = [...byCode.values()].filter((xs) => isGroup(xs[0])).map((xs) =>
-    `<tr><td>${esc(taipei(xs[0].created_at))}</td><td><a href="/backstage/oa/${esc(xs[0].friend_code)}">${esc(xs.find((m) => m.name)?.name ?? "（讀不到群組名稱）")}</a></td>
-      <td>${esc(short(xs[0].text, 60))}</td><td>${xs.length}</td></tr>`).join("");
-  week.splice(0, week.length, ...week.filter((m) => !isGroup(m)));
-  const list = [...people.values()].slice(0, 200).map((xs) => {
-    const last = xs[0], lastIn = xs.find((m) => m.direction === "in");
-    return `<tr><td>${esc(taipei(last.created_at))}</td><td><a href="/backstage/oa/${esc(last.friend_code)}">${esc(xs.find((m) => m.name)?.name ?? "（沒有名稱）")}</a></td>
-      <td>${esc(short(lastIn?.text ?? "", 60))}</td><td>${xs.filter((m) => m.direction === "in").length}</td></tr>`;
-  }).join("");
-  return `<div class="stats">
-    <div class="card stat"><span>最近 7 天對話的顧客</span><b>${new Set(week.map((m) => m.friend_code)).size}</b></div>
-    <div class="card stat"><span>最近 7 天顧客訊息</span><b>${week.filter((m) => m.direction === "in").length}</b></div>
-    <div class="card stat"><span>所有顧客</span><b>${people.size}</b></div></div>
-  ${list ? `<section class="card"><h2>最近的對話</h2><div class="table"><table><thead><tr><th>最後時間</th><th>顧客</th><th>顧客最後說</th><th>訊息數</th></tr></thead><tbody>${list}</tbody></table></div>
-    <p class="note">這裡只有官方帳號自動回覆的對話。真人在 <a href="${OA_CHAT}" target="_blank" rel="noopener">LINE 官方帳號聊天</a> 回的訊息不會出現在這裡。</p></section>`
-  : `<p class="msg">還沒有對話紀錄。顧客傳訊息給官方帳號（@622mpcjb）之後，會出現在這裡。</p>`}
-  <section class="card"><h2>官方帳號加入的群組</h2>
-  ${groupRows ? `<div class="table"><table><thead><tr><th>最後時間</th><th>群組</th><th>最後一則</th><th>訊息數</th></tr></thead><tbody>${groupRows}</tbody></table></div>`
-    : `<p class="muted">還沒有群組訊息。官方帳號加入群組後，群組裡的文字訊息會出現在這裡。</p>`}</section>`;
-}
-
-function oaThread(ms: OaMessage[]) {
-  return `<p class="muted"><a href="/backstage/oa">← 所有對話</a>　${esc(ms.find((m) => m.name)?.name ?? "（沒有名稱）")}　<a href="${OA_CHAT}" target="_blank" rel="noopener">到 LINE 官方帳號聊天回覆</a></p>
-  <section class="card chat">${ms.map((m) => `<div class="bubble ${m.direction === "in" ? "user" : "bot"}">${esc(m.text)}<small>${esc(taipei(m.created_at))}</small></div>`).join("")}</section>`;
+  for (const m of all) (byCode.get(m.friend_code) ?? byCode.set(m.friend_code, []).get(m.friend_code)!).push(m);
+  const isGroup = (code: string) => code.startsWith("C");
+  const nameOf = (xs: OaMessage[]) => xs.find((m) => m.name)?.name ?? (isGroup(xs[0].friend_code) ? "（讀不到群組名稱）" : "（沒有名稱）");
+  const items = [...byCode].slice(0, 300).map(([code, xs]) => convItem("/backstage/oa/" + code, code === selected, nameOf(xs), taipei(xs[0].created_at),
+    (xs[0].direction === "out" ? "官方帳號：" : "") + short(xs[0].text.replace(/\s+/g, " "), 40), isGroup(code) ? `<span class="tag">群組</span>` : "")).join("");
+  const name = thread.length ? nameOf(thread.slice().reverse()) : "";
+  const pane = thread.length ? `<header class="pane-head"><a class="back" href="/backstage/oa">←</a><b>${esc(name)}</b>
+      ${isGroup(thread[0].friend_code) ? "" : `<a class="btn sm" href="${OA_CHAT}" target="_blank" rel="noopener">到 LINE 官方帳號聊天回覆</a>`}</header>
+    <div class="chat">${thread.map((m) => `<div class="bubble ${m.direction === "in" ? "bot" : "user"}">${esc(m.text)}<small>${esc(taipei(m.created_at))}</small></div>`).join("")}</div>`
+    : `<p class="muted">選一段對話。</p>`;
+  if (!items) return `<p class="msg">還沒有對話紀錄。顧客傳訊息給官方帳號（@622mpcjb）之後，會出現在這裡。</p>`;
+  return inbox(items, pane, picked) + `
+  <p class="note">只有官方帳號自動回覆的對話和群組文字訊息。真人在 LINE 官方帳號聊天回的訊息不會出現在這裡。</p>`;
 }
 
 function settings(groups: Group[], model: string) {
@@ -364,7 +345,7 @@ a{color:#c2410c;text-decoration:none}
 .page-title{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:0}
 .card{background:var(--card);border-radius:20px;box-shadow:var(--ring);padding:20px 22px;margin-bottom:16px}
 h2{font-size:15px;font-weight:700;margin:0 0 10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.bars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:12px}.bar{flex:1;height:100%;display:flex;align-items:flex-end}.bar i{display:block;width:100%;min-height:2px;background:#0d0d0d;border-radius:4px 4px 0 0}.lead{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lead select,.lead input{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.lead input[name=note]{flex:1;min-width:140px}small.sub{display:block;color:#8a8a8a;font-size:12px}tr.due td{background:var(--orange-bg)}.steps{margin:8px 0 0;padding-left:20px;line-height:1.9;font-size:13px}code{font:12px ui-monospace,Menlo,monospace;background:#f2f2f2;padding:1px 5px;border-radius:6px}.bars-axis{display:flex;justify-content:space-between;font-size:12px;color:#8a8a8a;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.bars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:12px}.bar{flex:1;height:100%;display:flex;align-items:flex-end}.bar i{display:block;width:100%;min-height:2px;background:#0d0d0d;border-radius:4px 4px 0 0}.lead{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lead select,.lead input{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.lead input[name=note]{flex:1;min-width:140px}small.sub{display:block;color:#8a8a8a;font-size:12px}tr.due td{background:var(--orange-bg)}.inbox{display:grid;grid-template-columns:300px 1fr;gap:12px;align-items:start}.convs{padding:6px;max-height:calc(100vh - 160px);overflow:auto}.conv{display:block;padding:10px 12px;border-radius:12px;color:var(--ink)}.conv:hover{background:var(--soft)}.conv.on{background:var(--active)}.conv-top{display:flex;gap:6px;align-items:center}.conv-top .tag{white-space:nowrap;flex-shrink:0}.conv-top b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.conv-top time{margin-left:auto;font-size:11px;color:#8a8a8a;white-space:nowrap}.conv-last{display:block;font-size:12px;color:#6b6b6b;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pane{min-height:60vh;max-height:calc(100vh - 160px);overflow:auto}.pane-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}.pane-head .btn{margin-left:auto}.pane-head .back{display:none;color:var(--ink)}.steps{margin:8px 0 0;padding-left:20px;line-height:1.9;font-size:13px}code{font:12px ui-monospace,Menlo,monospace;background:#f2f2f2;padding:1px 5px;border-radius:6px}.bars-axis{display:flex;justify-content:space-between;font-size:12px;color:#8a8a8a;margin-top:6px}
 .stat{margin:0;display:flex;flex-direction:column;gap:4px}.stat span{color:var(--gray);font-size:12px}.stat b{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .btn{font:600 13px/1 inherit;padding:9px 16px;border-radius:9999px;border:0;background:var(--fill);color:var(--ink);cursor:pointer;transition:transform .1s}
 .btn:active{transform:scale(.97)}.btn.sm{font-size:12px;padding:7px 12px}
@@ -391,6 +372,7 @@ label input:not([type=checkbox]):not([type=radio]){font:inherit;display:block;wi
 .bubble.bot{align-self:flex-start;background:var(--fill);border-bottom-left-radius:5px}
 .bubble small{display:block;margin-top:6px;color:var(--faint);font-size:11px}
 @media(max-width:768px){
+  .inbox{grid-template-columns:1fr}.inbox .pane{display:none}.inbox.picked .pane{display:block}.inbox.picked .convs{display:none}.pane-head .back{display:inline}.convs,.pane{max-height:none}
   .side{transform:translateX(-100%);transition:transform .2s;width:260px;box-shadow:var(--shadow-md)}
   #drawer:checked~.side{transform:none}#drawer:checked~.scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:10}
   .content{margin-left:0;padding:calc(env(safe-area-inset-top) + .75rem) 16px 24px}
