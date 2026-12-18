@@ -59,6 +59,9 @@
 .lulu-msg.waiting{color:#777}
 .lulu-msg a{color:#b44500;text-decoration:underline;text-underline-offset:2px}
 .lulu-input{display:flex;align-items:flex-end;gap:8px;padding:6px 6px 6px 14px;border:1px solid #e4e4e2;border-radius:22px;background:#fafaf9}
+/* A long answer scrolls the panel; keep the question box in view at the bottom. */
+.lulu-input{position:sticky;bottom:0;box-shadow:0 0 0 12px #fff}
+.lulu-msg{scroll-margin-bottom:72px}
 .lulu-input:focus-within{border-color:#ff8a1f}
 .lulu-input textarea{flex:1;min-width:0;resize:none;border:0;background:none;font:inherit;font-size:16px;line-height:1.5;padding:5px 0;max-height:120px;field-sizing:content;outline:none}
 .lulu-input button{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#151515;color:white}
