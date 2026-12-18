@@ -69,7 +69,7 @@ function recommendations(P) {
     agency:`想代理 lure.ai 的產品，提供給你的客戶？${agencyCta('pricing-role')}`
   };
   return `<section id="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title"><span>選擇適合你的方案<span class="period">。</span></span></h1>
+      <h1 id="hero-title"><span>選擇<mark class="key">適合你</mark>的方案<span class="period">。</span></span></h1>
       <p>從個人設計師到連鎖品牌，依照你的經營需求，選擇合適的 AI 團隊。</p>
     </section>
 
