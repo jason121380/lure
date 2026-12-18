@@ -374,3 +374,19 @@ describe("後台回覆框", () => {
     expect(c.pushes.length).toBe(before);
   });
 });
+
+describe("潛在客戶的看對話按鈕", () => {
+  // 業務從詢問列表一鍵打開這位顧客的完整對話，不用自己去收件夾找。
+  test("每一筆詢問都連到收件夾裡同一位顧客的對話", async () => {
+    const c = setup();
+    await c.customer(AGENCY);
+    const cs = await c.store.listCases(10);
+    expect(cs.length).toBe(1);
+    const l = await c.backstage(new Request("http://x/backstage/login", { method: "POST", body: new URLSearchParams({ password: PASSWORD }), headers: { "content-type": "application/x-www-form-urlencoded" } }));
+    const cookie = l.headers.get("set-cookie")!.split(";")[0];
+    const home = await (await c.backstage(new Request("http://x/backstage", { headers: { cookie } }))).text();
+    expect(home).toContain(`href="/backstage/oa/${cs[0].friend_code}">看對話</a>`);
+    const thread = await (await c.backstage(new Request("http://x/backstage/oa/" + cs[0].friend_code, { headers: { cookie } }))).text();
+    expect(thread).toContain("代理商方案");
+  });
+});
