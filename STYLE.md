@@ -46,7 +46,7 @@
 ### 主標重點詞
 
 - 每頁主標（`h1`）挑一個重點詞，用 `<mark class="key">重點詞</mark>` 包起來。網站會在詞下面畫螢光底線（樣式在 `assets/components.css`）。
-- 底線顏色：7 個產品頁（lurechat、lurebot、lurebiz、luredash、meimate 三端）用該產品的主題色；首頁、定價、服務頁和其他通用頁用橘色。
+- 底線顏色：7 個產品頁（lurechat、lurebot、lurebiz、luredash、meimate 三端）用該產品的主題色，systems 頁（meimate 總覽，`data-theme="meimate"`）用粉色；首頁、定價、服務頁和其他通用頁用橘色。
 - 只標 1 個詞，最多 2 個（例如 systems 的「管預約」「管營運」）。
 - 品牌名、案例名、404、知識庫、網站導覽這類主標不標。
 - 定價頁的主標由 `scripts/pricing-page.cjs` 產生，要改那裡。
