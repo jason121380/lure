@@ -18,8 +18,9 @@
     return {product:'bundle', plan:bundle.id, name:bundle.name};
   }
   const svg = path => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg>';
-  // Keep the mark still. The launcher itself responds to user actions.
-  const mascot = '<img class="lulu-mark" width="56" height="56" alt="" src="' + local('lure-app.svg') + '">';
+  const animatedMark = local('assets/lu.svg');
+  const stillMark = local('lure-app.svg');
+  const mascot = '<img class="lulu-mark" width="56" height="56" alt="" src="' + animatedMark + '">';
   const next = svg('m9 5 7 7-7 7');
   const external = svg('M5 19 19 5M6 5h13v13');
   const close = svg('M6 6l12 12M18 6 6 18');
@@ -47,6 +48,14 @@
       <a class="lulu-line" data-source="lulu" data-consult href="${line}" target="_blank" rel="noopener noreferrer">聯繫真人顧問${external}</a>
     </section>`;
   document.body.append(lulu);
+  // CSS cannot pause animations inside a separate SVG image. When motion is paused, show the matching still mark.
+  const marks = lulu.querySelectorAll('.lulu-mark');
+  const syncMotion = () => {
+    const src = document.documentElement.classList.contains('still') ? stillMark : animatedMark;
+    marks.forEach(mark => { if (mark.src !== src) mark.src = src; });
+  };
+  syncMotion();
+  new MutationObserver(syncMotion).observe(document.documentElement, {attributes:true, attributeFilter:['class']});
   lulu.querySelectorAll('[data-trial],[data-consult]').forEach(link => {
     link.setAttribute('aria-haspopup','dialog');
     link.setAttribute('aria-controls','consult');
