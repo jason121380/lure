@@ -21,7 +21,7 @@ export const RAW: Record<string, Msg[]> = Object.fromEntries(
   SCREEN_IDS.map((id) => [id, JSON.parse(fs.readFileSync(path.join(DATA, "flex", id + ".json"), "utf8"))]),
 );
 
-export const DEFAULT_BASE = "https://line-webhook-production-2c27e2d7.up.railway.app";
+export const DEFAULT_BASE = "https://lure-master.up.railway.app";
 const PENDING = "https://PENDING-HOST/line-oa/";
 
 /** 移除 `_note` 等非 LINE 規格欄位，並把 PENDING-HOST 改成 PUBLIC_BASE_URL/assets/。 */

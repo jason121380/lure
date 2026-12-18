@@ -24,7 +24,7 @@ bun run scripts/export-all-messages.ts > messages.json   # 匯出所有訊息，
 | `LINE_CHANNEL_ACCESS_TOKEN` | 呼叫 reply 與 loading animation |
 | `FRIEND_KEY_SALT` | 產生 friend_code（`"f_" + HMAC-SHA256(salt, userId)` 的前 20 個 hex 字元）。**上線後不可更換**，換了既有狀態會對不上 |
 | `DATABASE_URL` | Postgres。未設定時用記憶體，重啟後狀態清空 |
-| `PUBLIC_BASE_URL` | 價目圖網址前綴，預設 `https://line-webhook-production-2c27e2d7.up.railway.app` |
+| `PUBLIC_BASE_URL` | 價目圖網址前綴，預設 `https://lure-master.up.railway.app` |
 | `SEND_FOLLOW_WELCOME` | 預設 `false`，歡迎訊息由 OA 後台發送。設為 `true` 時，加入好友會回 01-welcome |
 | `PG_POOL_MAX` | 連線池大小，預設 5 |
 | `ANTHROPIC_API_KEY` | 官網 Lulu 對話用的 Claude API key。未設定時 `/lulu` 回真人客服連結 |
