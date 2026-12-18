@@ -15,7 +15,7 @@ type Notifier = { groups(): Promise<Group[]>; setTargets(ids: string[]): Promise
 /** 左側選單。之後的頁面（Lulu 對話、LINE 對話、流量、客戶追蹤）做好再加進來。 */
 const NAV = [
   { path: "/backstage", label: "詢問" },
-  { path: "/backstage/lulu", label: "Lulu 對話" },
+  { path: "/backstage/lulu", label: "官網 AI 對話" },
   { path: "/backstage/oa", label: "LINE 對話" },
   { path: "/backstage/settings", label: "設定" },
 ];
@@ -83,12 +83,12 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
     const cases = await store.listCases(200);
     const open = cases.filter((c) => c.status === "open").length;
     if (p === "/backstage") return html(shell(p, open, "詢問", msg, inquiries(cases, now())));
-    if (p === "/backstage/lulu") return html(shell(p, open, "Lulu 對話", msg, luluPage(await store.listLuluTurns(3000), now())));
+    if (p === "/backstage/lulu") return html(shell(p, open, "官網 AI 對話", msg, luluPage(await store.listLuluTurns(3000), now())));
     const conv = /^\/backstage\/lulu\/([A-Za-z0-9-]{8,80})$/.exec(p);
     if (conv) {
       const turns = await store.luluConversation(conv[1]);
       if (!turns.length) return new Response("Not found", { status: 404 });
-      return html(shell(p, open, "Lulu 對話", msg, luluConversation(turns)));
+      return html(shell(p, open, "官網 AI 對話", msg, luluConversation(turns)));
     }
     if (p === "/backstage/oa") return html(shell(p, open, "LINE 對話", msg, oaPage(await store.listOaMessages(5000), now())));
     const thread = /^\/backstage\/oa\/(f_[0-9a-f]{20})$/.exec(p);
