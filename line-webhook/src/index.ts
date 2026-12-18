@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { createFetch, VERSION } from "./app";
 import { createHandler } from "./handler";
 import { lineClient } from "./line";
+import { claudeAsk, createLulu, knowledgeLoader } from "./lulu";
 import { createScreens, DEFAULT_BASE } from "./screens";
 import { memoryStore, postgresStore, type Store } from "./store";
 
@@ -29,7 +30,13 @@ export async function main() {
   }
 
   const handleEvent = createHandler({ store, line: lineClient(token || ""), salt, screens: createScreens(base), sendFollowWelcome, log });
-  const fetchHandler = createFetch({ secret, store, handleEvent, log });
+  if (!env.ANTHROPIC_API_KEY) log("warn_missing_env", { anthropic: false });
+  const lulu = createLulu({
+    ask: env.ANTHROPIC_API_KEY ? claudeAsk(env.ANTHROPIC_API_KEY, log) : undefined,
+    knowledge: knowledgeLoader(env.LULU_KNOWLEDGE_URL || "https://www.lure.com.tw/lulu.txt"),
+    log,
+  });
+  const fetchHandler = createFetch({ secret, store, handleEvent, log, lulu });
   const port = Number(env.PORT ?? 8080);
   Bun.serve({ port, hostname: "0.0.0.0", fetch: fetchHandler });
   log("listening", { port, version: VERSION, db: store.kind, sendFollowWelcome });
