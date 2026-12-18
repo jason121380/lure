@@ -80,6 +80,7 @@ Postgres 的 SSL 設定：
 - 狀態表、案件表與日誌都不存原始 `userId`，只用 friend_code。
 - 案件表存顧客的 LINE 顯示名稱（`display_name`），讓業務在後台和通知裡認得是誰。只有登入後台的人和通知群組看得到。
 - Lulu 對話紀錄（`oa_lulu`）：存每一問一答、頁面、結果、模型，和瀏覽器產生的隨機對話 id。不存 IP、姓名或 cookie。**永久保留，對話框不顯示提示**（2026-12-18 使用者決定）。訪客可能在對話裡輸入個資；要降低風險，可以在官網隱私權政策加一句說明。
+- LINE 對話紀錄（`oa_messages`）：存顧客傳給官方帳號的訊息和自動回覆的文字（Flex 只存 altText），以 friend_code 識別，加上 LINE 顯示名稱。不存 userId。**永久保留**。後台頁面：`/backstage/oa`。真人在 LINE OA Manager 回的訊息不會經過 webhook，所以不在紀錄裡。
 - 健檢的 5 個數字只在作答時暫存在 `oa_state.answers.audit`。送出結果卡後立即清除；中途離開健檢流程也會清除。
 - 好友選「分享建議類別給顧問」時，`oa_cases` 只存建議類別，例如 `unbooked`。
 - 日誌是 stdout 的 JSON，只記事件類型、act 和結果，不記 userId、訊息全文、健檢數字、token 或 secret。

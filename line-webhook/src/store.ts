@@ -28,6 +28,9 @@ export type CaseRow = {
 /** 官網 Lulu 的一問一答。conversation 是瀏覽器產生的隨機 id，用來把同一段對話串起來。 */
 export type LuluTurn = { id: number; conversation: string; page: string | null; question: string; answer: string; result: string; model: string | null; created_at: string };
 
+/** 官方帳號的一則訊息。in＝顧客傳來，out＝官方帳號自動回覆。以 friend_code 識別，不存 userId。 */
+export type OaMessage = { id: number; friend_code: string; name: string | null; direction: "in" | "out"; text: string; created_at: string };
+
 export interface Store {
   kind: "postgres" | "memory";
   init(): Promise<void>;
@@ -50,6 +53,12 @@ export interface Store {
   listLuluTurns(limit: number): Promise<LuluTurn[]>;
   /** 一段對話的所有問答，舊的在前。 */
   luluConversation(conversation: string): Promise<LuluTurn[]>;
+  /** LINE 官方帳號對話紀錄：永久保留。 */
+  addOaMessage(m: Omit<OaMessage, "id" | "created_at">): Promise<void>;
+  /** 最新的在前。 */
+  listOaMessages(limit: number): Promise<OaMessage[]>;
+  /** 一位顧客的所有訊息，舊的在前。 */
+  oaThread(code: string): Promise<OaMessage[]>;
   close?(): Promise<void>;
 }
 
@@ -101,19 +110,30 @@ export const SCHEMA = [
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`,
   `CREATE INDEX IF NOT EXISTS oa_lulu_conversation_idx ON oa_lulu (conversation, id)`,
+  `CREATE TABLE IF NOT EXISTS oa_messages (
+    id BIGSERIAL PRIMARY KEY,
+    friend_code TEXT NOT NULL,
+    name TEXT,
+    direction TEXT NOT NULL,
+    text TEXT NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`,
+  `CREATE INDEX IF NOT EXISTS oa_messages_friend_idx ON oa_messages (friend_code, id)`,
 ];
 
 const luluRow = (r: any): LuluTurn => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() });
+const oaRow = (r: any): OaMessage => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString() });
 
-export function memoryStore(): Store & { events: Map<string, number>; states: Map<string, State>; cases: CaseRow[]; settings: Map<string, string>; lulu: LuluTurn[] } {
+export function memoryStore(): Store & { events: Map<string, number>; states: Map<string, State>; cases: CaseRow[]; settings: Map<string, string>; lulu: LuluTurn[]; oa: OaMessage[] } {
   const settings = new Map<string, string>();
   const lulu: LuluTurn[] = [];
+  const oa: OaMessage[] = [];
   const events = new Map<string, number>();
   const states = new Map<string, State>();
   const cases: CaseRow[] = [];
   return {
     kind: "memory",
-    events, states, cases, settings, lulu,
+    events, states, cases, settings, lulu, oa,
     async init() {},
     async ping() { return true; },
     async markEvent(id) {
@@ -147,6 +167,9 @@ export function memoryStore(): Store & { events: Map<string, number>; states: Ma
     async addLuluTurn(t) { lulu.push({ ...t, id: lulu.length + 1, created_at: new Date().toISOString() }); },
     async listLuluTurns(limit) { return lulu.slice().reverse().slice(0, limit); },
     async luluConversation(conversation) { return lulu.filter((t) => t.conversation === conversation); },
+    async addOaMessage(m) { oa.push({ ...m, id: oa.length + 1, created_at: new Date().toISOString() }); },
+    async listOaMessages(limit) { return oa.slice().reverse().slice(0, limit); },
+    async oaThread(code) { return oa.filter((m) => m.friend_code === code); },
   };
 }
 
@@ -239,6 +262,17 @@ export function postgresStore(url: string, opts: { max?: number } = {}): Store {
     async luluConversation(conversation) {
       const rows = await sql`SELECT * FROM oa_lulu WHERE conversation = ${conversation} ORDER BY id`;
       return rows.map(luluRow);
+    },
+    async addOaMessage(m) {
+      await sql`INSERT INTO oa_messages (friend_code, name, direction, text) VALUES (${m.friend_code}, ${m.name}, ${m.direction}, ${m.text})`;
+    },
+    async listOaMessages(limit) {
+      const rows = await sql`SELECT * FROM oa_messages ORDER BY id DESC LIMIT ${limit}`;
+      return rows.map(oaRow);
+    },
+    async oaThread(code) {
+      const rows = await sql`SELECT * FROM oa_messages WHERE friend_code = ${code} ORDER BY id`;
+      return rows.map(oaRow);
     },
     async close() { await sql.end({ timeout: 5 }); },
   };

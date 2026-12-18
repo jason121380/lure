@@ -45,6 +45,8 @@ export function createHandler(opts: {
   onCase?: (c: CaseRow, userId: string) => Promise<void>;
   /** 群組事件（記下官方帳號在哪些群組）。 */
   onGroup?: (ev: any) => Promise<EventResult>;
+  /** 對話紀錄（後台「OA 對話」）。失敗不影響回覆顧客。 */
+  record?: (m: { friend_code: string; userId: string; direction: "in" | "out"; text: string }) => Promise<void>;
 }) {
   const { store, line, salt, screens: V } = opts;
   const log: Log = opts.log ?? (() => {});
@@ -318,6 +320,13 @@ export function createHandler(opts: {
     return { act: "unknown", msgs: show({ k: "unknown" }, s) };
   }
 
+  /** 回覆的文字版：文字訊息取原文，Flex／圖片取 altText。 */
+  const summarize = (msgs: Msg[]) => msgs.map((m) => m.type === "text" ? m.text : m.altText ?? `［${m.type}］`).join("\n");
+  async function record(code: string, userId: string, direction: "in" | "out", text: string) {
+    if (!opts.record || !text) return;
+    await opts.record({ friend_code: code, userId, direction, text: text.slice(0, 2000) }).catch((e) => log("record_error", { err: String(e?.message ?? e).slice(0, 120) }));
+  }
+
   return async function handleEvent(ev: any): Promise<EventResult> {
     if (ev?.source?.type === "group" && opts.onGroup) return opts.onGroup(ev);
     if (ev?.source?.type !== "user" || !ev.source.userId) return { result: "ignored-source" };
@@ -328,6 +337,7 @@ export function createHandler(opts: {
     const code = friendCode(userId, salt);
 
     if (ev.type === "follow") {
+      await record(code, userId, "in", ev.follow?.isUnblocked ? "（解除封鎖）" : "（加入好友）");
       if (!sendFollowWelcome) return { result: "follow-no-reply" };
       if (ev.follow?.isUnblocked) return { result: "follow-returning" };
       if (!ev.replyToken) return { result: "no-token" };
@@ -335,9 +345,10 @@ export function createHandler(opts: {
       const msgs = show({ k: "welcome" }, s);
       await store.saveState(s);
       await line.reply(ev.replyToken, msgs);
+      await record(code, userId, "out", summarize(msgs));
       return { result: "welcomed" };
     }
-    if (ev.type === "unfollow") return { result: "unfollow" };
+    if (ev.type === "unfollow") { await record(code, userId, "in", "（封鎖）"); return { result: "unfollow" }; }
 
     const s = await store.getState(code);
     const before = JSON.stringify(s);
@@ -347,11 +358,14 @@ export function createHandler(opts: {
       const pb = parsePostback(ev.postback?.data);
       if (!pb) return { result: "postback-rejected" };
       act = "v" + pb.v + ":" + pb.act;
+      await record(code, userId, "in", "［按鈕］" + pb.act + (pb.plan ? " " + pb.plan : ""));
       msgs = await onPostback(pb, s, userId);
     } else if (ev.type === "message" && ev.message?.type === "text") {
+      await record(code, userId, "in", String(ev.message.text ?? ""));
       const r = await onText(String(ev.message.text ?? ""), s, userId);
       msgs = r.msgs; act = r.act;
     } else {
+      if (ev.type === "message") await record(code, userId, "in", `［${ev.message?.type ?? "訊息"}］`);
       return { result: "ignored-type" };
     }
     if (JSON.stringify(s) !== before) await store.saveState(s);
@@ -359,6 +373,7 @@ export function createHandler(opts: {
     if (msgs.length > 5) msgs = msgs.slice(0, 5);
     if (!ev.replyToken) return { result: "no-token", act };
     await line.reply(ev.replyToken, msgs);
+    await record(code, userId, "out", summarize(msgs));
     return { result: "replied", act };
   };
 }
