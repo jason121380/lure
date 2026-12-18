@@ -37,6 +37,13 @@
         <h2>嗨！我是 Lulu，<br>今天想了解什麼呢？</h2>
         <button type="button" class="lulu-close" aria-label="關閉諮詢選單">${close}</button>
       </div>
+      <form class="lulu-ask">
+        <div class="lulu-log" aria-live="polite" hidden></div>
+        <div class="lulu-input">
+          <textarea rows="1" maxlength="500" aria-label="問 Lulu" placeholder="問 Lulu 任何問題"></textarea>
+          <button type="submit" aria-label="送出問題">${svg('M5 12h14m-6-6 6 6-6 6')}</button>
+        </div>
+      </form>
       <div class="lulu-list" data-source="lulu">
         <a href="${local('ai/')}">${svg('M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z')}了解 AI 團隊${next}</a>
         <a href="${local('pricing/')}" data-pricing>${svg('M4 19V9m8 10V4m8 15v-7')}比較產品價格${next}</a>
@@ -136,6 +143,61 @@
   document.addEventListener('pointerdown', outside);
   document.addEventListener('focusin', outside);
   window.addEventListener('pagehide', () => dismiss(false));
+
+  // Ask Lulu: the LINE bot service answers with Claude from the site's lulu.txt. Nothing is stored in the browser.
+  const endpoint = 'https://line-webhook-production-2c27e2d7.up.railway.app/lulu';
+  const form = lulu.querySelector('.lulu-ask');
+  const log = form.querySelector('.lulu-log');
+  const field = form.querySelector('textarea');
+  const send = form.querySelector('button');
+  const history = [];
+  function bubble(role, text) {
+    const item = document.createElement('p');
+    item.className = 'lulu-msg ' + role;
+    for (const part of text.split(/(https:\/\/[^\s，。、）)」]+)/)) {
+      if (!/^https:\/\//.test(part)) { item.append(part); continue; }
+      const link = document.createElement('a');
+      link.href = part;
+      link.textContent = part.replace(/^https:\/\/(www\.)?/, '');
+      if (!/^https:\/\/(www\.)?lure\.com\.tw\//.test(part)) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+      item.append(link);
+    }
+    log.hidden = false;
+    list.hidden = true;
+    log.append(item);
+    item.scrollIntoView({block:'nearest'});
+    return item;
+  }
+  field.addEventListener('keydown', event => {
+    if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); form.requestSubmit(); }
+  });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    const question = field.value.trim();
+    if (!question || send.disabled) return;
+    field.value = '';
+    bubble('user', question);
+    history.push({role:'user', content:question});
+    while (history.length > 11) history.splice(0, 2);
+    const waiting = bubble('assistant', '思考中…');
+    waiting.classList.add('waiting');
+    send.disabled = true;
+    track('ask_lulu', {source:'lulu'});
+    let answer = '暫時連不上 Lulu。你可以直接問真人客服：' + line;
+    try {
+      const res = await fetch(endpoint, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({messages:history})});
+      const data = await res.json();
+      if (data.answer) answer = data.answer;
+      if (res.ok && data.answer) history.push({role:'assistant', content:answer});
+      else history.pop();
+    } catch {
+      history.pop();
+    }
+    waiting.remove();
+    bubble('assistant', answer);
+    send.disabled = false;
+    field.focus({preventScroll:true});
+  });
 
   // Move above visible actions that would otherwise sit under the floating button.
   if ('IntersectionObserver' in window) {
@@ -239,7 +301,7 @@
   }
 
   // Funnel events must come from a confirmed application action, never from a CTA label.
-  const events = new Set(['view_product','view_pricing','click_demo','click_line','click_lulu',
+  const events = new Set(['view_product','view_pricing','click_demo','click_line','click_lulu','ask_lulu',
     'select_plan','start_demo','complete_demo','download_report','request_trial',
     'start_audit','complete_audit','sign_up','start_trial','begin_checkout','purchase','generate_lead']);
   const seen = new Set();
