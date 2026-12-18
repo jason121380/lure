@@ -1,0 +1,63 @@
+[
+  {
+    "type": "text",
+    "text": "第 3／4 題\n每月預算大約落在哪個區間？網站製作請以整案預算為準。",
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "未滿 3 萬元",
+            "data": "v=2&act=quote_ans&q=budget&a=0",
+            "displayText": "未滿 3 萬元"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "3 萬至未滿 10 萬元",
+            "data": "v=2&act=quote_ans&q=budget&a=1",
+            "displayText": "3 萬至未滿 10 萬元"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "10 萬元以上",
+            "data": "v=2&act=quote_ans&q=budget&a=2",
+            "displayText": "10 萬元以上"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "還沒決定",
+            "data": "v=2&act=quote_ans&q=budget&a=3",
+            "displayText": "還沒決定"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

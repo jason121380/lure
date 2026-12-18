@@ -1,0 +1,118 @@
+[
+  {
+    "type": "flex",
+    "altText": "免費 AI 美業健檢",
+    "contents": {
+      "type": "bubble",
+      "size": "kilo",
+      "hero": {
+        "type": "image",
+        "url": "https://www.lure.com.tw/assets/og/audit.png",
+        "size": "full",
+        "aspectRatio": "1.91:1",
+        "aspectMode": "cover"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "18px",
+        "contents": [
+          {
+            "type": "text",
+            "text": "免費健檢",
+            "size": "xs",
+            "color": "#FF640E",
+            "weight": "bold"
+          },
+          {
+            "type": "text",
+            "text": "免費 AI 美業健檢",
+            "weight": "bold",
+            "size": "lg",
+            "color": "#101010",
+            "wrap": true,
+            "margin": "sm"
+          },
+          {
+            "type": "text",
+            "text": "用同一個月的 5 個數字，看看私訊、預約與到店狀況。數字只用於當次計算，除非你主動分享，否則不會保存原始數字。",
+            "size": "sm",
+            "color": "#626262",
+            "wrap": true,
+            "margin": "md"
+          }
+        ]
+      },
+      "footer": {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "sm",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "14px",
+        "paddingTop": "4px",
+        "contents": [
+          {
+            "type": "button",
+            "style": "primary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "在 LINE 回答",
+              "data": "v=2&act=audit_start",
+              "displayText": "在 LINE 回答"
+            },
+            "color": "#101010"
+          },
+          {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+              "type": "uri",
+              "label": "開官網健檢",
+              "uri": "https://www.lure.com.tw/audit/?utm_source=line&utm_medium=social&utm_campaign=oa_api_audit"
+            }
+          }
+        ]
+      }
+    },
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "重來",
+            "data": "v=2&act=restart"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "回選單",
+            "data": "v=2&act=menu"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

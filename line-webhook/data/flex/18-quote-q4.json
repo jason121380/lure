@@ -1,0 +1,63 @@
+[
+  {
+    "type": "text",
+    "text": "第 4／4 題\n希望什麼時候開始？",
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "本月",
+            "data": "v=2&act=quote_ans&q=timeline&a=0",
+            "displayText": "本月"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "下個月",
+            "data": "v=2&act=quote_ans&q=timeline&a=1",
+            "displayText": "下個月"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "之後再安排",
+            "data": "v=2&act=quote_ans&q=timeline&a=2",
+            "displayText": "之後再安排"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "還沒決定",
+            "data": "v=2&act=quote_ans&q=timeline&a=3",
+            "displayText": "還沒決定"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

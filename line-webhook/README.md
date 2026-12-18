@@ -1,0 +1,81 @@
+# lure-line-webhook v2（互動版）
+
+@622mpcjb（LURE 吸引力科技，channel 2013252371）的 LINE Messaging API Webhook。部署目標是 Railway 專案 `lure web` 的 `line-webhook` 服務。
+
+- 設計稿：`/workspace/lure-2027/line-oa/interactive-v2/`，包含 30 個畫面、`copy.json` 與流程圖。
+- 舊版 v1：`/workspace/lure-2027/line-webhook/index.ts`，是 Railway Function，狀態只存在記憶體。
+
+## 執行
+
+```sh
+bun install
+bun test                                        # 單元測試
+bun run start                                   # 啟動服務：PORT，預設 8080，0.0.0.0
+bun run scripts/export-all-messages.ts > messages.json   # 匯出所有訊息，供 validate API 驗證
+```
+
+需要 Bun 1.4.4。資料庫使用 `postgres` 套件，`bun.lock` 已鎖定版本。
+
+## 環境變數
+
+| 變數 | 說明 |
+| --- | --- |
+| `LINE_CHANNEL_SECRET` | 驗 `x-line-signature` |
+| `LINE_CHANNEL_ACCESS_TOKEN` | 呼叫 reply 與 loading animation |
+| `FRIEND_KEY_SALT` | 產生 friend_code（`"f_" + HMAC-SHA256(salt, userId)` 的前 20 個 hex 字元）。**上線後不可更換**，換了既有狀態會對不上 |
+| `DATABASE_URL` | Postgres。未設定時用記憶體，重啟後狀態清空 |
+| `PUBLIC_BASE_URL` | 價目圖網址前綴，預設 `https://line-webhook-production-2c27e2d7.up.railway.app` |
+| `SEND_FOLLOW_WELCOME` | 預設 `false`，歡迎訊息由 OA 後台發送。設為 `true` 時，加入好友會回 01-welcome |
+| `PG_POOL_MAX` | 連線池大小，預設 5 |
+
+Postgres 的 SSL 設定：
+
+- `*.railway.internal` 和本機：不使用 SSL。
+- 網址帶 `sslmode`：依網址設定。
+- 其他公開網址：先嘗試 SSL（`prefer`）。
+
+## 路由
+
+- `GET /healthz`、`GET /`：回 `{"ok":true,"service":"lure-line-webhook","version":"2.0.0","db":"postgres"|"memory","dbOk":true}`。Postgres 模式會執行 `SELECT 1`。
+- `GET /assets/price-list.png`：回 `01-lurechat.png`。
+- `GET /assets/<7 張價目圖>`：也接受 `*-preview.png`，回同一張圖，每張都小於 1 MB。只允許白名單內的檔名。
+- `POST /webhook`、`POST /`：
+  - 驗簽失敗回 401。
+  - 只處理一對一聊天。
+  - 依 `webhookEventId` 去重。
+
+## 程式結構
+
+| 檔案 | 內容 |
+| --- | --- |
+| `src/index.ts` | 入口：讀取環境變數、選擇儲存方式、啟動 `Bun.serve` |
+| `src/app.ts` | HTTP 路由、驗簽、價目圖 |
+| `src/handler.ts` | 事件與流程：postback v1／v2、文字、follow、健檢、需求評估、上一步 |
+| `src/postback.ts` | postback 白名單解析，相容 `v=1`（舊三頁選單）與 `v=2`（Flex） |
+| `src/screens.ts` | 畫面：靜態畫面沿用 `data/flex/*.json`，動態畫面依 `data/copy.json` 產生 |
+| `src/flex.ts` | Flex 組件，移植自設計稿的 `build-flex.mjs` |
+| `src/audit.ts` | 健檢計算，規則同官網 `audit/audit.js` |
+| `src/store.ts` | Postgres 與記憶體儲存，啟動時自動 `CREATE TABLE IF NOT EXISTS` |
+| `data/flex/` | 設計稿 30 個畫面，原樣複製 |
+| `data/copy.json` | 設計稿 `copy.json` 套用 `copy-review-edits.json` 的校對結果，並把「新臺幣」改為「新台幣」，與 `build-flex.mjs` 相同 |
+| `assets/` | 素材包 03 的 7 張價目圖，已改用 ASCII 檔名 |
+
+## 隱私
+
+- 狀態表、案件表與日誌都不存原始 `userId`，只用 friend_code。
+- 健檢的 5 個數字只在作答時暫存在 `oa_state.answers.audit`。送出結果卡後立即清除；中途離開健檢流程也會清除。
+- 好友選「分享建議類別給顧問」時，`oa_cases` 只存建議類別，例如 `unbooked`。
+- 日誌是 stdout 的 JSON，只記事件類型、act 和結果，不記 userId、訊息全文、健檢數字、token 或 secret。
+
+## 與設計稿不同或需注意
+
+- **方案輪播（09）快速回覆**：加了「看價目圖」，以便進入價目圖（10）。設計稿 `index.json` 寫明 10 由此觸發，但 09 的 JSON 沒有這個按鈕。
+- **方案輪播排序**：依店型排序（設計稿 09 備註）。帶 `plan` 時，該方案排第一張。
+- **健檢結果卡**：
+  - kicker 從「健檢結果 · 範例數字」改成「健檢結果」。
+  - 「私訊後還沒預約」的建議會帶入實際人數，與設計稿範例相同。
+  - 參考分數無法計算時，顯示「無法計算」。
+- **工具功能卡（14）**：其他 5 個工具依 lurechat 範例產生，價格與「適用」取自 `copy.json` 的方案卡。
+- **轉交卡（20）**：沿用 20-handoff 的結構，文字依 `copy.json` 的 `handoff.trial`、`buy`、`ticket`、`human`、`pending`、`failed` 切換。官網預填的試用或訂閱訊息，方案名稱沿用 v1 的「官網選定的方案」。
+- **歡迎訊息（01）**：第 1 則的快速回覆不會顯示，因為 LINE 只顯示最後一則訊息的快速回覆。這是設計稿原本的結構，沒有修改。
+- **「停止」**：記在 `answers.opt_out`，重來後仍保留。

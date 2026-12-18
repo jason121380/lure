@@ -1,0 +1,126 @@
+[
+  {
+    "type": "text",
+    "text": "你好，我是 lure.ai 的 Lulu。今天想先聊聊預約、店務，還是看看方案價格？",
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "免費健檢",
+            "data": "v=2&act=audit&tab=home&src=welcome",
+            "displayText": "免費健檢"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "增加預約",
+            "data": "v=2&act=grow&tab=home&src=welcome",
+            "displayText": "增加預約"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "管理門市",
+            "data": "v=2&act=shop&tab=home&src=welcome",
+            "displayText": "管理門市"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "直接看價格",
+            "data": "v=2&act=prices&tab=home&src=welcome",
+            "displayText": "直接看價格"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "type": "flex",
+    "altText": "先了解你的店型",
+    "contents": {
+      "type": "bubble",
+      "size": "kilo",
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "18px",
+        "contents": [
+          {
+            "type": "text",
+            "text": "lure.ai · Lulu",
+            "size": "xs",
+            "color": "#FF640E",
+            "weight": "bold"
+          },
+          {
+            "type": "text",
+            "text": "先認識一下你的店",
+            "weight": "bold",
+            "size": "lg",
+            "color": "#101010",
+            "wrap": true,
+            "margin": "sm"
+          },
+          {
+            "type": "text",
+            "text": "哪一種經營方式最接近你的現況？Lulu 會依你的店型推薦合適的工具與服務。",
+            "size": "sm",
+            "color": "#626262",
+            "wrap": true,
+            "margin": "md"
+          }
+        ]
+      }
+    },
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "個人設計師",
+            "data": "v=2&act=profile&seg=designer",
+            "displayText": "個人設計師"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "沙龍門市",
+            "data": "v=2&act=profile&seg=salon",
+            "displayText": "沙龍門市"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "連鎖多店",
+            "data": "v=2&act=profile&seg=chain",
+            "displayText": "連鎖多店"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "先不要說",
+            "data": "v=2&act=profile&seg=skip",
+            "displayText": "先不要說"
+          }
+        }
+      ]
+    }
+  }
+]

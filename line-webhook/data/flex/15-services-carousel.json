@@ -1,0 +1,491 @@
+[
+  {
+    "type": "text",
+    "text": "想把哪一件事交給專人？左右滑動看服務內容，也可以從「需求評估」開始。"
+  },
+  {
+    "type": "flex",
+    "altText": "交給我們：服務一覽",
+    "contents": {
+      "type": "carousel",
+      "contents": [
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/services-ads.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "一起看預約與到店成本",
+                "size": "xs",
+                "color": "#FF640E",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "廣告代操",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "依商圈測試廣告素材與受眾，和門市一起核對預約與到店成本。廣告代操服務費由顧問報價，正式價格由客服確認。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "看案例",
+                  "data": "v=2&act=cases&svc=ads",
+                  "displayText": "看案例：廣告代操"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "需求評估",
+                  "data": "v=2&act=quote&tab=team&svc=ads",
+                  "displayText": "需求評估：廣告代操"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/services/ads/?utm_source=line&utm_medium=social&utm_campaign=oa_api_ads"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/services-social.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "把作品做成社群內容",
+                "size": "xs",
+                "color": "#FF640E",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "社群經營",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "為品牌製作 Facebook、Instagram 圖文與短影音。每個品牌每月 NT$12,000 起，正式價格由客服確認。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "看案例",
+                  "data": "v=2&act=cases&svc=social",
+                  "displayText": "看案例：社群經營"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "需求評估",
+                  "data": "v=2&act=quote&tab=team&svc=social",
+                  "displayText": "需求評估：社群經營"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/services/social/?utm_source=line&utm_medium=social&utm_campaign=oa_api_social"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/services-designer.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "從你的招牌服務開始",
+                "size": "xs",
+                "color": "#FF640E",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "設計師一對一陪跑",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "專屬顧問陪你找出招牌服務，調整作品拍攝、社群版面與私訊回覆。每位設計師每月 NT$9,800，正式價格由客服確認。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "看案例",
+                  "data": "v=2&act=cases&svc=coach",
+                  "displayText": "看案例：設計師一對一陪跑"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "需求評估",
+                  "data": "v=2&act=quote&tab=team&svc=coach",
+                  "displayText": "需求評估：設計師一對一陪跑"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/services/designer/?utm_source=line&utm_medium=social&utm_campaign=oa_api_coach"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/services-web.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "一頁式網站、品牌官網與網站改版",
+                "size": "xs",
+                "color": "#FF640E",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "網站製作",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "網站按式計價，非測試月費。一頁式網站每式 NT$9,800 起，品牌官網每式 NT$36,000 起。正式價格由客服確認。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "看案例",
+                  "data": "v=2&act=cases&svc=web",
+                  "displayText": "看案例：網站製作"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "需求評估",
+                  "data": "v=2&act=quote&tab=team&svc=web",
+                  "displayText": "需求評估：網站製作"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/services/web/?utm_source=line&utm_medium=social&utm_campaign=oa_api_web"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/services-seo.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "讓網站回答顧客常問的事",
+                "size": "xs",
+                "color": "#FF640E",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "內容與 SEO",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "從顧客真實的提問開始，把價格、交通與服務相關問題整理成網站內容。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "看案例",
+                  "data": "v=2&act=cases&svc=seo",
+                  "displayText": "看案例：內容與 SEO"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "需求評估",
+                  "data": "v=2&act=quote&tab=team&svc=seo",
+                  "displayText": "需求評估：內容與 SEO"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/services/seo/?utm_source=line&utm_medium=social&utm_campaign=oa_api_seo"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "需求評估",
+            "data": "v=2&act=quote&tab=team",
+            "displayText": "需求評估"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "重來",
+            "data": "v=2&act=restart"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "回選單",
+            "data": "v=2&act=menu"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

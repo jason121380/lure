@@ -1,0 +1,190 @@
+[
+  {
+    "type": "flex",
+    "altText": "lurechat 功能",
+    "contents": {
+      "type": "bubble",
+      "size": "kilo",
+      "hero": {
+        "type": "image",
+        "url": "https://www.lure.com.tw/assets/og/lurechat.png",
+        "size": "full",
+        "aspectRatio": "1.91:1",
+        "aspectMode": "cover"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "18px",
+        "contents": [
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "height": "3px",
+            "width": "36px",
+            "backgroundColor": "#3168DF",
+            "margin": "none"
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "contents": [],
+            "height": "10px"
+          },
+          {
+            "type": "text",
+            "text": "回覆私訊，保留你的語氣",
+            "size": "xs",
+            "color": "#3168DF",
+            "weight": "bold"
+          },
+          {
+            "type": "text",
+            "text": "lurechat AI 私訊客服助理",
+            "weight": "bold",
+            "size": "lg",
+            "color": "#101010",
+            "wrap": true,
+            "margin": "sm"
+          },
+          {
+            "type": "text",
+            "text": "依你的服務內容、價目表與說話風格，協助整理顧客需求，擬好私訊回覆。",
+            "size": "sm",
+            "color": "#626262",
+            "wrap": true,
+            "margin": "md"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "margin": "sm",
+            "contents": [
+              {
+                "type": "text",
+                "text": "Solo",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "測試月費 NT$1,490／月",
+                "size": "sm",
+                "color": "#101010",
+                "flex": 5,
+                "wrap": true,
+                "weight": "bold"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "margin": "sm",
+            "contents": [
+              {
+                "type": "text",
+                "text": "適用",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "1 個 Facebook 粉專",
+                "size": "sm",
+                "color": "#101010",
+                "flex": 5,
+                "wrap": true,
+                "weight": "bold"
+              }
+            ]
+          }
+        ]
+      },
+      "footer": {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "sm",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "14px",
+        "paddingTop": "4px",
+        "contents": [
+          {
+            "type": "button",
+            "style": "primary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "申請試用",
+              "data": "v=2&act=apply&tab=tools&plan=lurechat",
+              "displayText": "申請試用：lurechat"
+            },
+            "color": "#101010"
+          },
+          {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+              "type": "uri",
+              "label": "看官網",
+              "uri": "https://www.lure.com.tw/lurechat/?utm_source=line&utm_medium=social&utm_campaign=oa_api_chat"
+            }
+          },
+          {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "比較方案",
+              "data": "v=2&act=prices&tab=home",
+              "displayText": "比較方案"
+            }
+          }
+        ]
+      }
+    },
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "重來",
+            "data": "v=2&act=restart"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "回選單",
+            "data": "v=2&act=menu"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

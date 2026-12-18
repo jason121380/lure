@@ -1,0 +1,281 @@
+[
+  {
+    "type": "flex",
+    "altText": "健檢結果：回覆時提供兩個可約時段",
+    "contents": {
+      "type": "bubble",
+      "size": "kilo",
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "18px",
+        "contents": [
+          {
+            "type": "text",
+            "text": "健檢結果 · 範例數字",
+            "size": "xs",
+            "color": "#FF640E",
+            "weight": "bold"
+          },
+          {
+            "type": "text",
+            "text": "健檢重點：回覆時提供兩個可約時段",
+            "weight": "bold",
+            "size": "lg",
+            "color": "#101010",
+            "wrap": true,
+            "margin": "sm"
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "margin": "lg",
+            "alignItems": "flex-end",
+            "contents": [
+              {
+                "type": "text",
+                "text": "參考分數",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 0
+              },
+              {
+                "type": "text",
+                "text": "60",
+                "size": "3xl",
+                "weight": "bold",
+                "color": "#101010",
+                "align": "end"
+              },
+              {
+                "type": "text",
+                "text": "/100",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 0,
+                "margin": "sm"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "margin": "sm",
+            "height": "6px",
+            "backgroundColor": "#F4F4F2",
+            "cornerRadius": "3px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "width": "60%",
+                "height": "6px",
+                "backgroundColor": "#FF640E",
+                "cornerRadius": "3px"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "margin": "sm",
+            "contents": [
+              {
+                "type": "text",
+                "text": "預約轉換率",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "50%",
+                "size": "sm",
+                "color": "#101010",
+                "flex": 5,
+                "wrap": true,
+                "weight": "bold"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "margin": "sm",
+            "contents": [
+              {
+                "type": "text",
+                "text": "到店率",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "70%",
+                "size": "sm",
+                "color": "#101010",
+                "flex": 5,
+                "wrap": true,
+                "weight": "bold"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "margin": "sm",
+            "contents": [
+              {
+                "type": "text",
+                "text": "每位新客成本",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "NT$714",
+                "size": "sm",
+                "color": "#101010",
+                "flex": 5,
+                "wrap": true,
+                "weight": "bold"
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "horizontal",
+            "margin": "sm",
+            "contents": [
+              {
+                "type": "text",
+                "text": "ROAS",
+                "size": "sm",
+                "color": "#757575",
+                "flex": 3
+              },
+              {
+                "type": "text",
+                "text": "2.1",
+                "size": "sm",
+                "color": "#101010",
+                "flex": 5,
+                "wrap": true,
+                "weight": "bold"
+              }
+            ]
+          },
+          {
+            "type": "text",
+            "text": "有 60 位顧客私訊後還沒預約。可以讓 lurechat 依你的語氣擬好回覆，再主動附上兩個可約時段。",
+            "size": "sm",
+            "color": "#626262",
+            "wrap": true,
+            "margin": "md"
+          },
+          {
+            "type": "text",
+            "text": "LINE 版取預約轉換率與到店率的平均值，乘以 100 後四捨五入至整數。任一比率無法計算時不計分。",
+            "size": "xxs",
+            "color": "#757575",
+            "wrap": true,
+            "margin": "md"
+          }
+        ]
+      },
+      "footer": {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "sm",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "14px",
+        "paddingTop": "4px",
+        "contents": [
+          {
+            "type": "button",
+            "style": "primary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "看建議怎麼做",
+              "data": "v=2&act=audit_next&tool=lurechat",
+              "displayText": "看建議怎麼做"
+            },
+            "color": "#101010"
+          },
+          {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "請顧問解讀",
+              "data": "v=2&act=audit_share",
+              "displayText": "請顧問解讀"
+            }
+          },
+          {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "再測一次",
+              "data": "v=2&act=audit_start",
+              "displayText": "再測一次"
+            }
+          }
+        ]
+      }
+    },
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "uri",
+            "label": "開官網健檢",
+            "uri": "https://www.lure.com.tw/audit/?utm_source=line&utm_medium=social&utm_campaign=oa_api_audit"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "重來",
+            "data": "v=2&act=restart"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "回選單",
+            "data": "v=2&act=menu"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]
