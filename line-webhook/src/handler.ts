@@ -12,6 +12,7 @@ export type LineApi = {
   push?(to: string, messages: Msg[]): Promise<void>;
   displayName?(userId: string): Promise<string | null>;
   groupName?(groupId: string): Promise<string | null>;
+  groupMemberName?(groupId: string, userId: string): Promise<string | null>;
 };
 export type Log = (event: string, fields?: Record<string, unknown>) => void;
 export type EventResult = { result: string; act?: string };
@@ -46,7 +47,7 @@ export function createHandler(opts: {
   /** 群組事件（記下官方帳號在哪些群組）。 */
   onGroup?: (ev: any) => Promise<EventResult>;
   /** 對話紀錄（後台「OA 對話」）。失敗不影響回覆顧客。 */
-  record?: (m: { friend_code: string; userId: string; direction: "in" | "out"; text: string }) => Promise<void>;
+  record?: (m: { friend_code: string; userId: string; direction: "in" | "out"; text: string; groupId?: string }) => Promise<void>;
 }) {
   const { store, line, salt, screens: V } = opts;
   const log: Log = opts.log ?? (() => {});
@@ -328,7 +329,13 @@ export function createHandler(opts: {
   }
 
   return async function handleEvent(ev: any): Promise<EventResult> {
-    if (ev?.source?.type === "group" && opts.onGroup) return opts.onGroup(ev);
+    if (ev?.source?.type === "group") {
+      const g = ev.source.groupId;
+      if (opts.record && typeof g === "string" && /^C[0-9a-f]{32}$/.test(g) && ev.type === "message" && ev.message?.type === "text")
+        await opts.record({ friend_code: g, groupId: g, userId: String(ev.source.userId ?? ""), direction: "in", text: String(ev.message.text ?? "").slice(0, 2000) })
+          .catch((e) => log("record_error", { err: String(e?.message ?? e).slice(0, 120) }));
+      if (opts.onGroup) return opts.onGroup(ev);
+    }
     if (ev?.source?.type !== "user" || !ev.source.userId) return { result: "ignored-source" };
     if (ev.mode && ev.mode !== "active") return { result: "ignored-standby" };
     if (!ev.webhookEventId) return { result: "ignored-noid" };

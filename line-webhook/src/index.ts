@@ -38,8 +38,17 @@ export async function main() {
   const handleEvent = createHandler({
     store, line, salt, screens: createScreens(base), sendFollowWelcome, log,
     onCase: notifier.onCase, onGroup: notifier.onGroup,
-    record: async ({ userId, ...m }) => {
-      if (!names.has(m.friend_code)) names.set(m.friend_code, (await line.displayName(userId).catch(() => null)) ?? null);
+    record: async ({ userId, groupId, ...m }) => {
+      if (groupId) {
+        // 群組：名稱是群組名稱，文字前面加上發言人。
+        if (!names.has(groupId)) names.set(groupId, (await line.groupName?.(groupId)?.catch(() => null)) ?? null);
+        const key = groupId + ":" + userId;
+        if (userId && !names.has(key)) names.set(key, (await line.groupMemberName?.(groupId, userId)?.catch(() => null)) ?? null);
+        const who = names.get(key);
+        await store.addOaMessage({ ...m, name: names.get(groupId) ?? null, text: who ? who + "：" + m.text : m.text });
+        return;
+      }
+      if (!names.has(m.friend_code)) names.set(m.friend_code, (await line.displayName?.(userId)?.catch(() => null)) ?? null);
       await store.addOaMessage({ ...m, name: names.get(m.friend_code) ?? null });
     },
   });

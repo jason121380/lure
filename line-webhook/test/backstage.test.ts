@@ -25,7 +25,7 @@ function setup(o: { failPush?: boolean; failRecord?: boolean } = {}) {
   };
   const notifier = createNotifier({ store, line, now: () => t });
   const handle = createHandler({ store, line, salt: "s", screens: createScreens(DEFAULT_BASE), onCase: notifier.onCase, onGroup: notifier.onGroup,
-    record: async ({ userId: _u, ...m }) => { if (o.failRecord) throw new Error("db down"); await store.addOaMessage({ ...m, name: await line.displayName() }); } });
+    record: async ({ userId: _u, groupId: _g, ...m }) => { if (o.failRecord) throw new Error("db down"); await store.addOaMessage({ ...m, name: await line.displayName() }); } });
   let n = 0;
   const ev = (source: any, text: string) => handle({ type: "message", webhookEventId: "e" + ++n, replyToken: "r" + n, mode: "active", source, message: { type: "text", text } });
   const customer = (text: string) => ev({ type: "user", userId: USER }, text);
@@ -238,10 +238,15 @@ describe("LINE 對話紀錄", () => {
     expect(c.store.oa.length).toBe(0);
   });
 
-  test("員工群組裡的訊息不存成顧客對話", async () => {
+  test("群組訊息另外列在「官方帳號加入的群組」，不算進顧客", async () => {
     const c = setup();
     await c.join();
     await c.group("大家好");
-    expect(c.store.oa.length).toBe(0);
+    expect(c.store.oa.map((m) => [m.friend_code, m.text])).toEqual([[GROUP, "大家好"]]);
+    const headers = await cookie(c);
+    const list = await (await c.backstage(req("/backstage/oa", { headers }))).text();
+    expect(list).toContain("官方帳號加入的群組");
+    expect(list).toMatch(/所有顧客<\/span><b>0</);
+    expect(await (await c.backstage(req("/backstage/oa/" + GROUP, { headers }))).text()).toContain("大家好");
   });
 });

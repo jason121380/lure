@@ -36,5 +36,11 @@ export function lineClient(token: string, fetchImpl: typeof fetch = fetch): Line
       const p: any = await r.json();
       return typeof p?.displayName === "string" ? p.displayName.slice(0, 60) : null;
     },
+    async groupMemberName(groupId: string, userId: string) {
+      const r = await fetchImpl("https://api.line.me/v2/bot/group/" + encodeURIComponent(groupId) + "/member/" + encodeURIComponent(userId), { headers });
+      if (!r.ok) return null;
+      const p: any = await r.json();
+      return typeof p?.displayName === "string" ? p.displayName.slice(0, 60) : null;
+    },
   };
 }
