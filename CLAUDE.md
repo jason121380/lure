@@ -21,7 +21,8 @@
 2. **不在 catalog 裡的文案寫在產生器裡。**
    例如定價頁的方案說明，寫在 `scripts/pricing-page.cjs`。
    HTML 裡由產生器輸出的區塊，不要手動改，否則下次 sync 會被蓋掉。
-3. **改了頁面，就更新 sitemap**：`node scripts/sitemap.cjs`。
+3. **改了頁面，就更新 sitemap 和 Lulu 知識檔**：`node scripts/sitemap.cjs && node scripts/lulu-knowledge.cjs`。
+   Lulu（官網右下角）用 `lulu.txt` 回答訪客。後端在 `2027` 分支的 `line-webhook/src/lulu.ts`（Claude Haiku，key 是 Railway 的 `ANTHROPIC_API_KEY`）。
 4. **commit 前，跑完所有檢查**：
 
 ```bash
