@@ -1,5 +1,5 @@
 .ico{height:18px;width:18px;flex:none;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.catalog-heading,.list a,#ask-options,.control,.who,.switchers{display:flex;align-items:center}
+.catalog-heading,.list a,.list .tool,#ask-options,.control,.who,.switchers{display:flex;align-items:center}
 main{overflow:visible}
 main>section,#revenue{margin-top:var(--space);position:relative}
 /* Interactive demonstration window */
@@ -79,7 +79,7 @@ main>section,#revenue{margin-top:var(--space);position:relative}
 #ask-options button{font-size:14px;min-height:40px;padding:7px 16px;line-height:1.4;border-radius:40px;border:1px solid #dcdcd9;transition:background .25s,color .25s}
 #ask-options [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
 .list{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;margin-top:20px}
-.list a{justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:18px 0}
+.list a,.list .tool{justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding:18px 0}
 .list b{font-size:20px;letter-spacing:-.02em;font-weight:700}
 .list span{display:block;color:var(--body);font-size:14px}
 .list .ico{margin-right:6px;transition:transform .25s}
