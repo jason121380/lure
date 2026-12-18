@@ -1,5 +1,6 @@
-// 後台 /backstage：看新詢問、標記已處理、勾選要推播新詢問的 LINE 群組。
+// 後台 /backstage：看新詢問、標記已處理、勾選要推播新詢問的 LINE 群組、選 Lulu 的模型。
 // 登入密碼是 Railway 的 BACKSTAGE_PASSWORD；沒設定時後台關閉（404）。
+// 外觀照 luredash 的 design2：黑白灰外殼，品牌橙只用在未讀與警示。
 import crypto from "node:crypto";
 import { LULU_MODELS, luluModel } from "./lulu";
 import { caseLabel, type Group } from "./notify";
@@ -10,6 +11,12 @@ const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "
 const taipei = (iso: string) => new Date(iso).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false, month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
 
 type Notifier = { groups(): Promise<Group[]>; setTargets(ids: string[]): Promise<void>; test(): Promise<number> };
+
+/** 左側選單。之後的頁面（Lulu 對話、LINE 對話、流量、客戶追蹤）做好再加進來。 */
+const NAV = [
+  { path: "/backstage", label: "詢問" },
+  { path: "/backstage/settings", label: "設定" },
+];
 
 export function createBackstage(opts: { password?: string; store: Store; notifier: Notifier; now?: () => number }) {
   const { password, store, notifier } = opts;
@@ -22,9 +29,9 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
     return !!m && crypto.timingSafeEqual(Buffer.from(m[1]), Buffer.from(token));
   };
   const html = (body: string, status = 200, headers: Record<string, string> = {}) =>
-    new Response(page(body), { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-frame-options": "DENY", "referrer-policy": "no-referrer", ...headers } });
-  const back = (msg = "", headers: Record<string, string> = {}) =>
-    new Response(null, { status: 303, headers: { location: "/backstage" + (msg ? "?msg=" + encodeURIComponent(msg) : ""), ...headers } });
+    new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-frame-options": "DENY", "referrer-policy": "no-referrer", ...headers } });
+  const back = (to = "/backstage", msg = "", headers: Record<string, string> = {}) =>
+    new Response(null, { status: 303, headers: { location: to + (msg ? "?msg=" + encodeURIComponent(msg) : ""), ...headers } });
 
   return async function backstage(req: Request): Promise<Response> {
     if (!password) return new Response("Not found", { status: 404 });
@@ -41,25 +48,25 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
         recent.push(now()); tries.set(ip, recent);
         return html(login("密碼不正確。"), 401);
       }
-      return back("", { "set-cookie": `${COOKIE}=${token}; Path=/backstage; HttpOnly; Secure; SameSite=Strict; Max-Age=${30 * 86400}` });
+      return back("/backstage", "", { "set-cookie": `${COOKIE}=${token}; Path=/backstage; HttpOnly; Secure; SameSite=Strict; Max-Age=${30 * 86400}` });
     }
     if (!authed(req)) return html(login(), 200);
 
     if (req.method === "POST") {
-      if (p === "/backstage/logout") return back("", { "set-cookie": `${COOKIE}=; Path=/backstage; HttpOnly; Secure; SameSite=Strict; Max-Age=0` });
+      if (p === "/backstage/logout") return back("/backstage", "", { "set-cookie": `${COOKIE}=; Path=/backstage; HttpOnly; Secure; SameSite=Strict; Max-Age=0` });
       if (p === "/backstage/groups") {
         await notifier.setTargets((await req.formData()).getAll("notify").map(String));
-        return back("已儲存推播群組。");
+        return back("/backstage/settings", "已儲存推播群組。");
       }
       if (p === "/backstage/lulu-model") {
         const want = String((await req.formData()).get("model") ?? "");
-        if (luluModel(want) !== want) return back("沒有這個模型。");
+        if (luluModel(want) !== want) return back("/backstage/settings", "沒有這個模型。");
         await store.setSetting("lulu_model", want);
-        return back("Lulu 改用 " + LULU_MODELS.find((m) => m.id === want)!.name + "。");
+        return back("/backstage/settings", "Lulu 改用 " + LULU_MODELS.find((m) => m.id === want)!.name + "。");
       }
       if (p === "/backstage/test") {
         const sent = await notifier.test().catch(() => 0);
-        return back(sent ? `已傳送測試通知到 ${sent} 個群組。` : "沒有傳出測試通知：請先勾選推播群組並儲存。");
+        return back("/backstage/settings", sent ? `已傳送測試通知到 ${sent} 個群組。` : "沒有傳出測試通知：請先勾選推播群組並儲存。");
       }
       const m = /^\/backstage\/cases\/(\d+)$/.exec(p);
       if (m) {
@@ -69,68 +76,120 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       }
       return new Response("Not found", { status: 404 });
     }
-    if (p !== "/backstage") return new Response("Not found", { status: 404 });
-    const [cases, groups, model] = await Promise.all([store.listCases(200), notifier.groups(), store.getSetting("lulu_model")]);
-    return html(dashboard(cases, groups, luluModel(model), url.searchParams.get("msg") ?? ""));
+
+    const msg = url.searchParams.get("msg") ?? "";
+    const cases = await store.listCases(200);
+    const open = cases.filter((c) => c.status === "open").length;
+    if (p === "/backstage") return html(shell(p, open, "詢問", msg, inquiries(cases, now())));
+    if (p === "/backstage/settings") {
+      const [groups, model] = await Promise.all([notifier.groups(), store.getSetting("lulu_model")]);
+      return html(shell(p, open, "設定", msg, settings(groups, luluModel(model))));
+    }
+    return new Response("Not found", { status: 404 });
   };
 }
 
 function login(error = "") {
-  return `<main class="login"><h1>lure 後台</h1>${error ? `<p class="msg err">${esc(error)}</p>` : ""}
-  <form method="post" action="/backstage/login"><label>密碼<input type="password" name="password" autocomplete="current-password" required autofocus></label><button>登入</button></form></main>`;
+  return doc("登入", `<main class="login"><div class="card"><h1 class="page-title">lure 後台</h1>
+  ${error ? `<p class="msg err">${esc(error)}</p>` : ""}
+  <form method="post" action="/backstage/login"><label>密碼<input type="password" name="password" autocomplete="current-password" required autofocus></label><button class="btn primary">登入</button></form></div></main>`);
 }
 
-function dashboard(cases: CaseRow[], groups: Group[], model: string, msg: string) {
+/** 共用外殼：桌機左側欄，手機上方 ≡ 打開同一個側欄（不用 JavaScript）。 */
+function shell(active: string, open: number, title: string, msg: string, body: string) {
+  const nav = NAV.map((n) => `<a class="nav-item${n.path === active ? " on" : ""}" href="${n.path}">${n.label}${n.path === "/backstage" && open ? `<span class="count"><i></i>${open}</span>` : ""}</a>`).join("");
+  return doc(title, `<input type="checkbox" id="drawer" hidden>
+<aside class="side"><div class="brand">lure 後台</div><nav>${nav}</nav>
+  <form method="post" action="/backstage/logout"><button class="nav-item">登出</button></form></aside>
+<label for="drawer" class="scrim"></label>
+<main class="content"><header class="top"><label for="drawer" class="menu" aria-label="選單">≡</label><h1 class="page-title">${esc(title)}</h1></header>
+${msg ? `<p class="msg">${esc(msg)}</p>` : ""}${body}</main>`);
+}
+
+function inquiries(cases: CaseRow[], now: number) {
   const open = cases.filter((c) => c.status === "open");
+  const week = cases.filter((c) => now - Date.parse(c.created_at) < 7 * 86400_000).length;
   const rows = (list: CaseRow[]) => list.map((c) => `<tr class="${c.status}">
       <td>#${c.id}</td><td>${esc(taipei(c.created_at))}</td><td>${esc(caseLabel(c))}</td>
       <td>${esc(c.display_name ?? "—")}</td><td>${esc(c.summary?.source ?? (c.summary?.category ? "健檢：" + c.summary.category : "LINE"))}</td>
-      <td><form method="post" action="/backstage/cases/${c.id}"><input type="hidden" name="status" value="${c.status === "open" ? "done" : "open"}">
-      <button class="${c.status === "open" ? "primary" : ""}">${c.status === "open" ? "標記已處理" : "重新打開"}</button></form></td></tr>`).join("");
-  return `<header><h1>lure 後台</h1><form method="post" action="/backstage/logout"><button>登出</button></form></header>
-  ${msg ? `<p class="msg">${esc(msg)}</p>` : ""}
-  <section><h2>新詢問通知</h2>
-    <p>勾選要收到新詢問的群組，再按「儲存」。官方帳號（@622mpcjb）加入的群組都會列在這裡。</p>
-    ${groups.length ? `<form method="post" action="/backstage/groups"><ul class="groups">${groups.map((g) => `<li><label><input type="checkbox" name="notify" value="${esc(g.id)}"${g.notify ? " checked" : ""}>
-      <span>${esc(g.name ?? "（讀不到群組名稱）")}</span><small>加入：${esc(taipei(g.joined))}</small></label></li>`).join("")}</ul>
-    <div class="actions"><button class="primary">儲存</button></div></form>
-    ${groups.some((g) => g.notify) ? `<form method="post" action="/backstage/test"><button>傳測試通知</button></form>` : ""}`
-    : "<p>⚠️ 還沒有群組。把官方帳號（@622mpcjb）邀進群組後，重新整理這一頁。</p>"}
-    <p class="note">沒看到某個群組？官方帳號早就在群組裡的話，在那個群組傳一則訊息，再重新整理這一頁。</p>
-    <p class="note">每則通知都會用掉官方帳號的每月訊息額度（依群組人數計算）。回覆顧客請到 <a href="https://chat.line.biz/" target="_blank" rel="noopener">LINE 官方帳號聊天</a>。</p>
-  </section>
-  <section><h2>Lulu 模型</h2>
-    <p>官網右下角 Lulu 回答訪客時用的 Claude 模型。改了之後，下一個問題就生效。</p>
-    <form method="post" action="/backstage/lulu-model"><ul class="groups">${LULU_MODELS.map((m) => `<li><label><input type="radio" name="model" value="${esc(m.id)}"${m.id === model ? " checked" : ""}>
-      <span>${esc(m.name)}</span><small>${esc(m.note)}</small></label></li>`).join("")}</ul>
-    <div class="actions"><button class="primary">儲存</button></div></form>
-  </section>
-  <section><h2>待處理 ${open.length} 件</h2>
-    ${open.length ? `<table><thead><tr><th>編號</th><th>時間</th><th>類型</th><th>顧客</th><th>來源</th><th></th></tr></thead><tbody>${rows(open)}</tbody></table>` : "<p>目前沒有待處理的詢問。</p>"}
-  </section>
-  <details><summary>已處理（最近 ${cases.length - open.length} 件）</summary><table><tbody>${rows(cases.filter((c) => c.status !== "open"))}</tbody></table></details>`;
+      <td class="act"><form method="post" action="/backstage/cases/${c.id}"><input type="hidden" name="status" value="${c.status === "open" ? "done" : "open"}">
+      <button class="btn sm${c.status === "open" ? " primary" : ""}">${c.status === "open" ? "標記已處理" : "重新打開"}</button></form></td></tr>`).join("");
+  const table = (list: CaseRow[]) => `<div class="table"><table><thead><tr><th>編號</th><th>時間</th><th>類型</th><th>顧客</th><th>來源</th><th></th></tr></thead><tbody>${rows(list)}</tbody></table></div>`;
+  return `<div class="stats">
+    <div class="card stat"><span>待處理</span><b>${open.length}</b></div>
+    <div class="card stat"><span>最近 7 天新詢問</span><b>${week}</b></div>
+    <div class="card stat"><span>已處理</span><b>${cases.length - open.length}</b></div></div>
+  <section class="card"><h2>待處理 ${open.length} 件</h2>${open.length ? table(open) : `<p class="muted">目前沒有待處理的詢問。</p>`}
+    <p class="note">回覆顧客請到 <a href="https://chat.line.biz/" target="_blank" rel="noopener">LINE 官方帳號聊天</a>。</p></section>
+  <details class="card"><summary>已處理（最近 ${cases.length - open.length} 件）</summary>${table(cases.filter((c) => c.status !== "open"))}</details>`;
 }
 
-function page(body: string) {
-  return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>lure 後台</title><style>
-body{margin:0;font:15px/1.6 system-ui,-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:#fafaf9;color:#151515}
-body>*{max-width:960px;margin-inline:auto;padding-inline:20px}
-header{display:flex;justify-content:space-between;align-items:center;padding-block:18px}
-h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 8px}
-section,details{background:#fff;border:1px solid #e8e8e6;border-radius:16px;padding:18px 20px;margin-bottom:16px}
-button{font:inherit;padding:7px 14px;border-radius:20px;border:1px solid #d6d6d3;background:#fff;cursor:pointer}
-button.primary{background:#151515;color:#fff;border-color:#151515}
-.actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.msg{background:#fff4eb;border:1px solid #ffc89c;border-radius:12px;padding:10px 14px}.msg.err{background:#fff0f0;border-color:#f5b5b5}
-.note{color:#666;font-size:13px}
-.groups{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
-.groups label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e8e8e6;border-radius:12px;cursor:pointer}
-.groups input{width:18px;height:18px;margin:0;padding:0;display:inline-block;flex:none}.groups span{font-weight:600}.groups small{color:#888;margin-left:auto}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 6px;border-top:1px solid #eee;vertical-align:middle}th{font-size:13px;color:#666;border-top:0}
-tr.done{color:#888}summary{cursor:pointer;font-weight:600}
-.login{max-width:360px;padding-top:12vh}.login form{display:grid;gap:12px}
-input{font:inherit;display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:10px 12px;border:1px solid #d6d6d3;border-radius:12px}
-@media(max-width:640px){td:nth-child(1),th:nth-child(1),td:nth-child(5),th:nth-child(5){display:none}}
+function settings(groups: Group[], model: string) {
+  return `<section class="card"><h2>新詢問通知</h2>
+    <p class="muted">勾選要收到新詢問的群組，再按「儲存」。官方帳號（@622mpcjb）加入的群組都會列在這裡。</p>
+    ${groups.length ? `<form method="post" action="/backstage/groups"><ul class="choices">${groups.map((g) => `<li><label><input type="checkbox" name="notify" value="${esc(g.id)}"${g.notify ? " checked" : ""}>
+      <span>${esc(g.name ?? "（讀不到群組名稱）")}</span><small>加入：${esc(taipei(g.joined))}</small></label></li>`).join("")}</ul>
+    <div class="actions"><button class="btn primary">儲存</button></div></form>
+    ${groups.some((g) => g.notify) ? `<form method="post" action="/backstage/test" class="actions"><button class="btn">傳測試通知</button></form>` : ""}`
+    : `<p class="msg warn">還沒有群組。把官方帳號（@622mpcjb）邀進群組後，重新整理這一頁。</p>`}
+    <p class="note">沒看到某個群組？官方帳號早就在群組裡的話，在那個群組傳一則訊息，再重新整理這一頁。<br>每則通知都會用掉官方帳號的每月訊息額度（依群組人數計算）。</p>
+  </section>
+  <section class="card"><h2>Lulu 模型</h2>
+    <p class="muted">官網右下角 Lulu 回答訪客時用的 Claude 模型。改了之後，下一個問題就生效。</p>
+    <form method="post" action="/backstage/lulu-model"><ul class="choices">${LULU_MODELS.map((m) => `<li><label><input type="radio" name="model" value="${esc(m.id)}"${m.id === model ? " checked" : ""}>
+      <span>${esc(m.name)}</span><small>${esc(m.note)}</small></label></li>`).join("")}</ul>
+    <div class="actions"><button class="btn primary">儲存</button></div></form>
+  </section>`;
+}
+
+function doc(title: string, body: string) {
+  return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+<title>${esc(title)}｜lure 後台</title><style>
+:root{--ink:#0d0d0d;--ink-hover:#303030;--muted:#5d5d5d;--gray:#6b6b6b;--faint:#a3a3a3;--page:#f7f7f7;--card:#fff;--line:#efefef;--line-strong:#e3e3e3;--fill:#f2f2f2;--soft:#f6f6f6;--active:#ececec;
+  --orange:#ff6b2c;--orange-bg:#fff5f0;--orange-border:#ffe8d9;--ring:0 0 0 1px rgba(0,0,0,.035),0 1px 3px rgba(0,0,0,.03);--shadow-md:0 8px 32px rgba(0,0,0,.10)}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased;background:var(--page);color:var(--ink)}
+a{color:inherit}
+.side{position:fixed;inset:0 auto 0 0;width:200px;background:var(--card);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:2px;z-index:20}
+.brand{font-weight:700;font-size:15px;padding:4px 10px 16px}
+.side nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.nav-item{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;font:500 13px/1.4 inherit;color:var(--muted);text-decoration:none;background:none;border:0;cursor:pointer;text-align:left}
+.nav-item:hover{background:var(--soft)}.nav-item.on{background:var(--active);color:var(--ink);font-weight:600}
+.count{margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:var(--gray);font-size:12px;font-variant-numeric:tabular-nums}
+.count i{width:6px;height:6px;border-radius:50%;background:var(--orange)}
+.content{margin-left:200px;padding:40px 48px;max-width:1400px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.menu{display:none;width:40px;height:40px;border-radius:9999px;background:var(--card);box-shadow:var(--ring);place-items:center;font-size:20px;cursor:pointer}
+.page-title{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:0}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--ring);padding:20px 22px;margin-bottom:16px}
+h2{font-size:15px;font-weight:700;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.stat{margin:0;display:flex;flex-direction:column;gap:4px}.stat span{color:var(--gray);font-size:12px}.stat b{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.btn{font:600 13px/1 inherit;padding:9px 16px;border-radius:9999px;border:0;background:var(--fill);color:var(--ink);cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}.btn.sm{font-size:12px;padding:7px 12px}
+.btn.primary{background:var(--ink);color:#fff}.btn.primary:hover{background:var(--ink-hover)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.msg{background:var(--card);box-shadow:var(--ring);border-radius:14px;padding:11px 14px;margin:0 0 16px}
+.msg.err,.msg.warn{background:var(--orange-bg);box-shadow:0 0 0 1px var(--orange-border)}
+.muted{color:var(--muted);margin:0 0 8px}.note{color:var(--gray);font-size:12px;margin:12px 0 0}
+.choices{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px}
+.choices label{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:var(--soft);cursor:pointer}
+.choices input{width:17px;height:17px;margin:0;accent-color:var(--ink);flex:none}.choices span{font-weight:600}.choices small{color:var(--faint);margin-left:auto;font-size:12px;text-align:right}
+.table{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}
+th{font-size:11px;font-weight:600;color:var(--faint);text-align:left;padding:8px 8px;white-space:nowrap}
+td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}tr:hover td{background:var(--soft)}
+td.act,td:nth-child(4){white-space:nowrap}td.act{text-align:right}tr.done td{color:var(--gray)}
+summary{cursor:pointer;font-weight:700;font-size:15px}details[open] summary{margin-bottom:10px}
+.login{display:grid;place-items:center;min-height:100vh;padding:16px}.login .card{width:min(360px,100%)}.login form{display:grid;gap:14px;margin-top:16px}
+label input:not([type=checkbox]):not([type=radio]){font:inherit;display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card)}
+.scrim{display:none}
+@media(max-width:768px){
+  .side{transform:translateX(-100%);transition:transform .2s;width:260px;box-shadow:var(--shadow-md)}
+  #drawer:checked~.side{transform:none}#drawer:checked~.scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:10}
+  .content{margin-left:0;padding:calc(env(safe-area-inset-top) + .75rem) 16px 24px}
+  .menu{display:grid}.page-title{font-size:28px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}.stat{padding:14px}.stat b{font-size:20px}
+  td:nth-child(1),th:nth-child(1),td:nth-child(5),th:nth-child(5){display:none}
+}
 </style></head><body>${body}</body></html>`;
 }
