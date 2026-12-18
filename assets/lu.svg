@@ -3,9 +3,9 @@
   <style>
     /* At rest the lettering and full stop line up with the lure.ai app icon. */
     @media (prefers-reduced-motion: no-preference) {
-      .stem { transform-origin:18px 76px; animation:listen 6s ease-in-out infinite }
-      .curve { transform-origin:51px 77px; animation:peek 6s ease-in-out infinite }
-      .stop { transform-origin:80.4px 76.85px; animation:skip 6s infinite }
+      .stem { transform-origin:18px 76px; animation:listen 3s ease-in-out infinite }
+      .curve { transform-origin:51px 77px; animation:peek 3s ease-in-out infinite }
+      .stop { transform-origin:80.4px 76.85px; animation:skip 3s infinite }
     }
     @keyframes listen {
       0%, 7%, 47%, 68%, 87%, 100% { transform:none }
