@@ -66,3 +66,17 @@
   if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
   render();
 })();
+// Pageview for the backstage traffic page: page, referrer, UTM and a random browser id. No cookies, no IP stored.
+(() => {
+  if (!/(^|\.)lure\.com\.tw$/.test(location.hostname) || !navigator.sendBeacon) return;
+  let visitor = '';
+  try {
+    visitor = localStorage.getItem('lure-visitor') || '';
+    if (!visitor) localStorage.setItem('lure-visitor', visitor = crypto.randomUUID());
+  } catch { return; }
+  const q = new URLSearchParams(location.search);
+  navigator.sendBeacon('https://lure-master.up.railway.app/hit', JSON.stringify({
+    visitor, page: location.pathname, ref: document.referrer,
+    utm_source: q.get('utm_source'), utm_medium: q.get('utm_medium'), utm_campaign: q.get('utm_campaign'),
+  }));
+})();

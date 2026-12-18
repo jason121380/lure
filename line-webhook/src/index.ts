@@ -3,6 +3,7 @@
 import crypto from "node:crypto";
 import { createFetch, VERSION } from "./app";
 import { createHandler } from "./handler";
+import { createHits } from "./hits";
 import { lineClient } from "./line";
 import { createBackstage } from "./backstage";
 import { claudeAsk, createLulu, knowledgeLoader, luluModel } from "./lulu";
@@ -62,7 +63,8 @@ export async function main() {
     knowledge: knowledgeLoader(env.LULU_KNOWLEDGE_URL || "https://www.lure.com.tw/lulu.txt"),
     log,
   });
-  const fetchHandler = createFetch({ secret, store, handleEvent, log, lulu, backstage });
+  const hits = createHits({ add: (h) => store.addHit(h), log });
+  const fetchHandler = createFetch({ secret, store, handleEvent, log, lulu, backstage, hits });
   const port = Number(env.PORT ?? 8080);
   Bun.serve({ port, hostname: "0.0.0.0", fetch: fetchHandler });
   log("listening", { port, version: VERSION, db: store.kind, sendFollowWelcome });
