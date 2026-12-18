@@ -5,7 +5,7 @@ import crypto from "node:crypto";
 import { LULU_MODELS, luluModel } from "./lulu";
 import { caseLabel, OA_CHAT, type Group } from "./notify";
 import type { GscResult, GscRow } from "./gsc";
-import type { CaseRow, Hit, LuluTurn, OaMessage, Store } from "./store";
+import type { CaseRow, Hit, Lead, LeadStatus, LuluTurn, OaMessage, Store } from "./store";
 
 const COOKIE = "lure_bs";
 const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -19,6 +19,7 @@ const NAV = [
   { path: "/backstage/lulu", label: "官網 AI 對話" },
   { path: "/backstage/oa", label: "LINE 對話" },
   { path: "/backstage/traffic", label: "流量" },
+  { path: "/backstage/leads", label: "客戶追蹤" },
   { path: "/backstage/settings", label: "設定" },
 ];
 
@@ -72,6 +73,19 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
         const sent = await notifier.test().catch(() => 0);
         return back("/backstage/settings", sent ? `已傳送測試通知到 ${sent} 個群組。` : "沒有傳出測試通知：請先勾選推播群組並儲存。");
       }
+      const lead = /^\/backstage\/leads\/(f_[0-9a-f]{20})$/.exec(p);
+      if (lead) {
+        const f = await req.formData();
+        const status = String(f.get("status") ?? "") as LeadStatus;
+        const follow = String(f.get("follow_up") ?? "");
+        await store.saveLead({
+          friend_code: lead[1],
+          status: status in LEAD_STATUS ? status : "new",
+          note: String(f.get("note") ?? "").slice(0, 1000),
+          follow_up: /^\d{4}-\d{2}-\d{2}$/.test(follow) ? follow : null,
+        });
+        return back("/backstage/leads", "已儲存。");
+      }
       const m = /^\/backstage\/cases\/(\d+)$/.exec(p);
       if (m) {
         const status = String((await req.formData()).get("status")) === "done" ? "done" : "open";
@@ -92,6 +106,7 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       if (!turns.length) return new Response("Not found", { status: 404 });
       return html(shell(p, open, "官網 AI 對話", msg, luluConversation(turns)));
     }
+    if (p === "/backstage/leads") return html(shell(p, open, "客戶追蹤", msg, leadsPage(await store.listCases(2000), await store.listLeads(), now())));
     if (p === "/backstage/traffic") return html(shell(p, open, "流量", msg, trafficPage(await store.listHits(new Date(now() - 30 * 86400_000).toISOString()), now(), gscSection(opts.gsc ? await opts.gsc() : { ok: false, reason: "not_configured" }))));
     if (p === "/backstage/oa") return html(shell(p, open, "LINE 對話", msg, oaPage(await store.listOaMessages(5000), now())));
     const thread = /^\/backstage\/oa\/(f_[0-9a-f]{20}|C[0-9a-f]{32})$/.exec(p);
@@ -179,6 +194,37 @@ function luluConversation(turns: LuluTurn[]) {
   return `<p class="muted"><a href="/backstage/lulu">← 所有對話</a>　開始於 ${esc(taipei(first.created_at))}　頁面：${esc(first.page ?? "—")}</p>
   <section class="card chat">${turns.map((t) => `<div class="bubble user">${esc(t.question)}</div>
     <div class="bubble bot">${esc(t.answer)}<small>${esc(taipei(t.created_at))}・${esc(RESULT[t.result] ?? t.result)}${t.model ? "・" + esc(t.model) : ""}</small></div>`).join("")}</section>`;
+}
+
+const LEAD_STATUS: Record<LeadStatus, string> = { new: "新進", contacting: "聯繫中", won: "成交", lost: "流失" };
+
+/** 客戶追蹤：每位詢問過的顧客一列。要跟進（跟進日已到、還沒成交或流失）的排最前面。 */
+function leadsPage(cases: CaseRow[], leads: Lead[], now: number) {
+  const today = dayOf(now);
+  const byCode = new Map<string, CaseRow[]>();
+  for (const c of cases) (byCode.get(c.friend_code) ?? byCode.set(c.friend_code, []).get(c.friend_code)!).push(c);
+  const saved = new Map(leads.map((l) => [l.friend_code, l]));
+  const rows = [...byCode].map(([code, cs]) => ({ code, cs, lead: saved.get(code) ?? { friend_code: code, status: "new" as LeadStatus, note: "", follow_up: null, updated_at: "" } }));
+  const active = (r: (typeof rows)[number]) => r.lead.status === "new" || r.lead.status === "contacting";
+  const due = (r: (typeof rows)[number]) => active(r) && !!r.lead.follow_up && r.lead.follow_up <= today;
+  rows.sort((a, b) => Number(due(b)) - Number(due(a)) || Number(active(b)) - Number(active(a)) || Date.parse(b.cs[0].created_at) - Date.parse(a.cs[0].created_at));
+  const count = (s: LeadStatus) => rows.filter((r) => r.lead.status === s).length;
+  const row = (r: (typeof rows)[number]) => {
+    const name = r.cs.find((c) => c.display_name)?.display_name ?? "（沒有名稱）";
+    return `<tr${due(r) ? ` class="due"` : ""}><td><a href="/backstage/oa/${esc(r.code)}">${esc(name)}</a>${due(r) ? ` <span class="tag warn">今天要跟進</span>` : ""}</td>
+      <td>${esc(caseLabel(r.cs[0]))}<small class="sub">${esc(taipei(r.cs[0].created_at))}${r.cs.length > 1 ? `・共 ${r.cs.length} 筆詢問` : ""}</small></td>
+      <td colspan="3"><form method="post" action="/backstage/leads/${esc(r.code)}" class="lead">
+        <select name="status">${(Object.keys(LEAD_STATUS) as LeadStatus[]).map((s) => `<option value="${s}"${s === r.lead.status ? " selected" : ""}>${LEAD_STATUS[s]}</option>`).join("")}</select>
+        <input type="date" name="follow_up" value="${esc(r.lead.follow_up ?? "")}" aria-label="跟進日">
+        <input name="note" value="${esc(r.lead.note)}" placeholder="備註" maxlength="1000" aria-label="備註">
+        <button class="btn sm">儲存</button></form></td></tr>`;
+  };
+  return `<div class="stats">
+    <div class="card stat"><span>今天要跟進</span><b>${rows.filter(due).length}</b></div>
+    ${(Object.keys(LEAD_STATUS) as LeadStatus[]).map((s) => `<div class="card stat"><span>${LEAD_STATUS[s]}</span><b>${count(s)}</b></div>`).join("")}</div>
+  ${rows.length ? `<section class="card"><h2>客戶</h2><div class="table"><table><thead><tr><th>顧客</th><th>最近的詢問</th><th>狀態・跟進日・備註</th></tr></thead><tbody>${rows.map(row).join("")}</tbody></table></div>
+    <p class="note">在 LINE 詢問過的顧客都會列在這裡。點名字看 LINE 對話；改完按「儲存」。</p></section>`
+  : `<p class="msg">還沒有客戶。顧客在 LINE 詢問之後，會出現在這裡。</p>`}`;
 }
 
 /** 台北時間的日期（YYYY-MM-DD）。 */
@@ -304,12 +350,12 @@ function doc(title: string, body: string) {
   --orange:#ff6b2c;--orange-bg:#fff5f0;--orange-border:#ffe8d9;--ring:0 0 0 1px rgba(0,0,0,.035),0 1px 3px rgba(0,0,0,.03);--shadow-md:0 8px 32px rgba(0,0,0,.10)}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased;background:var(--page);color:var(--ink)}
-a{color:#2563eb;text-decoration:none}a:hover{color:#1d4ed8}
+a{color:#c2410c;text-decoration:none}
 .side{position:fixed;inset:0 auto 0 0;width:200px;background:var(--card);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:2px;z-index:20}
 .brand{display:flex;align-items:center;gap:8px;padding:4px 10px 16px}.brand img{height:20px;width:auto;display:block}.brand span{font-size:13px;color:#6b6b6b;font-weight:600}
 .side nav{display:flex;flex-direction:column;gap:2px;flex:1}
 .nav-item{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;font:500 13px/1.4 inherit;color:var(--muted);text-decoration:none;background:none;border:0;cursor:pointer;text-align:left}
-.nav-item:hover{background:var(--soft)}.nav-item.on{background:var(--active);color:var(--ink);font-weight:600}
+.nav-item:hover{background:var(--soft);color:var(--ink)}.nav-item.on{background:var(--active);color:var(--ink);font-weight:600}
 .count{margin-left:auto;display:inline-flex;align-items:center;gap:5px;color:var(--gray);font-size:12px;font-variant-numeric:tabular-nums}
 .count i{width:6px;height:6px;border-radius:50%;background:var(--orange)}
 .content{margin-left:200px;padding:40px 48px;max-width:1400px}
@@ -318,7 +364,7 @@ a{color:#2563eb;text-decoration:none}a:hover{color:#1d4ed8}
 .page-title{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:0}
 .card{background:var(--card);border-radius:20px;box-shadow:var(--ring);padding:20px 22px;margin-bottom:16px}
 h2{font-size:15px;font-weight:700;margin:0 0 10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.bars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:12px}.bar{flex:1;height:100%;display:flex;align-items:flex-end}.bar i{display:block;width:100%;min-height:2px;background:#0d0d0d;border-radius:4px 4px 0 0}.steps{margin:8px 0 0;padding-left:20px;line-height:1.9;font-size:13px}code{font:12px ui-monospace,Menlo,monospace;background:#f2f2f2;padding:1px 5px;border-radius:6px}.bars-axis{display:flex;justify-content:space-between;font-size:12px;color:#8a8a8a;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.bars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:12px}.bar{flex:1;height:100%;display:flex;align-items:flex-end}.bar i{display:block;width:100%;min-height:2px;background:#0d0d0d;border-radius:4px 4px 0 0}.lead{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lead select,.lead input{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}.lead input[name=note]{flex:1;min-width:140px}small.sub{display:block;color:#8a8a8a;font-size:12px}tr.due td{background:var(--orange-bg)}.steps{margin:8px 0 0;padding-left:20px;line-height:1.9;font-size:13px}code{font:12px ui-monospace,Menlo,monospace;background:#f2f2f2;padding:1px 5px;border-radius:6px}.bars-axis{display:flex;justify-content:space-between;font-size:12px;color:#8a8a8a;margin-top:6px}
 .stat{margin:0;display:flex;flex-direction:column;gap:4px}.stat span{color:var(--gray);font-size:12px}.stat b{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .btn{font:600 13px/1 inherit;padding:9px 16px;border-radius:9999px;border:0;background:var(--fill);color:var(--ink);cursor:pointer;transition:transform .1s}
 .btn:active{transform:scale(.97)}.btn.sm{font-size:12px;padding:7px 12px}

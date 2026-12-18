@@ -82,6 +82,7 @@ Postgres 的 SSL 設定：
 - Lulu 對話紀錄（`oa_lulu`）：存每一問一答、頁面、結果、模型，和瀏覽器產生的隨機對話 id。不存 IP、姓名或 cookie。**永久保留，對話框不顯示提示**（2026-12-18 使用者決定）。訪客可能在對話裡輸入個資；要降低風險，可以在官網隱私權政策加一句說明。
 - 再次催促：顧客對還沒處理的同一件事再按一次（例如「找真人」），不建新詢問；原詢問記下 `pinged_at`、`pings`，後台顯示「再次催促」。距離上次聯絡（建立或上次催促）滿 10 分鐘才再推播群組，卡片標題是「● 顧客再次催促」。
 - LINE 對話紀錄（`oa_messages`）：存顧客傳給官方帳號的訊息和自動回覆的文字（Flex 只存 altText），以 friend_code 識別，加上 LINE 顯示名稱。不存 userId。**永久保留**。後台頁面：`/backstage/oa`。真人在 LINE OA Manager 回的訊息不會經過 webhook，所以不在紀錄裡。官方帳號加入的群組，文字訊息也存在 `oa_messages`（friend_code 欄放群組 id，名稱是群組名稱，文字前加發言人），列在同一頁的「官方帳號加入的群組」。
+- 客戶追蹤（`oa_leads`）：在 LINE 詢問過的顧客（以 friend_code）各一列，業務記狀態（新進／聯繫中／成交／流失）、跟進日、備註。跟進日已到且還沒成交或流失的排最前面。後台頁面：`/backstage/leads`。
 - 官網流量（`oa_hits`）：官網 `assets/components.js` 每次換頁用 sendBeacon 送到 `POST /hit`：頁面、來源網站（只存主機名稱）、UTM、裝置（由 User-Agent 判斷，不存 User-Agent），和存在訪客 localStorage 的隨機 id。不存 IP，不收機器人，只收 www.lure.com.tw／lure.com.tw 送來的。**永久保留**。後台頁面：`/backstage/traffic`。404 頁和 `directory/` 沒有載入 components.js，不計。
 - Google 搜尋關鍵字（`src/gsc.ts`）：流量頁讀 Search Console 最近 28 天的關鍵字和頁面（點擊、曝光、點擊率、平均排名）。Railway 變數 `GSC_CREDENTIALS`＝服務帳號 JSON（唯讀 scope `webmasters.readonly`），`GSC_SITE` 預設 `sc-domain:lure.com.tw`。成功結果記 1 小時，失敗記 5 分鐘。不存進資料庫。
 - 健檢的 5 個數字只在作答時暫存在 `oa_state.answers.audit`。送出結果卡後立即清除；中途離開健檢流程也會清除。
