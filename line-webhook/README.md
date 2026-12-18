@@ -42,7 +42,7 @@ Postgres 的 SSL 設定：
 - `GET /healthz`、`GET /`：回 `{"ok":true,"service":"lure-line-webhook","version":"2.0.0","db":"postgres"|"memory","dbOk":true}`。Postgres 模式會執行 `SELECT 1`。
 - `GET /assets/price-list.png`：回 `01-lurechat.png`。
 - `GET /assets/<7 張價目圖>`：也接受 `*-preview.png`，回同一張圖，每張都小於 1 MB。只允許白名單內的檔名。
-- `/backstage`：後台（`src/backstage.ts`）。用 `BACKSTAGE_PASSWORD` 登入。外觀照 luredash 的 design2。頁面：詢問、Lulu 對話（`/backstage/lulu`，含常見問題、沒有正常回答的問題、完整對話）、設定。
+- `/backstage`：後台（`src/backstage.ts`）。用 `BACKSTAGE_PASSWORD` 登入。外觀照 luredash 的 design2。選單：潛在客戶（`/backstage`）、收件夾（分頁：LINE `/backstage/oa`、官網 AI `/backstage/lulu`，含常見問題、沒有正常回答的問題、完整對話）、官網流量（`/backstage/traffic`）、後台設定（`/backstage/settings`）。頁面路徑 `/` 顯示成「首頁」。
   - 看待處理和已處理的詢問（案件），標記已處理。
   - 新詢問通知：列出官方帳號加入的群組，勾選要推播的群組（可以多選）。官方帳號加入群組（join）或群組裡有人傳訊息時會記下群組，離開（leave）時移除。只加入群組不會收到通知，要在後台勾選。
   - Lulu 模型：選 Claude Haiku 5.5（預設）、Sonnet 5.5 或 Opus 5.5，存在 `oa_settings` 的 `lulu_model`。下一個問題就生效。
@@ -81,8 +81,7 @@ Postgres 的 SSL 設定：
 - 案件表存顧客的 LINE 顯示名稱（`display_name`），讓業務在後台和通知裡認得是誰。只有登入後台的人和通知群組看得到。
 - Lulu 對話紀錄（`oa_lulu`）：存每一問一答、頁面、結果、模型，和瀏覽器產生的隨機對話 id。不存 IP、姓名或 cookie。**永久保留，對話框不顯示提示**（2026-12-18 使用者決定）。訪客可能在對話裡輸入個資；要降低風險，可以在官網隱私權政策加一句說明。
 - 重複送出：顧客對還沒處理的同一件事再送一次（例如「找真人」），距離上次（建立或上次重複）不到 30 分鐘就擋下：不建新詢問、不通知，只在原詢問記 `pinged_at`、`pings`，後台顯示「重複送出 N 次」。超過 30 分鐘當成新的一次詢問，照常建立並通知群組。
-- LINE 對話紀錄（`oa_messages`）：存顧客傳給官方帳號的訊息和自動回覆的文字（Flex 只存 altText），以 friend_code 識別，加上 LINE 顯示名稱。不存 userId。**永久保留**。後台頁面：`/backstage/oa`。真人在 LINE OA Manager 回的訊息不會經過 webhook，所以不在紀錄裡。官方帳號加入的群組，文字訊息也存在 `oa_messages`（friend_code 欄放群組 id，名稱是群組名稱，文字前加發言人），列在同一頁的「官方帳號加入的群組」。
-- 客戶追蹤（`oa_leads`）：在 LINE 詢問過的顧客（以 friend_code）各一列，業務記狀態（新進／聯繫中／成交／流失）、跟進日、備註。跟進日已到且還沒成交或流失的排最前面。後台頁面：`/backstage/leads`。
+- LINE 對話紀錄（`oa_messages`）：存顧客傳給官方帳號的訊息和自動回覆的文字（Flex 只存 altText），以 friend_code 識別，加上 LINE 顯示名稱。不存 userId。**永久保留**。後台頁面：`/backstage/oa`。真人在 LINE OA Manager 回的訊息不會經過 webhook，所以不在紀錄裡（LINE 的限制，Messaging API 也沒有讀取 OA Manager 聊天紀錄的方法）。顧客按的按鈕，記成顧客在 LINE 上看到的字（`src/buttons.ts`：從 `data/flex/*.json` 和 bot 送出的訊息學 data 對應的字；圖文選單用 act 對照表）。有 displayText 的按鈕照原文記，其他的前面加［按鈕］。官方帳號加入的群組，文字訊息也存在 `oa_messages`（friend_code 欄放群組 id，名稱是群組名稱，文字前加發言人），列在同一頁的「官方帳號加入的群組」。
 - 官網流量（`oa_hits`）：官網 `assets/components.js` 每次換頁用 sendBeacon 送到 `POST /hit`：頁面、來源網站（只存主機名稱）、UTM、裝置（由 User-Agent 判斷，不存 User-Agent），和存在訪客 localStorage 的隨機 id。不存 IP，不收機器人，只收 www.lure.com.tw／lure.com.tw 送來的。**永久保留**。後台頁面：`/backstage/traffic`。404 頁和 `directory/` 沒有載入 components.js，不計。
 - Google 搜尋關鍵字（`src/gsc.ts`）：流量頁讀 Search Console 最近 28 天的關鍵字和頁面（點擊、曝光、點擊率、平均排名）。Railway 變數 `GSC_CREDENTIALS`＝服務帳號 JSON（唯讀 scope `webmasters.readonly`），`GSC_SITE` 預設 `sc-domain:lure.com.tw`。成功結果記 1 小時，失敗記 5 分鐘。不存進資料庫。
 - 健檢的 5 個數字只在作答時暫存在 `oa_state.answers.audit`。送出結果卡後立即清除；中途離開健檢流程也會清除。

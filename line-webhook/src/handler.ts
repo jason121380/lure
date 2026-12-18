@@ -1,6 +1,7 @@
 // 事件處理：postback（v1／v2）、文字、follow。狀態存在 Store（oa_state），以 friend_code 識別。
 import crypto from "node:crypto";
 import { AUDIT_KEYS, checkAnswer, computeAudit, parseNumber, type AuditInput } from "./audit";
+import { buttonRecord, learnButtons } from "./buttons";
 import { parsePostback, type Postback } from "./postback";
 import { COPY, PLAN_NAMES, type Screens } from "./screens";
 import { emptyState, type CaseRow, type State, type Store } from "./store";
@@ -359,6 +360,7 @@ export function createHandler(opts: {
       const msgs = show({ k: "welcome" }, s);
       await store.saveState(s);
       await line.reply(ev.replyToken, msgs);
+      learnButtons(msgs);
       await record(code, userId, "out", summarize(msgs));
       return { result: "welcomed" };
     }
@@ -372,7 +374,7 @@ export function createHandler(opts: {
       const pb = parsePostback(ev.postback?.data);
       if (!pb) return { result: "postback-rejected" };
       act = "v" + pb.v + ":" + pb.act;
-      await record(code, userId, "in", "［按鈕］" + pb.act + (pb.plan ? " " + pb.plan : ""));
+      await record(code, userId, "in", buttonRecord(String(ev.postback.data)));
       msgs = await onPostback(pb, s, userId);
     } else if (ev.type === "message" && ev.message?.type === "text") {
       await record(code, userId, "in", String(ev.message.text ?? ""));
@@ -387,6 +389,7 @@ export function createHandler(opts: {
     if (msgs.length > 5) msgs = msgs.slice(0, 5);
     if (!ev.replyToken) return { result: "no-token", act };
     await line.reply(ev.replyToken, msgs);
+    learnButtons(msgs);
     await record(code, userId, "out", summarize(msgs));
     return { result: "replied", act };
   };
