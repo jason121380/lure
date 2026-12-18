@@ -4,7 +4,7 @@
 import crypto from "node:crypto";
 import { LULU_MODELS, luluModel } from "./lulu";
 import { caseLabel, OA_CHAT, type Group } from "./notify";
-import type { CaseRow, LuluTurn, Store } from "./store";
+import type { CaseRow, LuluTurn, OaMessage, Store } from "./store";
 
 const COOKIE = "lure_bs";
 const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
@@ -16,6 +16,7 @@ type Notifier = { groups(): Promise<Group[]>; setTargets(ids: string[]): Promise
 const NAV = [
   { path: "/backstage", label: "詢問" },
   { path: "/backstage/lulu", label: "Lulu 對話" },
+  { path: "/backstage/oa", label: "LINE 對話" },
   { path: "/backstage/settings", label: "設定" },
 ];
 
@@ -88,6 +89,13 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       const turns = await store.luluConversation(conv[1]);
       if (!turns.length) return new Response("Not found", { status: 404 });
       return html(shell(p, open, "Lulu 對話", msg, luluConversation(turns)));
+    }
+    if (p === "/backstage/oa") return html(shell(p, open, "LINE 對話", msg, oaPage(await store.listOaMessages(5000), now())));
+    const thread = /^\/backstage\/oa\/(f_[0-9a-f]{20})$/.exec(p);
+    if (thread) {
+      const ms = await store.oaThread(thread[1]);
+      if (!ms.length) return new Response("Not found", { status: 404 });
+      return html(shell(p, open, "LINE 對話", msg, oaThread(ms)));
     }
     if (p === "/backstage/settings") {
       const [groups, model] = await Promise.all([notifier.groups(), store.getSetting("lulu_model")]);
@@ -168,6 +176,29 @@ function luluConversation(turns: LuluTurn[]) {
   return `<p class="muted"><a href="/backstage/lulu">← 所有對話</a>　開始於 ${esc(taipei(first.created_at))}　頁面：${esc(first.page ?? "—")}</p>
   <section class="card chat">${turns.map((t) => `<div class="bubble user">${esc(t.question)}</div>
     <div class="bubble bot">${esc(t.answer)}<small>${esc(taipei(t.created_at))}・${esc(RESULT[t.result] ?? t.result)}${t.model ? "・" + esc(t.model) : ""}</small></div>`).join("")}</section>`;
+}
+
+function oaPage(ms: OaMessage[], now: number) {
+  const week = ms.filter((m) => now - Date.parse(m.created_at) < 7 * 86400_000);
+  const people = new Map<string, OaMessage[]>();
+  for (const m of ms) (people.get(m.friend_code) ?? people.set(m.friend_code, []).get(m.friend_code)!).push(m);
+  const list = [...people.values()].slice(0, 200).map((xs) => {
+    const last = xs[0], lastIn = xs.find((m) => m.direction === "in");
+    return `<tr><td>${esc(taipei(last.created_at))}</td><td><a href="/backstage/oa/${esc(last.friend_code)}">${esc(xs.find((m) => m.name)?.name ?? "（沒有名稱）")}</a></td>
+      <td>${esc(short(lastIn?.text ?? "", 60))}</td><td>${xs.filter((m) => m.direction === "in").length}</td></tr>`;
+  }).join("");
+  return `<div class="stats">
+    <div class="card stat"><span>最近 7 天對話的顧客</span><b>${new Set(week.map((m) => m.friend_code)).size}</b></div>
+    <div class="card stat"><span>最近 7 天顧客訊息</span><b>${week.filter((m) => m.direction === "in").length}</b></div>
+    <div class="card stat"><span>所有顧客</span><b>${people.size}</b></div></div>
+  ${list ? `<section class="card"><h2>最近的對話</h2><div class="table"><table><thead><tr><th>最後時間</th><th>顧客</th><th>顧客最後說</th><th>訊息數</th></tr></thead><tbody>${list}</tbody></table></div>
+    <p class="note">這裡只有官方帳號自動回覆的對話。真人在 <a href="${OA_CHAT}" target="_blank" rel="noopener">LINE 官方帳號聊天</a> 回的訊息不會出現在這裡。</p></section>`
+  : `<p class="msg">還沒有對話紀錄。顧客傳訊息給官方帳號（@622mpcjb）之後，會出現在這裡。</p>`}`;
+}
+
+function oaThread(ms: OaMessage[]) {
+  return `<p class="muted"><a href="/backstage/oa">← 所有對話</a>　${esc(ms.find((m) => m.name)?.name ?? "（沒有名稱）")}　<a href="${OA_CHAT}" target="_blank" rel="noopener">到 LINE 官方帳號聊天回覆</a></p>
+  <section class="card chat">${ms.map((m) => `<div class="bubble ${m.direction === "in" ? "user" : "bot"}">${esc(m.text)}<small>${esc(taipei(m.created_at))}</small></div>`).join("")}</section>`;
 }
 
 function settings(groups: Group[], model: string) {

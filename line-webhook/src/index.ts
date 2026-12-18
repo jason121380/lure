@@ -33,9 +33,15 @@ export async function main() {
 
   const line = lineClient(token || "");
   const notifier = createNotifier({ store, line, log, base });
+  // 對話紀錄的顧客名稱：每位顧客只向 LINE 查一次（記在記憶體）。
+  const names = new Map<string, string | null>();
   const handleEvent = createHandler({
     store, line, salt, screens: createScreens(base), sendFollowWelcome, log,
     onCase: notifier.onCase, onGroup: notifier.onGroup,
+    record: async ({ userId, ...m }) => {
+      if (!names.has(m.friend_code)) names.set(m.friend_code, (await line.displayName(userId).catch(() => null)) ?? null);
+      await store.addOaMessage({ ...m, name: names.get(m.friend_code) ?? null });
+    },
   });
   if (!env.BACKSTAGE_PASSWORD) log("warn_missing_env", { backstage: false });
   const backstage = createBackstage({ password: env.BACKSTAGE_PASSWORD, store, notifier });

@@ -11,7 +11,7 @@ const USER = "U" + "b".repeat(32);
 const GROUP = "C" + "c".repeat(32);
 const PASSWORD = "correct horse battery staple";
 
-function setup(o: { failPush?: boolean } = {}) {
+function setup(o: { failPush?: boolean; failRecord?: boolean } = {}) {
   let t = 1_000_000;
   const store = memoryStore();
   const replies: any[][] = [];
@@ -24,7 +24,8 @@ function setup(o: { failPush?: boolean } = {}) {
     async groupName(id: string) { return id === GROUP ? "lure 業務群" : "陌生群組"; },
   };
   const notifier = createNotifier({ store, line, now: () => t });
-  const handle = createHandler({ store, line, salt: "s", screens: createScreens(DEFAULT_BASE), onCase: notifier.onCase, onGroup: notifier.onGroup });
+  const handle = createHandler({ store, line, salt: "s", screens: createScreens(DEFAULT_BASE), onCase: notifier.onCase, onGroup: notifier.onGroup,
+    record: async ({ userId: _u, ...m }) => { if (o.failRecord) throw new Error("db down"); await store.addOaMessage({ ...m, name: await line.displayName() }); } });
   let n = 0;
   const ev = (source: any, text: string) => handle({ type: "message", webhookEventId: "e" + ++n, replyToken: "r" + n, mode: "active", source, message: { type: "text", text } });
   const customer = (text: string) => ev({ type: "user", userId: USER }, text);
@@ -195,5 +196,52 @@ describe("後台", () => {
     const detail = await (await c.backstage(req("/backstage/lulu/" + conv, { headers: { cookie } }))).text();
     expect(detail).toContain("&lt;b&gt;NT$1,490&lt;/b&gt;");
     expect(detail.indexOf("lurebot 多少錢？")).toBeLessThan(detail.indexOf("可以退費嗎？"));
+  });
+});
+
+describe("LINE 對話紀錄", () => {
+  const req = (path: string, init: RequestInit = {}) => new Request("http://x" + path, init);
+  async function cookie(c: ReturnType<typeof setup>) {
+    const res = await c.backstage(req("/backstage/login", { method: "POST", body: new URLSearchParams({ password: PASSWORD }), headers: { "content-type": "application/x-www-form-urlencoded" } }));
+    return { cookie: res.headers.get("set-cookie")!.split(";")[0] };
+  }
+
+  test("顧客說的話和官方帳號的自動回覆都存下來，業務在後台看得到整段對話", async () => {
+    const c = setup();
+    await c.customer(AGENCY);
+    const ms = c.store.oa;
+    expect(ms.map((m) => m.direction)).toEqual(["in", "out"]);
+    expect(ms[0].text).toBe(AGENCY);
+    expect(ms[1].text.length).toBeGreaterThan(0);
+    expect(ms[0].friend_code).toMatch(/^f_[0-9a-f]{20}$/);
+    expect(JSON.stringify(ms)).not.toContain(USER); // 不存原始 userId
+
+    const headers = await cookie(c);
+    const list = await (await c.backstage(req("/backstage/oa", { headers }))).text();
+    expect(list).toContain("王小美");
+    const thread = await (await c.backstage(req("/backstage/oa/" + ms[0].friend_code, { headers }))).text();
+    expect(thread).toContain("代理商方案");
+    expect(thread).toContain(ms[1].text.slice(0, 10));
+  });
+
+  test("沒登入看不到 LINE 對話", async () => {
+    const c = setup();
+    await c.customer(AGENCY);
+    expect(await (await c.backstage(req("/backstage/oa"))).text()).not.toContain("代理商方案");
+    expect(await (await c.backstage(req("/backstage/oa/" + c.store.oa[0].friend_code))).text()).not.toContain("代理商方案");
+  });
+
+  test("存紀錄失敗時，顧客照樣收到回覆", async () => {
+    const c = setup({ failRecord: true });
+    await c.customer(AGENCY);
+    expect(c.replies.length).toBe(1);
+    expect(c.store.oa.length).toBe(0);
+  });
+
+  test("員工群組裡的訊息不存成顧客對話", async () => {
+    const c = setup();
+    await c.join();
+    await c.group("大家好");
+    expect(c.store.oa.length).toBe(0);
   });
 });
