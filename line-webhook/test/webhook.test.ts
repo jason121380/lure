@@ -9,7 +9,6 @@ import { parsePostback, V1_ACTS } from "../src/postback";
 import { COPY, createScreens, DEFAULT_BASE, PRICE_IMAGES, RAW, SCREEN_IDS, sanitize } from "../src/screens";
 import { memoryStore, postgresStore, sslFor } from "../src/store";
 import { allMessages } from "../scripts/export-all-messages";
-import { allMessages } from "../scripts/export-all-messages";
 
 const SECRET = "test-secret-0123456789abcdef";
 const SALT = "test-salt";

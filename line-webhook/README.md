@@ -27,6 +27,9 @@ bun run scripts/export-all-messages.ts > messages.json   # 匯出所有訊息，
 | `PUBLIC_BASE_URL` | 價目圖網址前綴，預設 `https://line-webhook-production-2c27e2d7.up.railway.app` |
 | `SEND_FOLLOW_WELCOME` | 預設 `false`，歡迎訊息由 OA 後台發送。設為 `true` 時，加入好友會回 01-welcome |
 | `PG_POOL_MAX` | 連線池大小，預設 5 |
+| `ANTHROPIC_API_KEY` | 官網 Lulu 對話用的 Claude API key。未設定時 `/lulu` 回真人客服連結 |
+| `BACKSTAGE_PASSWORD` | 後台 `/backstage` 的登入密碼。未設定時後台關閉 |
+| `LULU_KNOWLEDGE_URL` | Lulu 的網站知識，預設 `https://www.lure.com.tw/lulu.txt`（官網 `scripts/lulu-knowledge.cjs` 產生） |
 
 Postgres 的 SSL 設定：
 
@@ -39,6 +42,17 @@ Postgres 的 SSL 設定：
 - `GET /healthz`、`GET /`：回 `{"ok":true,"service":"lure-line-webhook","version":"2.0.0","db":"postgres"|"memory","dbOk":true}`。Postgres 模式會執行 `SELECT 1`。
 - `GET /assets/price-list.png`：回 `01-lurechat.png`。
 - `GET /assets/<7 張價目圖>`：也接受 `*-preview.png`，回同一張圖，每張都小於 1 MB。只允許白名單內的檔名。
+- `/backstage`：後台（`src/backstage.ts`）。用 `BACKSTAGE_PASSWORD` 登入。
+  - 看待處理和已處理的詢問（案件），標記已處理。
+  - 設定新詢問通知的 LINE 員工群組：產生 6 位數綁定碼（30 分鐘有效），在群組輸入「綁定通知 123456」。在群組輸入「解除通知」可以解除。
+- 新詢問通知（`src/notify.ts`）：案件建立時，推播到員工群組：編號、類型、顧客的 LINE 名稱、官網來源代碼、時間。推播會用掉官方帳號的每月訊息額度。
+  官網草稿帶「來源代碼」但不是試用或訂閱的訊息（例如代理商方案），會建立「官網詢問」案件。
+- `POST /lulu`：官網 Lulu 對話（`src/lulu.ts`）。
+  - 只接受 `https://www.lure.com.tw` 和 `https://lure.com.tw` 的請求（CORS）。
+  - 請求：`{"messages":[{"role":"user","content":"..."}]}`，最多 12 則，每則問題最多 500 字。
+  - 用 `claude-haiku-5-5` 只根據 `lulu.txt` 回答。知識檔每小時重讀，讀不到時沿用上一份。
+  - 每個 IP 每 10 分鐘 20 次，全站每天 3000 次（記憶體計數）。
+  - 出錯、拒答或超過次數時，回答改成真人客服連結。日誌只記結果和 token 用量，不記問題、回答或 IP。
 - `POST /webhook`、`POST /`：
   - 驗簽失敗回 401。
   - 只處理一對一聊天。
@@ -63,6 +77,7 @@ Postgres 的 SSL 設定：
 ## 隱私
 
 - 狀態表、案件表與日誌都不存原始 `userId`，只用 friend_code。
+- 案件表存顧客的 LINE 顯示名稱（`display_name`），讓業務在後台和通知裡認得是誰。只有登入後台的人和通知群組看得到。
 - 健檢的 5 個數字只在作答時暫存在 `oa_state.answers.audit`。送出結果卡後立即清除；中途離開健檢流程也會清除。
 - 好友選「分享建議類別給顧問」時，`oa_cases` 只存建議類別，例如 `unbooked`。
 - 日誌是 stdout 的 JSON，只記事件類型、act 和結果，不記 userId、訊息全文、健檢數字、token 或 secret。

@@ -13,6 +13,7 @@
     "export": "bun run scripts/export-all-messages.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "postgres": "^3.4.5"
   }
 }
