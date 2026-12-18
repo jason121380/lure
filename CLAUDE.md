@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-給 AI agent 的工作規則。先讀 `README.md`，了解架構。風格規則在 `STYLE.md`，背景與決策在 `MEMORY.md`。
+給 AI agent 的工作規則。先讀 `README.md`，了解架構。風格規則在 `STYLE.md`，背景與決策在 `MEMORY.md`，多語系計畫在 `I18N.md`。
 
 ## 網站是什麼
 
@@ -32,7 +32,7 @@ node scripts/sync-subscriptions.cjs --check && node scripts/subscriptions.test.c
 ```
 
 5. **不要加 framework、bundler 或 npm 依賴。** 網站刻意保持零依賴。
-6. **網站上的文案一律用繁體中文。**
+6. **網站上的文案以繁體中文為原文。** 多語系（英、日、韓、越）正在規劃，做法和已決定的事寫在 `I18N.md`。外語版做好之前，新文案只寫中文。
 
 ## 測試在檢查什麼
 
