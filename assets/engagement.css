@@ -51,6 +51,19 @@
 .lulu-head h2{font-size:16px;line-height:1.55;letter-spacing:-.02em;font-weight:700}
 .lulu-head img{width:38px;height:38px}
 .lulu-close{margin-left:auto;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;color:#585858}
+.lulu-ask{padding-block:12px}
+.lulu-log{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.lulu-msg{max-width:88%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.lulu-msg.user{align-self:flex-end;background:#151515;color:white;border-bottom-right-radius:5px}
+.lulu-msg.assistant{align-self:flex-start;background:#f4f4f2;border-bottom-left-radius:5px}
+.lulu-msg.waiting{color:#777}
+.lulu-msg a{color:#b44500;text-decoration:underline;text-underline-offset:2px}
+.lulu-input{display:flex;align-items:flex-end;gap:8px;padding:6px 6px 6px 14px;border:1px solid #e4e4e2;border-radius:22px;background:#fafaf9}
+.lulu-input:focus-within{border-color:#ff8a1f}
+.lulu-input textarea{flex:1;min-width:0;resize:none;border:0;background:none;font:inherit;font-size:16px;line-height:1.5;padding:5px 0;max-height:120px;field-sizing:content;outline:none}
+.lulu-input button{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#151515;color:white}
+.lulu-input button:disabled{opacity:.4}
+.lulu-input svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lulu-list{padding-block:8px}
 .lulu-list :is(a,button),.lulu-line{
   display:flex;align-items:center;gap:13px;min-height:46px;
