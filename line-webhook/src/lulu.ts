@@ -5,6 +5,14 @@ import Anthropic from "@anthropic-ai/sdk";
 import type { Log } from "./handler";
 
 export const LULU_MODEL = "claude-haiku-5-5";
+/** 後台可以選的 Lulu 模型。價格是 Anthropic 每百萬 token 的輸入／輸出美元價。 */
+export const LULU_MODELS: { id: string; name: string; note: string }[] = [
+  { id: "claude-haiku-5-5", name: "Claude Haiku 5.5", note: "最快、最便宜（$0.10／$0.50），預設" },
+  { id: "claude-sonnet-5-5", name: "Claude Sonnet 5.5", note: "回答更完整，費用約 Haiku 的 20 倍（$2／$10）" },
+  { id: "claude-opus-5-5", name: "Claude Opus 5.5", note: "最聰明，費用約 Haiku 的 40 倍（$4／$20）" },
+];
+/** 只接受清單裡的模型；其他值（或沒設定）都用預設的 Haiku。 */
+export const luluModel = (v: string | null | undefined) => (LULU_MODELS.some((m) => m.id === v) ? v! : LULU_MODEL);
 export const ORIGINS = ["https://www.lure.com.tw", "https://lure.com.tw"];
 export const LIMITS = { turns: 12, chars: 500, perIp: 20, windowMs: 10 * 60_000, perDay: 3000 };
 const KNOWLEDGE_TTL = 60 * 60_000;
@@ -64,18 +72,19 @@ export function rateLimiter(now = () => Date.now()) {
 type Ask = (system: string, turns: Turn[]) => Promise<string | null>;
 
 /** 用 Claude Haiku 回答。拒答或沒有文字時回 null。 */
-export function claudeAsk(apiKey: string, log: Log): Ask {
+export function claudeAsk(apiKey: string, log: Log, model: () => Promise<string> = async () => LULU_MODEL): Ask {
   const client = new Anthropic({ apiKey, maxRetries: 1, timeout: 30_000 });
   return async (system, turns) => {
+    const use = await model();
     const res = await client.messages.create({
-      model: LULU_MODEL,
+      model: use,
       max_tokens: 1024,
       output_config: { effort: "low" },
       system: [{ type: "text", text: system, cache_control: { type: "ephemeral" } }],
       messages: turns,
     });
     log("lulu_usage", {
-      stop: res.stop_reason, input: res.usage.input_tokens, output: res.usage.output_tokens,
+      model: use, stop: res.stop_reason, input: res.usage.input_tokens, output: res.usage.output_tokens,
       cacheRead: res.usage.cache_read_input_tokens ?? 0,
     });
     if (res.stop_reason === "refusal") return null;

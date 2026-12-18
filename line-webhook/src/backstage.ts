@@ -1,6 +1,7 @@
 // 後台 /backstage：看新詢問、標記已處理、勾選要推播新詢問的 LINE 群組。
 // 登入密碼是 Railway 的 BACKSTAGE_PASSWORD；沒設定時後台關閉（404）。
 import crypto from "node:crypto";
+import { LULU_MODELS, luluModel } from "./lulu";
 import { caseLabel, type Group } from "./notify";
 import type { CaseRow, Store } from "./store";
 
@@ -50,6 +51,12 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
         await notifier.setTargets((await req.formData()).getAll("notify").map(String));
         return back("已儲存推播群組。");
       }
+      if (p === "/backstage/lulu-model") {
+        const want = String((await req.formData()).get("model") ?? "");
+        if (luluModel(want) !== want) return back("沒有這個模型。");
+        await store.setSetting("lulu_model", want);
+        return back("Lulu 改用 " + LULU_MODELS.find((m) => m.id === want)!.name + "。");
+      }
       if (p === "/backstage/test") {
         const sent = await notifier.test().catch(() => 0);
         return back(sent ? `已傳送測試通知到 ${sent} 個群組。` : "沒有傳出測試通知：請先勾選推播群組並儲存。");
@@ -63,8 +70,8 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       return new Response("Not found", { status: 404 });
     }
     if (p !== "/backstage") return new Response("Not found", { status: 404 });
-    const [cases, groups] = await Promise.all([store.listCases(200), notifier.groups()]);
-    return html(dashboard(cases, groups, url.searchParams.get("msg") ?? ""));
+    const [cases, groups, model] = await Promise.all([store.listCases(200), notifier.groups(), store.getSetting("lulu_model")]);
+    return html(dashboard(cases, groups, luluModel(model), url.searchParams.get("msg") ?? ""));
   };
 }
 
@@ -73,7 +80,7 @@ function login(error = "") {
   <form method="post" action="/backstage/login"><label>密碼<input type="password" name="password" autocomplete="current-password" required autofocus></label><button>登入</button></form></main>`;
 }
 
-function dashboard(cases: CaseRow[], groups: Group[], msg: string) {
+function dashboard(cases: CaseRow[], groups: Group[], model: string, msg: string) {
   const open = cases.filter((c) => c.status === "open");
   const rows = (list: CaseRow[]) => list.map((c) => `<tr class="${c.status}">
       <td>#${c.id}</td><td>${esc(taipei(c.created_at))}</td><td>${esc(caseLabel(c))}</td>
@@ -91,6 +98,12 @@ function dashboard(cases: CaseRow[], groups: Group[], msg: string) {
     : "<p>⚠️ 還沒有群組。把官方帳號（@622mpcjb）邀進群組後，重新整理這一頁。</p>"}
     <p class="note">沒看到某個群組？官方帳號早就在群組裡的話，在那個群組傳一則訊息，再重新整理這一頁。</p>
     <p class="note">每則通知都會用掉官方帳號的每月訊息額度（依群組人數計算）。回覆顧客請到 <a href="https://chat.line.biz/" target="_blank" rel="noopener">LINE 官方帳號聊天</a>。</p>
+  </section>
+  <section><h2>Lulu 模型</h2>
+    <p>官網右下角 Lulu 回答訪客時用的 Claude 模型。改了之後，下一個問題就生效。</p>
+    <form method="post" action="/backstage/lulu-model"><ul class="groups">${LULU_MODELS.map((m) => `<li><label><input type="radio" name="model" value="${esc(m.id)}"${m.id === model ? " checked" : ""}>
+      <span>${esc(m.name)}</span><small>${esc(m.note)}</small></label></li>`).join("")}</ul>
+    <div class="actions"><button class="primary">儲存</button></div></form>
   </section>
   <section><h2>待處理 ${open.length} 件</h2>
     ${open.length ? `<table><thead><tr><th>編號</th><th>時間</th><th>類型</th><th>顧客</th><th>來源</th><th></th></tr></thead><tbody>${rows(open)}</tbody></table>` : "<p>目前沒有待處理的詢問。</p>"}

@@ -5,7 +5,7 @@ import { createFetch, VERSION } from "./app";
 import { createHandler } from "./handler";
 import { lineClient } from "./line";
 import { createBackstage } from "./backstage";
-import { claudeAsk, createLulu, knowledgeLoader } from "./lulu";
+import { claudeAsk, createLulu, knowledgeLoader, luluModel } from "./lulu";
 import { createNotifier } from "./notify";
 import { createScreens, DEFAULT_BASE } from "./screens";
 import { memoryStore, postgresStore, type Store } from "./store";
@@ -41,7 +41,7 @@ export async function main() {
   const backstage = createBackstage({ password: env.BACKSTAGE_PASSWORD, store, notifier });
   if (!env.ANTHROPIC_API_KEY) log("warn_missing_env", { anthropic: false });
   const lulu = createLulu({
-    ask: env.ANTHROPIC_API_KEY ? claudeAsk(env.ANTHROPIC_API_KEY, log) : undefined,
+    ask: env.ANTHROPIC_API_KEY ? claudeAsk(env.ANTHROPIC_API_KEY, log, async () => luluModel(await store.getSetting("lulu_model"))) : undefined,
     knowledge: knowledgeLoader(env.LULU_KNOWLEDGE_URL || "https://www.lure.com.tw/lulu.txt"),
     log,
   });

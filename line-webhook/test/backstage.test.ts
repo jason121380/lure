@@ -3,6 +3,7 @@ import { describe, expect, test } from "bun:test";
 import { createBackstage } from "../src/backstage";
 import { createHandler } from "../src/handler";
 import { createNotifier } from "../src/notify";
+import { LULU_MODEL, luluModel } from "../src/lulu";
 import { createScreens, DEFAULT_BASE } from "../src/screens";
 import { memoryStore } from "../src/store";
 
@@ -156,5 +157,24 @@ describe("後台", () => {
     await c.join();
     await c.backstage(req("/backstage/groups", form({ notify: GROUP })));
     expect((await c.notifier.groups())[0].notify).toBe(false);
+  });
+
+  test("後台可以換 Lulu 的模型；只接受清單裡的模型；沒登入不能改", async () => {
+    const c = setup();
+    const post = (model: string, cookie = "") => c.backstage(req("/backstage/lulu-model", { method: "POST", body: new URLSearchParams({ model }), headers: { "content-type": "application/x-www-form-urlencoded", cookie } }));
+    await post("claude-sonnet-5-5");
+    expect(await c.store.getSetting("lulu_model")).toBeNull();
+    const { cookie } = await login(c);
+    await post("claude-sonnet-5-5", cookie);
+    expect(luluModel(await c.store.getSetting("lulu_model"))).toBe("claude-sonnet-5-5");
+    await post("gpt-4", cookie);
+    expect(await c.store.getSetting("lulu_model")).toBe("claude-sonnet-5-5");
+    expect(await (await c.backstage(req("/backstage", { headers: { cookie } }))).text()).toContain('value="claude-sonnet-5-5" checked');
+  });
+
+  test("Lulu 沒設定模型、或設定值被改壞時，都用最便宜的 Haiku", () => {
+    expect(luluModel(null)).toBe(LULU_MODEL);
+    expect(luluModel("claude-opus-4-1")).toBe(LULU_MODEL);
+    expect(LULU_MODEL).toBe("claude-haiku-5-5");
   });
 });
