@@ -3,7 +3,7 @@
 // LINE 沒有「列出所有群組」的 API，所以早就加入的群組，要等群組裡有人傳訊息才會出現。
 // 加入群組不會自動收到通知：只有能登入後台的人，才能勾選要推播的群組。
 import type { EventResult, LineApi, Log } from "./handler";
-import { PLAN_NAMES } from "./screens";
+import { DEFAULT_BASE, PLAN_NAMES } from "./screens";
 import type { CaseRow, Store } from "./store";
 
 export type Group = { id: string; name: string | null; joined: string; notify: boolean };
@@ -18,18 +18,45 @@ export function caseLabel(c: Pick<CaseRow, "intent" | "plan">): string {
   return (INTENTS[c.intent] ?? c.intent) + plan;
 }
 
-export function notifyText(c: CaseRow, name: string | null): string {
-  const time = new Date(c.created_at).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false });
-  return [
-    `新詢問 #${c.id}：${caseLabel(c)}`,
-    `顧客：${name ?? "（LINE 名稱讀取失敗）"}`,
-    c.summary?.source ? `來源：官網 ${c.summary.source}` : null,
-    `時間：${time}`,
-    `回覆：${OA_CHAT}`,
-  ].filter(Boolean).join("\n");
+const row = (label: string, value: string) => ({
+  type: "box", layout: "horizontal", spacing: "md", contents: [
+    { type: "text", text: label, size: "sm", color: "#8a8a8a", flex: 2 },
+    { type: "text", text: value || "—", size: "sm", color: "#0d0d0d", flex: 5, wrap: true },
+  ],
+});
+const button = (label: string, uri: string, primary = false) => ({
+  type: "button", style: primary ? "primary" : "secondary", color: primary ? "#0d0d0d" : "#f2f2f2", height: "sm",
+  action: { type: "uri", label, uri },
+});
+
+/** 員工群組的通知卡片（Flex）。altText 是不支援 Flex 時（例如通知列預覽）看到的文字。 */
+export function notifyFlex(c: CaseRow, name: string | null, base = DEFAULT_BASE) {
+  const time = new Date(c.created_at).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false, month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
+  return {
+    type: "flex", altText: `新詢問 #${c.id}：${caseLabel(c)}｜${name ?? "顧客"}`.slice(0, 400),
+    contents: {
+      type: "bubble", size: "kilo",
+      header: { type: "box", layout: "vertical", paddingBottom: "none", contents: [
+        { type: "box", layout: "horizontal", contents: [
+          { type: "text", text: "● 新詢問", size: "xs", color: "#ff6b2c", weight: "bold", flex: 0 },
+          { type: "text", text: `#${c.id}`, size: "xs", color: "#8a8a8a", align: "end" },
+        ] },
+        { type: "text", text: caseLabel(c), size: "lg", weight: "bold", color: "#0d0d0d", wrap: true, margin: "sm" },
+      ] },
+      body: { type: "box", layout: "vertical", spacing: "sm", contents: [
+        row("顧客", name ?? "（LINE 名稱讀取失敗）"),
+        row("來源", c.summary?.source ? `官網 ${c.summary.source}` : c.summary?.category ? `健檢：${c.summary.category}` : "LINE"),
+        row("時間", time),
+      ] },
+      footer: { type: "box", layout: "vertical", spacing: "sm", contents: [
+        button("回覆顧客", OA_CHAT, true),
+        button("打開後台", base + "/backstage"),
+      ] },
+    },
+  };
 }
 
-export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; now?: () => number }) {
+export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; now?: () => number; base?: string }) {
   const { store, line } = opts;
   const log: Log = opts.log ?? (() => {});
   const now = opts.now ?? (() => Date.now());
@@ -41,12 +68,12 @@ export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; n
     await store.setSetting("groups", JSON.stringify(Object.fromEntries(list.map((g) => [g.id, g]))));
   }
 
-  async function pushAll(text: string): Promise<number> {
+  async function pushAll(message: any): Promise<number> {
     const targets = (await groups()).filter((g) => g.notify);
     if (!line.push) return 0;
     let sent = 0;
     for (const g of targets) {
-      try { await line.push(g.id, [{ type: "text", text }]); sent++; } catch (e: any) { log("notify_failed", { err: String(e?.message ?? e).slice(0, 60) }); }
+      try { await line.push(g.id, [message]); sent++; } catch (e: any) { log("notify_failed", { err: String(e?.message ?? e).slice(0, 60) }); }
     }
     return sent;
   }
@@ -55,7 +82,7 @@ export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; n
   async function onCase(c: CaseRow, userId: string) {
     const name = (await line.displayName?.(userId).catch(() => null)) ?? null;
     if (name) await store.setCaseName(c.id, name);
-    const sent = await pushAll(notifyText(c, name));
+    const sent = await pushAll(notifyFlex(c, name, opts.base));
     if (sent) log("notified", { case: c.id, intent: c.intent, groups: sent });
   }
 
@@ -85,7 +112,7 @@ export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; n
   }
 
   async function test(): Promise<number> {
-    return pushAll("測試通知：lure 後台可以傳訊息到這個群組。");
+    return pushAll(notifyFlex({ id: 0, intent: "測試通知", plan: null, created_at: new Date(now()).toISOString(), summary: {} } as any, "（測試）", opts.base));
   }
 
   return { onCase, onGroup, groups, setTargets, test };

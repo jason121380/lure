@@ -32,7 +32,7 @@ export async function main() {
   }
 
   const line = lineClient(token || "");
-  const notifier = createNotifier({ store, line, log });
+  const notifier = createNotifier({ store, line, log, base });
   const handleEvent = createHandler({
     store, line, salt, screens: createScreens(base), sendFollowWelcome, log,
     onCase: notifier.onCase, onGroup: notifier.onGroup,

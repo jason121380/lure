@@ -15,11 +15,11 @@ function setup(o: { failPush?: boolean } = {}) {
   let t = 1_000_000;
   const store = memoryStore();
   const replies: any[][] = [];
-  const pushes: { to: string; text: string }[] = [];
+  const pushes: { to: string; text: string; msg: any }[] = [];
   const line = {
     async reply(_t: string, m: any[]) { replies.push(m); },
     async loading() {},
-    async push(to: string, m: any[]) { if (o.failPush) throw new Error("push 429"); pushes.push({ to, text: m[0].text }); },
+    async push(to: string, m: any[]) { if (o.failPush) throw new Error("push 429"); pushes.push({ to, text: JSON.stringify(m[0]), msg: m[0] }); },
     async displayName() { return "王小美"; },
     async groupName(id: string) { return id === GROUP ? "lure 業務群" : "陌生群組"; },
   };
@@ -48,6 +48,9 @@ describe("新詢問通知", () => {
     expect(c.pushes[0].text).toContain("官網詢問");
     expect(c.pushes[0].text).toContain("王小美");
     expect(c.pushes[0].text).toContain("pricing/agency");
+    expect(c.pushes[0].msg.type).toBe("flex");
+    expect(c.pushes[0].msg.altText).toContain("官網詢問");
+    expect(c.pushes[0].text).toContain("https://chat.line.biz/");
     expect(c.store.cases[0].display_name).toBe("王小美");
     expect(c.replies.at(-1)!.length).toBeGreaterThan(0);
   });
