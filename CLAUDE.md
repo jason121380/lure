@@ -5,7 +5,8 @@
 ## 網站是什麼
 
 - 純靜態 HTML/CSS/原生 JS，沒有 build step。HTML 檔就是上線的檔案。
-- 部署在 Railway，部署 main 分支。不要直接推送到 main，用 PR。
+- 部署在 Railway，部署 main 分支。
+- **每次改動都要開 PR，檢查通過後直接 squash merge 到 main**（使用者的長期授權）。不要直接推送到 main。
 - repo 根目錄的每個檔案都會公開，只有 `Caddyfile` 擋掉的除外。`Caddyfile` 擋掉所有 `*.md` 和它自己。
   不要把機密或內部資料放進 repo。新增的內部文件要用 `.md` 格式。
 

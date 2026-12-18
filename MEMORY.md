@@ -4,6 +4,7 @@
 
 ## 決策紀錄
 
+- **2026-12-18**：使用者授權：每次改動都要開 PR，然後自動 squash merge 到 main。merge 後，Railway 自動部署。
 - **2026-12-18**：移除 lurebot Solo 方案「3 個 LINE 群組」的「暫定」字樣。
   - 做法：刪除 `assets/subscriptions.js` 裡的 `provisional = true`。
   - 定價頁的說明改成「開通前請確認可用群組和自動回覆範圍。」（寫在 `scripts/pricing-page.cjs`）
