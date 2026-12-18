@@ -10,6 +10,9 @@
 - repo 根目錄的每個檔案都會公開，只有 `Caddyfile` 擋掉的除外。`Caddyfile` 擋掉所有 `*.md` 和它自己。
   不要把機密或內部資料放進 repo。新增的內部文件要用 `.md` 格式。
 
+- **LINE 官方帳號 @622mpcjb 的 bot 不在 main**：在 `2027` 分支的 `line-webhook/`（Bun + Postgres，Railway 服務 `line-webhook`）。
+  改了價格或方案文字，也要檢查 bot 的 `data/copy.json`、`data/flex/*.json` 和 `assets/` 價目圖。bot 的 PR 要開到 `2027`，不要合併進 main（main 的檔案都會公開）。
+
 ## 一定要遵守的規則
 
 1. **價格的唯一來源是 `assets/subscriptions.js`。**
