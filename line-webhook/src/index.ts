@@ -34,7 +34,9 @@ export async function main() {
   }
 
   const line = lineClient(token || "");
-  const notifier = createNotifier({ store, line, log, base });
+  // 通知卡片的「打開後台」用 LINE 實際打來的網址，不怕 PUBLIC_BASE_URL 還是舊網域。
+  let origin = base;
+  const notifier = createNotifier({ store, line, log, base: () => origin });
   // 對話紀錄的顧客名稱：每位顧客只向 LINE 查一次（記在記憶體）。
   const names = new Map<string, string | null>();
   const handleEvent = createHandler({
@@ -69,7 +71,7 @@ export async function main() {
     log,
   });
   const hits = createHits({ add: (h) => store.addHit(h), log });
-  const fetchHandler = createFetch({ secret, store, handleEvent, log, lulu, backstage, hits });
+  const fetchHandler = createFetch({ secret, store, handleEvent, log, lulu, backstage, hits, onOrigin: (o) => { if (o !== origin) { origin = o; log("origin", { origin: o }); } } });
   const port = Number(env.PORT ?? 8080);
   Bun.serve({ port, hostname: "0.0.0.0", fetch: fetchHandler });
   log("listening", { port, version: VERSION, db: store.kind, sendFollowWelcome });

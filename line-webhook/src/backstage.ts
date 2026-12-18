@@ -24,7 +24,7 @@ const NAV: { path: string; label: string; also?: string[] }[] = [
 /** 收件夾的分頁：LINE（官方帳號）和官網 AI（Lulu）。 */
 const tabs = (on: "oa" | "lulu") => `<nav class="tabs" aria-label="收件夾分頁"><a class="tab${on === "oa" ? " on" : ""}" href="/backstage/oa">LINE</a><a class="tab${on === "lulu" ? " on" : ""}" href="/backstage/lulu">官網 AI</a></nav>`;
 
-export function createBackstage(opts: { password?: string; store: Store; notifier: Notifier; now?: () => number; gsc?: () => Promise<GscResult>; line?: Pick<LineApi, "push" | "quota"> }) {
+export function createBackstage(opts: { password?: string; store: Store; notifier: Notifier; now?: () => number; gsc?: () => Promise<GscResult>; line?: Pick<LineApi, "push" | "quota" | "groupMemberCount"> }) {
   const { password, store, notifier } = opts;
   const now = opts.now ?? (() => Date.now());
   const token = password ? crypto.createHmac("sha256", password).update("lure-backstage").digest("hex") : "";
@@ -54,9 +54,10 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
         recent.push(now()); tries.set(ip, recent);
         return html(login("密碼不正確。"), 401);
       }
-      return back("/backstage", "", { "set-cookie": `${COOKIE}=${token}; Path=/backstage; HttpOnly; Secure; SameSite=Strict; Max-Age=${30 * 86400}` });
+      const next = String(form.get("next") ?? "");
+      return back(/^\/backstage(\/[A-Za-z0-9_-]+)*$/.test(next) ? next : "/backstage", "", { "set-cookie": `${COOKIE}=${token}; Path=/backstage; HttpOnly; Secure; SameSite=Strict; Max-Age=${30 * 86400}` });
     }
-    if (!authed(req)) return html(login(), 200);
+    if (!authed(req)) return html(login("", req.method === "GET" ? p : "/backstage"), 200);
 
     if (req.method === "POST") {
       if (p === "/backstage/logout") return back("/backstage", "", { "set-cookie": `${COOKIE}=; Path=/backstage; HttpOnly; Secure; SameSite=Strict; Max-Age=0` });
@@ -120,7 +121,8 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       if (thread && !ms.length) return new Response("Not found", { status: 404 });
       const canReply = !!code && !!opts.line && (code.startsWith("C") || !!(await store.contactUserId(code)));
       const quota = canReply ? await opts.line!.quota?.().catch(() => null) ?? null : null;
-      return html(shell(p, open, "收件夾", msg, tabs("oa") + oaInbox(all, code, ms, !!thread, { canReply, quota }, url.searchParams.get("q")?.slice(0, 50) ?? "")));
+      const members = canReply && code!.startsWith("C") ? await opts.line!.groupMemberCount?.(code!).catch(() => null) ?? null : null;
+      return html(shell(p, open, "收件夾", msg, tabs("oa") + oaInbox(all, code, ms, !!thread, { canReply, quota, members }, url.searchParams.get("q")?.slice(0, 50) ?? "")));
     }
     if (p === "/backstage/settings") {
       const [groups, model] = await Promise.all([notifier.groups(), store.getSetting("lulu_model")]);
@@ -130,10 +132,10 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
   };
 }
 
-function login(error = "") {
+function login(error = "", next = "/backstage") {
   return doc("登入", `<main class="login"><div class="card"><div class="brand">${LOGO}</div>
   ${error ? `<p class="msg err">${esc(error)}</p>` : ""}
-  <form method="post" action="/backstage/login"><label>密碼<input type="password" name="password" autocomplete="current-password" required autofocus></label><button class="btn primary">登入</button></form></div></main>`);
+  <form method="post" action="/backstage/login"><input type="hidden" name="next" value="${esc(next)}"><label>密碼<input type="password" name="password" autocomplete="current-password" required autofocus></label><button class="btn primary">登入</button></form></div></main>`);
 }
 
 const LOGO = `<img src="https://www.lure.com.tw/assets/lure-ai.svg" alt="lure.ai" width="72" height="20"><span>後台</span>`;
@@ -299,7 +301,7 @@ function gscSection(g: GscResult) {
 
 /** LINE 對話收件夾：左邊是顧客和群組（最新的在上），右邊是選到的對話。 */
 type Quota = { limit: number | null; used: number } | null;
-function oaInbox(all: OaMessage[], selected: string | null, thread: OaMessage[], picked: boolean, r: { canReply: boolean; quota: Quota } = { canReply: false, quota: null }, q = "") {
+function oaInbox(all: OaMessage[], selected: string | null, thread: OaMessage[], picked: boolean, r: { canReply: boolean; quota: Quota; members?: number | null } = { canReply: false, quota: null }, q = "") {
   if (!all.length) return `<p class="msg">還沒有對話紀錄。顧客傳訊息給官方帳號（@622mpcjb）之後，會出現在這裡。</p>`;
   const byCode = new Map<string, OaMessage[]>();
   for (const m of all) (byCode.get(m.friend_code) ?? byCode.set(m.friend_code, []).get(m.friend_code)!).push(m);
@@ -322,16 +324,16 @@ function oaInbox(all: OaMessage[], selected: string | null, thread: OaMessage[],
     const at = isGroup(code) ? m.text.indexOf("：") : -1;
     return at > 0 && at < 40 ? { side: "in", who: m.text.slice(0, at), text: m.text.slice(at + 1), at: m.created_at } : { side: "in", who: name, text: m.text, at: m.created_at };
   }));
-  return inbox({ base: "/backstage/oa", q, items, head, body, foot: replyBox(code, r.canReply, r.quota), picked });
+  return inbox({ base: "/backstage/oa", q, items, head, body, foot: replyBox(code, r.canReply, r.quota, r.members ?? null), picked });
 }
 
 /** 後台回覆框：用 LINE 推播送出，每則都算進官方帳號本月的訊息則數。 */
-function replyBox(code: string, canReply: boolean, quota: Quota) {
+function replyBox(code: string, canReply: boolean, quota: Quota, members: number | null = null) {
   if (!canReply) return footNote("這位顧客還不能從後台回覆：回覆框上線後，顧客再傳一次訊息就可以。現在請到 LINE 官方帳號聊天回覆。");
   const q = quota ? `本月訊息已用 ${quota.used.toLocaleString("en-US")}${quota.limit === null ? "（沒有上限）" : `／${quota.limit.toLocaleString("en-US")} 則`}。` : "";
   return `<form class="ibx-foot" method="post" action="/backstage/oa/${code}/reply">
     <textarea name="text" rows="1" maxlength="2000" required placeholder="輸入要回覆的訊息" aria-label="回覆內容"></textarea><button class="btn ghost">送出</button>
-    <small>從官方帳號推播送出，每則會用掉 1 則本月訊息額度。${q}</small></form>`;
+    <small>從官方帳號推播送出，${code.startsWith("C") ? (members ? `群組有 ${members} 人，每則會用掉 ${members} 則本月訊息額度。` : "群組每則會用掉「群組人數」則本月訊息額度。") : "每則會用掉 1 則本月訊息額度。"}${q}</small></form>`;
 }
 
 function settings(groups: Group[], model: string) {

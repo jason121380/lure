@@ -40,6 +40,8 @@ export function createFetch(opts: {
   lulu?: (req: Request) => Promise<Response>;
   backstage?: (req: Request) => Promise<Response>;
   hits?: (req: Request) => Promise<Response>;
+  /** 簽章正確的 webhook 是 LINE 打來的：它用的網址就是這個服務對外的網址。 */
+  onOrigin?: (origin: string) => void;
 }) {
   const log: Log = opts.log ?? (() => {});
   const maxBody = opts.maxBody ?? 1024 * 1024;
@@ -70,6 +72,8 @@ export function createFetch(opts: {
       log("bad_signature");
       return json(401, { ok: false });
     }
+    const host = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "").split(",")[0].trim();
+    if (/^[a-z0-9.-]+(:\d+)?$/i.test(host)) opts.onOrigin?.("https://" + host);
     let body: any;
     try { body = JSON.parse(new TextDecoder().decode(raw)); } catch { return json(400, { ok: false }); }
     // reply token 有效時間短、事件少：處理完再回 200。

@@ -24,7 +24,7 @@ bun run scripts/export-all-messages.ts > messages.json   # 匯出所有訊息，
 | `LINE_CHANNEL_ACCESS_TOKEN` | 呼叫 reply 與 loading animation |
 | `FRIEND_KEY_SALT` | 產生 friend_code（`"f_" + HMAC-SHA256(salt, userId)` 的前 20 個 hex 字元）。**上線後不可更換**，換了既有狀態會對不上 |
 | `DATABASE_URL` | Postgres。未設定時用記憶體，重啟後狀態清空 |
-| `PUBLIC_BASE_URL` | 價目圖網址前綴，預設 `https://lure-master.up.railway.app` |
+| `PUBLIC_BASE_URL` | 價目圖網址前綴，預設 `https://lure-master.up.railway.app`。新詢問通知的「打開後台」不用它，改用 LINE webhook 實際打來的網址，並直接連到該顧客的對話 |
 | `SEND_FOLLOW_WELCOME` | 預設 `false`，歡迎訊息由 OA 後台發送。設為 `true` 時，加入好友會回 01-welcome |
 | `PG_POOL_MAX` | 連線池大小，預設 5 |
 | `ANTHROPIC_API_KEY` | 官網 Lulu 對話用的 Claude API key。未設定時 `/lulu` 回真人客服連結 |
@@ -81,7 +81,7 @@ Postgres 的 SSL 設定：
 - 案件表存顧客的 LINE 顯示名稱（`display_name`），讓業務在後台和通知裡認得是誰。只有登入後台的人和通知群組看得到。
 - Lulu 對話紀錄（`oa_lulu`）：存每一問一答、頁面、結果、模型，和瀏覽器產生的隨機對話 id。不存 IP、姓名或 cookie。**永久保留，對話框不顯示提示**（2026-12-18 使用者決定）。訪客可能在對話裡輸入個資；要降低風險，可以在官網隱私權政策加一句說明。
 - 重複送出：顧客對還沒處理的同一件事再送一次（例如「找真人」），距離上次（建立或上次重複）不到 30 分鐘就擋下：不建新詢問、不通知，只在原詢問記 `pinged_at`、`pings`，後台顯示「重複送出 N 次」。超過 30 分鐘當成新的一次詢問，照常建立並通知群組。
-- LINE 對話紀錄（`oa_messages`）：存顧客傳給官方帳號的訊息和自動回覆的文字（Flex 只存 altText），以 friend_code 識別，加上 LINE 顯示名稱。不存 userId。**永久保留**。後台頁面：`/backstage/oa`。真人在 LINE OA Manager 回的訊息不會經過 webhook，所以不在紀錄裡（LINE 的限制，Messaging API 也沒有讀取 OA Manager 聊天紀錄的方法）。要留下完整對話，業務改從後台收件夾的回覆框回覆：用推播（push）送出，**每則算進官方帳號本月的訊息則數**，回覆框下方顯示本月已用／上限（LINE quota API）。送出的訊息記成「［真人］…」。推播要用 userId，所以 `oa_contacts` 存 friend_code 對應的 userId（只有這張表存 userId）；回覆框上線前的顧客，要再傳一次訊息才能從後台回覆。顧客按的按鈕，記成顧客在 LINE 上看到的字（`src/buttons.ts`：從 `data/flex/*.json` 和 bot 送出的訊息學 data 對應的字；圖文選單用 act 對照表）。有 displayText 的按鈕照原文記，其他的前面加［按鈕］。官方帳號加入的群組，文字訊息也存在 `oa_messages`（friend_code 欄放群組 id，名稱是群組名稱，文字前加發言人），列在同一頁的「官方帳號加入的群組」。
+- LINE 對話紀錄（`oa_messages`）：存顧客傳給官方帳號的訊息和自動回覆的文字（Flex 只存 altText），以 friend_code 識別，加上 LINE 顯示名稱。不存 userId。**永久保留**。後台頁面：`/backstage/oa`。真人在 LINE OA Manager 回的訊息不會經過 webhook，所以不在紀錄裡（LINE 的限制，Messaging API 也沒有讀取 OA Manager 聊天紀錄的方法）。要留下完整對話，業務改從後台收件夾的回覆框回覆：用推播（push）送出，**每則算進官方帳號本月的訊息則數；推播到群組時，則數＝群組人數**（新詢問通知推到員工群組也一樣），回覆框下方顯示本月已用／上限（LINE quota API）。送出的訊息記成「［真人］…」。推播要用 userId，所以 `oa_contacts` 存 friend_code 對應的 userId（只有這張表存 userId）；回覆框上線前的顧客，要再傳一次訊息才能從後台回覆。顧客按的按鈕，記成顧客在 LINE 上看到的字（`src/buttons.ts`：從 `data/flex/*.json` 和 bot 送出的訊息學 data 對應的字；圖文選單用 act 對照表）。有 displayText 的按鈕照原文記，其他的前面加［按鈕］。官方帳號加入的群組，文字訊息也存在 `oa_messages`（friend_code 欄放群組 id，名稱是群組名稱，文字前加發言人），列在同一頁的「官方帳號加入的群組」。
 - 官網流量（`oa_hits`）：官網 `assets/components.js` 每次換頁用 sendBeacon 送到 `POST /hit`：頁面、來源網站（只存主機名稱）、UTM、裝置（由 User-Agent 判斷，不存 User-Agent），和存在訪客 localStorage 的隨機 id。不存 IP，不收機器人，只收 www.lure.com.tw／lure.com.tw 送來的。**永久保留**。後台頁面：`/backstage/traffic`。404 頁和 `directory/` 沒有載入 components.js，不計。
 - Google 搜尋關鍵字（`src/gsc.ts`）：流量頁讀 Search Console 最近 28 天的關鍵字和頁面（點擊、曝光、點擊率、平均排名）。Railway 變數 `GSC_CREDENTIALS`＝服務帳號 JSON（唯讀 scope `webmasters.readonly`），`GSC_SITE` 預設 `sc-domain:lure.com.tw`。成功結果記 1 小時，失敗記 5 分鐘。不存進資料庫。
 - 健檢的 5 個數字只在作答時暫存在 `oa_state.answers.audit`。送出結果卡後立即清除；中途離開健檢流程也會清除。

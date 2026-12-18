@@ -33,6 +33,12 @@ export function lineClient(token: string, fetchImpl: typeof fetch = fetch): Line
       const q: any = await a.json(); const c: any = await b.json();
       return { limit: q?.type === "limited" && typeof q.value === "number" ? q.value : null, used: Number(c?.totalUsage) || 0 };
     },
+    async groupMemberCount(groupId) {
+      const r = await fetchImpl("https://api.line.me/v2/bot/group/" + encodeURIComponent(groupId) + "/members/count", { headers });
+      if (!r.ok) return null;
+      const c: any = await r.json();
+      return typeof c?.count === "number" ? c.count : null;
+    },
     async groupName(groupId) {
       const r = await fetchImpl("https://api.line.me/v2/bot/group/" + encodeURIComponent(groupId) + "/summary", { headers });
       if (!r.ok) return null;
