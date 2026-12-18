@@ -155,7 +155,7 @@ function inquiries(cases: CaseRow[], now: number) {
   const rows = (list: CaseRow[]) => list.map((c) => `<tr class="${c.status}">
       <td>#${c.id}</td><td>${esc(taipei(c.created_at))}</td><td>${esc(caseLabel(c))}${c.pinged_at ? ` <span class="tag">重複送出 ${c.pings ?? 1} 次・最後 ${esc(taipei(c.pinged_at))}</span>` : ""}</td>
       <td>${esc(c.display_name ?? "—")}</td><td>${esc(c.summary?.source ?? (c.summary?.category ? "健檢：" + c.summary.category : "LINE"))}</td>
-      <td class="act"><form method="post" action="/backstage/cases/${c.id}"><input type="hidden" name="status" value="${c.status === "open" ? "done" : "open"}">
+      <td class="act">${/^f_[0-9a-f]{20}$/.test(c.friend_code) ? `<a class="btn sm" href="/backstage/oa/${c.friend_code}">看對話</a>` : ""}<form method="post" action="/backstage/cases/${c.id}"><input type="hidden" name="status" value="${c.status === "open" ? "done" : "open"}">
       <button class="btn sm${c.status === "open" ? " primary" : ""}">${c.status === "open" ? "標記已處理" : "重新打開"}</button></form></td></tr>`).join("");
   const table = (list: CaseRow[]) => `<div class="table"><table><thead><tr><th>編號</th><th>時間</th><th>類型</th><th>顧客</th><th>來源</th><th></th></tr></thead><tbody>${rows(list)}</tbody></table></div>`;
   return `<div class="stats">
@@ -163,7 +163,7 @@ function inquiries(cases: CaseRow[], now: number) {
     <div class="card stat"><span>最近 7 天新詢問</span><b>${week}</b></div>
     <div class="card stat"><span>已處理</span><b>${cases.length - open.length}</b></div></div>
   <section class="card"><h2>待處理 ${open.length} 件</h2>${open.length ? table(open) : `<p class="muted">目前沒有待處理的詢問。</p>`}
-    <p class="note">回覆顧客請到 <a href="${OA_CHAT}" target="_blank" rel="noopener">LINE 官方帳號聊天</a>。</p></section>
+    <p class="note">按「看對話」可以在收件夾看完整對話並直接回覆；也可以到 <a href="${OA_CHAT}" target="_blank" rel="noopener">LINE 官方帳號聊天</a> 回覆。</p></section>
   <details class="card"><summary>已處理（最近 ${cases.length - open.length} 件）</summary>${table(cases.filter((c) => c.status !== "open"))}</details>`;
 }
 
@@ -346,7 +346,7 @@ h2{font-size:15px;font-weight:700;margin:0 0 10px}
 .table{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}
 th{font-size:11px;font-weight:600;color:var(--faint);text-align:left;padding:8px 8px;white-space:nowrap}
 td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}tr:hover td{background:var(--soft)}
-td.act,td:nth-child(4){white-space:nowrap}td.act{text-align:right}tr.done td{color:var(--gray)}
+td.act,td:nth-child(4){white-space:nowrap}td.act{text-align:right}td.act form{display:inline-block;margin-left:6px}tr.done td{color:var(--gray)}
 summary{cursor:pointer;font-weight:700;font-size:15px}details[open] summary{margin-bottom:10px}
 .login{display:grid;place-items:center;min-height:100vh;padding:16px}.login .card{width:min(360px,100%)}.login form{display:grid;gap:14px;margin-top:16px}
 label input:not([type=checkbox]):not([type=radio]){font:inherit;display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card)}
