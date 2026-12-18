@@ -91,7 +91,7 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       return html(shell(p, open, "官網 AI 對話", msg, luluConversation(turns)));
     }
     if (p === "/backstage/oa") return html(shell(p, open, "LINE 對話", msg, oaPage(await store.listOaMessages(5000), now())));
-    const thread = /^\/backstage\/oa\/(f_[0-9a-f]{20})$/.exec(p);
+    const thread = /^\/backstage\/oa\/(f_[0-9a-f]{20}|C[0-9a-f]{32})$/.exec(p);
     if (thread) {
       const ms = await store.oaThread(thread[1]);
       if (!ms.length) return new Response("Not found", { status: 404 });
@@ -180,8 +180,14 @@ function luluConversation(turns: LuluTurn[]) {
 
 function oaPage(ms: OaMessage[], now: number) {
   const week = ms.filter((m) => now - Date.parse(m.created_at) < 7 * 86400_000);
-  const people = new Map<string, OaMessage[]>();
-  for (const m of ms) (people.get(m.friend_code) ?? people.set(m.friend_code, []).get(m.friend_code)!).push(m);
+  const isGroup = (m: OaMessage) => m.friend_code.startsWith("C");
+  const byCode = new Map<string, OaMessage[]>();
+  for (const m of ms) (byCode.get(m.friend_code) ?? byCode.set(m.friend_code, []).get(m.friend_code)!).push(m);
+  const people = new Map([...byCode].filter(([, xs]) => !isGroup(xs[0])));
+  const groupRows = [...byCode.values()].filter((xs) => isGroup(xs[0])).map((xs) =>
+    `<tr><td>${esc(taipei(xs[0].created_at))}</td><td><a href="/backstage/oa/${esc(xs[0].friend_code)}">${esc(xs.find((m) => m.name)?.name ?? "（讀不到群組名稱）")}</a></td>
+      <td>${esc(short(xs[0].text, 60))}</td><td>${xs.length}</td></tr>`).join("");
+  week.splice(0, week.length, ...week.filter((m) => !isGroup(m)));
   const list = [...people.values()].slice(0, 200).map((xs) => {
     const last = xs[0], lastIn = xs.find((m) => m.direction === "in");
     return `<tr><td>${esc(taipei(last.created_at))}</td><td><a href="/backstage/oa/${esc(last.friend_code)}">${esc(xs.find((m) => m.name)?.name ?? "（沒有名稱）")}</a></td>
@@ -193,7 +199,10 @@ function oaPage(ms: OaMessage[], now: number) {
     <div class="card stat"><span>所有顧客</span><b>${people.size}</b></div></div>
   ${list ? `<section class="card"><h2>最近的對話</h2><div class="table"><table><thead><tr><th>最後時間</th><th>顧客</th><th>顧客最後說</th><th>訊息數</th></tr></thead><tbody>${list}</tbody></table></div>
     <p class="note">這裡只有官方帳號自動回覆的對話。真人在 <a href="${OA_CHAT}" target="_blank" rel="noopener">LINE 官方帳號聊天</a> 回的訊息不會出現在這裡。</p></section>`
-  : `<p class="msg">還沒有對話紀錄。顧客傳訊息給官方帳號（@622mpcjb）之後，會出現在這裡。</p>`}`;
+  : `<p class="msg">還沒有對話紀錄。顧客傳訊息給官方帳號（@622mpcjb）之後，會出現在這裡。</p>`}
+  <section class="card"><h2>官方帳號加入的群組</h2>
+  ${groupRows ? `<div class="table"><table><thead><tr><th>最後時間</th><th>群組</th><th>最後一則</th><th>訊息數</th></tr></thead><tbody>${groupRows}</tbody></table></div>`
+    : `<p class="muted">還沒有群組訊息。官方帳號加入群組後，群組裡的文字訊息會出現在這裡。</p>`}</section>`;
 }
 
 function oaThread(ms: OaMessage[]) {
@@ -226,7 +235,7 @@ function doc(title: string, body: string) {
   --orange:#ff6b2c;--orange-bg:#fff5f0;--orange-border:#ffe8d9;--ring:0 0 0 1px rgba(0,0,0,.035),0 1px 3px rgba(0,0,0,.03);--shadow-md:0 8px 32px rgba(0,0,0,.10)}
 *{box-sizing:border-box}
 body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased;background:var(--page);color:var(--ink)}
-a{color:inherit}
+a{color:#2563eb;text-decoration:none}a:hover{color:#1d4ed8}
 .side{position:fixed;inset:0 auto 0 0;width:200px;background:var(--card);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:2px;z-index:20}
 .brand{display:flex;align-items:center;gap:8px;padding:4px 10px 16px}.brand img{height:20px;width:auto;display:block}.brand span{font-size:13px;color:#6b6b6b;font-weight:600}
 .side nav{display:flex;flex-direction:column;gap:2px;flex:1}
