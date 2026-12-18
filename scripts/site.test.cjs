@@ -42,7 +42,7 @@ test('no page points at a file that is not on the site', () => {
 });
 
 const { spawnSync } = require('node:child_process');
-const site = 'https://lure.com.tw/';
+const site = 'https://www.lure.com.tw/';
 const address = page => site + page.split(path.sep).join('/').replace(/(^|\/)index\.html$/, '$1');
 const graph = html => {
   const block = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);

@@ -1,6 +1,6 @@
 // Pre-render plans and structured data so prices are visible even without JavaScript.
 const line = 'https://lin.ee/DGhde7E';
-const base = 'https://lure.com.tw/pricing/';
+const base = 'https://www.lure.com.tw/pricing/';
 const brand = key => key.startsWith('meimate-') ? 'meimate' : key;
 const page = key => key === 'meimate-store' ? 'beautyos' : key;
 const logo = key => `<img src="../assets/${brand(key)}.svg" alt="${brand(key)}">`;

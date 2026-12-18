@@ -1,6 +1,6 @@
 # lure.ai 官網
 
-lure.ai 的公開官網，網址是 https://lure.com.tw 。
+lure.ai 的公開官網，網址是 https://www.lure.com.tw 。
 網站介紹美業 AI 訂閱產品、meimate 店務系統，以及數位行銷代操服務。
 
 ## 架構
