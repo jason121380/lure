@@ -1,14 +1,15 @@
-// 後台 /backstage：看新詢問、標記已處理、設定通知的 LINE 員工群組。
+// 後台 /backstage：看新詢問、標記已處理、勾選要推播新詢問的 LINE 群組。
 // 登入密碼是 Railway 的 BACKSTAGE_PASSWORD；沒設定時後台關閉（404）。
 import crypto from "node:crypto";
-import { caseLabel } from "./notify";
+import { LULU_MODELS, luluModel } from "./lulu";
+import { caseLabel, type Group } from "./notify";
 import type { CaseRow, Store } from "./store";
 
 const COOKIE = "lure_bs";
 const esc = (v: unknown) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 const taipei = (iso: string) => new Date(iso).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false, month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
 
-type Notifier = { newBindCode(): Promise<string>; test(): Promise<boolean> };
+type Notifier = { groups(): Promise<Group[]>; setTargets(ids: string[]): Promise<void>; test(): Promise<number> };
 
 export function createBackstage(opts: { password?: string; store: Store; notifier: Notifier; now?: () => number }) {
   const { password, store, notifier } = opts;
@@ -46,9 +47,20 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
 
     if (req.method === "POST") {
       if (p === "/backstage/logout") return back("", { "set-cookie": `${COOKIE}=; Path=/backstage; HttpOnly; Secure; SameSite=Strict; Max-Age=0` });
-      if (p === "/backstage/bind-code") return back("綁定碼：" + (await notifier.newBindCode()) + "（30 分鐘內有效）");
-      if (p === "/backstage/unbind") { await store.setSetting("notify_group", null); return back("已解除通知群組。"); }
-      if (p === "/backstage/test") return back((await notifier.test().catch(() => false)) ? "已傳送測試通知。" : "傳送失敗：請先綁定通知群組。");
+      if (p === "/backstage/groups") {
+        await notifier.setTargets((await req.formData()).getAll("notify").map(String));
+        return back("已儲存推播群組。");
+      }
+      if (p === "/backstage/lulu-model") {
+        const want = String((await req.formData()).get("model") ?? "");
+        if (luluModel(want) !== want) return back("沒有這個模型。");
+        await store.setSetting("lulu_model", want);
+        return back("Lulu 改用 " + LULU_MODELS.find((m) => m.id === want)!.name + "。");
+      }
+      if (p === "/backstage/test") {
+        const sent = await notifier.test().catch(() => 0);
+        return back(sent ? `已傳送測試通知到 ${sent} 個群組。` : "沒有傳出測試通知：請先勾選推播群組並儲存。");
+      }
       const m = /^\/backstage\/cases\/(\d+)$/.exec(p);
       if (m) {
         const status = String((await req.formData()).get("status")) === "done" ? "done" : "open";
@@ -58,8 +70,8 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       return new Response("Not found", { status: 404 });
     }
     if (p !== "/backstage") return new Response("Not found", { status: 404 });
-    const [cases, group] = await Promise.all([store.listCases(200), store.getSetting("notify_group")]);
-    return html(dashboard(cases, !!group, url.searchParams.get("msg") ?? ""));
+    const [cases, groups, model] = await Promise.all([store.listCases(200), notifier.groups(), store.getSetting("lulu_model")]);
+    return html(dashboard(cases, groups, luluModel(model), url.searchParams.get("msg") ?? ""));
   };
 }
 
@@ -68,7 +80,7 @@ function login(error = "") {
   <form method="post" action="/backstage/login"><label>密碼<input type="password" name="password" autocomplete="current-password" required autofocus></label><button>登入</button></form></main>`;
 }
 
-function dashboard(cases: CaseRow[], bound: boolean, msg: string) {
+function dashboard(cases: CaseRow[], groups: Group[], model: string, msg: string) {
   const open = cases.filter((c) => c.status === "open");
   const rows = (list: CaseRow[]) => list.map((c) => `<tr class="${c.status}">
       <td>#${c.id}</td><td>${esc(taipei(c.created_at))}</td><td>${esc(caseLabel(c))}</td>
@@ -78,11 +90,20 @@ function dashboard(cases: CaseRow[], bound: boolean, msg: string) {
   return `<header><h1>lure 後台</h1><form method="post" action="/backstage/logout"><button>登出</button></form></header>
   ${msg ? `<p class="msg">${esc(msg)}</p>` : ""}
   <section><h2>新詢問通知</h2>
-    <p>${bound ? "✅ 已綁定 LINE 員工群組。新詢問會即時通知到群組。" : "⚠️ 還沒綁定通知群組。"}</p>
-    <ol class="steps"><li>把官方帳號（@622mpcjb）邀進員工群組。</li><li>按「產生綁定碼」。</li><li>在群組輸入「綁定通知 綁定碼」，例如「綁定通知 123456」。</li></ol>
-    <div class="actions"><form method="post" action="/backstage/bind-code"><button class="primary">產生綁定碼</button></form>
-    ${bound ? `<form method="post" action="/backstage/test"><button>傳測試通知</button></form><form method="post" action="/backstage/unbind"><button>解除綁定</button></form>` : ""}</div>
+    <p>勾選要收到新詢問的群組，再按「儲存」。官方帳號（@622mpcjb）加入的群組都會列在這裡。</p>
+    ${groups.length ? `<form method="post" action="/backstage/groups"><ul class="groups">${groups.map((g) => `<li><label><input type="checkbox" name="notify" value="${esc(g.id)}"${g.notify ? " checked" : ""}>
+      <span>${esc(g.name ?? "（讀不到群組名稱）")}</span><small>加入：${esc(taipei(g.joined))}</small></label></li>`).join("")}</ul>
+    <div class="actions"><button class="primary">儲存</button></div></form>
+    ${groups.some((g) => g.notify) ? `<form method="post" action="/backstage/test"><button>傳測試通知</button></form>` : ""}`
+    : "<p>⚠️ 還沒有群組。把官方帳號（@622mpcjb）邀進群組後，重新整理這一頁。</p>"}
+    <p class="note">沒看到某個群組？官方帳號早就在群組裡的話，在那個群組傳一則訊息，再重新整理這一頁。</p>
     <p class="note">每則通知都會用掉官方帳號的每月訊息額度（依群組人數計算）。回覆顧客請到 <a href="https://chat.line.biz/" target="_blank" rel="noopener">LINE 官方帳號聊天</a>。</p>
+  </section>
+  <section><h2>Lulu 模型</h2>
+    <p>官網右下角 Lulu 回答訪客時用的 Claude 模型。改了之後，下一個問題就生效。</p>
+    <form method="post" action="/backstage/lulu-model"><ul class="groups">${LULU_MODELS.map((m) => `<li><label><input type="radio" name="model" value="${esc(m.id)}"${m.id === model ? " checked" : ""}>
+      <span>${esc(m.name)}</span><small>${esc(m.note)}</small></label></li>`).join("")}</ul>
+    <div class="actions"><button class="primary">儲存</button></div></form>
   </section>
   <section><h2>待處理 ${open.length} 件</h2>
     ${open.length ? `<table><thead><tr><th>編號</th><th>時間</th><th>類型</th><th>顧客</th><th>來源</th><th></th></tr></thead><tbody>${rows(open)}</tbody></table>` : "<p>目前沒有待處理的詢問。</p>"}
@@ -102,7 +123,10 @@ button{font:inherit;padding:7px 14px;border-radius:20px;border:1px solid #d6d6d3
 button.primary{background:#151515;color:#fff;border-color:#151515}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .msg{background:#fff4eb;border:1px solid #ffc89c;border-radius:12px;padding:10px 14px}.msg.err{background:#fff0f0;border-color:#f5b5b5}
-.note{color:#666;font-size:13px}.steps{padding-left:20px;margin:6px 0}
+.note{color:#666;font-size:13px}
+.groups{list-style:none;padding:0;margin:8px 0;display:grid;gap:6px}
+.groups label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #e8e8e6;border-radius:12px;cursor:pointer}
+.groups input{width:18px;height:18px;margin:0;padding:0;display:inline-block;flex:none}.groups span{font-weight:600}.groups small{color:#888;margin-left:auto}
 table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 6px;border-top:1px solid #eee;vertical-align:middle}th{font-size:13px;color:#666;border-top:0}
 tr.done{color:#888}summary{cursor:pointer;font-weight:600}
 .login{max-width:360px;padding-top:12vh}.login form{display:grid;gap:12px}
