@@ -312,6 +312,8 @@ toggle.onclick=()=>{
 // Desktop uses a CSS transform. On touch screens, move the native scroller
 // so the user can take over at the current position, including during a fling.
 function setupBrandWall(wall) {
+  // Get every logo now. None may still be missing when its row moves it into view.
+  for (const image of wall.querySelectorAll('img')) image.loading = 'eager';
   const desktop = matchMedia('(min-width:641px) and (hover:hover) and (pointer:fine)');
   const tracks = Array.from(wall.querySelectorAll('.client-row'), (row, index) => {
     const list = row.querySelector('.client-logos');
@@ -389,7 +391,14 @@ function setupBrandWall(wall) {
   layout();
   return update;
 }
-const updateWall = setupBrandWall($('.client-wall'));
+// The copies that make the rows loop download every logo. Build them when the wall is about one screen
+// away, so that a visitor who never scrolls that far downloads none.
+let updateWall = () => {};
+new IntersectionObserver(([entry], watcher) => {
+  if (!entry.isIntersecting) return;
+  watcher.disconnect();
+  updateWall = setupBrandWall(entry.target);
+}, {rootMargin:'1000px 0px'}).observe($('.client-wall'));
 switchProduct(0,0,false);
 reduced.addEventListener('change',setMotion);setMotion();
 

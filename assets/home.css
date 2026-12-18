@@ -188,6 +188,7 @@
 }
 #roles .role-label i{font:400 24px/1 var(--font-sans);color:var(--ink);transition:transform var(--icon-time) var(--ease-out)}
 #roles h3{font-size:clamp(20px,1.83vw,28px);margin-top:10px}
+#roles h3 span,.usage-proof h2 span{white-space:nowrap}
 #roles .role-marks{display:flex;gap:clamp(10px,1vw,16px);margin:26px 0 12px;width:100%}
 #roles .role-marks img{height:clamp(12px,1.16vw,17px);width:auto;max-width:30%;object-fit:contain;object-position:left}
 #roles .paths p{line-height:1.7;font-size:16px;margin-bottom:24px}

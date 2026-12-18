@@ -19,6 +19,19 @@
   const route = location.pathname.replace(/\/index\.html$|\/$/, '').split('/').pop();
   const page = document.body.dataset.product || (Object.hasOwn(names,route) ? route : '');
   const trigger = 'a[data-trial],button[data-trial],a[data-consult],button[data-consult],a[href="' + fallback + '"]';
+  // Sales reads this code in the chat to learn which page, button and ad a lead came from.
+  // It is part of the visible draft, so the visitor can read it and remove it before sending.
+  const base = new URL('../', document.currentScript.src).pathname;
+  const here = (location.pathname.startsWith(base) ? location.pathname.slice(base.length) : '')
+    .replace(/(?:index)?\.html$/, '').split('/').filter(Boolean).join('-') || 'home';
+  const safe = value => typeof value === 'string' && /^[a-z0-9_.-]{1,64}$/i.test(value);
+  function reference(source) {
+    let ad = {};
+    try { ad = JSON.parse(sessionStorage.getItem('lure:campaign')) || {}; } catch { /* private browsing */ }
+    const origin = [...new Set([here, source === route ? '' : source])].filter(safe).join('/');
+    const campaign = [ad.source, ad.campaign].filter(safe).join('/');
+    return '\n（來源代碼：' + origin + (campaign ? '，廣告：' + campaign : '') + '）';
+  }
   function context(link) {
     const trial = link.hasAttribute('data-trial') || link.dataset.consult === 'trial' || /試用/.test(link.textContent);
     let product = link.closest('[data-product]')?.dataset.product || page;
@@ -75,7 +88,7 @@
     link.dataset.source = ctx.source;
     link.rel = 'noopener noreferrer';
   }
-  window.lureLine = {fallback, prefill, labelLink};
+  window.lureLine = {fallback, prefill, labelLink, reference};
   const dialog = document.createElement('dialog');
   if (typeof dialog.showModal !== 'function') {
     document.addEventListener('click', event => {
@@ -83,7 +96,7 @@
       if (!link || link.closest('dialog') || event.defaultPrevented) return;
       const ctx = context(link);
       labelLink(link, ctx);
-      const url = prefill(draft(link, ctx));
+      const url = prefill(draft(link, ctx) + reference(ctx.source));
       if (link.tagName === 'A') link.href = url;
       else window.open(url, '_blank', 'noopener,noreferrer');
     });
@@ -130,8 +143,8 @@
     const empty = !message.value.trim();
     copy.disabled = empty;
     copy.textContent = '複製訊息';
-    // Edited text and cost estimates stay out of outbound link measurement.
-    launch.href = empty || opener?.id === 'budget-inquiry' || message.value !== message.defaultValue
+    // Edited text, cost estimates and audit numbers stay out of outbound link measurement.
+    launch.href = empty || opener?.matches('#budget-inquiry,#audit-inquiry') || message.value !== message.defaultValue
       ? fallback : prefill(message.value);
     status.textContent = '';
   }
@@ -141,8 +154,15 @@
     find('#consult-guide').textContent = ctx.trial && ctx.product === 'lurebiz'
       ? '帳號由管理員人工開通，請在 LINE 確認訊息再送出' : '開啟 LINE 後確認訊息再送出';
     dialog.querySelectorAll('a').forEach(link => labelLink(link,ctx));
-    message.value = message.defaultValue = draft(opener,ctx);
+    message.value = message.defaultValue = draft(opener,ctx) + reference(ctx.source);
     refresh();
+    fit();
+  }
+  // Show the whole draft. The visitor should not need to scroll inside the box to see what will be sent.
+  function fit() {
+    if (!dialog.open) return;
+    message.style.height = 'auto';
+    message.style.height = message.scrollHeight + 'px';
   }
   choose.onchange = () => {
     const selection = offerChoices[choose.selectedIndex - 1];
@@ -191,6 +211,7 @@
     if (generic) ctx.product = choose.value = '';
     render();
     dialog.showModal();
+    fit();
     dialog.scrollTop = 0;
     document.dispatchEvent(new Event('lure:dialog'));
   });

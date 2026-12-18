@@ -1,28 +1,29 @@
 // Generate static links, monthly examples and matching search snippets together.
 function roles({products, meimate, bundles, money}) {
+  // A headline is a list of phrases. A line may end between phrases, never inside one.
   const audiences = [
-    ['designer', '我是設計師', '管好每一位顧客', '回覆私訊、管理 LINE 顧客，用 meimate 手機端開放個人預約。'],
-    ['store', '我是店家管理者', '掌握每一間門市', '追蹤 Google 評論，用 meimate 店家端管理營運、薪資與抽成。'],
-    ['ads', '我要管理廣告', '讓每一筆廣告費更有效', '用 AI 分析廣告成效、追蹤成本異常，看看下一步能怎麼調整。']
+    ['designer', '我是設計師', ['客人問了就回，', '回了就約'], 'AI 幫你擬好私訊回覆、整理 LINE 裡的顧客需求，客人可以直接線上預約。你專心服務眼前的客人。'],
+    ['store', '我是店家管理者', ['每間門市的狀況，', '一眼看清楚'], 'AI 追蹤各店的 Google 評論並擬好回覆，薪資和抽成照店裡的規則算好。'],
+    ['ads', '我要管理廣告', ['哪一組廣告成本偏高，', 'AI 先告訴你'], '成本一變高就提醒你，並告訴你下一步可以怎麼調整。']
   ];
   const systems = {'meimate-b': meimate.mobile, 'meimate-store': meimate.store};
   return audiences.map(([role, label, headline, copy]) => {
     const plan = bundles[role];
-    const start = Math.min(...plan.products.map(key => (systems[key] || products[key].plans[0]).monthly));
     const marks = plan.products.map(key => {
       const name = systems[key] ? 'meimate' : key;
       return `<img src="assets/${name}.svg" alt="${name}">`;
     });
-    const comparison = role === 'ads'
-      ? `${plan.name} 含 ${products.luredash.plans[0].limit} 個廣告帳戶`
-      : `${plan.name} 每月 ${money(plan.monthly)}`;
+    // The large figure is the price of everything on the card. A saving is stated only where there is one.
+    const [entry, note] = plan.savings > 0
+      ? [`${plan.products.length} 款一起用，每月 <strong>${money(plan.monthly)}</strong>`, `比分開買每月省 ${money(plan.savings)}`]
+      : [`每月 <strong>${money(plan.monthly)}</strong> 起`, `適合管理 ${products.luredash.plans[0].limit} 個廣告帳戶`];
     return `    <a href="pricing/?role=${role}#recommendations" data-mark="${plan.products.find(k => products[k])}" data-source="home-role" data-product="bundle" data-plan="${plan.id}">
       <span class="role-label">${label}<i aria-hidden="true">→</i></span>
-      <h3>${headline}</h3>
+      <h3>${headline.map(phrase => `<span>${phrase}</span>`).join('')}</h3>
       <div class="role-marks">${marks.join('')}</div>
       <p>${copy}</p>
-      <span class="role-entry">單訂每月 <strong>${money(start)}</strong> 起</span>
-      <span class="role-combo">${comparison}</span>
+      <span class="role-entry">${entry}</span>
+      <span class="role-combo">${note}</span>
     </a>`;
   }).join('\n');
 }

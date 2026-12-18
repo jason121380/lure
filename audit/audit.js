@@ -128,7 +128,8 @@
     current = values;
     const {budget, messages, bookings, visits, ticket} = values;
     const revenue = visits * ticket;
-    text('mode', fields.every(f => values[f.id] === Number(f.defaultValue)) ? '範例數據' : '即時試算');
+    const sample = fields.every(f => values[f.id] === Number(f.defaultValue));
+    text('mode', sample ? '範例數據' : '即時試算');
     text('revenue', money(revenue));
     text('roas', multiple(revenue, budget));
     text('cpm', cost(budget, messages));
@@ -149,6 +150,18 @@
     product.href = '../' + route + '/';
     product.dataset.product = route;
     suggestPlan(route);
+    // The visitor chooses whether to share. Their numbers enter the editable LINE draft only, never analytics
+    // or a link address. The built-in sample is not theirs, so it keeps the plain product question.
+    const inquiry = byId('audit-inquiry');
+    const {store, customer} = window.lurePricing.meimate;
+    const tool = {beautyos: store.name, 'meimate-c': customer.name}[route] || route;
+    if (sample) delete inquiry.dataset.message;
+    else inquiry.dataset.message = '您好，我做了免費美業健檢，想請顧問解讀。\n' +
+      '本月數據：廣告預算 ' + money(budget) + '、私訊 ' + people(messages) + '、預約 ' + people(bookings) +
+      '、到店 ' + people(visits) + '、平均客單價 ' + money(ticket) + '。\n' +
+      '試算結果：預估廣告營收 ' + money(revenue) + '、ROAS ' + multiple(revenue, budget) +
+      '、每位新客取得成本 ' + cost(budget, visits) + '。\n' +
+      '健檢建議：' + title + '（' + tool + '）。';
     // The hypothetical number of additional visitors cannot exceed the remaining leads.
     const remaining = messages - visits;
     slider.max = remaining;

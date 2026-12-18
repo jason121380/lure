@@ -70,7 +70,10 @@
         "@type": "ContactPoint",
         "contactType": "LINE 諮詢",
         "url": "https://lin.ee/DGhde7E"
-      }
+      },
+      "sameAs": [
+        "https://www.instagram.com/lure_marketing/"
+      ]
     },
     {
       "@type": "WebSite",
@@ -125,7 +128,12 @@
       "image": "https://lure.com.tw/assets/og/audit.png",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web",
-      "isAccessibleForFree": true
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TWD"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -262,7 +270,7 @@
           <button type="submit" class="pill">查看健檢報告<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6"/></svg></button>
           <button type="button" id="clear" class="action-link">清空</button>
         </div>
-        <p class="privacy"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="8.5" width="13" height="10" rx="2"/><path d="M6 8.5v-3a4 4 0 1 1 8 0v3M10 12v3"/></svg>數字只在這台裝置試算，不會傳送或儲存。</p>
+        <p class="privacy"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3.5" y="8.5" width="13" height="10" rx="2"/><path d="M6 8.5v-3a4 4 0 1 1 8 0v3M10 12v3"/></svg>數字只在這台裝置試算。除非你選擇把結果傳到 LINE，否則不會傳送或儲存。</p>
       </form>
       <div id="results" tabindex="-1" aria-labelledby="results-title" role="region">
         <div class="section-line">
@@ -306,7 +314,7 @@
       </div>
       <div class="suggestion">
         <span>建議先做這件事</span>
-        <h2 id="tip"></h2>
+        <h2 id="tip">填入數據後，這裡會顯示建議</h2>
         <p id="reason"></p>
         <div class="suggested-offer">
           <strong id="suggested-rate"></strong>
@@ -320,12 +328,12 @@
       <div class="save">
         <div>
           <h2>帶走你的健檢報告</h2>
-          <p>報告包含這次的數據、試算和建議。點選 LINE 諮詢後，可自行決定分享哪些內容。</p>
+          <p>把結果傳到 LINE，顧問會免費為你解讀。訊息會帶入你填的數字和試算結果，你可以先修改或刪除，再決定要不要送出。也可以下載報告自己留存。</p>
         </div>
         <div class="actions">
-          <button type="button" class="pill" id="download"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v10M5 7l5 5 5-5M3 13v4h14v-4"/></svg>下載報告</button>
+          <a id="audit-inquiry" class="pill" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" data-consult data-source="audit-report">把結果傳到 LINE，顧問免費解讀</a>
+          <button type="button" class="pill outline" id="download"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 2v10M5 7l5 5 5-5M3 13v4h14v-4"/></svg>下載報告</button>
           <button type="button" class="pill outline" id="print">列印或存成 PDF</button>
-          <a id="audit-inquiry" class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener" data-consult data-source="audit-report">LINE 諮詢</a>
         </div>
         <p id="save-status" role="status" hidden></p>
       </div>
