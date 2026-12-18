@@ -69,7 +69,7 @@ function renderSection(P, product) {
   return `<section class="pricing ruled" id="pricing" aria-labelledby="pricing-title">
       <div class="headline">
         <div>
-          <p class="kicker">單一產品訂閱 · 測試價格</p>
+          <p class="kicker">單一產品訂閱 · 月費</p>
           <h2 id="pricing-title">依${/^[A-Z]/.test(product.unit) ? ' ' : ''}${product.unit}數計費</h2>
         </div>
         <p>${note}</p>
@@ -106,7 +106,7 @@ function schema(html, product, title, description) {
         '@type':'Offer', name:product.name + ' ' + plan.name,
         url: app.url + '#pricing',
         description: [product.unit + ' ' + capacity(product, plan),
-          plan.monthly == null ? '專人報價' : plan.minimum ? '月費起價，依導入需求報價' : '測試月費，開通前確認'].join('，')
+          plan.monthly == null ? '專人報價' : plan.minimum ? '月費起價，依導入需求報價' : '月費，開通前確認'].join('，')
       };
       if (plan.monthly != null) {
         offer.priceCurrency = 'TWD';
@@ -133,7 +133,7 @@ module.exports = function productPage(file, html, P) {
   const daily = P.daily(solo.monthly);
   const intro = html.match(/<p class="hero-intro">([^<]+)<\/p>/)[1];
   // Name, price, then the first sentence of the page's own introduction: short enough for a search result.
-  const description = `${id} ${product.title}，Solo 測試價格${starting}。${intro.match(/^[^。]+。/)[0]}`;
+  const description = `${id} ${product.title}，Solo ${starting}。${intro.match(/^[^。]+。/)[0]}`;
   const pricingFAQ = product.plans.map(plan =>
     `${plan.name}（${capacity(product, plan)}）${P.money(plan.monthly)}${plan.minimum && plan.monthly != null ? ' 起' : ''}`
   ).join('、');
@@ -141,10 +141,10 @@ module.exports = function productPage(file, html, P) {
     .replace(/(<meta (?:property|name)="(?:og|twitter):(?:title|image:alt)" content=")[^"]*/g, (_, prefix) => prefix + title)
     .replace(/(<meta (?:property|name)="(?:(?:og|twitter):)?description" content=")[^"]*/g, (_, prefix) => prefix + description)
     .replace(/<span class="product-category">.*?<\/span>/, () => `<span class="product-category">${product.title}</span>`)
-    .replace(/<p class="proof">.*?<\/p>/, () => `<p class="proof"><span><a class="starting-price" href="#pricing">${starting}</a>，每天約 ${daily} 元。<small>Solo 測試價</small></span></p>`)
+    .replace(/<p class="proof">.*?<\/p>/, () => `<p class="proof"><span><a class="starting-price" href="#pricing">${starting}</a>，每天約 ${daily} 元。<small>Solo 月費</small></span></p>`)
     .replace(/(<input name="fee" [^>]*value=")\d+"/, (_, prefix) => prefix + solo.monthly + '"')
     .replace(/<section class="pricing ruled"[\s\S]+?<\/section>/, () => renderSection(P, product))
     .replace(/(<summary>lure\w+ 的月費怎麼算？<\/summary>\s*<p>).*?<\/p>/, (_, prefix) =>
-      `${prefix}依${/^[A-Z]/.test(product.unit) ? ' ' : ''}${product.unit}數計費。測試月費為 ${pricingFAQ}。</p>`);
+      `${prefix}依${/^[A-Z]/.test(product.unit) ? ' ' : ''}${product.unit}數計費。月費為 ${pricingFAQ}。</p>`);
   return schema(html, product, title, description);
 };
