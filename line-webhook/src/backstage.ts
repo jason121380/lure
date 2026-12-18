@@ -3,7 +3,7 @@
 // 外觀照 luredash 的 design2：黑白灰外殼，品牌橙只用在未讀與警示。
 import crypto from "node:crypto";
 import { LULU_MODELS, luluModel } from "./lulu";
-import { caseLabel, type Group } from "./notify";
+import { caseLabel, OA_CHAT, type Group } from "./notify";
 import type { CaseRow, LuluTurn, Store } from "./store";
 
 const COOKIE = "lure_bs";
@@ -98,16 +98,18 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
 }
 
 function login(error = "") {
-  return doc("登入", `<main class="login"><div class="card"><h1 class="page-title">lure 後台</h1>
+  return doc("登入", `<main class="login"><div class="card"><div class="brand">${LOGO}</div>
   ${error ? `<p class="msg err">${esc(error)}</p>` : ""}
   <form method="post" action="/backstage/login"><label>密碼<input type="password" name="password" autocomplete="current-password" required autofocus></label><button class="btn primary">登入</button></form></div></main>`);
 }
+
+const LOGO = `<img src="https://www.lure.com.tw/assets/lure-ai.svg" alt="lure.ai" width="72" height="20"><span>後台</span>`;
 
 /** 共用外殼：桌機左側欄，手機上方 ≡ 打開同一個側欄（不用 JavaScript）。 */
 function shell(active: string, open: number, title: string, msg: string, body: string) {
   const nav = NAV.map((n) => `<a class="nav-item${n.path === active || (n.path !== "/backstage" && active.startsWith(n.path + "/")) ? " on" : ""}" href="${n.path}">${n.label}${n.path === "/backstage" && open ? `<span class="count"><i></i>${open}</span>` : ""}</a>`).join("");
   return doc(title, `<input type="checkbox" id="drawer" hidden>
-<aside class="side"><div class="brand">lure 後台</div><nav>${nav}</nav>
+<aside class="side"><div class="brand">${LOGO}</div><nav>${nav}</nav>
   <form method="post" action="/backstage/logout"><button class="nav-item">登出</button></form></aside>
 <label for="drawer" class="scrim"></label>
 <main class="content"><header class="top"><label for="drawer" class="menu" aria-label="選單">≡</label><h1 class="page-title">${esc(title)}</h1></header>
@@ -128,7 +130,7 @@ function inquiries(cases: CaseRow[], now: number) {
     <div class="card stat"><span>最近 7 天新詢問</span><b>${week}</b></div>
     <div class="card stat"><span>已處理</span><b>${cases.length - open.length}</b></div></div>
   <section class="card"><h2>待處理 ${open.length} 件</h2>${open.length ? table(open) : `<p class="muted">目前沒有待處理的詢問。</p>`}
-    <p class="note">回覆顧客請到 <a href="https://chat.line.biz/" target="_blank" rel="noopener">LINE 官方帳號聊天</a>。</p></section>
+    <p class="note">回覆顧客請到 <a href="${OA_CHAT}" target="_blank" rel="noopener">LINE 官方帳號聊天</a>。</p></section>
   <details class="card"><summary>已處理（最近 ${cases.length - open.length} 件）</summary>${table(cases.filter((c) => c.status !== "open"))}</details>`;
 }
 
@@ -195,7 +197,7 @@ function doc(title: string, body: string) {
 body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI","Noto Sans TC",sans-serif;-webkit-font-smoothing:antialiased;background:var(--page);color:var(--ink)}
 a{color:inherit}
 .side{position:fixed;inset:0 auto 0 0;width:200px;background:var(--card);border-right:1px solid var(--line);padding:20px 12px;display:flex;flex-direction:column;gap:2px;z-index:20}
-.brand{font-weight:700;font-size:15px;padding:4px 10px 16px}
+.brand{display:flex;align-items:center;gap:8px;padding:4px 10px 16px}.brand img{height:20px;width:auto;display:block}.brand span{font-size:13px;color:#6b6b6b;font-weight:600}
 .side nav{display:flex;flex-direction:column;gap:2px;flex:1}
 .nav-item{display:flex;align-items:center;gap:8px;width:100%;padding:8px 10px;border-radius:10px;font:500 13px/1.4 inherit;color:var(--muted);text-decoration:none;background:none;border:0;cursor:pointer;text-align:left}
 .nav-item:hover{background:var(--soft)}.nav-item.on{background:var(--active);color:var(--ink);font-weight:600}

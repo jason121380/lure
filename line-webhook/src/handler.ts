@@ -12,7 +12,6 @@ export type LineApi = {
   push?(to: string, messages: Msg[]): Promise<void>;
   displayName?(userId: string): Promise<string | null>;
   groupName?(groupId: string): Promise<string | null>;
-  botUserId?(): Promise<string | null>;
 };
 export type Log = (event: string, fields?: Record<string, unknown>) => void;
 export type EventResult = { result: string; act?: string };

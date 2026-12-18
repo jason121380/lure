@@ -11,7 +11,8 @@ export type Group = { id: string; name: string | null; joined: string; notify: b
 export const INTENTS: Record<string, string> = {
   trial: "申請試用", buy: "想訂閱", human: "找真人客服", inquiry: "官網詢問", audit: "健檢後想了解建議", ticket: "報價需求",
 };
-const OA_CHAT = "https://chat.line.biz/";
+/** 官方帳號 @622mpcjb 在 LINE OA Manager 的聊天首頁。 */
+export const OA_CHAT = "https://chat.line.biz/U5f4693af9b10f97be975a5df9e0d99ba";
 
 export function caseLabel(c: Pick<CaseRow, "intent" | "plan">): string {
   const plan = c.plan === "website" ? "" : c.plan ? `（${PLAN_NAMES[c.plan] ?? c.plan}）` : "";
@@ -31,8 +32,8 @@ const button = (label: string, uri: string, primary = false) => ({
 
 /** 員工群組的通知卡片（Flex）。altText 是不支援 Flex 時（例如通知列預覽）看到的文字。 */
 /** OA Manager 裡這位顧客的對話框。拿不到官方帳號 id 或顧客 id 時，開收件夾。 */
-export function chatUrl(botUserId: string | null, userId: string | null): string {
-  return botUserId && userId && /^U[0-9a-f]{32}$/.test(userId) ? `${OA_CHAT}${botUserId}/chat/${userId}` : OA_CHAT;
+export function chatUrl(userId: string | null): string {
+  return userId && /^U[0-9a-f]{32}$/.test(userId) ? `${OA_CHAT}/chat/${userId}` : OA_CHAT;
 }
 
 export function notifyFlex(c: CaseRow, name: string | null, base = DEFAULT_BASE, reply = OA_CHAT) {
@@ -73,7 +74,6 @@ export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; n
     await store.setSetting("groups", JSON.stringify(Object.fromEntries(list.map((g) => [g.id, g]))));
   }
 
-  let botId: string | null = null;
   async function pushAll(message: any): Promise<number> {
     const targets = (await groups()).filter((g) => g.notify);
     if (!line.push) return 0;
@@ -88,9 +88,7 @@ export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; n
   async function onCase(c: CaseRow, userId: string) {
     const name = (await line.displayName?.(userId).catch(() => null)) ?? null;
     if (name) await store.setCaseName(c.id, name);
-    let bot = botId;
-    if (!bot) bot = botId = (await line.botUserId?.().catch(() => null)) ?? null;
-    const sent = await pushAll(notifyFlex(c, name, opts.base, chatUrl(bot, userId)));
+    const sent = await pushAll(notifyFlex(c, name, opts.base, chatUrl(userId)));
     if (sent) log("notified", { case: c.id, intent: c.intent, groups: sent });
   }
 

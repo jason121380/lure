@@ -24,13 +24,6 @@ export function lineClient(token: string, fetchImpl: typeof fetch = fetch): Line
       });
       if (!r.ok) throw new Error("push " + r.status);
     },
-    // 官方帳號自己的 userId（Uxxxx），用來組 OA Manager 的對話框網址。
-    async botUserId() {
-      const r = await fetchImpl("https://api.line.me/v2/bot/info", { headers });
-      if (!r.ok) return null;
-      const b: any = await r.json();
-      return typeof b?.userId === "string" && /^U[0-9a-f]{32}$/.test(b.userId) ? b.userId : null;
-    },
     async groupName(groupId) {
       const r = await fetchImpl("https://api.line.me/v2/bot/group/" + encodeURIComponent(groupId) + "/summary", { headers });
       if (!r.ok) return null;
