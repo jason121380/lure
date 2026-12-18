@@ -9,6 +9,7 @@ import { parsePostback, V1_ACTS } from "../src/postback";
 import { COPY, createScreens, DEFAULT_BASE, PRICE_IMAGES, RAW, SCREEN_IDS, sanitize } from "../src/screens";
 import { memoryStore, postgresStore, sslFor } from "../src/store";
 import { allMessages } from "../scripts/export-all-messages";
+import { allMessages } from "../scripts/export-all-messages";
 
 const SECRET = "test-secret-0123456789abcdef";
 const SALT = "test-salt";
@@ -162,6 +163,13 @@ describe("畫面與文案", () => {
     expect(p[0].quickReply.items.slice(1)).toEqual(e9[0].quickReply.items);
   });
 
+  test("顧客看到的價格是月費，不是測試價或暫定的上限", () => {
+    // The site shows final monthly fees. The bot must not tell customers that a price or a limit is only for a trial.
+    const text = JSON.stringify(allMessages());
+    expect(text).not.toContain("測試月費");
+    expect(text).not.toContain("暫定");
+    expect(text).toContain("Solo 月費 NT$1,490／月");
+  });
   test("6 張工具功能卡、7 張價目圖", () => {
     for (const k of ["chat", "bot", "booking", "dash", "biz", "store"]) {
       const m = S.feature(k);
@@ -169,7 +177,9 @@ describe("畫面與文案", () => {
       expect(m[0].contents.body.contents.some((x: any) => x.text === COPY.tools[k].name)).toBe(true);
     }
     expect(textOf(S.feature("booking"))).toContain("每位設計師");
-    expect(textOf(S.feature("bot"))).toContain("3 個 LINE 群組（暫定）");
+    // The Solo group limit is confirmed: customers must not see it called provisional.
+    expect(textOf(S.feature("bot"))).toContain("3 個 LINE 群組");
+    expect(textOf(S.feature("bot"))).not.toContain("暫定");
     const map: Record<string, string> = { lurechat: "01-lurechat.png", lurebot: "02-lurebot.png", lurebiz: "03-lurebiz.png", luredash: "04-luredash.png", "meimate-mobile": "05-meimate-designer.png", "meimate-customer": "06-meimate-customer.png", "meimate-store": "07-meimate-store.png" };
     for (const [plan, file] of Object.entries(map)) expect(S.priceImage(plan)[0].originalContentUrl).toBe(BASE + "/assets/" + file);
     expect(S.priceImage("designer-pro")[0].originalContentUrl).toBe(BASE + "/assets/01-lurechat.png");
