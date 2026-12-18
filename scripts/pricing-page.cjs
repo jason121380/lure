@@ -8,8 +8,13 @@ const roles = {
   designer: ['我是設計師', '設計師推薦', '擁有自己的 AI 工作團隊。'],
   store: ['我是店家管理者', '店長推薦', '從門市營運到顧客口碑，一次管理。'],
   ads: ['我要管理廣告', '廣告主推薦', '讓 AI 協助你掌握廣告成效。'],
-  enterprise: ['我是連鎖企業']
+  enterprise: ['我是連鎖企業'],
+  agency: ['我是代理商']
 };
+const agencyMessage = '您好，我想了解代理商方案，請真人客服與我聯繫。';
+function agencyCta(source,style='primary') {
+  return `<a class="pill ${style}" href="${line}" data-consult data-product="agency" data-plan="agency" data-plan-label="代理商方案" data-message="${agencyMessage}" data-source="${source}" target="_blank" rel="noopener noreferrer">洽詢真人客服</a>`;
+}
 function cta(product,plan,label,text,source='pricing',style='outline',trial=false) {
   return `<a class="pill ${style}" href="${line}" data-${trial?'trial':'consult'} data-product="${product}" data-plan="${plan}" data-plan-label="${label}" data-source="${source}" target="_blank" rel="noopener noreferrer">${text}</a>`;
 }
@@ -60,7 +65,8 @@ function recommendations(P) {
     designer:`只想先用一款？${solo('lurechat')}、${solo('lurebot')} 或 ${ref('meimate-plans',P.meimate.mobile.monthly)}`,
     store:`先管理評論？${solo('lurebiz')}。只需要店務？<a href="#meimate-plans">meimate 店家端 ${P.money(P.meimate.store.monthly)}</a>`,
     ads:`管理多個廣告帳戶？<a href="#luredash">比較 luredash 各級月費與團隊人數</a>`,
-    enterprise:`lurebiz 多店管理由專人報價，luredash 不限帳戶每月 ${monthly(P,P.products.luredash.plans.at(-1))}。${cta('enterprise','enterprise','企業客製方案','洽詢企業導入','pricing-role','primary')}`
+    enterprise:`lurebiz 多店管理由專人報價，luredash 不限帳戶每月 ${monthly(P,P.products.luredash.plans.at(-1))}。${cta('enterprise','enterprise','企業客製方案','洽詢企業導入','pricing-role','primary')}`,
+    agency:`想代理 lure.ai 的產品，提供給你的客戶？${agencyCta('pricing-role')}`
   };
   return `<section id="hero" aria-labelledby="hero-title">
       <h1 id="hero-title"><span>選擇適合你的方案<span class="period">。</span></span></h1>
@@ -69,10 +75,10 @@ function recommendations(P) {
 
     <section id="recommendations" aria-label="依照身分選擇方案">
       <nav class="role-options" aria-label="依照身分選擇">
-        ${Object.entries(roles).map(([role,[name]])=>`<a href="?role=${role}#recommendations" data-role-option="${role}" data-product="${role==='enterprise'?'enterprise':'bundle'}" data-plan="${P.bundles[role]?.id || 'enterprise'}" data-source="pricing-role">${name}</a>`).join('\n        ')}
+        ${Object.entries(roles).map(([role,[name]])=>`<a href="?role=${role}#recommendations" data-role-option="${role}" data-product="${P.bundles[role]?'bundle':role}" data-plan="${P.bundles[role]?.id || role}" data-source="pricing-role">${name}</a>`).join('\n        ')}
       </nav>
       <div class="role-guidance" aria-live="polite" aria-atomic="true">
-        ${Object.entries(tips).map(([role,tip])=>`<p data-guide="${role}" hidden><strong>${P.bundles[role]?.name || '企業客製方案'}</strong>${tip}</p>`).join('\n        ')}
+        ${Object.entries(tips).map(([role,tip])=>`<p data-guide="${role}" hidden><strong>${P.bundles[role]?.name || {enterprise:'企業客製方案',agency:'代理商方案'}[role]}</strong>${tip}</p>`).join('\n        ')}
       </div>
       <div class="offer-grid">
         ${Object.keys(P.bundles).map(key=>planCard(P,key)).join('\n        ')}
@@ -80,7 +86,7 @@ function recommendations(P) {
       <p class="price-note offer-terms">以上為月費，每日費用按 30 天換算。僅開放試用申請與諮詢，既有客戶沿用原訂閱條件。</p>
       ${matrix(P)}
       <nav class="pricing-nav" aria-label="更多方案">
-        <a href="#products">單一產品</a><a href="#meimate-plans">meimate</a><a href="#enterprise">企業方案</a><a href="#services">專人服務</a>
+        <a href="#products">單一產品</a><a href="#meimate-plans">meimate</a><a href="#enterprise">企業方案</a><a href="#agency">代理商方案</a><a href="#services">專人服務</a>
       </nav>
     </section>`;
 }
@@ -169,6 +175,12 @@ function enterprise(P) {
         <p>大量帳號、多店管理或跨品牌協作，顧問會依門市數、帳號數與客製需求，協助規劃權限和導入流程。</p>
         <p>luredash Enterprise 不限廣告帳戶，每月 ${monthly(P,dash)}。其餘產品由專人報價。</p></div>
       ${cta('enterprise','enterprise','企業客製方案','洽詢企業導入','enterprise','primary')}
+    </section>
+
+    <section id="agency" class="enterprise" aria-labelledby="agency-title">
+      <div><h2 id="agency-title">代理商方案</h2>
+        <p>想代理 lure.ai 的 AI 工具與系統，提供給你的客戶？由真人客服說明合作方式與條件。</p></div>
+      ${agencyCta('agency')}
     </section>`;
 }
 function faq(P) {
@@ -229,7 +241,7 @@ module.exports = function pricingPage(html,P) {
   const other=html.indexOf('<section id="other-tools"');
   let preserved=html.slice(other,html.indexOf('<section id="faq"')).trim();
   if(main<0 || other<0 || !preserved.includes('id="social"'))throw Error('Missing pricing content');
-  preserved=preserved.replace(/<section id="enterprise"[\s\S]*?<\/section>\s*/,'')
+  preserved=preserved.replace(/<section id="enterprise"[\s\S]*?<\/section>\s*/,'').replace(/<section id="agency"[\s\S]*?<\/section>\s*/,'')
     .replace('<section id="services"',enterprise(P)+'\n\n    <section id="services"')
     .replace('id="services-title">專人服務','id="services-title">真人數位行銷服務');
   html=html.slice(0,main)+[recommendations(P),single(P),meimatePlans(P),preserved,questions.markup].join('\n\n    ')+'\n  '+html.slice(html.indexOf('</main>'));
