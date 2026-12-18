@@ -292,3 +292,8 @@ body[data-product] :focus-visible,body[data-product] #consult-message:focus{outl
   .site-dialog input,.site-dialog textarea,.site-dialog select{font-size:16px}
   .site-header .login-trigger,#menu{min-height:44px}
 }
+/* Installed app only: scroll, but do not zoom. Browsers keep zoom for visitors who need larger text. */
+@media(display-mode:standalone){
+  html{touch-action:pan-x pan-y}
+}
+:root.app{touch-action:pan-x pan-y}

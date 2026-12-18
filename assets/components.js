@@ -1,4 +1,13 @@
 /* Shared navigation, reading progress. */
+// Installed app only: lock zoom like a native app. Browsers keep zoom for visitors who need larger text.
+(() => {
+  if (!window.matchMedia('(display-mode: standalone)').matches && navigator.standalone !== true) return;
+  document.documentElement.classList.add('app');
+  const viewport = document.querySelector('meta[name=viewport]');
+  if (viewport) viewport.content = 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover';
+  // iOS ignores user-scalable=no, so stop its pinch gestures directly.
+  for (const type of ['gesturestart', 'gesturechange']) document.addEventListener(type, e => e.preventDefault(), {passive: false});
+})();
 (() => {
   const bar = document.querySelector('.site-header');
   const nav = bar.querySelector('#nav');
