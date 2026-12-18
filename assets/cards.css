@@ -46,7 +46,7 @@ body .hero .eyebrow .product-category {
   .login-items a{padding-inline:14px;margin-top:8px;background:var(--card-soft);border-radius:14px}
   /* Reserve elevation for the product, interactive surfaces and floating controls. */
   .hero-art .pair,.hero-art .screen,.role-detail figure img {box-shadow:var(--shadow-md)}
-  .home #solutions,#catalog .list a,main nav.paths>a,.plan,.security-index,
+  .home #solutions,#catalog .list a,#catalog .list .tool,main nav.paths>a,.plan,.security-index,
   #advice :is(.forecast,.suggestion),.store-roles .rows>div {
     min-width:0;background:var(--card-surface);border:1px solid var(--border);
     border-radius:var(--card-radius);box-shadow:none;
@@ -73,7 +73,7 @@ body .hero .eyebrow .product-category {
   .home #solutions .needs-cases{border:none;padding-bottom:0}
   .home .home-paths,.home .system-grid,#catalog .list,main .paths,.value-flow,.site-map nav{gap:var(--card-gap)}
   .store-roles .rows{display:grid;gap:12px}
-  main #catalog .list a,main nav.paths>a,main nav.paths>a:is(:first-child,:last-child){padding:var(--card-pad);border:0}
+  main #catalog .list a,main #catalog .list .tool,main nav.paths>a,main nav.paths>a:is(:first-child,:last-child){padding:var(--card-pad);border:0}
   main nav.paths{padding:0}
   .value-flow>div{background:var(--card-soft);border:0;border-radius:var(--card-radius)}
   .value-flow>div+div{background:var(--tint,var(--card-soft));border:none}
