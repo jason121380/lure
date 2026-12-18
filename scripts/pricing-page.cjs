@@ -82,6 +82,12 @@ function recommendations(P) {
       </div>
       <div class="offer-grid">
         ${Object.keys(P.bundles).map(key=>planCard(P,key)).join('\n        ')}
+        <article id="agency-plan" class="offer-card agency-card" data-for="agency" aria-labelledby="agency-plan-name">
+          <div class="offer-heading"><span class="pick-label">我是代理商</span><span>合作方案</span></div>
+          <h2 id="agency-plan-name">代理商方案</h2>
+          <p class="offer-reason">想代理 lure.ai 的 AI 工具與系統，提供給你的客戶？價格與合作條件，由真人客服說明。</p>
+          ${agencyCta('agency-card','outline')}
+        </article>
       </div>
       <p class="price-note offer-terms">以上為月費，每日費用按 30 天換算。僅開放試用申請與諮詢，既有客戶沿用原訂閱條件。</p>
       ${matrix(P)}
