@@ -36,16 +36,16 @@ export function chatUrl(userId: string | null): string {
   return userId && /^U[0-9a-f]{32}$/.test(userId) ? `${OA_CHAT}/chat/${userId}` : OA_CHAT;
 }
 
-export function notifyFlex(c: CaseRow, name: string | null, base = DEFAULT_BASE, reply = OA_CHAT, repeat = false) {
+export function notifyFlex(c: CaseRow, name: string | null, base = DEFAULT_BASE, reply = OA_CHAT) {
   const fmt = (iso: string) => new Date(iso).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false, month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
   const time = fmt(c.created_at);
   return {
-    type: "flex", altText: `${repeat ? "顧客再次催促" : "新詢問"} #${c.id}：${caseLabel(c)}｜${name ?? "顧客"}`.slice(0, 400),
+    type: "flex", altText: `新詢問 #${c.id}：${caseLabel(c)}｜${name ?? "顧客"}`.slice(0, 400),
     contents: {
       type: "bubble", size: "kilo",
       header: { type: "box", layout: "vertical", paddingBottom: "none", contents: [
         { type: "box", layout: "horizontal", contents: [
-          { type: "text", text: repeat ? "● 顧客再次催促" : "● 新詢問", size: "xs", color: "#ff6b2c", weight: "bold", flex: 0 },
+          { type: "text", text: "● 新詢問", size: "xs", color: "#ff6b2c", weight: "bold", flex: 0 },
           { type: "text", text: `#${c.id}`, size: "xs", color: "#8a8a8a", align: "end" },
         ] },
         { type: "text", text: caseLabel(c), size: "lg", weight: "bold", color: "#0d0d0d", wrap: true, margin: "sm" },
@@ -54,7 +54,6 @@ export function notifyFlex(c: CaseRow, name: string | null, base = DEFAULT_BASE,
         row("顧客", name ?? "（LINE 名稱讀取失敗）"),
         row("來源", c.summary?.source ? `官網 ${c.summary.source}` : c.summary?.category ? `健檢：${c.summary.category}` : "LINE"),
         row("時間", time),
-        ...(repeat && c.pinged_at ? [row("催促", `${fmt(c.pinged_at)}（第 ${c.pings ?? 1} 次）`)] : []),
       ] },
       footer: { type: "box", layout: "vertical", spacing: "sm", contents: [
         button("回覆顧客", reply, true),
@@ -94,13 +93,6 @@ export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; n
     if (sent) log("notified", { case: c.id, intent: c.intent, groups: sent });
   }
 
-  /** 顧客再次催促：用同一張卡片、標題改成「顧客再次催促」，再推播一次。 */
-  async function onRepeat(c: CaseRow, userId: string) {
-    const name = c.display_name ?? (await line.displayName?.(userId).catch(() => null)) ?? null;
-    const sent = await pushAll(notifyFlex(c, name, opts.base, chatUrl(userId), true));
-    if (sent) log("notified_repeat", { case: c.id, pings: c.pings, groups: sent });
-  }
-
   /** 群組事件：記下官方帳號在哪些群組（加入、有人傳訊息），離開時移除。不回覆群組。 */
   async function onGroup(ev: any): Promise<EventResult> {
     const id: string | undefined = ev?.source?.groupId;
@@ -130,5 +122,5 @@ export function createNotifier(opts: { store: Store; line: LineApi; log?: Log; n
     return pushAll(notifyFlex({ id: 0, intent: "測試通知", plan: null, created_at: new Date(now()).toISOString(), summary: {} } as any, "（測試）", opts.base));
   }
 
-  return { onCase, onRepeat, onGroup, groups, setTargets, test };
+  return { onCase, onGroup, groups, setTargets, test };
 }
