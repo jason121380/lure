@@ -11,6 +11,7 @@ export type LineApi = {
   loading(chatId: string, seconds?: number): Promise<void>;
   push?(to: string, messages: Msg[]): Promise<void>;
   displayName?(userId: string): Promise<string | null>;
+  groupName?(groupId: string): Promise<string | null>;
 };
 export type Log = (event: string, fields?: Record<string, unknown>) => void;
 export type EventResult = { result: string; act?: string };
@@ -42,7 +43,7 @@ export function createHandler(opts: {
   store: Store; line: LineApi; salt: string; screens: Screens; sendFollowWelcome?: boolean; log?: Log;
   /** 新案件建立後呼叫（通知員工群組）。失敗不影響回覆顧客。 */
   onCase?: (c: CaseRow, userId: string) => Promise<void>;
-  /** 群組裡的訊息（綁定通知群組）。 */
+  /** 群組事件（記下官方帳號在哪些群組）。 */
   onGroup?: (ev: any) => Promise<EventResult>;
 }) {
   const { store, line, salt, screens: V } = opts;

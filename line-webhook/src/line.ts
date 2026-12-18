@@ -24,6 +24,12 @@ export function lineClient(token: string, fetchImpl: typeof fetch = fetch): Line
       });
       if (!r.ok) throw new Error("push " + r.status);
     },
+    async groupName(groupId) {
+      const r = await fetchImpl("https://api.line.me/v2/bot/group/" + encodeURIComponent(groupId) + "/summary", { headers });
+      if (!r.ok) return null;
+      const g: any = await r.json();
+      return typeof g?.groupName === "string" ? g.groupName.slice(0, 60) : null;
+    },
     async displayName(userId) {
       const r = await fetchImpl("https://api.line.me/v2/bot/profile/" + encodeURIComponent(userId), { headers });
       if (!r.ok) return null;
