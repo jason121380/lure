@@ -154,8 +154,15 @@
   function bubble(role, text) {
     const item = document.createElement('p');
     item.className = 'lulu-msg ' + role;
-    for (const part of text.split(/(https:\/\/[^\s，。、）)」]+)/)) {
-      if (!/^https:\/\//.test(part)) { item.append(part); continue; }
+    // Lulu answers in Markdown: show list marks as bullets, drop heading marks, and make **text** bold.
+    if (role === 'assistant') text = text.replace(/^[ \t]*[-*][ \t]+/gm, '• ').replace(/^#{1,6}[ \t]+/gm, '');
+    for (const part of text.split(/(https:\/\/[^\s，。、）)」*]+)/)) {
+      if (!/^https:\/\//.test(part)) {
+        part.split(/\*\*([^*\n]+)\*\*/).forEach((bit, i) => {
+          if (i % 2) { const b = document.createElement('strong'); b.textContent = bit; item.append(b); } else item.append(bit);
+        });
+        continue;
+      }
       const link = document.createElement('a');
       link.href = part;
       link.textContent = part.replace(/^https:\/\/(www\.)?/, '');
