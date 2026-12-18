@@ -1,0 +1,37 @@
+[
+  {
+    "type": "text",
+    "text": "要把這次的建議類別分享給顧問嗎？分享內容不含原始數字或參考分數。選擇不分享，也可以直接提問。",
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "分享建議類別給顧問",
+            "data": "v=2&act=audit_share_yes",
+            "displayText": "分享建議類別給顧問"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "不分享",
+            "data": "v=2&act=audit_share_no",
+            "displayText": "不分享"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

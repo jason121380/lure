@@ -1,0 +1,130 @@
+[
+  {
+    "type": "flex",
+    "altText": "挑選適合你的工具",
+    "contents": {
+      "type": "bubble",
+      "size": "kilo",
+      "hero": {
+        "type": "image",
+        "url": "https://www.lure.com.tw/assets/og/ai.png",
+        "size": "full",
+        "aspectRatio": "1.91:1",
+        "aspectMode": "cover"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "18px",
+        "contents": [
+          {
+            "type": "text",
+            "text": "自己用工具",
+            "size": "xs",
+            "color": "#FF640E",
+            "weight": "bold"
+          },
+          {
+            "type": "text",
+            "text": "挑選適合你的工具",
+            "weight": "bold",
+            "size": "lg",
+            "color": "#101010",
+            "wrap": true,
+            "margin": "sm"
+          },
+          {
+            "type": "text",
+            "text": "回覆私訊、安排預約、管理店務，哪件事最花時間？先從那一項試起。",
+            "size": "sm",
+            "color": "#626262",
+            "wrap": true,
+            "margin": "md"
+          }
+        ]
+      },
+      "footer": {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "sm",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "14px",
+        "paddingTop": "4px",
+        "contents": [
+          {
+            "type": "button",
+            "style": "primary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "看全部工具",
+              "data": "v=2&act=tools_all&tab=tools",
+              "displayText": "看全部工具"
+            },
+            "color": "#101010"
+          },
+          {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "直接看價格",
+              "data": "v=2&act=prices&tab=tools",
+              "displayText": "直接看價格"
+            }
+          },
+          {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "申請試用",
+              "data": "v=2&act=apply&tab=tools",
+              "displayText": "申請試用"
+            }
+          }
+        ]
+      }
+    },
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "重來",
+            "data": "v=2&act=restart"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "回選單",
+            "data": "v=2&act=menu"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

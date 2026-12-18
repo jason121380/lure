@@ -1,0 +1,72 @@
+[
+  {
+    "type": "text",
+    "text": "第 2／4 題\n這次最想先達成什麼目標？",
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "增加預約",
+            "data": "v=2&act=quote_ans&q=goal&a=0",
+            "displayText": "增加預約"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "掌握廣告成本",
+            "data": "v=2&act=quote_ans&q=goal&a=1",
+            "displayText": "掌握廣告成本"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "整理作品與社群",
+            "data": "v=2&act=quote_ans&q=goal&a=2",
+            "displayText": "整理作品與社群"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "讓顧客找到服務資訊",
+            "data": "v=2&act=quote_ans&q=goal&a=3",
+            "displayText": "讓顧客找到服務資訊"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "自己說",
+            "data": "v=2&act=quote_ans&q=goal&a=4",
+            "displayText": "自己說"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

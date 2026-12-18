@@ -1,0 +1,130 @@
+[
+  {
+    "type": "flex",
+    "altText": "交給我們",
+    "contents": {
+      "type": "bubble",
+      "size": "kilo",
+      "hero": {
+        "type": "image",
+        "url": "https://www.lure.com.tw/assets/og/marketing.png",
+        "size": "full",
+        "aspectRatio": "1.91:1",
+        "aspectMode": "cover"
+      },
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "18px",
+        "contents": [
+          {
+            "type": "text",
+            "text": "交給我們",
+            "size": "xs",
+            "color": "#FF640E",
+            "weight": "bold"
+          },
+          {
+            "type": "text",
+            "text": "交給我們",
+            "weight": "bold",
+            "size": "lg",
+            "color": "#101010",
+            "wrap": true,
+            "margin": "sm"
+          },
+          {
+            "type": "text",
+            "text": "想找人協助廣告、社群或網站經營？可以先看案例，或直接告訴顧問你的需求。",
+            "size": "sm",
+            "color": "#626262",
+            "wrap": true,
+            "margin": "md"
+          }
+        ]
+      },
+      "footer": {
+        "type": "box",
+        "layout": "vertical",
+        "spacing": "sm",
+        "backgroundColor": "#FFFFFF",
+        "paddingAll": "14px",
+        "paddingTop": "4px",
+        "contents": [
+          {
+            "type": "button",
+            "style": "primary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "看專人服務",
+              "data": "v=2&act=team_all&tab=team",
+              "displayText": "看專人服務"
+            },
+            "color": "#101010"
+          },
+          {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "看案例",
+              "data": "v=2&act=cases&tab=team",
+              "displayText": "看案例"
+            }
+          },
+          {
+            "type": "button",
+            "style": "secondary",
+            "height": "sm",
+            "action": {
+              "type": "postback",
+              "label": "需求評估",
+              "data": "v=2&act=quote&tab=team",
+              "displayText": "需求評估"
+            }
+          }
+        ]
+      }
+    },
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "重來",
+            "data": "v=2&act=restart"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "回選單",
+            "data": "v=2&act=menu"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

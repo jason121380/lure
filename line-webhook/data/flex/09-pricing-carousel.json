@@ -1,0 +1,1038 @@
+[
+  {
+    "type": "flex",
+    "altText": "方案與價格：左右滑動比較",
+    "contents": {
+      "type": "carousel",
+      "contents": [
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/lurechat.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#3168DF",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "lurechat",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "none"
+              },
+              {
+                "type": "text",
+                "text": "Solo 月費 NT$1,490／月",
+                "size": "md",
+                "weight": "bold",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "md"
+              },
+              {
+                "type": "text",
+                "text": "正式價格由客服確認",
+                "size": "xs",
+                "weight": "regular",
+                "color": "#757575",
+                "wrap": true,
+                "margin": "xs"
+              },
+              {
+                "type": "text",
+                "text": "適用 1 個 Facebook 粉專。AI 依你的服務內容、價目表與說話風格，整理顧客需求並擬好回覆。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=home&plan=lurechat",
+                  "displayText": "申請試用：lurechat"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/lurechat/?utm_source=line&utm_medium=social&utm_campaign=oa_api_pricing"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "訂閱找客服",
+                  "data": "v=2&act=buy&tab=home&plan=lurechat",
+                  "displayText": "訂閱找客服：lurechat"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/lurebot.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#0A9E83",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "lurebot",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "none"
+              },
+              {
+                "type": "text",
+                "text": "Solo 月費 NT$1,490／月",
+                "size": "md",
+                "weight": "bold",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "md"
+              },
+              {
+                "type": "text",
+                "text": "正式價格由客服確認",
+                "size": "xs",
+                "weight": "regular",
+                "color": "#757575",
+                "wrap": true,
+                "margin": "xs"
+              },
+              {
+                "type": "text",
+                "text": "適用 3 個 LINE 群組。在原有的私人群組整理訊息、回覆常見問題並追蹤待辦。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=home&plan=lurebot",
+                  "displayText": "申請試用：lurebot"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/lurebot/?utm_source=line&utm_medium=social&utm_campaign=oa_api_pricing"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "訂閱找客服",
+                  "data": "v=2&act=buy&tab=home&plan=lurebot",
+                  "displayText": "訂閱找客服：lurebot"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/luredash.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#F76210",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "luredash",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "none"
+              },
+              {
+                "type": "text",
+                "text": "Solo 月費 NT$1,990／月",
+                "size": "md",
+                "weight": "bold",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "md"
+              },
+              {
+                "type": "text",
+                "text": "正式價格由客服確認",
+                "size": "xs",
+                "weight": "regular",
+                "color": "#757575",
+                "wrap": true,
+                "margin": "xs"
+              },
+              {
+                "type": "text",
+                "text": "用 AI 分析廣告成效、追蹤異常，查看廣告優化建議。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=home&plan=luredash",
+                  "displayText": "申請試用：luredash"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/luredash/?utm_source=line&utm_medium=social&utm_campaign=oa_api_pricing"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "訂閱找客服",
+                  "data": "v=2&act=buy&tab=home&plan=luredash",
+                  "displayText": "訂閱找客服：luredash"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/lurebiz.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#8254DE",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "lurebiz",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "none"
+              },
+              {
+                "type": "text",
+                "text": "Solo 月費 NT$1,990／月",
+                "size": "md",
+                "weight": "bold",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "md"
+              },
+              {
+                "type": "text",
+                "text": "正式價格由客服確認",
+                "size": "xs",
+                "weight": "regular",
+                "color": "#757575",
+                "wrap": true,
+                "margin": "xs"
+              },
+              {
+                "type": "text",
+                "text": "集中管理 Google 商家評論。AI 分析顧客意見，協助掌握負評與回覆顧客。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=home&plan=lurebiz",
+                  "displayText": "申請試用：lurebiz"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/lurebiz/?utm_source=line&utm_medium=social&utm_campaign=oa_api_pricing"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "訂閱找客服",
+                  "data": "v=2&act=buy&tab=home&plan=lurebiz",
+                  "displayText": "訂閱找客服：lurebiz"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/meimate-b.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#FF6B75",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "meimate 手機端",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "none"
+              },
+              {
+                "type": "text",
+                "text": "每位設計師 NT$680／月",
+                "size": "md",
+                "weight": "bold",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "md"
+              },
+              {
+                "type": "text",
+                "text": "分享預約連結、審核預約、安排排休，也能記錄顧客資料。顧客端免費。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=home&plan=meimate-mobile",
+                  "displayText": "申請試用：meimate 手機端"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/meimate-b/?utm_source=line&utm_medium=social&utm_campaign=oa_api_pricing"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "訂閱找客服",
+                  "data": "v=2&act=buy&tab=home&plan=meimate-mobile",
+                  "displayText": "訂閱找客服：meimate 手機端"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/beautyos.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#FF6B75",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "meimate 店家端",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "none"
+              },
+              {
+                "type": "text",
+                "text": "每間門市 NT$1,980／月",
+                "size": "md",
+                "weight": "bold",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "md"
+              },
+              {
+                "type": "text",
+                "text": "處理門市預約、打帳單、結帳與核薪，管理日常店務。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=home&plan=meimate-store",
+                  "displayText": "申請試用：meimate 店家端"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/beautyos/?utm_source=line&utm_medium=social&utm_campaign=oa_api_pricing"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "訂閱找客服",
+                  "data": "v=2&act=buy&tab=home&plan=meimate-store",
+                  "displayText": "訂閱找客服：meimate 店家端"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/ai.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#FF640E",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "Designer Pro",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "none"
+              },
+              {
+                "type": "text",
+                "text": "月費 NT$2,990／月",
+                "size": "md",
+                "weight": "bold",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "md"
+              },
+              {
+                "type": "text",
+                "text": "正式價格由客服確認",
+                "size": "xs",
+                "weight": "regular",
+                "color": "#757575",
+                "wrap": true,
+                "margin": "xs"
+              },
+              {
+                "type": "text",
+                "text": "設計師成長方案，包含 lurechat、lurebot 與 meimate 手機端。從顧客私訊到預約安排，一起處理。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=home&plan=designer-pro",
+                  "displayText": "申請試用：Designer Pro"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/pricing/?utm_source=line&utm_medium=social&utm_campaign=oa_api_pricing"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "訂閱找客服",
+                  "data": "v=2&act=buy&tab=home&plan=designer-pro",
+                  "displayText": "訂閱找客服：Designer Pro"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/systems.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#FF640E",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "Store Pro",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "none"
+              },
+              {
+                "type": "text",
+                "text": "月費 NT$3,290／月",
+                "size": "md",
+                "weight": "bold",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "md"
+              },
+              {
+                "type": "text",
+                "text": "正式價格由客服確認",
+                "size": "xs",
+                "weight": "regular",
+                "color": "#757575",
+                "wrap": true,
+                "margin": "xs"
+              },
+              {
+                "type": "text",
+                "text": "門市經營方案，包含 meimate 店家端與 lurebiz。兼顧門市營運與 Google 商家評論管理。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=home&plan=store-pro",
+                  "displayText": "申請試用：Store Pro"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/pricing/?utm_source=line&utm_medium=social&utm_campaign=oa_api_pricing"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "訂閱找客服",
+                  "data": "v=2&act=buy&tab=home&plan=store-pro",
+                  "displayText": "訂閱找客服：Store Pro"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/marketing.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#101010",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "代操與專人服務",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "none"
+              },
+              {
+                "type": "text",
+                "text": "社群、陪跑與網站價格",
+                "size": "md",
+                "weight": "bold",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "md"
+              },
+              {
+                "type": "text",
+                "text": "見「交給我們」",
+                "size": "xs",
+                "weight": "regular",
+                "color": "#757575",
+                "wrap": true,
+                "margin": "xs"
+              },
+              {
+                "type": "text",
+                "text": "廣告代操服務費由顧問報價。也可洽詢網站製作、內容與 SEO。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "交給我們",
+                  "data": "v=2&act=team_all&tab=team",
+                  "displayText": "交給我們"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "需求評估",
+                  "data": "v=2&act=quote&tab=team",
+                  "displayText": "需求評估"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/marketing/?utm_source=line&utm_medium=social&utm_campaign=oa_api_marketing"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "重來",
+            "data": "v=2&act=restart"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "回選單",
+            "data": "v=2&act=menu"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

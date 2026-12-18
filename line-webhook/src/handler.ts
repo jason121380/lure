@@ -1,0 +1,350 @@
+// 事件處理：postback（v1／v2）、文字、follow。狀態存在 Store（oa_state），以 friend_code 識別。
+import crypto from "node:crypto";
+import { AUDIT_KEYS, checkAnswer, computeAudit, parseNumber, type AuditInput } from "./audit";
+import { parsePostback, type Postback } from "./postback";
+import { COPY, PLAN_NAMES, type Screens } from "./screens";
+import { emptyState, type State, type Store } from "./store";
+import type { Msg } from "./flex";
+
+export type LineApi = {
+  reply(replyToken: string, messages: Msg[]): Promise<void>;
+  loading(chatId: string, seconds?: number): Promise<void>;
+};
+export type Log = (event: string, fields?: Record<string, unknown>) => void;
+export type EventResult = { result: string; act?: string };
+
+export function friendCode(userId: string, salt: string) {
+  return "f_" + crypto.createHmac("sha256", salt).update(userId).digest("hex").slice(0, 20);
+}
+
+/** 畫面描述（存在 back_stack，供「上一步」重畫）。不含健檢原始數字。 */
+type Desc = { k: string; [p: string]: any };
+
+const WEBSITE_TRIAL = /^您好[，,]\s*我想申請試用/;
+const EXPLICIT_BUY = /^(我想|我要|想要|我)(直接)?訂閱/;
+const HUMAN_WORDS = new Set(["真人", "聯繫客服", "我想聯繫客服"]);
+const STACK_MAX = 15;
+const QUOTE_KEYS = ["service", "goal", "budget", "timeline"];
+const CUSTOM_MAX = 100;
+
+/** 健檢建議工具 / 工具代碼 → 工具功能卡 key */
+const FEATURE_KEY: Record<string, string> = {
+  chat: "chat", bot: "bot", booking: "booking", dash: "dash", biz: "biz", store: "store",
+  lurechat: "chat", lurebot: "bot", luredash: "dash", lurebiz: "biz",
+  meimate: "booking", "meimate-mobile": "booking", "meimate-store": "store",
+};
+
+export function createHandler(opts: {
+  store: Store; line: LineApi; salt: string; screens: Screens; sendFollowWelcome?: boolean; log?: Log;
+}) {
+  const { store, line, salt, screens: V } = opts;
+  const log: Log = opts.log ?? (() => {});
+  const sendFollowWelcome = !!opts.sendFollowWelcome;
+
+  const segmentOf = (s: State) => (s.segment && s.segment !== "skip" ? s.segment : null);
+
+  function render(d: Desc, s: State): Msg[] {
+    switch (d.k) {
+      case "welcome": return V.get("01-welcome");
+      case "guide": return V.guide(d.tab);
+      case "audit_intro": return V.get("03-audit-intro");
+      case "audit_q": return V.auditQuestion(d.n);
+      case "audit_share": return V.get("06-audit-share");
+      case "grow": return V.grow(segmentOf(s));
+      case "shop": return V.shop(segmentOf(s));
+      case "prices": return V.pricing({ plan: d.plan, segment: segmentOf(s) });
+      case "price_image": return V.priceImage(d.plan);
+      case "apply": return V.apply(d.plan, d.tab);
+      case "support": return V.get("12-support");
+      case "support_progress": return V.plain(COPY.support.progress_reply);
+      case "support_refund": return V.plain(COPY.support.refund_reply);
+      case "tools": return V.tools(d.first);
+      case "feature": return V.feature(d.tool);
+      case "services": return V.services(d.first);
+      case "cases": return V.get("16-cases-carousel");
+      case "quote_intro": return V.get("17-quote-intro");
+      case "quote_q": return V.quoteQuestion(d.n);
+      case "quote_custom": return V.quoteCustom();
+      case "quote_summary": return V.quoteSummary(s.answers.quote ?? {}, segmentOf(s));
+      case "unknown": return V.get("21-unknown");
+      default: return V.guide("home");
+    }
+  }
+
+  /** 顯示畫面時同步流程狀態：離開健檢就清掉原始數字。 */
+  function enter(d: Desc, s: State) {
+    if (d.k === "audit_q") {
+      s.flow = "audit"; s.step = d.n;
+      const a = s.answers.audit ?? {};
+      AUDIT_KEYS.forEach((k, i) => { if (i + 1 >= d.n) delete a[k]; });
+      s.answers.audit = a;
+      return;
+    }
+    if (s.answers.audit) delete s.answers.audit;
+    if (d.k === "quote_q") { s.flow = "quote"; s.step = d.n; return; }
+    if (d.k === "quote_custom") { s.flow = "quote_custom"; s.step = 2; return; }
+    if (d.k === "quote_summary") { s.flow = "quote"; s.step = 5; return; }
+    s.flow = null; s.step = null;
+  }
+
+  function show(d: Desc, s: State, push = true): Msg[] {
+    enter(d, s);
+    if (push) {
+      const top = s.back_stack[s.back_stack.length - 1];
+      if (!top || JSON.stringify(top) !== JSON.stringify(d)) s.back_stack.push(d);
+      if (s.back_stack.length > STACK_MAX) s.back_stack.splice(0, s.back_stack.length - STACK_MAX);
+    }
+    return render(d, s);
+  }
+
+  async function handoff(s: State, intent: string, o: { plan?: string | null; category?: string | null; summary?: Record<string, any> } = {}): Promise<Msg[]> {
+    const plan = o.plan ?? null;
+    try {
+      if (await store.findOpenCase(s.friend_code, intent, plan)) return V.handoff("pending");
+      await store.createCase({ friend_code: s.friend_code, intent, plan, category: o.category ?? null, summary: o.summary ?? {} });
+      s.handed_off = true;
+      const kind = intent === "trial" || intent === "buy" || intent === "human" ? intent : "ticket";
+      const name = plan === "website" ? "官網選定的方案" : plan ? PLAN_NAMES[plan] ?? plan : undefined;
+      return V.handoff(kind as any, name);
+    } catch (e: any) {
+      log("handoff_failed", { intent, err: String(e?.message ?? e).slice(0, 120) });
+      return V.handoff("failed");
+    }
+  }
+
+  function quoteSummaryFields(s: State) {
+    const ans = s.answers.quote ?? {};
+    const out: Record<string, string> = {};
+    for (const key of QUOTE_KEYS) {
+      const q = COPY.quote.questions.find((x: any) => x.key === key);
+      const v = ans[key];
+      if (v !== undefined) out[key] = typeof v === "number" ? q.options[v] : String(v);
+    }
+    const seg = segmentOf(s);
+    if (seg) out.segment = seg;
+    const ctx = s.answers.quote_ctx ?? {};
+    if (ctx.svc) out.from_service = ctx.svc;
+    if (ctx.case) out.from_case = ctx.case;
+    return out;
+  }
+
+  function nextQuote(s: State, answeredIndex: number): Msg[] {
+    const ans = s.answers.quote ?? {};
+    for (let i = answeredIndex + 1; i < QUOTE_KEYS.length; i++) if (ans[QUOTE_KEYS[i]] === undefined || s.answers.quote_editing) return show({ k: "quote_q", n: i + 1 }, s);
+    delete s.answers.quote_editing;
+    return show({ k: "quote_summary" }, s);
+  }
+
+  async function auditAnswer(s: State, value: number | null, userId: string): Promise<Msg[]> {
+    const n = s.step ?? 1;
+    const a: Partial<AuditInput> = s.answers.audit ?? {};
+    if (value === null) return [{ type: "text", text: COPY.audit.invalid }, ...V.auditQuestion(n)];
+    if (!checkAnswer(n, value, a)) return V.auditQuestion(n);
+    (a as any)[AUDIT_KEYS[n - 1]] = value;
+    s.answers.audit = a;
+    if (n < 5) return show({ k: "audit_q", n: n + 1 }, s);
+    await line.loading(userId).catch(() => {});
+    const r = computeAudit(a as AuditInput);
+    // 送出結果卡後立即清除原始數字；只留下建議類別。
+    delete s.answers.audit;
+    s.answers.audit_insight = r.insight;
+    s.flow = null; s.step = null;
+    s.back_stack = s.back_stack.filter((d) => d.k !== "audit_q");
+    if (s.back_stack[s.back_stack.length - 1]?.k !== "audit_intro") s.back_stack.push({ k: "audit_intro" });
+    return V.auditResult(r);
+  }
+
+  const SLOW = new Set(["prices", "tools", "services", "cases"]);
+
+  async function onPostback(pb: Postback, s: State, userId: string): Promise<Msg[] | null> {
+    const go = async (d: Desc) => {
+      if (SLOW.has(d.k)) await line.loading(userId).catch(() => {});
+      return show(d, s);
+    };
+    if (pb.v === 1) {
+      const tab = pb.tab!;
+      switch (pb.act) {
+        case "tab": return null;
+        case "guide": return go({ k: "guide", tab });
+        case "trial": case "buy": return handoff(s, pb.act, { plan: pb.plan });
+        case "ticket": return handoff(s, "ticket");
+        case "audit": return go({ k: "audit_intro" });
+        case "grow": return go({ k: "grow" });
+        case "shop": return go({ k: "shop" });
+        case "prices": case "apply": return go({ k: "prices" });
+        case "support": return go({ k: "support" });
+        case "quote": return go({ k: "quote_intro" });
+      }
+      if (tab === "tools") return go({ k: "tools", first: pb.act });
+      if (tab === "team") return go({ k: "services", first: pb.act });
+      return null;
+    }
+
+    switch (pb.act) {
+      case "tab": case "noop": return null;
+      case "guide": return go({ k: "guide", tab: pb.tab ?? "home" });
+      case "menu": return go({ k: "guide", tab: pb.tab ?? "home" });
+      case "restart": {
+        const keep = { segment: s.segment, opt_out: s.answers.opt_out };
+        Object.assign(s, emptyState(s.friend_code), { segment: keep.segment });
+        if (keep.opt_out) s.answers.opt_out = true;
+        return go({ k: "guide", tab: "home" });
+      }
+      case "back": {
+        s.back_stack.pop();
+        const prev = s.back_stack[s.back_stack.length - 1];
+        if (!prev) return go({ k: "guide", tab: "home" });
+        return show(prev, s, false);
+      }
+      case "human": case "handoff": return handoff(s, "human");
+      case "stop": return stop(s);
+      case "profile":
+        s.segment = pb.seg!;
+        return go({ k: "guide", tab: "home" });
+      case "audit": return go({ k: "audit_intro" });
+      case "audit_start": s.answers.audit = {}; return go({ k: "audit_q", n: 1 });
+      case "audit_ans":
+        if (s.flow !== "audit") return go({ k: "audit_intro" });
+        return auditAnswer(s, parseNumber(String(pb.n)), userId);
+      case "audit_next": return go({ k: "feature", tool: FEATURE_KEY[pb.tool!] ?? "chat" });
+      case "audit_share":
+        if (!s.answers.audit_insight) return go({ k: "audit_intro" });
+        return go({ k: "audit_share" });
+      case "audit_share_yes": {
+        const category = s.answers.audit_insight;
+        if (!category) return go({ k: "audit_intro" });
+        // 只存建議類別，不存原始數字或分數
+        return handoff(s, "audit", { category, summary: { category } });
+      }
+      case "audit_share_no":
+        delete s.answers.audit_insight;
+        return go({ k: "guide", tab: "home" });
+      case "grow": return go({ k: "grow" });
+      case "shop": return go({ k: "shop" });
+      case "prices": return go({ k: "prices", ...(pb.plan ? { plan: pb.plan } : {}) });
+      case "price_image": return go({ k: "price_image", plan: pb.plan ?? "lurechat" });
+      case "apply":
+        if (!pb.plan) return go({ k: "prices" });
+        return go({ k: "apply", plan: pb.plan, tab: pb.tab ?? "home" });
+      case "trial": case "buy": return handoff(s, pb.act, { plan: pb.plan });
+      case "ticket": {
+        const confirmed = pb.confirm && s.answers.quote && QUOTE_KEYS.every((k) => s.answers.quote[k] !== undefined);
+        if (pb.confirm && !confirmed) return go({ k: "quote_intro" });
+        const summary = confirmed ? quoteSummaryFields(s) : {};
+        const out = await handoff(s, "ticket", { category: confirmed ? summary.service : null, summary });
+        if (confirmed && s.handed_off) { s.flow = null; s.step = null; }
+        return out;
+      }
+      case "support": return go({ k: "support" });
+      case "support_progress": return go({ k: "support_progress" });
+      case "support_refund": return go({ k: "support_refund" });
+      case "tools_all": return go({ k: "tools" });
+      case "feature": return go({ k: "feature", tool: FEATURE_KEY[pb.tool!] ?? "chat" });
+      case "team_all": return go({ k: "services" });
+      case "cases": return go({ k: "cases" });
+      case "quote":
+        s.answers.quote_ctx = { ...(pb.svc ? { svc: pb.svc } : {}), ...(pb.case ? { case: pb.case } : {}) };
+        return go({ k: "quote_intro" });
+      case "quote_start":
+        s.answers.quote = {};
+        delete s.answers.quote_editing;
+        return go({ k: "quote_q", n: 1 });
+      case "quote_edit":
+        s.answers.quote_editing = true;
+        return go({ k: "quote_q", n: 1 });
+      case "quote_ans": {
+        const i = QUOTE_KEYS.indexOf(pb.q!);
+        const q = COPY.quote.questions[i];
+        if (pb.a! >= q.options.length) return null;
+        s.answers.quote = s.answers.quote ?? {};
+        if (q.custom_prompt && pb.a === q.options.length - 1) return go({ k: "quote_custom" });
+        s.answers.quote[q.key] = pb.a;
+        return nextQuote(s, i);
+      }
+    }
+    return null;
+  }
+
+  function stop(s: State): Msg[] {
+    s.answers.opt_out = true;
+    delete s.answers.audit;
+    s.flow = null; s.step = null;
+    return V.plain(COPY.keywords["停止"]);
+  }
+
+  async function onText(raw: string, s: State, userId: string): Promise<{ msgs: Msg[] | null; act: string }> {
+    const t = raw.trim();
+    const K = COPY.keywords;
+    const withText = (kw: string, msgs: Msg[]) => [{ type: "text", text: K[kw] }, ...msgs];
+    if (t === "選單") return { act: "kw_menu", msgs: withText("選單", show({ k: "guide", tab: "home" }, s)) };
+    if (t === "健檢") return { act: "kw_audit", msgs: withText("健檢", show({ k: "audit_intro" }, s)) };
+    if (t === "價格" || t === "試用") {
+      await line.loading(userId).catch(() => {});
+      return { act: t === "價格" ? "kw_prices" : "kw_trial", msgs: withText(t, show({ k: "prices" }, s)) };
+    }
+    if (HUMAN_WORDS.has(t)) return { act: "kw_human", msgs: await handoff(s, "human") };
+    if (t === "停止") return { act: "kw_stop", msgs: stop(s) };
+    if (WEBSITE_TRIAL.test(t)) return { act: "web_trial", msgs: await handoff(s, "trial", { plan: "website" }) };
+    if (EXPLICIT_BUY.test(t)) return { act: "web_buy", msgs: await handoff(s, "buy", { plan: "website" }) };
+
+    if (s.flow === "audit" && s.step && s.step >= 1 && s.step <= 5) {
+      return { act: "audit_input", msgs: await auditAnswer(s, parseNumber(t), userId) };
+    }
+    if (s.flow === "quote_custom") {
+      const custom = t.slice(0, CUSTOM_MAX);
+      if (!custom) return { act: "quote_custom", msgs: V.quoteCustom() };
+      s.answers.quote = s.answers.quote ?? {};
+      s.answers.quote.goal = custom;
+      return { act: "quote_custom", msgs: nextQuote(s, QUOTE_KEYS.indexOf("goal")) };
+    }
+
+    // 無法判斷：轉真人後靜默；只問一次
+    if (s.handed_off) return { act: "unknown", msgs: null };
+    if (s.asked_once) return { act: "unknown", msgs: null };
+    s.asked_once = true;
+    return { act: "unknown", msgs: show({ k: "unknown" }, s) };
+  }
+
+  return async function handleEvent(ev: any): Promise<EventResult> {
+    if (ev?.source?.type !== "user" || !ev.source.userId) return { result: "ignored-source" };
+    if (ev.mode && ev.mode !== "active") return { result: "ignored-standby" };
+    if (!ev.webhookEventId) return { result: "ignored-noid" };
+    if (!(await store.markEvent(ev.webhookEventId))) return { result: "duplicate" };
+    const userId: string = ev.source.userId;
+    const code = friendCode(userId, salt);
+
+    if (ev.type === "follow") {
+      if (!sendFollowWelcome) return { result: "follow-no-reply" };
+      if (ev.follow?.isUnblocked) return { result: "follow-returning" };
+      if (!ev.replyToken) return { result: "no-token" };
+      const s = await store.getState(code);
+      const msgs = show({ k: "welcome" }, s);
+      await store.saveState(s);
+      await line.reply(ev.replyToken, msgs);
+      return { result: "welcomed" };
+    }
+    if (ev.type === "unfollow") return { result: "unfollow" };
+
+    const s = await store.getState(code);
+    const before = JSON.stringify(s);
+    let msgs: Msg[] | null = null;
+    let act: string | undefined;
+    if (ev.type === "postback") {
+      const pb = parsePostback(ev.postback?.data);
+      if (!pb) return { result: "postback-rejected" };
+      act = "v" + pb.v + ":" + pb.act;
+      msgs = await onPostback(pb, s, userId);
+    } else if (ev.type === "message" && ev.message?.type === "text") {
+      const r = await onText(String(ev.message.text ?? ""), s, userId);
+      msgs = r.msgs; act = r.act;
+    } else {
+      return { result: "ignored-type" };
+    }
+    if (JSON.stringify(s) !== before) await store.saveState(s);
+    if (!msgs || !msgs.length) return { result: "no-reply", act };
+    if (msgs.length > 5) msgs = msgs.slice(0, 5);
+    if (!ev.replyToken) return { result: "no-token", act };
+    await line.reply(ev.replyToken, msgs);
+    return { result: "replied", act };
+  };
+}

@@ -1,0 +1,43 @@
+[
+  {
+    "type": "text",
+    "text": "第 1／5 題\n每月的廣告預算是多少？\n請填新台幣金額，這次會以這筆預算作為廣告費計算。",
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "重來",
+            "data": "v=2&act=restart"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "回選單",
+            "data": "v=2&act=menu"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

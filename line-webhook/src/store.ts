@@ -1,0 +1,173 @@
+// 狀態儲存：Postgres（DATABASE_URL）或記憶體（單元測試、未設定 DATABASE_URL）。
+// 只存 friend_code（HMAC），不存原始 userId。
+import postgres from "postgres";
+
+export type State = {
+  friend_code: string;
+  segment: string | null;
+  flow: string | null;
+  step: number | null;
+  answers: Record<string, any>;
+  back_stack: any[];
+  handed_off: boolean;
+  asked_once: boolean;
+};
+
+export type CaseRow = {
+  id: number;
+  friend_code: string;
+  intent: string;
+  plan: string | null;
+  category: string | null;
+  summary: Record<string, any>;
+  status: string;
+  created_at: string;
+};
+
+export interface Store {
+  kind: "postgres" | "memory";
+  init(): Promise<void>;
+  ping(): Promise<boolean>;
+  /** 第一次看到此 webhookEventId 回 true；重複回 false。 */
+  markEvent(id: string): Promise<boolean>;
+  getState(code: string): Promise<State>;
+  saveState(s: State): Promise<void>;
+  findOpenCase(code: string, intent: string, plan: string | null): Promise<CaseRow | null>;
+  createCase(c: { friend_code: string; intent: string; plan?: string | null; category?: string | null; summary?: Record<string, any> }): Promise<CaseRow>;
+  close?(): Promise<void>;
+}
+
+export const emptyState = (code: string): State => ({
+  friend_code: code, segment: null, flow: null, step: null, answers: {}, back_stack: [], handed_off: false, asked_once: false,
+});
+
+export const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS oa_state (
+    friend_code TEXT PRIMARY KEY,
+    segment TEXT,
+    flow TEXT,
+    step INT,
+    answers JSONB NOT NULL DEFAULT '{}'::jsonb,
+    back_stack JSONB NOT NULL DEFAULT '[]'::jsonb,
+    handed_off BOOLEAN NOT NULL DEFAULT FALSE,
+    asked_once BOOLEAN NOT NULL DEFAULT FALSE,
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`,
+  `CREATE TABLE IF NOT EXISTS oa_events (
+    event_id TEXT PRIMARY KEY,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`,
+  `CREATE TABLE IF NOT EXISTS oa_cases (
+    id BIGSERIAL PRIMARY KEY,
+    friend_code TEXT NOT NULL,
+    intent TEXT NOT NULL,
+    plan TEXT,
+    category TEXT,
+    summary JSONB NOT NULL DEFAULT '{}'::jsonb,
+    status TEXT NOT NULL DEFAULT 'open',
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  )`,
+  `CREATE INDEX IF NOT EXISTS oa_cases_open_idx ON oa_cases (friend_code, intent) WHERE status = 'open'`,
+];
+
+export function memoryStore(): Store & { events: Map<string, number>; states: Map<string, State>; cases: CaseRow[] } {
+  const events = new Map<string, number>();
+  const states = new Map<string, State>();
+  const cases: CaseRow[] = [];
+  return {
+    kind: "memory",
+    events, states, cases,
+    async init() {},
+    async ping() { return true; },
+    async markEvent(id) {
+      const now = Date.now();
+      if (events.size > 20000) for (const [k, t] of events) if (now - t > 7 * 86400e3) events.delete(k);
+      if (events.has(id)) return false;
+      events.set(id, now);
+      return true;
+    },
+    async getState(code) {
+      const s = states.get(code);
+      return s ? structuredClone(s) : emptyState(code);
+    },
+    async saveState(s) { states.set(s.friend_code, structuredClone(s)); },
+    async findOpenCase(code, intent, plan) {
+      return cases.find((c) => c.friend_code === code && c.intent === intent && c.plan === plan && c.status === "open") ?? null;
+    },
+    async createCase(c) {
+      const row: CaseRow = {
+        id: cases.length + 1, friend_code: c.friend_code, intent: c.intent, plan: c.plan ?? null, category: c.category ?? null,
+        summary: structuredClone(c.summary ?? {}), status: "open", created_at: new Date().toISOString(),
+      };
+      cases.push(row);
+      return row;
+    },
+  };
+}
+
+/** Railway 內部網址（*.railway.internal）與本機不使用 SSL；網址帶 sslmode 時依網址；其他公開網址優先 SSL。 */
+export function sslFor(url: string): false | "require" | "prefer" | undefined {
+  let u: URL;
+  try { u = new URL(url); } catch { return undefined; }
+  if (u.searchParams.has("sslmode")) return undefined; // 交給 postgres 套件解析
+  const host = u.hostname;
+  if (host.endsWith(".railway.internal") || host === "localhost" || host === "127.0.0.1" || host === "::1") return false;
+  return "prefer";
+}
+
+export function postgresStore(url: string, opts: { max?: number } = {}): Store {
+  const ssl = sslFor(url);
+  const sql = postgres(url, {
+    max: opts.max ?? Number(process.env.PG_POOL_MAX || 5),
+    idle_timeout: 30,
+    connect_timeout: 10,
+    onnotice: () => {},
+    ...(ssl === undefined ? {} : { ssl }),
+  });
+  let pruned = 0;
+  const toState = (r: any): State => ({
+    friend_code: r.friend_code, segment: r.segment, flow: r.flow, step: r.step,
+    answers: r.answers ?? {}, back_stack: r.back_stack ?? [], handed_off: !!r.handed_off, asked_once: !!r.asked_once,
+  });
+  return {
+    kind: "postgres",
+    async init() { for (const q of SCHEMA) await sql.unsafe(q); },
+    async ping() {
+      try { await sql`SELECT 1`; return true; } catch { return false; }
+    },
+    async markEvent(id) {
+      const rows = await sql`INSERT INTO oa_events (event_id) VALUES (${id}) ON CONFLICT DO NOTHING RETURNING event_id`;
+      if (Date.now() - pruned > 3600e3) {
+        pruned = Date.now();
+        sql`DELETE FROM oa_events WHERE created_at < NOW() - INTERVAL '7 days'`.catch(() => {});
+      }
+      return rows.length === 1;
+    },
+    async getState(code) {
+      const rows = await sql`SELECT * FROM oa_state WHERE friend_code = ${code}`;
+      return rows.length ? toState(rows[0]) : emptyState(code);
+    },
+    async saveState(s) {
+      await sql`
+        INSERT INTO oa_state (friend_code, segment, flow, step, answers, back_stack, handed_off, asked_once, updated_at)
+        VALUES (${s.friend_code}, ${s.segment}, ${s.flow}, ${s.step}, ${sql.json(s.answers)}, ${sql.json(s.back_stack)}, ${s.handed_off}, ${s.asked_once}, NOW())
+        ON CONFLICT (friend_code) DO UPDATE SET
+          segment = EXCLUDED.segment, flow = EXCLUDED.flow, step = EXCLUDED.step, answers = EXCLUDED.answers,
+          back_stack = EXCLUDED.back_stack, handed_off = EXCLUDED.handed_off, asked_once = EXCLUDED.asked_once, updated_at = NOW()`;
+    },
+    async findOpenCase(code, intent, plan) {
+      const rows = plan === null
+        ? await sql`SELECT * FROM oa_cases WHERE friend_code = ${code} AND intent = ${intent} AND plan IS NULL AND status = 'open' LIMIT 1`
+        : await sql`SELECT * FROM oa_cases WHERE friend_code = ${code} AND intent = ${intent} AND plan = ${plan} AND status = 'open' LIMIT 1`;
+      return rows.length ? ({ ...rows[0], id: Number(rows[0].id) } as any) : null;
+    },
+    async createCase(c) {
+      const rows = await sql`
+        INSERT INTO oa_cases (friend_code, intent, plan, category, summary)
+        VALUES (${c.friend_code}, ${c.intent}, ${c.plan ?? null}, ${c.category ?? null}, ${sql.json(c.summary ?? {})})
+        RETURNING *`;
+      return { ...rows[0], id: Number(rows[0].id) } as any;
+    },
+    async close() { await sql.end({ timeout: 5 }); },
+  };
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "type": "text",
+    "text": "第 1／4 題\n想先請我們協助哪一項服務？",
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "廣告代操",
+            "data": "v=2&act=quote_ans&q=service&a=0",
+            "displayText": "廣告代操"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "社群經營",
+            "data": "v=2&act=quote_ans&q=service&a=1",
+            "displayText": "社群經營"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "設計師一對一陪跑",
+            "data": "v=2&act=quote_ans&q=service&a=2",
+            "displayText": "設計師一對一陪跑"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "網站製作",
+            "data": "v=2&act=quote_ans&q=service&a=3",
+            "displayText": "網站製作"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "內容與 SEO",
+            "data": "v=2&act=quote_ans&q=service&a=4",
+            "displayText": "內容與 SEO"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

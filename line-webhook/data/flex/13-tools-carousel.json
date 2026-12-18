@@ -1,0 +1,667 @@
+[
+  {
+    "type": "text",
+    "text": "左右滑動，找到你想交給工具協助的工作。點「看功能」了解細節，想試用也不用綁卡。"
+  },
+  {
+    "type": "flex",
+    "altText": "自己用工具：左右滑動比較",
+    "contents": {
+      "type": "carousel",
+      "contents": [
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/lurechat.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#3168DF",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "回覆私訊，保留你的語氣",
+                "size": "xs",
+                "color": "#3168DF",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "lurechat AI 私訊客服助理",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "依你的服務內容、價目表與說話風格，協助整理顧客需求，擬好私訊回覆。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "看功能",
+                  "data": "v=2&act=feature&tool=chat",
+                  "displayText": "看功能：lurechat"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=tools&plan=lurechat",
+                  "displayText": "申請試用：lurechat"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/lurechat/?utm_source=line&utm_medium=social&utm_campaign=oa_api_chat"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/lurebot.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#0A9E83",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "讓顧客留在熟悉的群組",
+                "size": "xs",
+                "color": "#0A9E83",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "lurebot AI LINE 顧客管理助理",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "在既有的 LINE 私人群組整理訊息、回覆常見問題、追蹤待辦。顧客不用另外加官方帳號。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "看功能",
+                  "data": "v=2&act=feature&tool=bot",
+                  "displayText": "看功能：lurebot"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=tools&plan=lurebot",
+                  "displayText": "申請試用：lurebot"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/lurebot/?utm_source=line&utm_medium=social&utm_campaign=oa_api_bot"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/meimate-b.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#FF6B75",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "用手機安排預約與排休",
+                "size": "xs",
+                "color": "#FF6B75",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "meimate 手機端",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "分享預約連結、審核預約、安排排休，也能記錄顧客資料。顧客端免費，並提供預約提醒。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "看功能",
+                  "data": "v=2&act=feature&tool=booking",
+                  "displayText": "看功能：meimate"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=tools&plan=meimate-mobile",
+                  "displayText": "申請試用：meimate"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/meimate-b/?utm_source=line&utm_medium=social&utm_campaign=oa_api_booking"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/luredash.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#F76210",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "從廣告數據找出調整方向",
+                "size": "xs",
+                "color": "#F76210",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "luredash AI 廣告分析與管理",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "用 AI 分析廣告成效、追蹤異常，提供優化建議。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "看功能",
+                  "data": "v=2&act=feature&tool=dash",
+                  "displayText": "看功能：luredash"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=tools&plan=luredash",
+                  "displayText": "申請試用：luredash"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/luredash/?utm_source=line&utm_medium=social&utm_campaign=oa_api_dash"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/lurebiz.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#8254DE",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "看見顧客在意的事",
+                "size": "xs",
+                "color": "#8254DE",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "lurebiz AI Google 商家管理",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "集中管理 Google 商家評論。AI 分析顧客意見，協助掌握負評並擬好回覆。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "看功能",
+                  "data": "v=2&act=feature&tool=biz",
+                  "displayText": "看功能：lurebiz"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=tools&plan=lurebiz",
+                  "displayText": "申請試用：lurebiz"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/lurebiz/?utm_source=line&utm_medium=social&utm_campaign=oa_api_biz"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/beautyos.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "3px",
+                "width": "36px",
+                "backgroundColor": "#FF6B75",
+                "margin": "none"
+              },
+              {
+                "type": "box",
+                "layout": "vertical",
+                "contents": [],
+                "height": "10px"
+              },
+              {
+                "type": "text",
+                "text": "從門市預約到結帳、核薪",
+                "size": "xs",
+                "color": "#FF6B75",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "meimate 店家端",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "管理門市預約、打帳單、結帳與核薪，處理每天的營運工作。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "看功能",
+                  "data": "v=2&act=feature&tool=store",
+                  "displayText": "看功能：meimate"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "申請試用",
+                  "data": "v=2&act=apply&tab=tools&plan=meimate-store",
+                  "displayText": "申請試用：meimate"
+                }
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看官網",
+                  "uri": "https://www.lure.com.tw/beautyos/?utm_source=line&utm_medium=social&utm_campaign=oa_api_store"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "直接看價格",
+            "data": "v=2&act=prices&tab=home",
+            "displayText": "直接看價格"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "重來",
+            "data": "v=2&act=restart"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "回選單",
+            "data": "v=2&act=menu"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "type": "image",
+    "originalContentUrl": "https://PENDING-HOST/line-oa/01-lurechat.png",
+    "previewImageUrl": "https://PENDING-HOST/line-oa/01-lurechat-preview.png",
+    "_note": "素材包 03-客服產品圖 01–07，1080×1440。尚未放上 HTTPS 公開位置，URL 為待定。"
+  },
+  {
+    "type": "text",
+    "text": "想了解圖中的月費，請點「找真人」，正式價格由客服確認。",
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "申請試用",
+            "data": "v=2&act=apply&tab=home&plan=lurechat",
+            "displayText": "申請試用"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "重來",
+            "data": "v=2&act=restart"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "回選單",
+            "data": "v=2&act=menu"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]

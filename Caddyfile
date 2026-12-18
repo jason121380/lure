@@ -1,6 +1,7 @@
 # Railpack uses this file in place of its default Caddyfile. It is the default from
-# railwayapp/railpack core/providers/staticfile/Caddyfile.template, with two changes:
-# the root is this folder, and the notes for maintainers (*.md) and this file are not served.
+# railwayapp/railpack core/providers/staticfile/Caddyfile.template, with three changes:
+# the root is this folder, the notes for maintainers (*.md) and this file are not served, and
+# line-webhook/ (a separate Railway service) is hidden by file_server, so none of its files are served.
 {
 	admin off
 	persist_config off
@@ -45,6 +46,8 @@
 	# Handle static files
 	file_server {
 		hide .git
+		# line-webhook/ is a separate Railway service (rootDirectory line-webhook), not part of the site
+		hide line-webhook
 		hide .env*
 		hide Caddyfile
 	}

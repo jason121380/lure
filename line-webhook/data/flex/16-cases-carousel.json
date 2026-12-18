@@ -1,0 +1,502 @@
+[
+  {
+    "type": "text",
+    "text": "左右滑動看看不同服務的做法。找到感興趣的方向，點「需求評估」聊聊你的情況。"
+  },
+  {
+    "type": "flex",
+    "altText": "合作品牌案例",
+    "contents": {
+      "type": "carousel",
+      "contents": [
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/cases-garden.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "合作品牌 · 美髮沙龍",
+                "size": "xs",
+                "color": "#FF640E",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "HAIR GARDEN",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "讓客人先看作品和口碑，再透過廣告詢問服務。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看案例",
+                  "uri": "https://www.lure.com.tw/cases/garden/?utm_source=line&utm_medium=social&utm_campaign=oa_api_cases"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "需求評估",
+                  "data": "v=2&act=quote&tab=team&case=garden",
+                  "displayText": "需求評估"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/cases-sweeskin.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "合作品牌 · 美容 SPA",
+                "size": "xs",
+                "color": "#FF640E",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "SWEESKIN",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "淡季怎麼讓客人想到預約 SPA？",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看案例",
+                  "uri": "https://www.lure.com.tw/cases/sweeskin/?utm_source=line&utm_medium=social&utm_campaign=oa_api_cases"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "需求評估",
+                  "data": "v=2&act=quote&tab=team&case=sweeskin",
+                  "displayText": "需求評估"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/cases-egroom.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "合作品牌 · 美髮沙龍",
+                "size": "xs",
+                "color": "#FF640E",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "EG ROOM",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "從髮型作品開始聊。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看案例",
+                  "uri": "https://www.lure.com.tw/cases/egroom/?utm_source=line&utm_medium=social&utm_campaign=oa_api_cases"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "需求評估",
+                  "data": "v=2&act=quote&tab=team&case=egroom",
+                  "displayText": "需求評估"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/cases-museher.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "合作品牌 · 除毛與護膚",
+                "size": "xs",
+                "color": "#FF640E",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "MUSEHER",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "用短片介紹除毛與護膚。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看案例",
+                  "uri": "https://www.lure.com.tw/cases/museher/?utm_source=line&utm_medium=social&utm_campaign=oa_api_cases"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "需求評估",
+                  "data": "v=2&act=quote&tab=team&case=museher",
+                  "displayText": "需求評估"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/cases-scalp.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "合作品牌 · 頭皮護理",
+                "size": "xs",
+                "color": "#FF640E",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "多加頭皮",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "問完頭皮護理，下一步怎麼預約？",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看案例",
+                  "uri": "https://www.lure.com.tw/cases/scalp/?utm_source=line&utm_medium=social&utm_campaign=oa_api_cases"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "需求評估",
+                  "data": "v=2&act=quote&tab=team&case=scalp",
+                  "displayText": "需求評估"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "bubble",
+          "size": "kilo",
+          "hero": {
+            "type": "image",
+            "url": "https://www.lure.com.tw/assets/og/cases-eyelash.png",
+            "size": "full",
+            "aspectRatio": "1.91:1",
+            "aspectMode": "cover"
+          },
+          "body": {
+            "type": "box",
+            "layout": "vertical",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "18px",
+            "contents": [
+              {
+                "type": "text",
+                "text": "合作品牌 · 紋繡",
+                "size": "xs",
+                "color": "#FF640E",
+                "weight": "bold"
+              },
+              {
+                "type": "text",
+                "text": "愛漾美睫",
+                "weight": "bold",
+                "size": "lg",
+                "color": "#101010",
+                "wrap": true,
+                "margin": "sm"
+              },
+              {
+                "type": "text",
+                "text": "用作品和評價介紹紋繡風格。",
+                "size": "sm",
+                "color": "#626262",
+                "wrap": true,
+                "margin": "md"
+              }
+            ]
+          },
+          "footer": {
+            "type": "box",
+            "layout": "vertical",
+            "spacing": "sm",
+            "backgroundColor": "#FFFFFF",
+            "paddingAll": "14px",
+            "paddingTop": "4px",
+            "contents": [
+              {
+                "type": "button",
+                "style": "primary",
+                "height": "sm",
+                "action": {
+                  "type": "uri",
+                  "label": "看案例",
+                  "uri": "https://www.lure.com.tw/cases/eyelash/?utm_source=line&utm_medium=social&utm_campaign=oa_api_cases"
+                },
+                "color": "#101010"
+              },
+              {
+                "type": "button",
+                "style": "secondary",
+                "height": "sm",
+                "action": {
+                  "type": "postback",
+                  "label": "需求評估",
+                  "data": "v=2&act=quote&tab=team&case=eyelash",
+                  "displayText": "需求評估"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "quickReply": {
+      "items": [
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "上一步",
+            "data": "v=2&act=back"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "重來",
+            "data": "v=2&act=restart"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "回選單",
+            "data": "v=2&act=menu"
+          }
+        },
+        {
+          "type": "action",
+          "action": {
+            "type": "postback",
+            "label": "找真人",
+            "data": "v=2&act=human",
+            "displayText": "找真人"
+          }
+        }
+      ]
+    }
+  }
+]
