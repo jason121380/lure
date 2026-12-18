@@ -73,7 +73,7 @@ body .hero .eyebrow .product-category {
   .home #solutions .needs-cases{border:none;padding-bottom:0}
   .home .home-paths,.home .system-grid,#catalog .list,main .paths,.value-flow,.site-map nav{gap:var(--card-gap)}
   .store-roles .rows{display:grid;gap:12px}
-  main #catalog .list a,main nav.paths>a{padding:var(--card-pad);border:0}
+  main #catalog .list a,main nav.paths>a,main nav.paths>a:is(:first-child,:last-child){padding:var(--card-pad);border:0}
   main nav.paths{padding:0}
   .value-flow>div{background:var(--card-soft);border:0;border-radius:var(--card-radius)}
   .value-flow>div+div{background:var(--tint,var(--card-soft));border:none}
