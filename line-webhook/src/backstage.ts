@@ -43,6 +43,8 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
     if (!password) return new Response("Not found", { status: 404 });
     const url = new URL(req.url);
     const p = url.pathname.replace(/\/+$/, "") || "/backstage";
+    // 安裝成 App 用的 manifest：不用登入也要拿得到。
+    if (p === "/backstage/manifest.webmanifest") return new Response(JSON.stringify(MANIFEST), { headers: { "content-type": "application/manifest+json", "cache-control": "public, max-age=3600" } });
 
     if (p === "/backstage/login" && req.method === "POST") {
       const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
@@ -354,8 +356,25 @@ function settings(groups: Group[], model: string) {
   </section>`;
 }
 
+const ICON = "https://www.lure.com.tw/";
+/** 後台安裝成 App（PWA）：圖示和官網一樣用 lure.ai。 */
+const MANIFEST = {
+  name: "lure 後台", short_name: "lure 後台", id: "/backstage", start_url: "/backstage", scope: "/backstage", display: "standalone",
+  background_color: "#f7f7f7", theme_color: "#f7f7f7", lang: "zh-Hant",
+  icons: [
+    { src: ICON + "lure-192.png?v=lu5", sizes: "192x192", type: "image/png" },
+    { src: ICON + "lure-512.png?v=lu5", sizes: "512x512", type: "image/png", purpose: "any" },
+    { src: ICON + "lure-maskable-512.png?v=lu5", sizes: "512x512", type: "image/png", purpose: "maskable" },
+  ],
+};
+const HEAD_ICONS = `<meta name="theme-color" content="#f7f7f7"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="lure 後台"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="icon" href="${ICON}favicon.ico?v=lu5" sizes="16x16 32x32 48x48"><link rel="icon" href="${ICON}lure-32.png?v=lu5" type="image/png" sizes="32x32"><link rel="icon" href="${ICON}lure-favicon.svg?v=lu5" type="image/svg+xml" sizes="any">
+<link rel="apple-touch-icon" href="${ICON}lure-touch.png?v=lu5" sizes="180x180"><link rel="manifest" href="/backstage/manifest.webmanifest">
+<script>(()=>{if(!matchMedia("(display-mode: standalone)").matches&&navigator.standalone!==true)return;document.documentElement.classList.add("app");const v=document.querySelector("meta[name=viewport]");if(v)v.content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover";for(const t of["gesturestart","gesturechange"])document.addEventListener(t,e=>e.preventDefault(),{passive:false})})()</script>`;
+
 function doc(title: string, body: string) {
   return `<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex">
+${HEAD_ICONS}
 <title>${esc(title)}｜lure 後台</title><style>
 :root{--ink:#0d0d0d;--ink-hover:#303030;--muted:#5d5d5d;--gray:#6b6b6b;--faint:#a3a3a3;--page:#f7f7f7;--card:#fff;--line:#efefef;--line-strong:#e3e3e3;--fill:#f2f2f2;--soft:#f6f6f6;--active:#ececec;
   --orange:#ff6b2c;--orange-bg:#fff5f0;--orange-border:#ffe8d9;--ring:0 0 0 1px rgba(0,0,0,.035),0 1px 3px rgba(0,0,0,.03);--shadow-md:0 8px 32px rgba(0,0,0,.10)}
@@ -430,7 +449,11 @@ label input:not([type=checkbox]):not([type=radio]){font:inherit;display:block;wi
 
 
 
+html.app,html.app body{touch-action:pan-x pan-y;overscroll-behavior:none}
+a,button{-webkit-tap-highlight-color:transparent}
+.ibx-foot{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 @media(max-width:768px){
+  input,textarea,select{font-size:16px!important}
   .ibx{grid-template-columns:1fr;height:calc(100vh - 190px)}.ibx .ibx-chat{display:none}.ibx.picked .ibx-chat{display:flex}.ibx.picked .ibx-list{display:none}.ibx-head .back{display:inline}.mcol{max-width:85%}
   .side{transform:translateX(-100%);transition:transform .2s;width:260px;box-shadow:var(--shadow-md)}
   #drawer:checked~.side{transform:none}#drawer:checked~.scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:10}

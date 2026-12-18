@@ -42,7 +42,7 @@ Postgres 的 SSL 設定：
 - `GET /healthz`、`GET /`：回 `{"ok":true,"service":"lure-line-webhook","version":"2.0.0","db":"postgres"|"memory","dbOk":true}`。Postgres 模式會執行 `SELECT 1`。
 - `GET /assets/price-list.png`：回 `01-lurechat.png`。
 - `GET /assets/<7 張價目圖>`：也接受 `*-preview.png`，回同一張圖，每張都小於 1 MB。只允許白名單內的檔名。
-- `/backstage`：後台（`src/backstage.ts`）。用 `BACKSTAGE_PASSWORD` 登入。外觀照 luredash 的 design2。選單：潛在客戶（`/backstage`）、收件夾（分頁：LINE `/backstage/oa`、官網 AI `/backstage/lulu`，含常見問題、沒有正常回答的問題、完整對話）、官網流量（`/backstage/traffic`）、後台設定（`/backstage/settings`）。頁面路徑 `/` 顯示成「首頁」。
+- `/backstage`：後台（`src/backstage.ts`）。可以加到主畫面當 App（`/backstage/manifest.webmanifest`，不用登入；圖示用官網的 lure.ai 圖檔）。安裝後鎖定縮放，做法和官網一樣。用 `BACKSTAGE_PASSWORD` 登入。外觀照 luredash 的 design2。選單：潛在客戶（`/backstage`）、收件夾（分頁：LINE `/backstage/oa`、官網 AI `/backstage/lulu`，含常見問題、沒有正常回答的問題、完整對話）、官網流量（`/backstage/traffic`）、後台設定（`/backstage/settings`）。頁面路徑 `/` 顯示成「首頁」。
   - 看待處理和已處理的詢問（案件），標記已處理。
   - 新詢問通知：列出官方帳號加入的群組，勾選要推播的群組（可以多選）。官方帳號加入群組（join）或群組裡有人傳訊息時會記下群組，離開（leave）時移除。只加入群組不會收到通知，要在後台勾選。
   - Lulu 模型：選 Claude Haiku 5.5（預設）、Sonnet 5.5 或 Opus 5.5，存在 `oa_settings` 的 `lulu_model`。下一個問題就生效。

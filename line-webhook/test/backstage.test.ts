@@ -424,3 +424,23 @@ describe("群組回覆的額度提示", () => {
     expect(html).toContain("群組有 3 人，每則會用掉 3 則本月訊息額度。");
   });
 });
+
+describe("後台安裝成 App", () => {
+  // 後台可以加到主畫面，圖示和官網一樣是 lure.ai；manifest 不用登入也要拿得到，否則瀏覽器無法安裝。
+  test("manifest 不用登入，範圍是 /backstage，圖示是 lure.ai", async () => {
+    const c = setup();
+    const r = await c.backstage(new Request("http://x/backstage/manifest.webmanifest"));
+    expect(r.headers.get("content-type")).toContain("manifest+json");
+    const m = await r.json();
+    expect(m).toMatchObject({ start_url: "/backstage", scope: "/backstage", display: "standalone" });
+    expect(m.icons.some((i: any) => i.purpose === "maskable" && i.src.startsWith("https://www.lure.com.tw/lure-maskable-512.png"))).toBe(true);
+  });
+
+  test("每一頁都有 lure.ai 的 favicon、主畫面圖示和 manifest 連結", async () => {
+    const c = setup();
+    const page = await (await c.backstage(new Request("http://x/backstage"))).text();
+    expect(page).toContain('rel="apple-touch-icon" href="https://www.lure.com.tw/lure-touch.png');
+    expect(page).toContain('rel="icon" href="https://www.lure.com.tw/lure-favicon.svg');
+    expect(page).toContain('rel="manifest" href="/backstage/manifest.webmanifest"');
+  });
+});
