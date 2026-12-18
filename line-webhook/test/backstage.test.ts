@@ -145,7 +145,7 @@ describe("後台", () => {
     const c = setup();
     await c.join();
     const { cookie } = await login(c);
-    expect(await (await c.backstage(req("/backstage", { headers: { cookie } }))).text()).toContain("lure 業務群");
+    expect(await (await c.backstage(req("/backstage/settings", { headers: { cookie } }))).text()).toContain("lure 業務群");
     const body = new URLSearchParams([["notify", GROUP]]);
     await c.backstage(req("/backstage/groups", { method: "POST", body, headers: { "content-type": "application/x-www-form-urlencoded", cookie } }));
     await c.customer(AGENCY);
@@ -169,7 +169,7 @@ describe("後台", () => {
     expect(luluModel(await c.store.getSetting("lulu_model"))).toBe("claude-sonnet-5-5");
     await post("gpt-4", cookie);
     expect(await c.store.getSetting("lulu_model")).toBe("claude-sonnet-5-5");
-    expect(await (await c.backstage(req("/backstage", { headers: { cookie } }))).text()).toContain('value="claude-sonnet-5-5" checked');
+    expect(await (await c.backstage(req("/backstage/settings", { headers: { cookie } }))).text()).toContain('value="claude-sonnet-5-5" checked');
   });
 
   test("Lulu 沒設定模型、或設定值被改壞時，都用最便宜的 Haiku", () => {
