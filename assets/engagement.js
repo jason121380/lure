@@ -145,7 +145,7 @@
   window.addEventListener('pagehide', () => dismiss(false));
 
   // Ask Lulu: the LINE bot service answers with Claude from the site's lulu.txt. Nothing is stored in the browser.
-  const endpoint = 'https://line-webhook-production-2c27e2d7.up.railway.app/lulu';
+  const endpoint = 'https://lure-master.up.railway.app/lulu';
   const form = lulu.querySelector('.lulu-ask');
   const log = form.querySelector('.lulu-log');
   const field = form.querySelector('textarea');
