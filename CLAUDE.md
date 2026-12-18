@@ -10,8 +10,10 @@
 - repo 根目錄的每個檔案都會公開，只有 `Caddyfile` 擋掉的除外。`Caddyfile` 擋掉所有 `*.md` 和它自己。
   不要把機密或內部資料放進 repo。新增的內部文件要用 `.md` 格式。
 
-- **LINE 官方帳號 @622mpcjb 的 bot 不在 main**：在 `2027` 分支的 `line-webhook/`（Bun + Postgres，Railway 服務 `line-webhook`）。
-  改了價格或方案文字，也要檢查 bot 的 `data/copy.json`、`data/flex/*.json` 和 `assets/` 價目圖。bot 的 PR 要開到 `2027`，不要合併進 main（main 的檔案都會公開）。
+- **LINE 官方帳號 @622mpcjb 的 bot 在 main 的 `line-webhook/`**（Bun + Postgres，Railway 服務 `line-webhook`，Root Directory `/line-webhook`，分支 main）。
+  `Caddyfile` 擋掉 `line-webhook/`，官網不會提供這些檔案。bot 的 PR 也開到 main。
+  改了價格或方案文字，也要檢查 bot 的 `data/copy.json`、`data/flex/*.json` 和 `assets/` 價目圖。
+  改了 bot，就在 `line-webhook/` 執行 `bun test`。
 
 ## 一定要遵守的規則
 
@@ -22,7 +24,7 @@
    例如定價頁的方案說明，寫在 `scripts/pricing-page.cjs`。
    HTML 裡由產生器輸出的區塊，不要手動改，否則下次 sync 會被蓋掉。
 3. **改了頁面，就更新 sitemap 和 Lulu 知識檔**：`node scripts/sitemap.cjs && node scripts/lulu-knowledge.cjs`。
-   Lulu（官網右下角）用 `lulu.txt` 回答訪客。後端在 `2027` 分支的 `line-webhook/src/lulu.ts`（Claude Haiku，key 是 Railway 的 `ANTHROPIC_API_KEY`）。
+   Lulu（官網右下角）用 `lulu.txt` 回答訪客。後端在 `line-webhook/src/lulu.ts`（Claude Haiku，key 是 Railway 的 `ANTHROPIC_API_KEY`）。
 4. **commit 前，跑完所有檢查**：
 
 ```bash
