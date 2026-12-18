@@ -3,6 +3,7 @@
 import crypto from "node:crypto";
 import { createFetch, VERSION } from "./app";
 import { createHandler } from "./handler";
+import { createGsc } from "./gsc";
 import { createHits } from "./hits";
 import { lineClient } from "./line";
 import { createBackstage } from "./backstage";
@@ -54,7 +55,8 @@ export async function main() {
     },
   });
   if (!env.BACKSTAGE_PASSWORD) log("warn_missing_env", { backstage: false });
-  const backstage = createBackstage({ password: env.BACKSTAGE_PASSWORD, store, notifier });
+  const gsc = createGsc({ credentials: env.GSC_CREDENTIALS, site: env.GSC_SITE, log });
+  const backstage = createBackstage({ password: env.BACKSTAGE_PASSWORD, store, notifier, gsc });
   if (!env.ANTHROPIC_API_KEY) log("warn_missing_env", { anthropic: false });
   const luluModelNow = async () => luluModel(await store.getSetting("lulu_model"));
   const lulu = createLulu({

@@ -4,6 +4,7 @@
 import crypto from "node:crypto";
 import { LULU_MODELS, luluModel } from "./lulu";
 import { caseLabel, OA_CHAT, type Group } from "./notify";
+import type { GscResult, GscRow } from "./gsc";
 import type { CaseRow, Hit, LuluTurn, OaMessage, Store } from "./store";
 
 const COOKIE = "lure_bs";
@@ -21,7 +22,7 @@ const NAV = [
   { path: "/backstage/settings", label: "設定" },
 ];
 
-export function createBackstage(opts: { password?: string; store: Store; notifier: Notifier; now?: () => number }) {
+export function createBackstage(opts: { password?: string; store: Store; notifier: Notifier; now?: () => number; gsc?: () => Promise<GscResult> }) {
   const { password, store, notifier } = opts;
   const now = opts.now ?? (() => Date.now());
   const token = password ? crypto.createHmac("sha256", password).update("lure-backstage").digest("hex") : "";
@@ -91,7 +92,7 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       if (!turns.length) return new Response("Not found", { status: 404 });
       return html(shell(p, open, "官網 AI 對話", msg, luluConversation(turns)));
     }
-    if (p === "/backstage/traffic") return html(shell(p, open, "流量", msg, trafficPage(await store.listHits(new Date(now() - 30 * 86400_000).toISOString()), now())));
+    if (p === "/backstage/traffic") return html(shell(p, open, "流量", msg, trafficPage(await store.listHits(new Date(now() - 30 * 86400_000).toISOString()), now(), gscSection(opts.gsc ? await opts.gsc() : { ok: false, reason: "not_configured" }))));
     if (p === "/backstage/oa") return html(shell(p, open, "LINE 對話", msg, oaPage(await store.listOaMessages(5000), now())));
     const thread = /^\/backstage\/oa\/(f_[0-9a-f]{20}|C[0-9a-f]{32})$/.exec(p);
     if (thread) {
@@ -201,7 +202,7 @@ function rankTable(title: string, head: string, rows: [string, number, number][]
     ${rows.map(([k, v, p]) => `<tr><td>${esc(k)}</td><td>${v}</td><td>${p}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">還沒有資料。</p>`}</section>`;
 }
 
-function trafficPage(hs: Hit[], now: number) {
+function trafficPage(hs: Hit[], now: number, gsc = "") {
   const today = dayOf(now);
   const week = hs.filter((h) => now - Date.parse(h.created_at) < 7 * 86400_000);
   const days: [string, number][] = [];
@@ -221,7 +222,29 @@ function trafficPage(hs: Hit[], now: number) {
   ${rankTable("來源（最近 30 天）", "來源", rank(hs, source), "有 UTM 的用 utm_source，沒有的用來源網站，都沒有的算「直接進站」。")}
   ${rankTable("廣告活動（最近 30 天）", "utm_campaign", rank(hs, (h) => h.utm_campaign))}
   ${rankTable("裝置（最近 30 天）", "裝置", rank(hs, (h) => DEVICE[h.device] ?? h.device))}
+  ${gsc}
   <p class="note">訪客＝同一個瀏覽器（存在訪客的瀏覽器，清除資料或換裝置會算成新訪客）。不記錄 IP。機器人不計。</p>`;
+}
+
+function gscTable(head: string, rows: GscRow[], label: (k: string) => string = (k) => k) {
+  if (!rows.length) return `<p class="muted">這段期間沒有資料。</p>`;
+  return `<div class="table"><table><thead><tr><th>${head}</th><th>點擊</th><th>曝光</th><th>點擊率</th><th>平均排名</th></tr></thead><tbody>
+    ${rows.map((r) => `<tr><td>${esc(label(r.key))}</td><td>${r.clicks}</td><td>${r.impressions}</td><td>${(r.ctr * 100).toFixed(1)}%</td><td>${r.position.toFixed(1)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+function gscSection(g: GscResult) {
+  if (!g.ok && g.reason === "not_configured") return `<section class="card"><h2>Google 搜尋關鍵字</h2>
+    <p class="msg warn">還沒接上 Google Search Console。</p>
+    <ol class="steps"><li>在 Google Cloud Console 開一個專案，啟用「Google Search Console API」。</li>
+    <li>建立服務帳號，新增 JSON 金鑰並下載。</li>
+    <li>到 Search Console 的「設定 → 使用者和權限」，把服務帳號的 email 加成使用者（「受限」權限就夠）。</li>
+    <li>在 Railway 的 backstage 服務新增變數 <code>GSC_CREDENTIALS</code>，值是整個 JSON 檔的內容。資源不是網域資源的話，再加 <code>GSC_SITE</code>（例如 <code>https://www.lure.com.tw/</code>）。</li></ol></section>`;
+  if (!g.ok) return `<section class="card"><h2>Google 搜尋關鍵字</h2><p class="msg err">讀不到 Search Console 的資料：${esc(g.detail ?? "")}。請確認服務帳號已加進 Search Console，而且 API 已啟用。5 分鐘後會再試一次。</p></section>`;
+  const d = g.data;
+  const path = (u: string) => { try { return new URL(u).pathname; } catch { return u; } };
+  return `<section class="card"><h2>Google 搜尋關鍵字（${esc(d.start.slice(5).replace("-", "/"))}–${esc(d.end.slice(5).replace("-", "/"))}）</h2>
+    <p class="muted">來自 Google Search Console（${esc(d.site)}）。資料大約晚 2 天，每小時更新一次。</p>${gscTable("關鍵字", d.queries)}</section>
+  <section class="card"><h2>從 Google 搜尋進來的頁面</h2>${gscTable("頁面", d.pages, path)}</section>`;
 }
 
 function oaPage(ms: OaMessage[], now: number) {
@@ -295,7 +318,7 @@ a{color:#2563eb;text-decoration:none}a:hover{color:#1d4ed8}
 .page-title{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:0}
 .card{background:var(--card);border-radius:20px;box-shadow:var(--ring);padding:20px 22px;margin-bottom:16px}
 h2{font-size:15px;font-weight:700;margin:0 0 10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.bars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:12px}.bar{flex:1;height:100%;display:flex;align-items:flex-end}.bar i{display:block;width:100%;min-height:2px;background:#0d0d0d;border-radius:4px 4px 0 0}.bars-axis{display:flex;justify-content:space-between;font-size:12px;color:#8a8a8a;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.bars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:12px}.bar{flex:1;height:100%;display:flex;align-items:flex-end}.bar i{display:block;width:100%;min-height:2px;background:#0d0d0d;border-radius:4px 4px 0 0}.steps{margin:8px 0 0;padding-left:20px;line-height:1.9;font-size:13px}code{font:12px ui-monospace,Menlo,monospace;background:#f2f2f2;padding:1px 5px;border-radius:6px}.bars-axis{display:flex;justify-content:space-between;font-size:12px;color:#8a8a8a;margin-top:6px}
 .stat{margin:0;display:flex;flex-direction:column;gap:4px}.stat span{color:var(--gray);font-size:12px}.stat b{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .btn{font:600 13px/1 inherit;padding:9px 16px;border-radius:9999px;border:0;background:var(--fill);color:var(--ink);cursor:pointer;transition:transform .1s}
 .btn:active{transform:scale(.97)}.btn.sm{font-size:12px;padding:7px 12px}
