@@ -10,7 +10,7 @@ lure.ai 的公開官網，網址是 https://lure.com.tw 。
 | 類型 | 純靜態網站（multi-page） |
 | 語言 | HTML、CSS、原生 JavaScript。沒有框架，沒有 bundler |
 | 工具腳本 | Node.js（`scripts/*.cjs`）。不需要安裝任何套件 |
-| 部署 | Railway，部署 main 分支。repo 裡沒有 Railway 設定檔，Railway 自動偵測為靜態網站 |
+| 部署 | Railway，部署 main 分支。Railpack 偵測為靜態網站，用 Caddy 提供檔案。伺服器設定在根目錄的 `Caddyfile` |
 | 網域 | `CNAME` = `lure.com.tw` |
 | 字型 | 字型檔放在 repo 裡（`assets/type/`）：DM Sans、Noto Sans CJK TC，字重 400 和 700 |
 

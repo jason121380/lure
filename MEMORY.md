@@ -7,7 +7,10 @@
 - **2026-12-18**：移除 lurebot Solo 方案「3 個 LINE 群組」的「暫定」字樣。
   - 做法：刪除 `assets/subscriptions.js` 裡的 `provisional = true`。
   - 定價頁的說明改成「開通前請確認可用群組和自動回覆範圍。」（寫在 `scripts/pricing-page.cjs`）
-- **2026-12-18**：確認網站部署在 Railway，不是 GitHub Pages。
+- **2026-12-18**：確認網站部署在 Railway，不是 GitHub Pages。Railpack 用 Caddy 提供檔案（線上 header 和 Railpack 的預設 Caddyfile 相同）。
+- **2026-12-18**：加入根目錄的 `Caddyfile`。內容是 Railpack 的預設設定，再加上一條規則：`*.md` 和 `Caddyfile` 回傳 404。
+  原因：Railway 會公開 repo 裡的所有檔案（例如 `/scripts/site.test.cjs` 回傳 200）。
+  `scripts/` 和 `CNAME` 仍然公開。
 - 免費健檢的結果用 LINE 傳出。LINE 訊息會帶上來源代碼（頁面和按鈕），用來追蹤詢問的來源。
 - 首頁的區塊名稱是「合作客戶」。Lulu 按鈕是圓形的。
 
