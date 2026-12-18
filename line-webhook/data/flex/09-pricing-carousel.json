@@ -47,7 +47,7 @@
               },
               {
                 "type": "text",
-                "text": "Solo 測試月費 NT$1,490／月",
+                "text": "Solo 月費 NT$1,490／月",
                 "size": "md",
                 "weight": "bold",
                 "color": "#101010",
@@ -159,7 +159,7 @@
               },
               {
                 "type": "text",
-                "text": "Solo 測試月費 NT$1,490／月",
+                "text": "Solo 月費 NT$1,490／月",
                 "size": "md",
                 "weight": "bold",
                 "color": "#101010",
@@ -177,7 +177,7 @@
               },
               {
                 "type": "text",
-                "text": "適用 3 個 LINE 群組（暫定）。在原有的私人群組整理訊息、回覆常見問題並追蹤待辦。",
+                "text": "適用 3 個 LINE 群組。在原有的私人群組整理訊息、回覆常見問題並追蹤待辦。",
                 "size": "sm",
                 "color": "#626262",
                 "wrap": true,
@@ -271,7 +271,7 @@
               },
               {
                 "type": "text",
-                "text": "Solo 測試月費 NT$1,990／月",
+                "text": "Solo 月費 NT$1,990／月",
                 "size": "md",
                 "weight": "bold",
                 "color": "#101010",
@@ -383,7 +383,7 @@
               },
               {
                 "type": "text",
-                "text": "Solo 測試月費 NT$1,990／月",
+                "text": "Solo 月費 NT$1,990／月",
                 "size": "md",
                 "weight": "bold",
                 "color": "#101010",
@@ -701,7 +701,7 @@
               },
               {
                 "type": "text",
-                "text": "測試月費 NT$2,990／月",
+                "text": "月費 NT$2,990／月",
                 "size": "md",
                 "weight": "bold",
                 "color": "#101010",
@@ -813,7 +813,7 @@
               },
               {
                 "type": "text",
-                "text": "測試月費 NT$3,290／月",
+                "text": "月費 NT$3,290／月",
                 "size": "md",
                 "weight": "bold",
                 "color": "#101010",
