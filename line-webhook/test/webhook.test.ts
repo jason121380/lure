@@ -169,7 +169,9 @@ describe("畫面與文案", () => {
       expect(m[0].contents.body.contents.some((x: any) => x.text === COPY.tools[k].name)).toBe(true);
     }
     expect(textOf(S.feature("booking"))).toContain("每位設計師");
-    expect(textOf(S.feature("bot"))).toContain("3 個 LINE 群組（暫定）");
+    // The Solo group limit is confirmed: customers must not see it called provisional.
+    expect(textOf(S.feature("bot"))).toContain("3 個 LINE 群組");
+    expect(textOf(S.feature("bot"))).not.toContain("暫定");
     const map: Record<string, string> = { lurechat: "01-lurechat.png", lurebot: "02-lurebot.png", lurebiz: "03-lurebiz.png", luredash: "04-luredash.png", "meimate-mobile": "05-meimate-designer.png", "meimate-customer": "06-meimate-customer.png", "meimate-store": "07-meimate-store.png" };
     for (const [plan, file] of Object.entries(map)) expect(S.priceImage(plan)[0].originalContentUrl).toBe(BASE + "/assets/" + file);
     expect(S.priceImage("designer-pro")[0].originalContentUrl).toBe(BASE + "/assets/01-lurechat.png");
