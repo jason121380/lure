@@ -212,3 +212,9 @@ test('the sitemap script dates a page by the day its change was written, or toda
     fs.rmSync(repo, {recursive: true, force: true});
   }
 });
+
+test('Lulu answers from what the site says today: lulu.txt matches every page and the price catalog', () => {
+  const build = require('./lulu-knowledge.cjs');
+  assert.equal(read('lulu.txt'), build(), 'lulu.txt is stale: run node scripts/lulu-knowledge.cjs');
+  for (const price of ['NT$1,490', 'NT$2,990', 'NT$680']) assert.ok(read('lulu.txt').includes(price), `lulu.txt does not know ${price}`);
+});

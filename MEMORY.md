@@ -4,6 +4,11 @@
 
 ## 決策紀錄
 
+- **2026-12-18**：Lulu 可以直接對話。訪客在 Lulu 面板輸入問題，`line-webhook` 的 `POST /lulu` 用 Claude Haiku（`claude-haiku-5-5`）回答。
+  知識來源是 `lulu.txt`（`scripts/lulu-knowledge.cjs` 從全站頁面和價格 catalog 產生），後端每小時重讀一次。
+  只接受 lure.com.tw 來的請求；每個 IP 每 10 分鐘 20 次，全站每天 3000 次。不記錄問題和回答內容。
+- **2026-12-18**：每頁主標的重點詞加上螢光橘底線（`<mark class="key">`，規則在 STYLE.md）。
+- **2026-12-18**：AI 頁「其他工具」的 4 張卡片（lurevid、luremusic、luresign、lureline）拿掉連結。
 - **2026-12-18**：定價頁和首頁新增「代理商方案」，按鈕是「洽詢真人客服」（LINE 草稿：「您好，我想了解代理商方案，請真人客服與我聯繫。」）。
   定價頁：第 5 個身分按鈕「我是代理商」、`#agency` 區塊（產生器在 `scripts/pricing-page.cjs`）。首頁：`#contact` 裡的 `.agency-cta`。
   方案內容、價格和合作條件還沒有提供，所以頁面上沒有寫。
