@@ -238,15 +238,14 @@ describe("LINE 對話紀錄", () => {
     expect(c.store.oa.length).toBe(0);
   });
 
-  test("群組訊息另外列在「官方帳號加入的群組」，不算進顧客", async () => {
+  test("群組訊息也列在收件夾，標成「群組」", async () => {
     const c = setup();
     await c.join();
     await c.group("大家好");
     expect(c.store.oa.map((m) => [m.friend_code, m.text])).toEqual([[GROUP, "大家好"]]);
     const headers = await cookie(c);
     const list = await (await c.backstage(req("/backstage/oa", { headers }))).text();
-    expect(list).toContain("官方帳號加入的群組");
-    expect(list).toMatch(/所有顧客<\/span><b>0</);
+    expect(list).toContain("群組</span>");
     expect(await (await c.backstage(req("/backstage/oa/" + GROUP, { headers }))).text()).toContain("大家好");
   });
 });
