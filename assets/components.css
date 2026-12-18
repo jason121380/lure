@@ -301,6 +301,7 @@ body[data-product] :focus-visible,body[data-product] #consult-message:focus{outl
 /* Orange on the home page and general pages; a product page uses its own theme color. */
 h1 mark.key{--key:#ff8a1fcc}
 body:is([data-product="lurechat"],[data-product="lurebot"],[data-product="lurebiz"],[data-product="luredash"],[data-product="meimate-store"],[data-product="meimate-b"],[data-product="meimate-c"]) h1 mark.key{--key:color-mix(in srgb,var(--accent) 60%,white)}
+body[data-theme="meimate"] h1 mark.key{--key:color-mix(in srgb,#ff6b75 60%,white)}
 h1 mark.key{color:inherit;background:linear-gradient(var(--key),var(--key)) 0 88%/100% .3em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em;animation:key-draw .7s var(--ease-out) .45s backwards}
 @keyframes key-draw{from{background-size:0 .3em}}
 @media(prefers-reduced-motion:reduce){h1 mark.key{animation:none}}
