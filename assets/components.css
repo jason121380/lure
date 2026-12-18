@@ -297,3 +297,7 @@ body[data-product] :focus-visible,body[data-product] #consult-message:focus{outl
   html{touch-action:pan-x pan-y}
 }
 :root.app{touch-action:pan-x pan-y}
+/* Key phrase in the page heading: a fluorescent orange stroke drawn under the words. */
+h1 mark.key{color:inherit;background:linear-gradient(#ff8a1fcc,#ff8a1fcc) 0 88%/100% .3em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em;animation:key-draw .7s var(--ease-out) .45s backwards}
+@keyframes key-draw{from{background-size:0 .3em}}
+@media(prefers-reduced-motion:reduce){h1 mark.key{animation:none}}
