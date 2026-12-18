@@ -93,7 +93,7 @@ const feature = {
 function comparison(P,p) {
   const dash=p.name==='luredash';
   const note = {
-    lurebot:'Solo 的群組數暫定，開通前請確認可用群組和自動回覆範圍。',
+    lurebot:'開通前請確認可用群組和自動回覆範圍。',
     luredash:'Solo 限個人使用，團隊功能、AI 分析額度與自動報告受限。Enterprise 不限廣告帳戶數，依導入需求報價。',
     lurechat:'依 Facebook 粉專數計費，個人設計師可從 Solo 開始。',
     lurebiz:'依 Google 商家數計費。連鎖總部可洽詢多店管理與導入。'
