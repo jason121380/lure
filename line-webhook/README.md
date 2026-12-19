@@ -39,11 +39,14 @@ Postgres 的 SSL 設定：
 
 ## 路由
 
-- `GET /healthz`、`GET /`：回 `{"ok":true,"service":"lure-line-webhook","version":"2.0.0","db":"postgres"|"memory","dbOk":true}`。Postgres 模式會執行 `SELECT 1`。
+- `GET /healthz`、`GET /`：回 `{"ok":true,"service":"lure-line-webhook","version":"2.1.0","db":"postgres"|"memory","dbOk":true}`。Postgres 模式會執行 `SELECT 1`。
 - `GET /assets/price-list.png`：回 `01-lurechat.png`。
 - `GET /assets/<7 張價目圖>`：也接受 `*-preview.png`，回同一張圖，每張都小於 1 MB。只允許白名單內的檔名。
-- `/backstage`：後台（`src/backstage.ts`）。可以加到主畫面當 App（`/backstage/manifest.webmanifest`，不用登入；圖示用官網的 lure.ai 圖檔）。安裝後鎖定縮放，做法和官網一樣。用 `BACKSTAGE_PASSWORD` 登入。外觀照 luredash 的 design2。選單：潛在客戶（`/backstage`）、收件夾（分頁：LINE `/backstage/oa`、官網 AI `/backstage/lulu`，含常見問題、沒有正常回答的問題、完整對話）、官網流量（`/backstage/traffic`）、後台設定（`/backstage/settings`）。頁面路徑 `/` 顯示成「首頁」。
-  - 看待處理和已處理的詢問（案件），標記已處理。
+- `/backstage`：後台（`src/backstage.ts`）。可以加到主畫面當 App（`/backstage/manifest.webmanifest`，不用登入；圖示用官網的 lure.ai 圖檔）。安裝後鎖定縮放，做法和官網一樣。用 `BACKSTAGE_PASSWORD` 登入。外觀照 luredash 的 design2。選單包含營運總覽（`/backstage/overview`）、成交追蹤（`/backstage/sales`）、潛在客戶（`/backstage`）、收件夾（分頁：LINE `/backstage/oa`、官網 AI `/backstage/lulu`，含常見問題、沒有正常回答的問題、完整對話）、官網流量（`/backstage/traffic`）、後台設定（`/backstage/settings`）。頁面路徑 `/` 顯示成「首頁」。
+  - 待跟進的對話合併 LINE 個人來訊和官網提問。開著後台時每 10 秒檢查一次新訊息，已指定的對話可自動更新。回覆或「已看過」只會清除當時看見的訊息，顧客再留言就會重新排入。LINE 指定服務案件另行結案。
+  - 在任一個人對話展開「商機追蹤」，設定負責人、下次追蹤時間、報價或未成交原因。選「已收款」須填實收新台幣整數，收款時間採台北時區，空白時首次登記用當下時間。每段對話維護一筆商機。請填不含個資的收款編號，避免跨管道重複登記同一筆款項。資料為人工登記，未介接金流、退款或發票系統。
+  - 營運總覽可對照近 7、30、90 天與前期相同時段，依來源、UTM、入口頁或裝置查看詢問和登記收款。一次造訪以第一頁的來源計算，閒置 30 分鐘、從外部或新活動重新進站會開新造訪。點擊按鈕只代表操作。收到個人來訊或官網問題後才計入詢問，每個期間同一對話只算一次，包含舊客回訊。已收款對話使用收款前 90 天內最早可連結的詢問歸因，無法連結的款項獨立顯示。無法還原上線前的事件或區分以往以一般文字儲存的選單按鈕。
+  - 官網使用隨機識別碼記錄操作，頁面與互動最多各讀取最新 20 萬筆，達到上限會在總覽註明。LINE 草稿中的諮詢編號可移除，7 天內只在收到已通過 LINE 驗簽的個人訊息時連結一次。沒有編號不影響收件。瀏覽器啟用 DNT 或 GPC 時不串接新造訪。
   - 新詢問通知：列出官方帳號加入的群組，勾選要推播的群組（可以多選）。官方帳號加入群組（join）或群組裡有人傳訊息時會記下群組，離開（leave）時移除。只加入群組不會收到通知，要在後台勾選。
   - Lulu 模型：選 Claude Haiku 5.5（預設）、Sonnet 5.5 或 Opus 5.5，存在 `oa_settings` 的 `lulu_model`。下一個問題就生效。
 - 新詢問通知（`src/notify.ts`）：案件建立時，推播到後台勾選的群組：編號、類型、顧客的 LINE 名稱、官網來源代碼、時間。推播會用掉官方帳號的每月訊息額度。
@@ -54,6 +57,7 @@ Postgres 的 SSL 設定：
   - 用 `claude-haiku-5-5` 只根據 `lulu.txt` 回答。知識檔每小時重讀，讀不到時沿用上一份。
   - 每個 IP 每 10 分鐘 20 次，全站每天 3000 次（記憶體計數）。
   - 出錯、拒答或超過次數時，回答改成真人客服連結。日誌只記結果和 token 用量，不記問題、回答或 IP。
+- `POST /lulu/replies` 只提供持有原分頁密鑰的訪客查閱顧問回覆，沒有查詢顧客問題或內部備註的功能。密鑰只放在原分頁的 sessionStorage，伺服器用雜湊識別對話。訪客關閉分頁後無法保證收到，舊版對話僅供查看。真人每次回覆後 30 分鐘內不再交給 AI 自動回答。
 - `POST /webhook`、`POST /`：
   - 驗簽失敗回 401。
   - 只處理一對一聊天。
@@ -79,10 +83,11 @@ Postgres 的 SSL 設定：
 
 - 狀態表、案件表與日誌都不存原始 `userId`，只用 friend_code。
 - 案件表存顧客的 LINE 顯示名稱（`display_name`），讓業務在後台和通知裡認得是誰。只有登入後台的人和通知群組看得到。
-- Lulu 對話紀錄（`oa_lulu`）：存每一問一答、頁面、結果、模型，和瀏覽器產生的隨機對話 id。不存 IP、姓名或 cookie。**永久保留，對話框不顯示提示**（2026-12-18 使用者決定）。訪客可能在對話裡輸入個資；要降低風險，可以在官網隱私權政策加一句說明。
+- Lulu 對話紀錄（`oa_lulu`）：存每一問一答、頁面、結果、模型，和瀏覽器產生的隨機對話 id。不存 IP、姓名或 cookie。**永久保留，對話框不顯示提示**（2026-12-18 使用者決定）。官網隱私權政策載明諮詢資料的用途。
 - 重複送出：顧客對還沒處理的同一件事再送一次（例如「找真人」），距離上次（建立或上次重複）不到 30 分鐘就擋下：不建新詢問、不通知，只在原詢問記 `pinged_at`、`pings`，後台顯示「重複送出 N 次」。超過 30 分鐘當成新的一次詢問，照常建立並通知群組。
 - LINE 對話紀錄（`oa_messages`）：存顧客傳給官方帳號的訊息和自動回覆的文字（Flex 只存 altText），以 friend_code 識別，加上 LINE 顯示名稱。不存 userId。**永久保留**。後台頁面：`/backstage/oa`。真人在 LINE OA Manager 回的訊息不會經過 webhook，所以不在紀錄裡（LINE 的限制，Messaging API 也沒有讀取 OA Manager 聊天紀錄的方法）。要留下完整對話，業務改從後台收件夾的回覆框回覆：用推播（push）送出，**每則算進官方帳號本月的訊息則數；推播到群組時，則數＝群組人數**（新詢問通知推到員工群組也一樣），回覆框下方顯示本月已用／上限（LINE quota API）。送出的訊息記成「［真人］…」。推播要用 userId，所以 `oa_contacts` 存 friend_code 對應的 userId（只有這張表存 userId）；回覆框上線前的顧客，要再傳一次訊息才能從後台回覆。顧客按的按鈕，記成顧客在 LINE 上看到的字（`src/buttons.ts`：從 `data/flex/*.json` 和 bot 送出的訊息學 data 對應的字；圖文選單用 act 對照表）。有 displayText 的按鈕照原文記，其他的前面加［按鈕］。官方帳號加入的群組，文字訊息也存在 `oa_messages`（friend_code 欄放群組 id，名稱是群組名稱，文字前加發言人），列在同一頁的「官方帳號加入的群組」。
 - 官網流量（`oa_hits`）：官網 `assets/components.js` 每次換頁用 sendBeacon 送到 `POST /hit`：頁面、來源網站（只存主機名稱）、UTM、裝置（由 User-Agent 判斷，不存 User-Agent），和存在訪客 localStorage 的隨機 id。不存 IP，不收機器人，只收 www.lure.com.tw／lure.com.tw 送來的。**永久保留**。後台頁面：`/backstage/traffic`。404 頁和 `directory/` 沒有載入 components.js，不計。
+- 互動事件存於 `oa_activity`，瀏覽紀錄的造訪識別碼為 `oa_hits.session`。顧問回覆、團隊看過的位置和商機分別存於 `oa_lulu_replies`、`oa_intake_ack`、`oa_sales_deals`。應用程式啟動時建立所需資料表與索引。付款與確認收件的事件不接受前台自行上報。
 - 流量頁依來源主機估計最近 30 天的自然搜尋入口。只統計有外部來源、未帶 UTM 來源、媒介和活動標記的瀏覽。未帶標記的廣告可能被算進來。這裡顯示的是網頁瀏覽次數與訪客數，不能推算 LINE 詢問或成交件數。
 - Google 搜尋關鍵字（`src/gsc.ts`）使用服務帳號唯讀權限 `webmasters.readonly`。在 Railway 後台服務設定 `GSC_CREDENTIALS` 為服務帳號 JSON，並在 Search Console 授權該帳號存取資源。`GSC_SITE` 預設為 `sc-domain:lure.com.tw`。所有報表只統計授權範圍內的 `www.lure.com.tw` 和 `lure.com.tw`，排除客戶頁和其他子網域。成功結果快取 1 小時，失敗時快取 5 分鐘。資料不寫入資料庫。
 - 搜尋報表顯示近 28 天的前 50 個關鍵字和前 50 個頁面，另向 Google 查詢最多 2,000 組搜尋字詞和對應頁面。依字面排除品牌詞後，列出平均排名第 4 至 20 名中曝光最多的 20 組，方便檢查搜尋意圖和頁面內容。Google 依點擊次數回傳部分資料，可能省略少見字詞。明細查詢暫時失敗時仍保留原本的兩份報表。

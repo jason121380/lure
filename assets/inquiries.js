@@ -69,11 +69,27 @@ function inquire(type,initial=[],origin=document.activeElement){
   const hint=document.createElement('p');
   hint.textContent=cfg.hint || {systems:'選擇想了解的系統，可複選。',tools:'選擇想了解的工具，可複選。',marketing:'需要哪些服務？可複選。',ads:'想在哪個平台投放？可複選。',web:'想製作或調整哪些項目？可複選。',social:'想比較哪些方案？可複選。',content:'想把哪些工作交給我們？可複選。',designer:'想先改善哪些項目？可複選。'}[type];
   slots.append(hint);
+  // This dialog uses a read-only preview. Let the visitor remove the reference here too.
+  const ticket=window.lureLine?.openDraft?.({source,product:type}) || '';
+  const include=document.createElement('input');
+  if(ticket){
+    include.type='checkbox';
+    include.checked=true;
+    const label=document.createElement('label');
+    label.append(include,'附上諮詢編號');
+    slots.append(label);
+    include.onchange=refresh;
+    // Keep the reference out of page links that other analytics scripts may read.
+    launch.onclick=event=>{
+      event.preventDefault();
+      window.open(window.lureLine.prefill($('#brief').textContent),'_blank','noopener,noreferrer');
+    };
+  }else launch.onclick=null;
   function refresh(){
-    $('#brief').textContent=compose([...selected]);
+    $('#brief').textContent=compose([...selected])+(include.checked?ticket:'');
     $('#status').textContent=window.lureLine ? '開啟 LINE 後確認訊息再送出' : '複製訊息後，請開啟 LINE 貼上並送出。';
     if (!window.lureLine) return;
-    launch.href=window.lureLine.prefill($('#brief').textContent);
+    launch.href=ticket?window.lureLine.fallback:window.lureLine.prefill($('#brief').textContent);
     const tools=['tools','otherTools','systems'].includes(type);
     const labels=[...selected].map(item => item === rates.meimate.store.name ? 'meimate-store' : systemPages[item] || item).join('+');
     const meta={

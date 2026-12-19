@@ -93,7 +93,16 @@
     link.dataset.source = ctx.source;
     link.rel = 'noopener noreferrer';
   }
-  window.lureLine = {fallback, prefill, labelLink, reference};
+  // The random reference joins a draft to a message only if the visitor chooses to send it.
+  // No draft text goes to analytics. A blocked beacon leaves the draft unchanged.
+  function openDraft({product, plan, source}) {
+    if (!window.lureJourney) return '';
+    const bytes = crypto.getRandomValues(new Uint8Array(12));
+    const ticket = Array.from(bytes, byte => byte.toString(16).padStart(2,'0')).join('');
+    return window.lureJourney.track('draft_open', {product, plan, source, ticket})
+      ? '\n' + 'Inquiry ID: ' + ticket : '';
+  }
+  window.lureLine = {fallback, prefill, labelLink, reference, openDraft};
   const dialog = document.createElement('dialog');
   if (typeof dialog.showModal !== 'function') {
     document.addEventListener('click', event => {
@@ -142,14 +151,14 @@
     {product:'meimate-store', plan:'meimate-store', ...meimate.store}
   ];
   offerChoices.forEach(p => choose.add(new Option(p.name + ' · ' + money(p.monthly) + '/month', p.product === 'bundle' ? p.plan : p.product)));
-  let opener, ctx;
+  let opener, ctx, ticket = '';
 
   function refresh() {
     const empty = !message.value.trim();
     copy.disabled = empty;
     copy.textContent = 'Copy message';
     // Edited text, cost estimates and audit numbers stay out of outbound link measurement.
-    launch.href = empty || opener?.matches('#budget-inquiry,#audit-inquiry') || message.value !== message.defaultValue
+    launch.href = empty || ticket || opener?.matches('#budget-inquiry,#audit-inquiry') || message.value !== message.defaultValue
       ? fallback : prefill(message.value);
     status.textContent = '';
   }
@@ -159,7 +168,7 @@
     find('#consult-guide').textContent = ctx.trial && ctx.product === 'lurebiz'
       ? 'An admin activates accounts by hand. Check the message in LINE before you send it.' : 'Check the message in LINE before you send it.';
     dialog.querySelectorAll('a').forEach(link => labelLink(link,ctx));
-    message.value = message.defaultValue = draft(opener,ctx) + reference(ctx.source);
+    message.value = message.defaultValue = draft(opener,ctx) + reference(ctx.source) + ticket;
     refresh();
     fit();
   }
@@ -179,7 +188,11 @@
     }}));
     render();
   };
-  message.addEventListener('input', refresh);
+  message.addEventListener('input', () => {
+    // Do not reinsert a reference the visitor removed when they change plans.
+    if (ticket && !message.value.includes(ticket)) ticket = '';
+    refresh();
+  });
   launch.addEventListener('click', event => {
     if (launch.href !== fallback || !message.value.trim()) return;
     // Only the intentional LINE handoff receives the user's edited message.
@@ -211,6 +224,7 @@
     event.preventDefault();
     opener = link;
     ctx = context(link);
+    ticket = openDraft(ctx);
     const generic = ctx.trial && !ctx.plan && !link.dataset.message && !systems[ctx.product];
     find('.consult-choice').hidden = !generic;
     if (generic) ctx.product = choose.value = '';
@@ -230,6 +244,7 @@
     if (dialog.open) return;
     message.value = message.defaultValue = '';
     launch.href = fallback;
+    ticket = '';
     const restore = opener?.closest('.lulu-widget') ? document.getElementById('lulu-launcher') : opener;
     restore?.focus({preventScroll:true});
     document.dispatchEvent(new Event('lure:dialog'));

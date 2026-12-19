@@ -70,11 +70,27 @@ function inquire(type,initial=[],origin=document.activeElement){
   const hint=document.createElement('p');
   hint.textContent=cfg.hint || {systems:'Choose the systems you\'re interested in. You can pick more than one.',tools:'Choose the tools you\'re interested in. You can pick more than one.',marketing:'Which services do you need? You can pick more than one.',ads:'Where do you want to advertise? You can pick more than one.',web:'What do you want to build or update? You can pick more than one.',social:'Which plans do you want to compare? You can pick more than one.',content:'What would you like us to handle? You can pick more than one.',designer:'What do you want to improve first? You can pick more than one.'}[type];
   slots.append(hint);
+  // This dialog uses a read-only preview. Let the visitor remove the reference here too.
+  const ticket=window.lureLine?.openDraft?.({source,product:type}) || '';
+  const include=document.createElement('input');
+  if(ticket){
+    include.type='checkbox';
+    include.checked=true;
+    const label=document.createElement('label');
+    label.append(include,'Include inquiry ID');
+    slots.append(label);
+    include.onchange=refresh;
+    // Keep the reference out of page links that other analytics scripts may read.
+    launch.onclick=event=>{
+      event.preventDefault();
+      window.open(window.lureLine.prefill($('#brief').textContent),'_blank','noopener,noreferrer');
+    };
+  }else launch.onclick=null;
   function refresh(){
-    $('#brief').textContent=compose([...selected]);
+    $('#brief').textContent=compose([...selected])+(include.checked?ticket:'');
     $('#status').textContent=window.lureLine ? 'Check the message in LINE before you send it.' : 'Copy the message, then open LINE, paste it, and send.';
     if (!window.lureLine) return;
-    launch.href=window.lureLine.prefill($('#brief').textContent);
+    launch.href=ticket?window.lureLine.fallback:window.lureLine.prefill($('#brief').textContent);
     const tools=['tools','otherTools','systems'].includes(type);
     const labels=[...selected].map(item => item === rates.meimate.store.name ? 'meimate-store' : systemPages[item] || item).join('+');
     const meta={

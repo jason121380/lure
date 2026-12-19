@@ -3,6 +3,9 @@
 // 日誌只記結果和用量；不記訪客的問題、回答或 IP。
 import crypto from "node:crypto";
 import Anthropic from "@anthropic-ai/sdk";
+import { chatId, isHumanActive } from "./chat";
+import { journeyIdentity } from "./activity";
+import type { Store } from "./store";
 import type { Log } from "./handler";
 
 export const LULU_MODEL = "claude-haiku-5-5";
@@ -115,12 +118,13 @@ export type LuluRecord = (t: { conversation: string; page: string | null; questi
 
 /** 瀏覽器送來的對話 id 和頁面：格式不對就不用。 */
 export function parseMeta(body: any): { conversation: string; page: string | null } {
-  const c = typeof body?.conversation === "string" && /^[A-Za-z0-9-]{8,64}$/.test(body.conversation) ? body.conversation : "anon-" + crypto.randomUUID();
+  const legacy = typeof body?.conversation === "string" && !body.conversation.startsWith("web-") && /^[A-Za-z0-9-]{8,64}$/.test(body.conversation);
+  const c = chatId(body?.secret) ?? (legacy ? body.conversation : "anon-" + crypto.randomUUID());
   const p = typeof body?.page === "string" && /^\/[\w\-./%]{0,200}$/.test(body.page) ? body.page : null;
   return { conversation: c, page: p };
 }
 
-export function createLulu(opts: { ask?: Ask; knowledge: () => Promise<string>; log?: Log; allow?: (ip: string) => boolean; record?: LuluRecord }) {
+export function createLulu(opts: { ask?: Ask; knowledge: () => Promise<string>; log?: Log; allow?: (ip: string) => boolean; record?: LuluRecord; chat?: Store["chat"]; activity?: Store["activity"] }) {
   const log: Log = opts.log ?? (() => {});
   const allow = opts.allow ?? rateLimiter();
   const cors = (origin: string | null): Record<string, string> =>
@@ -128,13 +132,12 @@ export function createLulu(opts: { ask?: Ask; knowledge: () => Promise<string>; 
       ? { "access-control-allow-origin": origin, "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "86400", vary: "origin" }
       : {};
   const reply = (status: number, body: unknown, origin: string | null) =>
-    new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", ...cors(origin) } });
+    new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...cors(origin) } });
 
   return async (req: Request): Promise<Response> => {
     const origin = req.headers.get("origin");
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors(origin) });
     if (!origin || !ORIGINS.includes(origin)) return reply(403, { ok: false }, origin);
-    if (!opts.ask) return reply(503, { ok: false, answer: FALLBACK }, origin);
     const raw = await req.text();
     if (raw.length > 32_000) return reply(413, { ok: false }, origin);
     let body: unknown;
@@ -149,8 +152,30 @@ export function createLulu(opts: { ask?: Ask; knowledge: () => Promise<string>; 
     const meta = parseMeta(body);
     const question = turns[turns.length - 1].content;
     const save = async (answer: string, result: string) => {
-      try { await opts.record?.({ ...meta, question, answer, result }); } catch { log("lulu_record_failed"); }
+      if (!opts.record) return false;
+      try { await opts.record({ ...meta, question, answer, result }); }
+      catch { log("lulu_record_failed"); return false; }
+      const identity = journeyIdentity(body);
+      if (identity && meta.conversation.startsWith("web-") && req.headers.get("dnt") !== "1" && req.headers.get("sec-gpc") !== "1") {
+        await opts.activity?.add({ ...identity, page: meta.page ?? "/", event: "inquiry_web", source: "lulu",
+          product: null, plan: null, ticket: null, thread: "lulu/" + meta.conversation })
+          .catch(() => log("inquiry_link_failed"));
+      }
+      return true;
     };
+    if (meta.conversation.startsWith("web-") && opts.chat) {
+      // When staff have the conversation, never forward a follow-up question to the model.
+      const replies = await opts.chat.list(meta.conversation).catch(() => null);
+      if (!replies) return reply(503, { ok: false, answer: FALLBACK }, origin);
+      if (isHumanActive(replies)) {
+        const delivered = await save("", "human");
+        return delivered ? reply(200, { ok: true, human: true }, origin) : reply(503, { ok: false, answer: FALLBACK }, origin);
+      }
+    }
+    if (!opts.ask) {
+      await save(FALLBACK, "unavailable");
+      return reply(503, { ok: false, answer: FALLBACK }, origin);
+    }
     const knowledge = await opts.knowledge();
     if (!knowledge) {
       log("lulu", { result: "no_knowledge" });

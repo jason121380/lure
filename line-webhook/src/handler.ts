@@ -54,7 +54,7 @@ export function createHandler(opts: {
   /** 群組事件（記下官方帳號在哪些群組）。 */
   onGroup?: (ev: any) => Promise<EventResult>;
   /** 對話紀錄（後台「OA 對話」）。失敗不影響回覆顧客。 */
-  record?: (m: { friend_code: string; userId: string; direction: "in" | "out"; text: string; groupId?: string }) => Promise<void>;
+  record?: (m: { friend_code: string; userId: string; direction: "in" | "out"; text: string; groupId?: string; is_button?: boolean }) => Promise<void>;
 }) {
   const { store, line, salt, screens: V } = opts;
   const log: Log = opts.log ?? (() => {});
@@ -335,9 +335,9 @@ export function createHandler(opts: {
 
   /** 回覆的文字版：文字訊息取原文，Flex／圖片取 altText。 */
   const summarize = (msgs: Msg[]) => msgs.map((m) => m.type === "text" ? m.text : m.altText ?? `［${m.type}］`).join("\n");
-  async function record(code: string, userId: string, direction: "in" | "out", text: string) {
+  async function record(code: string, userId: string, direction: "in" | "out", text: string, button = false) {
     if (!opts.record || !text) return;
-    await opts.record({ friend_code: code, userId, direction, text: text.slice(0, 2000) }).catch((e) => log("record_error", { err: String(e?.message ?? e).slice(0, 120) }));
+    await opts.record({ friend_code: code, userId, direction, text: text.slice(0, 2000), ...(button ? { is_button: true } : {}) }).catch((e) => log("record_error", { err: String(e?.message ?? e).slice(0, 120) }));
   }
 
   return async function handleEvent(ev: any): Promise<EventResult> {
@@ -378,10 +378,14 @@ export function createHandler(opts: {
       const pb = parsePostback(ev.postback?.data);
       if (!pb) return { result: "postback-rejected" };
       act = "v" + pb.v + ":" + pb.act;
-      await record(code, userId, "in", buttonRecord(String(ev.postback.data)));
+      await record(code, userId, "in", buttonRecord(String(ev.postback.data)), true);
       msgs = await onPostback(pb, s, userId);
     } else if (ev.type === "message" && ev.message?.type === "text") {
       await record(code, userId, "in", String(ev.message.text ?? ""));
+      // Only a LINE message received through the signed webhook confirms the draft was sent.
+      const ticket = /(?:諮詢編號|Inquiry ID)[：:]\s*([a-f0-9]{24})(?![a-f0-9])/i.exec(String(ev.message.text ?? ""))?.[1];
+      if (ticket) await store.activity.claimLine(ticket.toLowerCase(), "oa/" + code)
+        .catch(() => log("inquiry_link_failed"));
       const r = await onText(String(ev.message.text ?? ""), s, userId);
       msgs = r.msgs; act = r.act;
     } else {

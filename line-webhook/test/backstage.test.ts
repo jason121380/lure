@@ -284,18 +284,18 @@ describe("重複送出", () => {
 });
 
 describe("後台選單", () => {
-  test("選單是潛在客戶、收件夾、官網流量、後台設定；收件夾兩個分頁都讓「收件夾」亮起", async () => {
+  test("選單包含營運總覽與成交追蹤，收件夾兩個分頁都讓「收件夾」亮起", async () => {
     const c = setup();
     const login = await c.backstage(new Request("http://x/backstage/login", { method: "POST", body: new URLSearchParams({ password: PASSWORD }), headers: { "content-type": "application/x-www-form-urlencoded" } }));
     const cookie = login.headers.get("set-cookie")!.split(";")[0];
     const page = async (p: string) => (await c.backstage(new Request("http://x" + p, { headers: { cookie } }))).text();
     const home = await page("/backstage");
-    expect([...home.matchAll(/class="nav-item[^"]*" href="[^"]*">([^<]+)/g)].map((m) => m[1])).toEqual(["潛在客戶", "收件夾", "官網流量", "後台設定"]);
+    expect([...home.matchAll(/class="nav-item[^"]*" href="[^"]*">([^<]+)/g)].map((m) => m[1])).toEqual(["營運總覽", "潛在客戶", "收件夾", "成交追蹤", "官網流量", "後台設定"]);
     for (const p of ["/backstage/oa", "/backstage/lulu"]) {
       const html = await page(p);
       expect(html).toContain('class="nav-item on" href="/backstage/oa">收件夾');
       expect(html).toContain('href="/backstage/oa">LINE</a>');
-      expect(html).toContain('href="/backstage/lulu">官網 AI</a>');
+      expect(html).toContain('href="/backstage/lulu">官網對話</a>');
     }
     expect((await c.backstage(new Request("http://x/backstage/leads", { headers: { cookie } }))).status).toBe(404);
   });
