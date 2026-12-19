@@ -128,13 +128,14 @@ describe("後台", () => {
     const c = setup();
     await c.customer(AGENCY);
     const { cookie } = await login(c);
-    const page = await (await c.backstage(req("/backstage", { headers: { cookie } }))).text();
+    const page = await (await c.backstage(req("/backstage/queue", { headers: { cookie } }))).text();
     expect(page).toContain("待處理 1 件");
     expect(page).toContain("王小美");
     expect(page).toContain("pricing/agency");
-    await c.backstage(req("/backstage/cases/1", { ...form({ status: "done" }), headers: { ...form({}).headers, cookie } }));
+    const done = await c.backstage(req("/backstage/cases/1", { ...form({ status: "done" }), headers: { ...form({}).headers, cookie } }));
+    expect(done.headers.get("location")).toBe("/backstage/queue");
     expect(c.store.cases[0].status).toBe("done");
-    expect(await (await c.backstage(req("/backstage", { headers: { cookie } }))).text()).toContain("待處理 0 件");
+    expect(await (await c.backstage(req("/backstage/queue", { headers: { cookie } }))).text()).toContain("待處理 0 件");
   });
 
   test("顧客名稱會被跳脫，不能在後台執行程式", async () => {
@@ -142,7 +143,7 @@ describe("後台", () => {
     await c.customer(AGENCY);
     await c.store.setCaseName(1, "<script>alert(1)</script>");
     const { cookie } = await login(c);
-    const page = await (await c.backstage(req("/backstage", { headers: { cookie } }))).text();
+    const page = await (await c.backstage(req("/backstage/queue", { headers: { cookie } }))).text();
     expect(page).not.toContain("<script>alert");
     expect(page).toContain("&lt;script&gt;");
   });
@@ -266,7 +267,7 @@ describe("重複送出", () => {
     expect(c.store.cases[0].pings).toBe(2);
     expect(c.pushes).toHaveLength(1);
     const login = await c.backstage(req("/backstage/login", { method: "POST", body: new URLSearchParams({ password: PASSWORD }), headers: { "content-type": "application/x-www-form-urlencoded" } }));
-    const page = await (await c.backstage(req("/backstage", { headers: { cookie: login.headers.get("set-cookie")!.split(";")[0] } }))).text();
+    const page = await (await c.backstage(req("/backstage/queue", { headers: { cookie: login.headers.get("set-cookie")!.split(";")[0] } }))).text();
     expect(page).toContain("重複送出 2 次");
   });
 
@@ -290,7 +291,17 @@ describe("後台選單", () => {
     const cookie = login.headers.get("set-cookie")!.split(";")[0];
     const page = async (p: string) => (await c.backstage(new Request("http://x" + p, { headers: { cookie } }))).text();
     const home = await page("/backstage");
-    expect([...home.matchAll(/class="nav-item[^"]*" href="[^"]*">([^<]+)/g)].map((m) => m[1])).toEqual(["營運總覽", "潛在客戶", "收件夾", "成交追蹤", "官網流量", "後台設定"]);
+    expect([...home.matchAll(/class="nav-item[^"]*" href="[^"]*">([^<]+)/g)].map((m) => m[1])).toEqual(["官網流量", "營運總覽", "潛在客戶", "收件夾", "成交追蹤", "後台設定"]);
+    for (const path of ["/backstage", "/backstage/traffic"]) {
+      const html = await page(path);
+      expect(html).toContain('class="nav-item on" href="/backstage/traffic">官網流量');
+      expect(html).toContain('href="/backstage/queue#queue"');
+      expect(html).toContain('class="card traffic-chart"');
+      expect(html).not.toContain('id="queue"');
+    }
+    const inbox = await page("/backstage/queue");
+    expect(inbox).toContain('class="nav-item on" href="/backstage/queue">潛在客戶');
+    expect(inbox).toContain('id="queue"');
     for (const p of ["/backstage/oa", "/backstage/lulu"]) {
       const html = await page(p);
       expect(html).toContain('class="nav-item on" href="/backstage/oa">收件夾');
@@ -384,7 +395,7 @@ describe("潛在客戶的看對話按鈕", () => {
     expect(cs.length).toBe(1);
     const l = await c.backstage(new Request("http://x/backstage/login", { method: "POST", body: new URLSearchParams({ password: PASSWORD }), headers: { "content-type": "application/x-www-form-urlencoded" } }));
     const cookie = l.headers.get("set-cookie")!.split(";")[0];
-    const home = await (await c.backstage(new Request("http://x/backstage", { headers: { cookie } }))).text();
+    const home = await (await c.backstage(new Request("http://x/backstage/queue", { headers: { cookie } }))).text();
     expect(home).toContain(`href="/backstage/oa/${cs[0].friend_code}">看對話</a>`);
     const thread = await (await c.backstage(new Request("http://x/backstage/oa/" + cs[0].friend_code, { headers: { cookie } }))).text();
     expect(thread).toContain("代理商方案");

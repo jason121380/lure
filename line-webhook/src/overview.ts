@@ -390,7 +390,7 @@ export async function overview(store: Store, now: number, params: URLSearchParam
       </section>
       <section class="card"><div class="ov-mini"><h2>本期詢問後已收款</h2><b>${rate(c.converted, c.inquiries)}</b></div>
         <p>本期 ${number(c.inquiries)} 段詢問中，有 ${number(c.converted)} 段於詢問後在本期收款。另有 ${number(c.customers - c.converted)} 筆收款未對應本期較早的詢問。</p>
-        <div class="ov-links actions"><a href="/backstage#queue">待跟進訊息 →</a><a href="/backstage/sales?stage=open">洽談中客戶 →</a><a href="/backstage/sales?stage=won">核對收款 →</a></div>
+        <div class="ov-links actions"><a href="/backstage/queue#queue">待跟進訊息 →</a><a href="/backstage/sales?stage=open">洽談中客戶 →</a><a href="/backstage/sales?stage=won">核對收款 →</a></div>
       </section>
     </div>
     ${attribution(report, by)}

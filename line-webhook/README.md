@@ -39,10 +39,11 @@ Postgres 的 SSL 設定：
 
 ## 路由
 
-- `GET /healthz`、`GET /`：回 `{"ok":true,"service":"lure-line-webhook","version":"2.1.0","db":"postgres"|"memory","dbOk":true}`。Postgres 模式會執行 `SELECT 1`。
+- `GET /healthz`、`GET /`：回 `{"ok":true,"service":"lure-line-webhook","version":"2.1.1","db":"postgres"|"memory","dbOk":true}`。Postgres 模式會執行 `SELECT 1`。
 - `GET /assets/price-list.png`：回 `01-lurechat.png`。
 - `GET /assets/<7 張價目圖>`：也接受 `*-preview.png`，回同一張圖，每張都小於 1 MB。只允許白名單內的檔名。
-- `/backstage`：後台（`src/backstage.ts`）。可以加到主畫面當 App（`/backstage/manifest.webmanifest`，不用登入；圖示用官網的 lure.ai 圖檔）。安裝後鎖定縮放，做法和官網一樣。用 `BACKSTAGE_PASSWORD` 登入。外觀照 luredash 的 design2。選單包含營運總覽（`/backstage/overview`）、成交追蹤（`/backstage/sales`）、潛在客戶（`/backstage`）、收件夾（分頁：LINE `/backstage/oa`、官網 AI `/backstage/lulu`，含常見問題、沒有正常回答的問題、完整對話）、官網流量（`/backstage/traffic`）、後台設定（`/backstage/settings`）。頁面路徑 `/` 顯示成「首頁」。
+- `/backstage`：後台（`src/backstage.ts`）。可以加到主畫面當 App（`/backstage/manifest.webmanifest`，不用登入；圖示用官網的 lure.ai 圖檔）。安裝後鎖定縮放，做法和官網一樣。用 `BACKSTAGE_PASSWORD` 登入。外觀照 luredash 的 design2。登入首頁為官網流量（`/backstage/traffic`），其他選單包含營運總覽（`/backstage/overview`）、成交追蹤（`/backstage/sales`）、潛在客戶（`/backstage/queue`）、收件夾（分頁：LINE `/backstage/oa`、官網 AI `/backstage/lulu`，含常見問題、沒有正常回答的問題、完整對話）、官網流量（`/backstage/traffic`）、後台設定（`/backstage/settings`）。頁面路徑 `/` 顯示成「首頁」。
+  - 官網流量圖顯示近 30 個台北日曆日，可切換每日訪客與每日瀏覽。滑鼠移入、手機點選或鍵盤左右鍵可查看指定日的兩項數據。同一瀏覽器同日重複瀏覽只算一位訪客，近 7 天與近 30 天各自在整段期間去重。
   - 待跟進的對話合併 LINE 個人來訊和官網提問。開著後台時每 10 秒檢查一次新訊息，已指定的對話可自動更新。回覆或「已看過」只會清除當時看見的訊息，顧客再留言就會重新排入。LINE 指定服務案件另行結案。
   - 在任一個人對話展開「商機追蹤」，設定負責人、下次追蹤時間、報價或未成交原因。選「已收款」須填實收新台幣整數，收款時間採台北時區，空白時首次登記用當下時間。每段對話維護一筆商機。請填不含個資的收款編號，避免跨管道重複登記同一筆款項。資料為人工登記，未介接金流、退款或發票系統。
   - 營運總覽可對照近 7、30、90 天與前期相同時段，依來源、UTM、入口頁或裝置查看詢問和登記收款。一次造訪以第一頁的來源計算，閒置 30 分鐘、從外部或新活動重新進站會開新造訪。點擊按鈕只代表操作。收到個人來訊或官網問題後才計入詢問，每個期間同一對話只算一次，包含舊客回訊。已收款對話使用收款前 90 天內最早可連結的詢問歸因，無法連結的款項獨立顯示。無法還原上線前的事件或區分以往以一般文字儲存的選單按鈕。
