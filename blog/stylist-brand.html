@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
+<style>@view-transition{navigation:auto}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fafaf9">
 <meta property="article:section" content="設計師品牌">
@@ -176,12 +177,69 @@
 <header class="site-header">
   <a href="../" class="brand" aria-label="回到 lure.ai 首頁"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 324" width="1280" height="360" role="img" aria-label="lure.ai"><title>lure.ai</title><g fill="#121315" fill-rule="evenodd"><path d="M10 32C10 14 16 8 34 8H48C66 8 72 14 72 32V288C72 306 66 312 48 312H34C16 312 10 306 10 288Z"/><path d="M113 115C113 97 119 91 137 91H150C168 91 174 97 174 115V211C174 246 189 264 218 264S262 246 262 211V115C262 97 268 91 286 91H299C317 91 323 97 323 115V211C323 278 284 317 218 317S113 278 113 211Z"/><path d="M364 115C364 97 370 91 388 91H399C417 91 423 97 423 115V129C436 101 460 87 488 87C501 87 506 93 506 106V124C506 139 501 144 486 144C447 144 425 165 425 207V288C425 306 419 312 401 312H388C370 312 364 306 364 288Z"/><path d="M718 219H575C580 251 602 267 636 267C660 267 679 262 697 253C707 248 714 249 720 260L725 270C731 282 729 288 718 295C695 309 666 317 632 317C560 317 513 271 513 202C513 135 561 86 627 86C692 86 738 130 738 199C738 213 733 219 718 219ZM576 179H678C674 150 656 134 627 134C601 134 581 151 576 179Z"/><path d="M858 102C878 92 904 86 932 86C999 86 1036 117 1036 176V288C1036 306 1030 312 1012 312H1000C985 312 978 307 978 293V286C962 306 938 317 906 317C860 317 829 291 829 251C829 214 853 192 900 182L976 167C974 145 956 135 926 135C906 135 888 139 870 147C858 152 851 150 846 139L841 127C837 116 841 110 858 102ZM976 209L920 221C900 225 890 232 890 247C890 261 901 270 921 270C954 270 976 250 976 220Z"/><path d="M1076 115C1076 97 1082 91 1100 91H1113C1131 91 1137 97 1137 115V288C1137 306 1131 312 1113 312H1100C1082 312 1076 306 1076 288Z"/><circle class="dot-i" cx="1106.5" cy="35" r="32" fill="#ff640e"/></g><circle class="dot-period" cx="777" cy="281" r="33" fill="#ff640e"/></svg></a>
   <nav id="nav" aria-label="主選單">
-      <a href="../ai/">你的 AI 員工</a>
-      <a href="../marketing/">數位行銷</a>
-      <a href="../systems/">店務及預約系統</a>
-      <a href="../pricing/">價格</a>
-      <a href="../cases/">成功案例</a>
-      <a href="../blog/">知識庫</a>
+      <details class="nav-group" name="site-navigation">
+        <summary>AI 員工</summary>
+        <div class="nav-panel nav-ai-links">
+          <a href="/ai/">比較 AI 員工</a>
+          <a href="/lurechat/"><b>lurechat</b> 私訊客服</a>
+          <a href="/lurebot/"><b>lurebot</b> LINE 顧客管理</a>
+          <a href="/lurebiz/"><b>lurebiz</b> Google 商家管理</a>
+          <a href="/luredash/"><b>luredash</b> 廣告分析</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>店務系統</summary>
+        <div class="nav-panel nav-systems-links">
+          <a href="/systems/">meimate 系統總覽</a>
+          <a href="/meimate-c/">顧客線上預約</a>
+          <a href="/meimate-b/">設計師排班與顧客管理</a>
+          <a href="/beautyos/">門市營運與薪資抽成</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>數位行銷</summary>
+        <div class="nav-panel nav-marketing-links">
+          <a href="/marketing/">行銷服務總覽</a>
+          <a href="/services/ads/">廣告投放</a>
+          <a href="/services/seo/">SEO 搜尋優化</a>
+          <a href="/services/web/">網站設計</a>
+          <a href="/services/social/">社群經營</a>
+          <a href="/services/marketing/">整合行銷顧問</a>
+          <a href="/services/designer/">設計師一對一陪跑</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>產業方案</summary>
+        <div class="nav-panel nav-industries-links">
+          <a href="/industries/">全部店型指南</a>
+          <a href="/industries/hair-salon/">美髮沙龍</a>
+          <a href="/industries/beauty/">美容工作室</a>
+          <a href="/industries/nail/">美甲工作室</a>
+          <a href="/industries/eyelash/">美睫工作室</a>
+          <a href="/industries/spa/">SPA 館</a>
+          <a href="/industries/scalp/">頭皮護理中心</a>
+          <a href="/industries/barber/">男士理髮店</a>
+          <a href="/industries/chain/">連鎖美業總部</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation" data-active>
+        <summary>免費資源</summary>
+        <div class="nav-panel nav-resources-links">
+          <a href="/tools/">全部免費工具</a>
+          <a href="/tools/commission-calculator/">薪資抽成計算機</a>
+          <a href="/tools/salon-cost/">開店成本試算</a>
+          <a href="/tools/break-even/">損益平衡試算</a>
+          <a href="/tools/no-show-cost/">預約放鳥損失試算</a>
+          <a href="/tools/roas-calculator/">廣告 ROAS 計算機</a>
+          <a href="/tools/ad-budget/">廣告預算試算</a>
+          <a href="/tools/ai-roi/">AI 客服效益試算</a>
+          <a href="/tools/review-reply/">Google 評論回覆產生器</a>
+          <a href="/blog/">美業知識庫</a>
+          <a href="/audit/">免費美業健檢</a>
+        </div>
+      </details>
+      <a href="/cases/">成功案例</a>
+      <a href="/pricing/">價格</a>
     </nav>
   <div class="bar-actions">
     <button class="line-link login-trigger" type="button" aria-haspopup="dialog" aria-controls="products-login">登入</button>

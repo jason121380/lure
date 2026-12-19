@@ -2,6 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>美髮開店成本計算機｜裝潢、押金與週轉金｜lure.ai</title>
   <meta name="description" content="開美髮店要準備多少錢？分開估算押金、裝潢、設備、首批耗材與每月支出，算出開業前要準備的現金，並比較不同週轉月數。">
@@ -149,12 +150,73 @@
   <a class="skip" href="#content">跳至主要內容</a>
   <header class="site-header">
     <a href="/" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" width="1280" height="360" src="/lure-ai.svg" alt="lure.ai"></a>
-    <nav id="nav" aria-label="主要導覽">
-      <a href="/tools/" aria-current="location">免費工具</a>
-      <a href="/ai/">AI 員工</a><a href="/systems/">店務系統</a><a href="/marketing/">數位行銷</a><a href="/blog/">知識庫</a>
+    <nav id="nav" aria-label="主選單">
+      <details class="nav-group" name="site-navigation">
+        <summary>AI 員工</summary>
+        <div class="nav-panel nav-ai-links">
+          <a href="/ai/">比較 AI 員工</a>
+          <a href="/lurechat/"><b>lurechat</b> 私訊客服</a>
+          <a href="/lurebot/"><b>lurebot</b> LINE 顧客管理</a>
+          <a href="/lurebiz/"><b>lurebiz</b> Google 商家管理</a>
+          <a href="/luredash/"><b>luredash</b> 廣告分析</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>店務系統</summary>
+        <div class="nav-panel nav-systems-links">
+          <a href="/systems/">meimate 系統總覽</a>
+          <a href="/meimate-c/">顧客線上預約</a>
+          <a href="/meimate-b/">設計師排班與顧客管理</a>
+          <a href="/beautyos/">門市營運與薪資抽成</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>數位行銷</summary>
+        <div class="nav-panel nav-marketing-links">
+          <a href="/marketing/">行銷服務總覽</a>
+          <a href="/services/ads/">廣告投放</a>
+          <a href="/services/seo/">SEO 搜尋優化</a>
+          <a href="/services/web/">網站設計</a>
+          <a href="/services/social/">社群經營</a>
+          <a href="/services/marketing/">整合行銷顧問</a>
+          <a href="/services/designer/">設計師一對一陪跑</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>產業方案</summary>
+        <div class="nav-panel nav-industries-links">
+          <a href="/industries/">全部店型指南</a>
+          <a href="/industries/hair-salon/">美髮沙龍</a>
+          <a href="/industries/beauty/">美容工作室</a>
+          <a href="/industries/nail/">美甲工作室</a>
+          <a href="/industries/eyelash/">美睫工作室</a>
+          <a href="/industries/spa/">SPA 館</a>
+          <a href="/industries/scalp/">頭皮護理中心</a>
+          <a href="/industries/barber/">男士理髮店</a>
+          <a href="/industries/chain/">連鎖美業總部</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation" data-active>
+        <summary>免費資源</summary>
+        <div class="nav-panel nav-resources-links">
+          <a href="/tools/">全部免費工具</a>
+          <a href="/tools/commission-calculator/">薪資抽成計算機</a>
+          <a href="/tools/salon-cost/" aria-current="page">開店成本試算</a>
+          <a href="/tools/break-even/">損益平衡試算</a>
+          <a href="/tools/no-show-cost/">預約放鳥損失試算</a>
+          <a href="/tools/roas-calculator/">廣告 ROAS 計算機</a>
+          <a href="/tools/ad-budget/">廣告預算試算</a>
+          <a href="/tools/ai-roi/">AI 客服效益試算</a>
+          <a href="/tools/review-reply/">Google 評論回覆產生器</a>
+          <a href="/blog/">美業知識庫</a>
+          <a href="/audit/">免費美業健檢</a>
+        </div>
+      </details>
+      <a href="/cases/">成功案例</a>
+      <a href="/pricing/">價格</a>
     </nav>
     <div class="bar-actions">
-      <a class="line-link" href="/pricing/">價格</a>
+      <a class="line-link" href="/audit/">免費健檢</a>
       <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener noreferrer">LINE 諮詢</a>
       <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="開啟選單"><span></span><span></span></button>
     </div>

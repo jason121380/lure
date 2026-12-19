@@ -1,5 +1,6 @@
 // node scripts/tools.cjs [--check] • Rebuild the public calculators from their field definitions and guides.
 const fs = require('node:fs');
+const navigation = require('./navigation.cjs');
 const path = require('node:path');
 const {calculators} = require('../assets/tools.js');
 const root = path.join(__dirname, '..');
@@ -309,6 +310,7 @@ function render(tool) {
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${title}</title>
   <meta name="description" content="${description}">
@@ -353,12 +355,9 @@ ${metadata(tool,image)}
   <a class="skip" href="#content">跳至主要內容</a>
   <header class="site-header">
     <a href="/" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" width="1280" height="360" src="/lure-ai.svg" alt="lure.ai"></a>
-    <nav id="nav" aria-label="主要導覽">
-      <a href="/tools/" aria-current="${slug ? 'location' : 'page'}">免費工具</a>
-      <a href="/ai/">AI 員工</a><a href="/systems/">店務系統</a><a href="/marketing/">數位行銷</a><a href="/blog/">知識庫</a>
-    </nav>
+    ${navigation.render(path.posix.join('tools',slug,'index.html'))}
     <div class="bar-actions">
-      <a class="line-link" href="/pricing/">價格</a>
+      <a class="line-link" href="/audit/">免費健檢</a>
       <a class="pill outline" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener noreferrer">LINE 諮詢</a>
       <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="開啟選單"><span></span><span></span></button>
     </div>

@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fafaf9">
   <link rel="preload" href="../../../assets/type/dm-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -221,12 +222,69 @@
   <header class="site-header">
     <a href="../../" class="brand" aria-label="Back to the lure.ai home page"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 324" width="1280" height="360" role="img" aria-label="lure.ai"><title>lure.ai</title><g fill="#121315" fill-rule="evenodd"><path d="M10 32C10 14 16 8 34 8H48C66 8 72 14 72 32V288C72 306 66 312 48 312H34C16 312 10 306 10 288Z"/><path d="M113 115C113 97 119 91 137 91H150C168 91 174 97 174 115V211C174 246 189 264 218 264S262 246 262 211V115C262 97 268 91 286 91H299C317 91 323 97 323 115V211C323 278 284 317 218 317S113 278 113 211Z"/><path d="M364 115C364 97 370 91 388 91H399C417 91 423 97 423 115V129C436 101 460 87 488 87C501 87 506 93 506 106V124C506 139 501 144 486 144C447 144 425 165 425 207V288C425 306 419 312 401 312H388C370 312 364 306 364 288Z"/><path d="M718 219H575C580 251 602 267 636 267C660 267 679 262 697 253C707 248 714 249 720 260L725 270C731 282 729 288 718 295C695 309 666 317 632 317C560 317 513 271 513 202C513 135 561 86 627 86C692 86 738 130 738 199C738 213 733 219 718 219ZM576 179H678C674 150 656 134 627 134C601 134 581 151 576 179Z"/><path d="M858 102C878 92 904 86 932 86C999 86 1036 117 1036 176V288C1036 306 1030 312 1012 312H1000C985 312 978 307 978 293V286C962 306 938 317 906 317C860 317 829 291 829 251C829 214 853 192 900 182L976 167C974 145 956 135 926 135C906 135 888 139 870 147C858 152 851 150 846 139L841 127C837 116 841 110 858 102ZM976 209L920 221C900 225 890 232 890 247C890 261 901 270 921 270C954 270 976 250 976 220Z"/><path d="M1076 115C1076 97 1082 91 1100 91H1113C1131 91 1137 97 1137 115V288C1137 306 1131 312 1113 312H1100C1082 312 1076 306 1076 288Z"/><circle class="dot-i" cx="1106.5" cy="35" r="32" fill="#ff640e"/></g><circle class="dot-period" cx="777" cy="281" r="33" fill="#ff640e"/></svg></a>
     <nav id="nav" aria-label="Main menu">
-      <a href="../../ai/">Your AI staff</a>
-      <a href="../../marketing/">Digital marketing</a>
-      <a href="../../../systems/">Salon system</a>
-      <a href="../../pricing/">Pricing</a>
-      <a href="../../cases/">Case studies</a>
-      <a href="../../../blog/">Knowledge base</a>
+      <details class="nav-group" name="site-navigation">
+        <summary>AI staff</summary>
+        <div class="nav-panel nav-ai-links">
+          <a href="/en/ai/">Compare AI staff</a>
+          <a href="/en/lurechat/"><b>lurechat</b> DM support</a>
+          <a href="/en/lurebot/"><b>lurebot</b> LINE customer care</a>
+          <a href="/en/lurebiz/"><b>lurebiz</b> Google Business Profile</a>
+          <a href="/en/luredash/"><b>luredash</b> Ad analytics</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>Salon software</summary>
+        <div class="nav-panel nav-systems-links">
+          <a href="/systems/" hreflang="zh-Hant">Explore meimate <small title="Traditional Chinese">ZH</small></a>
+          <a href="/meimate-c/" hreflang="zh-Hant">Online booking <small title="Traditional Chinese">ZH</small></a>
+          <a href="/meimate-b/" hreflang="zh-Hant">Schedules and clients <small title="Traditional Chinese">ZH</small></a>
+          <a href="/beautyos/" hreflang="zh-Hant">Operations and commissions <small title="Traditional Chinese">ZH</small></a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation" data-active>
+        <summary>Marketing</summary>
+        <div class="nav-panel nav-marketing-links">
+          <a href="/en/marketing/">All marketing services</a>
+          <a href="/en/services/ads/">Paid advertising</a>
+          <a href="/en/services/seo/">Search optimization</a>
+          <a href="/en/services/web/">Web design</a>
+          <a href="/en/services/social/" aria-current="page">Social media</a>
+          <a href="/en/services/marketing/">Marketing consulting</a>
+          <a href="/en/services/designer/">Stylist coaching</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>Industries</summary>
+        <div class="nav-panel nav-industries-links">
+          <a href="/industries/" hreflang="zh-Hant">All industry guides <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/hair-salon/" hreflang="zh-Hant">Hair salons <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/beauty/" hreflang="zh-Hant">Beauty studios <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/nail/" hreflang="zh-Hant">Nail studios <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/eyelash/" hreflang="zh-Hant">Lash studios <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/spa/" hreflang="zh-Hant">Spas <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/scalp/" hreflang="zh-Hant">Scalp care centers <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/barber/" hreflang="zh-Hant">Barbershops <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/chain/" hreflang="zh-Hant">Salon chains <small title="Traditional Chinese">ZH</small></a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>Free resources</summary>
+        <div class="nav-panel nav-resources-links">
+          <a href="/tools/" hreflang="zh-Hant">All free tools <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/commission-calculator/" hreflang="zh-Hant">Commission calculator <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/salon-cost/" hreflang="zh-Hant">Salon startup costs <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/break-even/" hreflang="zh-Hant">Break-even calculator <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/no-show-cost/" hreflang="zh-Hant">Cost of no-shows <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/roas-calculator/" hreflang="zh-Hant">ROAS calculator <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/ad-budget/" hreflang="zh-Hant">Ad budget planner <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/ai-roi/" hreflang="zh-Hant">AI support ROI <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/review-reply/" hreflang="zh-Hant">Google review replies <small title="Traditional Chinese">ZH</small></a>
+          <a href="/blog/" hreflang="zh-Hant">Knowledge base <small title="Traditional Chinese">ZH</small></a>
+          <a href="/en/audit/">Free salon audit</a>
+        </div>
+      </details>
+      <a href="/en/cases/">Case studies</a>
+      <a href="/en/pricing/">Pricing</a>
     </nav>
     <div class="bar-actions">
       <!-- lang --><details class="lang-menu"><summary aria-label="EN · Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>EN</span></summary><ul><li><a href="../../../services/social/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="./" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details><!-- /lang -->      <button class="line-link login-trigger" type="button" aria-haspopup="dialog" aria-controls="products-login">Log in</button>

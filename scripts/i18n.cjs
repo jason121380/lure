@@ -12,6 +12,7 @@
 // No dependencies.
 'use strict';
 const fs = require('node:fs');
+const navigation = require('./navigation.cjs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 const site = 'https://www.lure.com.tw/';
@@ -357,7 +358,7 @@ function relink(value, file, lang) {
 }
 
 function buildPage(file, lang) {
-  const source = read(file);
+  const source = navigation.forTranslation(read(file));
   const t = translator(lang, file);
   const {tree, list} = passages(source);
   let out = '', at = 0;
@@ -381,6 +382,9 @@ function buildPage(file, lang) {
   out = out.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${pageUrl(lang, file)}$2`);
   out = out.replace(/(<meta property="og:locale" content=")[^"]*(")/, `$1${lang.locale}$2`);
   out = withLanguageLinks(out, file, lang);
+  out = navigation.update(out, file, {
+    t: translator(lang, 'navigation'), dir: lang.dir, translated: target => translated(lang, target)
+  });
   // English pages fetch Chinese font subsets only when a glyph on the page needs them.
   if (lang.code === 'en') out = out.replace(/^[ \t]*<link rel="preload" href="[^"]*assets\/type\/tc-[^"]*\.woff2"[^>]*>\n/gm, '');
   // Big prices on plan cards (NT$<strong>1,490</strong><small>/month</small>) are not in a passage's text: add the
@@ -428,8 +432,9 @@ const write = (file, text) => { if (!exists(file) || read(file) !== text) pendin
 const expected = new Set();
 for (const file of pages()) {
   const langs = languagesOf(file);
+  const chinese = navigation.update(read(file), file);
+  write(file, langs.length > 1 ? withLanguageLinks(chinese, file, LANGS[0]) : chinese);
   if (langs.length < 2) continue;
-  write(file, withLanguageLinks(read(file), file, LANGS[0]));
   for (const lang of langs.filter(l => l.dir)) {
     const html = buildPage(file, lang);
     expected.add(lang.dir + file);
