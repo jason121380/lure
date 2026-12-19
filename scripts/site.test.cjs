@@ -77,7 +77,7 @@ test('no page changed after the sitemap was last written', () => {
 
 test('each article and case study shows its publication day, and search engines get the same day', () => {
   const stories = indexable.filter(page => graph(read(page)).some(node => ['BlogPosting', 'Article'].includes(node['@type'])));
-  assert.equal(stories.length, 9, 'three articles and six case studies');
+  assert.equal(stories.filter(page => language(page) === 'zh-Hant').length, 9, 'three articles and six case studies');
   for (const page of stories) {
     const html = read(page);
     const story = graph(html).find(node => ['BlogPosting', 'Article'].includes(node['@type']));
