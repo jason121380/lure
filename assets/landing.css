@@ -110,6 +110,7 @@ figcaption{
   line-height:1.6;
 }
 .with-zoom figcaption::after{content:"點圖放大";flex:none;font-size:12px}
+html[lang="en"] .with-zoom figcaption::after{content:"Tap to zoom"}
 .zoom-link{position:absolute;z-index:2;inset:0;border-radius:inherit;cursor:zoom-in}
 .frame:focus-within{outline:2px solid var(--accent);outline-offset:5px}
 .zoom-link:focus-visible{outline:none}

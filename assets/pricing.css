@@ -254,8 +254,8 @@
 .prices .compare-offers {margin:8px auto 24px;border:0;container-type:inline-size}
 .compare-offers summary {justify-content:center;min-height:48px;padding:6px 0;font-size:16px;font-weight:500}
 .compare-offers .price-scroll {margin-top:12px}
-.compare-offers td span[aria-label="包含"] {color:#aa4000;font-weight:700}
-.compare-offers td span[aria-label="未包含"] {color:#aaa}
+.compare-offers td span[aria-label="包含"], .compare-offers td span[aria-label="Included"] {color:#aa4000;font-weight:700}
+.compare-offers td span[aria-label="未包含"], .compare-offers td span[aria-label="Not included"] {color:#aaa}
 .prices .compare-offers tr>:not(:first-child) {text-align:center}
 /* Single-product comparisons */
 .rate-options {margin:24px 0 18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}

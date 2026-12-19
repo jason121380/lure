@@ -125,6 +125,11 @@ function passages(html) {
   const inlineAttrs = [];
   const visit = el => { for (const c of el.children || []) if (c.name) { if (INLINE.has(c.name)) for (const a of c.attrs) if (a.value && CJK.test(a.value) && !/^(href|src|srcset|action)$/.test(a.name) && !seen.has(a.start)) { seen.add(a.start); inlineAttrs.push({start: a.start, end: a.end, kind: 'attr'}); } if (!RAW.has(c.name)) visit(c); } };
   visit(tree);
+  // The language menu is written for each language by this script, not translated.
+  const menuStart = html.indexOf('<!-- lang -->'), menuEnd = html.indexOf('<!-- /lang -->');
+  const inMenu = p => menuStart >= 0 && p.start >= menuStart && p.end <= menuEnd;
+  found.splice(0, found.length, ...found.filter(p => !inMenu(p)));
+  inlineAttrs.splice(0, inlineAttrs.length, ...inlineAttrs.filter(p => !inMenu(p)));
   // An attribute inside a text passage is translated with that passage.
   const texts = found.filter(f => f.kind === 'text');
   const outside = p => p.kind !== 'attr' || !texts.some(t => p.start >= t.start && p.end <= t.end);
@@ -287,6 +292,7 @@ function translator(lang, file) {
     const {key, amounts} = keyOf(opts.collapse ? collapse(raw) : raw);
     used.get(name).add(key);
     const value = dict[key];
+    const fx = opts.plain ? null : lang.fx;
     if (value === undefined || value === '') {
       if (!missing.has(lang.code)) missing.set(lang.code, new Map());
       const m = missing.get(lang.code);
@@ -295,7 +301,7 @@ function translator(lang, file) {
       return undefined;
     }
     if (opts.markup && tagsOf(value) !== tagsOf(key)) throw new Error(`${name}: the translation of\n  ${key}\nhas other tags or placeholders:\n  ${value}`);
-    return fill(value, amounts, lang.fx);
+    return fill(value, amounts, fx);
   };
 }
 
@@ -359,7 +365,8 @@ function buildPage(file, lang) {
     out += source.slice(at, p.start);
     const raw = source.slice(p.start, p.end);
     if (p.kind === 'text') out += t(raw, {collapse: true, markup: true}) ?? raw;
-    else if (p.kind === 'attr') out += (t(raw, {collapse: true}) ?? raw).replace(/"/g, '&quot;');
+    // Meta descriptions, labels and structured data keep the NT$ amount alone (the approximate amount is for readers).
+    else if (p.kind === 'attr') out += (t(raw, {collapse: true, plain: true}) ?? raw).replace(/"/g, '&quot;');
     else if (p.kind === 'script') out += mapJs(raw, s => t(s));
     else out += translateJson(raw, t, file, lang);
     at = p.end;
@@ -374,7 +381,14 @@ function buildPage(file, lang) {
   out = out.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${pageUrl(lang, file)}$2`);
   out = out.replace(/(<meta property="og:locale" content=")[^"]*(")/, `$1${lang.locale}$2`);
   out = withLanguageLinks(out, file, lang);
+  // Big prices on plan cards (NT$<strong>1,490</strong><small>/month</small>) are not in a passage's text: add the
+  // approximate amount after them.
+  if (lang.fx) out = out.replace(/NT\$<strong>([\d,]+)<\/strong>(<small>[^<]*<\/small>)?/g, (all, n) =>
+    `${all}<small class="fx">${approx(lang.fx, Number(n.replace(/,/g, ''))).trim()}</small>`);
   // Prices built by scripts get the same approximate amount.
+  // Plan prices in <strong data-monthly> are big type: move the approximate amount to a small line under them.
+  if (lang.fx) out = out.replace(/(<strong data-monthly="\d+">NT\$[\d,]+)( \([^)]*\))(<\/strong>[^<]*)/g, (all, price, fx, rest) =>
+    `${price}${rest}<small class="fx">${fx.trim()}</small>`);
   out = out.replace(/(\n[ \t]*)(<script src="[^"]*assets\/subscriptions\.js")/, `$1<script>window.lureFx=${JSON.stringify(lang.fx)}</script>$1$2`);
   return `<!-- Built by scripts/i18n.cjs from ${file}. Do not edit: change the Chinese page or ${dictFile(lang, file)}. -->\n` + out;
 }
@@ -382,9 +396,11 @@ function translateJson(raw, t, file, lang) {
   const data = JSON.parse(raw);
   const zhUrl = pageUrl(LANGS[0], file);
   const walk = v => {
-    if (typeof v === 'string') return v === zhUrl ? pageUrl(lang, file) : CJK.test(v) ? (t(v, {collapse: true}) ?? v) : v;
+    if (typeof v === 'string') return v === zhUrl ? pageUrl(lang, file) : CJK.test(v) ? (t(v, {collapse: true, plain: true}) ?? v) : v;
     if (Array.isArray(v)) return v.map(walk);
-    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, k === 'inLanguage' ? lang.code : walk(x)]));
+    // The organization is the same in every language: its address (url) stays the Chinese home page.
+    if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) =>
+      [k, k === 'inLanguage' ? lang.code : k === 'url' && v['@type'] === 'Organization' ? x : walk(x)]));
     return v;
   };
   return '\n' + JSON.stringify(walk(data), null, 2) + '\n  ';
