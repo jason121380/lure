@@ -4,6 +4,7 @@ import crypto from "node:crypto";
 import { createFetch, VERSION } from "./app";
 import { createHandler } from "./handler";
 import { createGsc } from "./gsc";
+import { createReplies } from "./chat";
 import { createHits } from "./hits";
 import { lineClient } from "./line";
 import { createBackstage } from "./backstage";
@@ -65,13 +66,14 @@ export async function main() {
   if (!env.ANTHROPIC_API_KEY) log("warn_missing_env", { anthropic: false });
   const luluModelNow = async () => luluModel(await store.getSetting("lulu_model"));
   const lulu = createLulu({
+    chat: store.chat, activity: store.activity,
     ask: env.ANTHROPIC_API_KEY ? claudeAsk(env.ANTHROPIC_API_KEY, log, luluModelNow) : undefined,
     record: async (t) => store.addLuluTurn({ ...t, model: t.result === "ok" || t.result === "refusal" ? await luluModelNow() : null }),
     knowledge: knowledgeLoader(env.LULU_KNOWLEDGE_URL || "https://www.lure.com.tw/lulu.txt"),
     log,
   });
-  const hits = createHits({ add: (h) => store.addHit(h), log });
-  const fetchHandler = createFetch({ secret, store, handleEvent, log, lulu, backstage, hits, onOrigin: (o) => { if (o !== origin) { origin = o; log("origin", { origin: o }); } } });
+  const hits = createHits({ add: (h) => store.addHit(h), activity: (a) => store.activity.add(a), log });
+  const fetchHandler = createFetch({ secret, store, handleEvent, log, lulu, replies: createReplies(store), backstage, hits, onOrigin: (o) => { if (o !== origin) { origin = o; log("origin", { origin: o }); } } });
   const port = Number(env.PORT ?? 8080);
   Bun.serve({ port, hostname: "0.0.0.0", fetch: fetchHandler });
   log("listening", { port, version: VERSION, db: store.kind, sendFollowWelcome });

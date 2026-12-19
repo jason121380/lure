@@ -6,7 +6,7 @@ import type { EventResult, Log } from "./handler";
 import { PRICE_IMAGES } from "./screens";
 import type { Store } from "./store";
 
-export const VERSION = "2.0.0";
+export const VERSION = "2.1.0";
 const ASSET_DIR = path.join(import.meta.dir, "..", "assets");
 
 export function verifySignature(rawBody: Uint8Array, signature: string | null | undefined, secret: string | undefined): boolean {
@@ -37,6 +37,7 @@ const json = (status: number, body: unknown) =>
 
 export function createFetch(opts: {
   secret?: string; store: Store; handleEvent: (ev: any) => Promise<EventResult>; log?: Log; maxBody?: number;
+  replies?: (req: Request) => Promise<Response>;
   lulu?: (req: Request) => Promise<Response>;
   backstage?: (req: Request) => Promise<Response>;
   hits?: (req: Request) => Promise<Response>;
@@ -64,6 +65,7 @@ export function createFetch(opts: {
     }
     if ((p === "/backstage" || p.startsWith("/backstage/")) && opts.backstage) return opts.backstage(req);
     if (p === "/hit" && opts.hits && req.method === "POST") return opts.hits(req);
+    if (p === "/lulu/replies" && opts.replies && (req.method === "POST" || req.method === "OPTIONS")) return opts.replies(req);
     if (p === "/lulu" && opts.lulu && (req.method === "POST" || req.method === "OPTIONS")) return opts.lulu(req);
     if (req.method !== "POST" || (p !== "/webhook" && p !== "/")) return json(404, { ok: false });
     const raw = new Uint8Array(await req.arrayBuffer());

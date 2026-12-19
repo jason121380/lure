@@ -1,6 +1,10 @@
 // 狀態儲存：Postgres（DATABASE_URL）或記憶體（單元測試、未設定 DATABASE_URL）。
 // 只存 friend_code（HMAC），不存原始 userId；例外是 oa_contacts，後台回覆顧客時要用 userId 推播。
 import postgres from "postgres";
+import { activityStore, ACTIVITY_SCHEMA } from "./activity";
+import { chatStore, CHAT_SCHEMA } from "./chat";
+import { salesStore, SALES_SCHEMA } from "./sales";
+import { intakeStore, INTAKE_SCHEMA } from "./intake";
 
 export type State = {
   friend_code: string;
@@ -32,13 +36,18 @@ export type CaseRow = {
 export type LuluTurn = { id: number; conversation: string; page: string | null; question: string; answer: string; result: string; model: string | null; created_at: string };
 
 /** 官方帳號的一則訊息。in＝顧客傳來，out＝官方帳號自動回覆。以 friend_code 識別，不存 userId。 */
-export type OaMessage = { id: number; friend_code: string; name: string | null; direction: "in" | "out"; text: string; created_at: string };
+export type OaMessage = { is_button?: boolean; id: number; friend_code: string; name: string | null; direction: "in" | "out"; text: string; created_at: string };
 
 /** 官網的一次瀏覽。visitor 是瀏覽器產生的隨機 id（存在訪客的 localStorage）。 */
-export type Hit = { id: number; visitor: string; page: string; referrer: string | null; utm_source: string | null; utm_medium: string | null; utm_campaign: string | null; device: string; created_at: string };
+export type Hit = { id: number; session?: string | null; visitor: string; page: string; referrer: string | null; utm_source: string | null; utm_medium: string | null; utm_campaign: string | null; device: string; created_at: string };
 
 export interface Store {
   kind: "postgres" | "memory";
+  activity: ReturnType<typeof activityStore>;
+  chat: ReturnType<typeof chatStore>;
+  sales: ReturnType<typeof salesStore>;
+  intake: ReturnType<typeof intakeStore>;
+  inboxSince: ReturnType<typeof intakeStore>["since"];
   init(): Promise<void>;
   ping(): Promise<boolean>;
   /** 第一次看到此 webhookEventId 回 true；重複回 false。 */
@@ -48,7 +57,8 @@ export interface Store {
   findOpenCase(code: string, intent: string, plan: string | null): Promise<CaseRow | null>;
   createCase(c: { friend_code: string; intent: string; plan?: string | null; category?: string | null; summary?: Record<string, any> }): Promise<CaseRow>;
   /** 後台：最新的案件在前。 */
-  listCases(limit: number): Promise<CaseRow[]>;
+  listCases(limit: number, includeAllOpen?: boolean): Promise<CaseRow[]>;
+  caseCounts(since: string): Promise<{ open: number; week: number; done: number }>;
   setCaseStatus(id: number, status: "open" | "done"): Promise<void>;
   setCaseName(id: number, name: string): Promise<void>;
   /** 顧客再次催促：記下時間、次數加 1，回傳更新後的案件。 */
@@ -140,6 +150,7 @@ export const SCHEMA = [
     text TEXT NOT NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`,
+  `ALTER TABLE oa_messages ADD COLUMN IF NOT EXISTS is_button BOOLEAN NOT NULL DEFAULT FALSE`,
   `CREATE INDEX IF NOT EXISTS oa_messages_friend_idx ON oa_messages (friend_code, id)`,
   `CREATE TABLE IF NOT EXISTS oa_hits (
     id BIGSERIAL PRIMARY KEY,
@@ -153,6 +164,9 @@ export const SCHEMA = [
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`,
   `CREATE INDEX IF NOT EXISTS oa_hits_created_idx ON oa_hits (created_at)`,
+  `ALTER TABLE oa_hits ADD COLUMN IF NOT EXISTS session TEXT`,
+  `CREATE INDEX IF NOT EXISTS oa_hits_journey_idx ON oa_hits(visitor, session, created_at) WHERE session IS NOT NULL`,
+  ...ACTIVITY_SCHEMA, ...CHAT_SCHEMA, ...SALES_SCHEMA, ...INTAKE_SCHEMA,
 ];
 
 const caseRow = (r: any): CaseRow => ({ ...r, id: Number(r.id), created_at: new Date(r.created_at).toISOString(), pinged_at: r.pinged_at ? new Date(r.pinged_at).toISOString() : null, pings: Number(r.pings ?? 0) });
@@ -169,8 +183,11 @@ export function memoryStore(): Store & { events: Map<string, number>; states: Ma
   const events = new Map<string, number>();
   const states = new Map<string, State>();
   const cases: CaseRow[] = [];
+  const intake = intakeStore(undefined, oa, lulu);
   return {
     kind: "memory",
+    activity: activityStore(undefined, hits), chat: chatStore(), sales: salesStore(),
+    intake, inboxSince: intake.since,
     events, states, cases, settings, lulu, oa, hits,
     async init() {},
     async ping() { return true; },
@@ -197,7 +214,14 @@ export function memoryStore(): Store & { events: Map<string, number>; states: Ma
       cases.push(row);
       return row;
     },
-    async listCases(limit) { return cases.slice().reverse().slice(0, limit); },
+    async listCases(limit, includeAllOpen = false) {
+      const recent = cases.slice().reverse();
+      return includeAllOpen ? [...recent.filter(c => c.status === "open"), ...recent.filter(c => c.status !== "open").slice(0, limit)] : recent.slice(0, limit);
+    },
+    async caseCounts(since) {
+      const open = cases.filter(c => c.status === "open").length;
+      return { open, done: cases.length - open, week: cases.filter(c => c.created_at >= since).length };
+    },
     async setCaseStatus(id, status) { const c = cases.find((x) => x.id === id); if (c) c.status = status; },
     async setCaseName(id, name) { const c = cases.find((x) => x.id === id); if (c) c.display_name = name; },
     async pingCase(id) {
@@ -239,6 +263,7 @@ export function postgresStore(url: string, opts: { max?: number } = {}): Store {
     onnotice: () => {},
     ...(ssl === undefined ? {} : { ssl }),
   });
+  const intake = intakeStore(sql);
   let pruned = 0;
   const toState = (r: any): State => ({
     friend_code: r.friend_code, segment: r.segment, flow: r.flow, step: r.step,
@@ -246,6 +271,8 @@ export function postgresStore(url: string, opts: { max?: number } = {}): Store {
   });
   return {
     kind: "postgres",
+    activity: activityStore(sql), chat: chatStore(sql), sales: salesStore(sql),
+    intake, inboxSince: intake.since,
     async init() { for (const q of SCHEMA) await sql.unsafe(q); },
     async ping() {
       try { await sql`SELECT 1`; return true; } catch { return false; }
@@ -283,8 +310,16 @@ export function postgresStore(url: string, opts: { max?: number } = {}): Store {
         RETURNING *`;
       return caseRow(rows[0]);
     },
-    async listCases(limit) {
-      const rows = await sql`SELECT * FROM oa_cases ORDER BY id DESC LIMIT ${limit}`;
+    async caseCounts(since) {
+      const [r] = await sql`SELECT COUNT(*) FILTER (WHERE status = 'open') AS active,
+        COUNT(*) FILTER (WHERE status <> 'open') AS done, COUNT(*) FILTER (WHERE created_at >= ${since}) AS week FROM oa_cases`;
+      return { open: Number(r.active), week: Number(r.week), done: Number(r.done) };
+    },
+    async listCases(limit, includeAllOpen = false) {
+      const rows = includeAllOpen
+        ? await sql`SELECT * FROM oa_cases WHERE status = 'open'
+          UNION ALL (SELECT * FROM oa_cases WHERE status <> 'open' ORDER BY id DESC LIMIT ${limit}) ORDER BY id DESC`
+        : await sql`SELECT * FROM oa_cases ORDER BY id DESC LIMIT ${limit}`;
       return rows.map(caseRow);
     },
     async setCaseStatus(id, status) { await sql`UPDATE oa_cases SET status = ${status} WHERE id = ${id}`; },
@@ -315,7 +350,7 @@ export function postgresStore(url: string, opts: { max?: number } = {}): Store {
       return rows.map(luluRow);
     },
     async addOaMessage(m) {
-      await sql`INSERT INTO oa_messages (friend_code, name, direction, text) VALUES (${m.friend_code}, ${m.name}, ${m.direction}, ${m.text})`;
+      await sql`INSERT INTO oa_messages (friend_code, name, direction, text, is_button) VALUES (${m.friend_code}, ${m.name}, ${m.direction}, ${m.text}, ${m.is_button ?? false})`;
     },
     async listOaMessages(limit) {
       const rows = await sql`SELECT * FROM oa_messages ORDER BY id DESC LIMIT ${limit}`;
@@ -334,12 +369,12 @@ export function postgresStore(url: string, opts: { max?: number } = {}): Store {
       return rows[0]?.user_id ?? null;
     },
     async addHit(h) {
-      await sql`INSERT INTO oa_hits (visitor, page, referrer, utm_source, utm_medium, utm_campaign, device)
-        VALUES (${h.visitor}, ${h.page}, ${h.referrer}, ${h.utm_source}, ${h.utm_medium}, ${h.utm_campaign}, ${h.device})`;
+      await sql`INSERT INTO oa_hits (visitor, page, referrer, utm_source, utm_medium, utm_campaign, device, session)
+        VALUES (${h.visitor}, ${h.page}, ${h.referrer}, ${h.utm_source}, ${h.utm_medium}, ${h.utm_campaign}, ${h.device}, ${h.session ?? null})`;
     },
     async listHits(since) {
-      const rows = await sql`SELECT * FROM oa_hits WHERE created_at >= ${since} ORDER BY id LIMIT 200000`;
-      return rows.map(hitRow);
+      const rows = await sql`SELECT * FROM oa_hits WHERE created_at >= ${since} ORDER BY created_at DESC, id DESC LIMIT 200000`;
+      return rows.reverse().map(hitRow);
     },
     async close() { await sql.end({ timeout: 5 }); },
   };

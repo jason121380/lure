@@ -30,6 +30,7 @@
     <button type="button" id="lulu-launcher" aria-expanded="false" aria-controls="lulu-panel" aria-label="開啟 Lulu 諮詢">
       ${mascot}${close}
       <span class="lulu-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="lulu-unread" aria-hidden="true" hidden></span>
     </button>
     <section id="lulu-panel" aria-label="Lulu 諮詢" hidden>
       <div class="lulu-head">
@@ -38,6 +39,7 @@
         <button type="button" class="lulu-close" aria-label="關閉諮詢選單">${close}</button>
       </div>
       <form class="lulu-ask">
+        <p class="lulu-human" role="status" hidden>真人顧問已加入對話。請保留此分頁查看回覆。</p>
         <div class="lulu-log" aria-live="polite" hidden></div>
         <div class="lulu-input">
           <textarea rows="1" maxlength="500" aria-label="問 Lulu" placeholder="問 Lulu 任何問題"></textarea>
@@ -113,7 +115,7 @@
     panel.inert = true;
     panel.hidden = true;
     launcher.setAttribute('aria-expanded', 'false');
-    launcher.setAttribute('aria-label', '開啟 Lulu 諮詢');
+    updateBadge();
     if (restoreFocus) launcher.focus({preventScroll:true});
   }
   launcher.onclick = () => {
@@ -123,10 +125,12 @@
     rest();
     panel.inert = false;
     panel.hidden = false;
-    panel.scrollTop = 0;
+    panel.scrollTop = log.hidden ? 0 : panel.scrollHeight;
     launcher.setAttribute('aria-expanded','true');
     launcher.setAttribute('aria-label','關閉 Lulu 諮詢');
-    list.querySelector('a').focus({preventScroll:true});
+    markRead();
+    schedulePoll();
+    (log.hidden && !human ? list.querySelector('a') : field).focus({preventScroll:true});
     track('click_lulu',{...offer, source:'lulu'});
   };
   lulu.querySelector('.lulu-close').onclick = () => dismiss(true);
@@ -144,18 +148,93 @@
   document.addEventListener('focusin', outside);
   window.addEventListener('pagehide', () => dismiss(false));
 
-  // Ask Lulu: the LINE bot service answers with Claude from the site's lulu.txt. Nothing is stored in the browser.
+  // Only the random key and read cursor survive same-tab navigation. Messages stay in memory.
   const endpoint = 'https://lure-master.up.railway.app/lulu';
   const form = lulu.querySelector('.lulu-ask');
   const log = form.querySelector('.lulu-log');
   const field = form.querySelector('textarea');
   const send = form.querySelector('button');
   const history = [];
-  // One random id per chat, so backstage can show the whole conversation. No name, IP or cookie.
-  const conversation = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2)).replace(/[^A-Za-z0-9-]/g, '');
+  const badge = launcher.querySelector('.lulu-unread');
+  const humanStatus = form.querySelector('.lulu-human');
+  const placeholder = field.placeholder;
+  const fieldLabel = field.getAttribute('aria-label');
+  let chat, after = 0, unread = 0, human = false, polling = false, timer;
+  function startChat() {
+    if (chat || !window.crypto?.getRandomValues) return;
+    const bytes = crypto.getRandomValues(new Uint8Array(32));
+    const secret = Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+    chat = {secret, seen:0};
+    remember('chat', chat);
+  }
+  function updateBadge() {
+    badge.hidden = !unread;
+    badge.textContent = unread > 99 ? '99+' : String(unread);
+    if (panel.hidden) launcher.setAttribute('aria-label', unread ? '真人顧問有新回覆，開啟對話' : '開啟 Lulu 諮詢');
+  }
+  function markRead() {
+    if (!chat || panel.hidden || document.hidden || !unread) return;
+    chat.seen = after;
+    remember('chat', chat);
+    unread = 0;
+    updateBadge();
+  }
+  function setHuman(active) {
+    human = active;
+    humanStatus.hidden = !active;
+    field.placeholder = active ? '傳訊息給真人顧問' : placeholder;
+    field.setAttribute('aria-label', active ? field.placeholder : fieldLabel);
+  }
+  function schedulePoll(delay = 0) {
+    clearTimeout(timer);
+    if (chat && !document.hidden && !polling) timer = setTimeout(poll, delay);
+  }
+  async function poll() {
+    polling = true;
+    let delay = 30000;
+    try {
+      const response = await fetch(endpoint + '/replies', {
+        method:'POST', headers:{'content-type':'application/json'}, cache:'no-store', redirect:'error',
+        body:JSON.stringify({secret:chat.secret, after}), signal:AbortSignal.timeout?.(12000)
+      });
+      if (!response.ok) return;
+      const data = await response.json();
+      if (!data.ok || !Array.isArray(data.replies)) return;
+      setHuman(data.human === true);
+      for (const reply of data.replies) {
+        if (!Number.isSafeInteger(reply.id) || reply.id <= after || typeof reply.text !== 'string') continue;
+        bubble('staff', reply.text);
+        after = reply.id;
+        unread++;
+      }
+      updateBadge();
+      markRead();
+      if (data.more) delay = 1000;
+      else if (!panel.hidden) delay = 5000;
+    } catch { /* Retry later. Leave the last confirmed cursor untouched. */ }
+    finally { polling = false; schedulePoll(delay); }
+  }
+  function resumeChat() {
+    const saved = read('chat');
+    if (saved && /^[a-f0-9]{64}$/.test(saved.secret) && Number.isSafeInteger(saved.seen) && saved.seen >= 0) {
+      chat = saved;
+      if (chat.seen >= after) { after = chat.seen; unread = 0; updateBadge(); }
+    }
+    markRead();
+    schedulePoll();
+  }
+  document.addEventListener('visibilitychange', () => document.hidden ? clearTimeout(timer) : resumeChat());
+  window.addEventListener('pagehide', () => clearTimeout(timer));
+  window.addEventListener('pageshow', event => { if (event.persisted) resumeChat(); });
+  resumeChat();
   function bubble(role, text) {
     const item = document.createElement('p');
     item.className = 'lulu-msg ' + role;
+    if (role === 'staff') {
+      const label = document.createElement('strong');
+      label.textContent = '真人顧問';
+      item.append(label);
+    }
     // Lulu answers in Markdown: show list marks as bullets, drop heading marks, and make **text** bold.
     if (role === 'assistant') text = text.replace(/^[ \t]*[-*][ \t]+/gm, '• ').replace(/^#{1,6}[ \t]+/gm, '');
     for (const part of text.split(/(https:\/\/[^\s，。、）)」*]+)/)) {
@@ -174,7 +253,7 @@
     log.hidden = false;
     list.hidden = true;
     log.append(item);
-    item.scrollIntoView({block:'nearest'});
+    if (!panel.hidden && !document.hidden) item.scrollIntoView({block:'nearest'});
     return item;
   }
   field.addEventListener('keydown', event => {
@@ -184,28 +263,41 @@
     event.preventDefault();
     const question = field.value.trim();
     if (!question || send.disabled) return;
+    startChat();
     field.value = '';
     bubble('user', question);
+    if (human) history.length = 0;
     history.push({role:'user', content:question});
     while (history.length > 11) history.splice(0, 2);
-    const waiting = bubble('assistant', '思考中…');
+    const waiting = bubble('assistant', human ? '傳送中…' : '思考中…');
     waiting.classList.add('waiting');
     send.disabled = true;
     track('ask_lulu', {source:'lulu'});
     let answer = '暫時連不上 Lulu。你可以直接問真人客服：' + line;
     try {
-      const res = await fetch(endpoint, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({messages:history, conversation, page:location.pathname})});
+      const {visitor, session} = window.lureJourney || {};
+      const res = await fetch(endpoint, {method:'POST', headers:{'content-type':'application/json'}, keepalive:true, redirect:'error',
+        body:JSON.stringify({messages:history, secret:chat?.secret, page:location.pathname, visitor, session})});
       const data = await res.json();
-      if (data.answer) answer = data.answer;
-      if (res.ok && data.answer) history.push({role:'assistant', content:answer});
-      else history.pop();
+      if (res.ok && data.human) {
+        setHuman(true);
+        history.length = 0;
+        answer = '';
+      } else {
+        if (data.answer) answer = data.answer;
+        if (res.ok && data.answer) {
+          setHuman(false);
+          history.push({role:'assistant', content:answer});
+        } else history.pop();
+      }
     } catch {
       history.pop();
     }
     waiting.remove();
-    bubble('assistant', answer);
+    if (answer) bubble('assistant', answer);
     send.disabled = false;
-    field.focus({preventScroll:true});
+    if (!panel.hidden) field.focus({preventScroll:true});
+    schedulePoll();
   });
 
   // Move above visible actions that would otherwise sit under the floating button.
@@ -351,6 +443,7 @@
       seen.add(key);
       remember(key, true);
     }
+    window.lureJourney?.track(name, data);
     tag('event', name, data);
   }
   tag('event','page_view',{...context, send_to:measurement});
