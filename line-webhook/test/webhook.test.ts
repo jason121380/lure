@@ -73,7 +73,7 @@ describe("HTTP", () => {
     for (const p of ["/healthz", "/"]) {
       const r = await c.fetch(new Request("http://x" + p));
       expect(r.status).toBe(200);
-      expect(await r.json()).toEqual({ ok: true, service: "lure-line-webhook", version: "2.1.0", db: "memory", dbOk: true });
+      expect(await r.json()).toEqual({ ok: true, service: "lure-line-webhook", version: "2.1.1", db: "memory", dbOk: true });
     }
   });
 

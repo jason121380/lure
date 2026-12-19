@@ -42,6 +42,7 @@ export function createGsc(opts: { credentials?: string; site?: string; fetchImpl
   async function token(): Promise<string> {
     const r = await f(cred!.token_uri ?? "https://oauth2.googleapis.com/token", {
       method: "POST",
+      signal: AbortSignal.timeout(10_000),
       headers: { "content-type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ grant_type: "urn:ietf:params:oauth:grant-type:jwt-bearer", assertion: serviceJwt(cred!, now()) }),
     });

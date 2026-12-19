@@ -6,7 +6,8 @@ import { LULU_MODELS, luluModel } from "./lulu";
 import { caseLabel, OA_CHAT, type Group } from "./notify";
 import { PAIR_LIMIT, type GscResult, type GscRow } from "./gsc";
 import type { CaseRow, Hit, LuluTurn, OaMessage, Store } from "./store";
-import { overview } from "./overview";
+import { overview, periods } from "./overview";
+import { trafficChart, trafficSummary } from "./traffic-chart";
 import { isSalesThread, saveDeal, salesPage } from "./sales";
 import { deskStyle, liveInbox, queue, threadPanel } from "./desk";
 import { latestInbound } from "./intake";
@@ -21,11 +22,11 @@ type Notifier = { groups(): Promise<Group[]>; setTargets(ids: string[]): Promise
 
 /** 左側選單。also：同一個選單項目底下的其他頁面（收件夾的兩個分頁）。 */
 const NAV: { path: string; label: string; also?: string[] }[] = [
+  { path: "/backstage/traffic", label: "官網流量", also: ["/backstage"] },
   { path: "/backstage/overview", label: "營運總覽" },
-  { path: "/backstage", label: "潛在客戶" },
+  { path: "/backstage/queue", label: "潛在客戶" },
   { path: "/backstage/oa", label: "收件夾", also: ["/backstage/lulu"] },
   { path: "/backstage/sales", label: "成交追蹤" },
-  { path: "/backstage/traffic", label: "官網流量" },
   { path: "/backstage/settings", label: "後台設定" },
 ];
 /** 收件夾的分頁：LINE（官方帳號）和官網 AI（Lulu）。 */
@@ -43,7 +44,7 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
   };
   const html = (body: string, status = 200, headers: Record<string, string> = {}) =>
     new Response(body, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-frame-options": "DENY", "referrer-policy": "no-referrer", ...headers } });
-  const back = (to = "/backstage", msg = "", headers: Record<string, string> = {}) =>
+  const back = (to: string, msg = "", headers: Record<string, string> = {}) =>
     new Response(null, { status: 303, headers: { location: to + (msg ? "?msg=" + encodeURIComponent(msg) : ""), ...headers } });
 
   return async function backstage(req: Request): Promise<Response> {
@@ -98,7 +99,7 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       const ack = p.slice("/backstage/ack/".length);
       if (p.startsWith("/backstage/ack/") && isSalesThread(ack)) {
         await store.intake.ack(ack, Number((await req.formData()).get("id")));
-        return back();
+        return back("/backstage/queue");
       }
       const web = /^\/backstage\/lulu\/(web-[a-f0-9]{64})\/reply$/.exec(p);
       if (web) {
@@ -134,7 +135,7 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       if (m) {
         const status = String((await req.formData()).get("status")) === "done" ? "done" : "open";
         await store.setCaseStatus(Number(m[1]), status);
-        return back();
+        return back("/backstage/queue");
       }
       return new Response("Not found", { status: 404 });
     }
@@ -146,7 +147,7 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
     const render = (title: string, content: string) => html(shell(p, counts.open, title, msg, content, pulse));
     if (p === "/backstage/overview") return render("營運總覽", await overview(store, now(), url.searchParams));
     if (p === "/backstage/sales") return render("成交追蹤", await salesPage(store, now(), url.searchParams));
-    if (p === "/backstage") {
+    if (p === "/backstage/queue") {
       const [pending, cases] = await Promise.all([store.intake.pending(), store.listCases(200, true)]);
       return render("潛在客戶", queue(pending) + inquiries(cases, counts.week, counts.done));
     }
@@ -160,7 +161,14 @@ export function createBackstage(opts: { password?: string; store: Store; notifie
       const panel = id ? await threadPanel(store, "lulu/" + id) : "";
       return render("收件夾", tabs("lulu") + luluInbox(all, id, turns, !!conv, url.searchParams.get("q")?.slice(0, 50) ?? "", panel, replies));
     }
-    if (p === "/backstage/traffic") return render("官網流量", trafficPage(await store.listHits(new Date(now() - 30 * 86400_000).toISOString()), now(), gscSection(opts.gsc ? await opts.gsc() : { ok: false, reason: "not_configured" })));
+    if (p === "/backstage" || p === "/backstage/traffic") {
+      const at = now();
+      const since = new Date(periods(at, 30).start).toISOString();
+      const [hits, gsc] = await Promise.all([store.listHits(since), opts.gsc?.()]);
+      // Older links used a fragment on the former inbox landing page.
+      const legacy = p === "/backstage" ? `<script>if(location.hash==="#queue")location.replace("/backstage/queue#queue")</script>` : "";
+      return render("官網流量", legacy + trafficPage(hits.filter(h => Date.parse(h.created_at) <= at), at, gscSection(gsc ?? { ok: false, reason: "not_configured" })));
+    }
     const thread = p === "/backstage/oa" ? null : /^\/backstage\/oa\/(f_[0-9a-f]{20}|C[0-9a-f]{32})$/.exec(p);
     if (p === "/backstage/oa" || thread) {
       const all = await store.listOaMessages(5000);
@@ -192,12 +200,12 @@ const LOGO = `<img src="https://www.lure.com.tw/assets/lure-ai.svg" alt="lure.ai
 
 /** 共用外殼：桌機左側欄，手機上方 ≡ 打開同一個側欄（不用 JavaScript）。 */
 function shell(active: string, open: number, title: string, msg: string, body: string, pulse: string) {
-  const nav = NAV.map((n) => `<a class="nav-item${[n.path, ...(n.also ?? [])].some((x) => x === active || (x !== "/backstage" && active.startsWith(x + "/"))) ? " on" : ""}" href="${n.path}">${n.label}${n.path === "/backstage" && open ? `<span class="count"><i></i>${open}</span>` : ""}</a>`).join("");
+  const nav = NAV.map((n) => `<a class="nav-item${[n.path, ...(n.also ?? [])].some((x) => x === active || (x !== "/backstage" && active.startsWith(x + "/"))) ? " on" : ""}" href="${n.path}">${n.label}${n.path === "/backstage/queue" && open ? `<span class="count"><i></i>${open}</span>` : ""}</a>`).join("");
   return doc(title, `<input type="checkbox" id="drawer" hidden>
 <aside class="side"><div class="brand">${LOGO}</div><nav>${nav}</nav>
   <form method="post" action="/backstage/logout"><button class="nav-item">登出</button></form></aside>
 <label for="drawer" class="scrim"></label>
-<main class="content"><header class="top"><label for="drawer" class="menu" role="button" tabindex="0" aria-label="選單" aria-expanded="false">≡</label><h1 class="page-title">${esc(title)}</h1><a href="/backstage#queue" class="live-link" aria-live="polite">查看待跟進</a></header>
+<main class="content"><header class="top"><label for="drawer" class="menu" role="button" tabindex="0" aria-label="選單" aria-expanded="false">≡</label><h1 class="page-title">${esc(title)}</h1><a href="/backstage/queue#queue" class="live-link" aria-live="polite">查看待跟進</a></header>
 ${msg ? `<p class="msg">${esc(msg)}</p>` : ""}${body}</main>${liveInbox(pulse)}`);
 }
 
@@ -290,8 +298,6 @@ function luluInbox(all: LuluTurn[], selected: string | null, turns: LuluTurn[], 
     ${top.map(([qq, n]) => `<tr><td>${esc(short(qq, 80))}</td><td>${n}</td></tr>`).join("")}</tbody></table></div><p class="note">標「有未回答」的對話，Lulu 拒答或連線錯誤。常出現的話，可以補進官網內容（lulu.txt 會跟著更新）。</p></section>` : "");
 }
 
-/** 台北時間的日期（YYYY-MM-DD）。 */
-const dayOf = (t: number) => new Date(t + 8 * 3600_000).toISOString().slice(0, 10);
 const DEVICE: Record<string, string> = { mobile: "手機", desktop: "電腦", tablet: "平板" };
 
 /** 依 key 統計瀏覽數和訪客數，瀏覽多的在前。 */
@@ -321,21 +327,15 @@ function searchEntries(hs: Hit[]) {
 }
 
 function trafficPage(hs: Hit[], now: number, gsc = "") {
-  const today = dayOf(now);
-  const week = hs.filter((h) => now - Date.parse(h.created_at) < 7 * 86400_000);
-  const days: [string, number][] = [];
-  for (let i = 29; i >= 0; i--) days.push([dayOf(now - i * 86400_000), 0]);
-  const idx = new Map(days.map(([d], i) => [d, i]));
-  for (const h of hs) { const i = idx.get(dayOf(Date.parse(h.created_at))); if (i !== undefined) days[i][1]++; }
-  const max = Math.max(1, ...days.map(([, n]) => n));
+  const { days, weekVisitors, weekViews, monthVisitors } = trafficSummary(hs, now);
+  const today = days[days.length - 1];
   const source = (h: Hit) => h.utm_source ?? h.referrer ?? "直接進站";
-  return `<div class="stats">
-    <div class="card stat"><span>今天瀏覽</span><b>${hs.filter((h) => dayOf(Date.parse(h.created_at)) === today).length}</b></div>
-    <div class="card stat"><span>最近 7 天瀏覽</span><b>${week.length}</b></div>
-    <div class="card stat"><span>最近 7 天訪客</span><b>${new Set(week.map((h) => h.visitor)).size}</b></div>
-    <div class="card stat"><span>最近 30 天訪客</span><b>${new Set(hs.map((h) => h.visitor)).size}</b></div></div>
-  <section class="card"><h2>每日瀏覽（最近 30 天）</h2><div class="bars">${days.map(([d, n]) => `<div class="bar" title="${d.slice(5).replace("-", "/")}：${n}"><i style="height:${Math.round((n / max) * 100)}%"></i></div>`).join("")}</div>
-    <div class="bars-axis"><span>${days[0][0].slice(5).replace("-", "/")}</span><span>今天</span></div></section>
+  const stat = (label: string, n: number) => `<div class="card stat"><span>${label}</span><b>${n.toLocaleString("en-US")}</b></div>`;
+  return `<div class="stats traffic-stats">
+    ${stat("今天訪客", today.visitors)}${stat("今天瀏覽", today.views)}
+    ${stat("最近 7 天訪客", weekVisitors)}${stat("最近 7 天瀏覽", weekViews)}
+    ${stat("最近 30 天訪客", monthVisitors)}${stat("最近 30 天瀏覽", hs.length)}</div>
+  ${trafficChart(days)}
   ${rankTable("熱門頁面（最近 30 天）", "頁面", rank(hs, (h) => h.page))}
   ${rankTable("來源（最近 30 天）", "來源", rank(hs, source), "有 UTM 的用 utm_source，沒有的用來源網站，都沒有的算「直接進站」。")}
   ${searchEntries(hs)}
@@ -467,7 +467,13 @@ a{color:#c2410c;text-decoration:none}
 .page-title{font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:0}
 .card{background:var(--card);border-radius:20px;box-shadow:var(--ring);padding:20px 22px;margin-bottom:16px}
 h2{font-size:15px;font-weight:700;margin:0 0 10px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.bars{display:flex;align-items:flex-end;gap:3px;height:140px;margin-top:12px}.bar{flex:1;height:100%;display:flex;align-items:flex-end}.bar i{display:block;width:100%;min-height:2px;background:#0d0d0d;border-radius:4px 4px 0 0}.tabs{display:flex;gap:4px;margin-bottom:12px}.tab{padding:7px 16px;border-radius:9999px;font-size:13px;font-weight:600;color:var(--muted);background:var(--card);box-shadow:var(--ring)}.tab:hover{color:var(--ink)}.tab.on{background:var(--ink);color:#fff}.steps{margin:8px 0 0;padding-left:20px;line-height:1.9;font-size:13px}code{font:12px ui-monospace,Menlo,monospace;background:#f2f2f2;padding:1px 5px;border-radius:6px}.bars-axis{display:flex;justify-content:space-between;font-size:12px;color:#8a8a8a;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tabs{display:flex;gap:4px;margin-bottom:12px}.tab{padding:7px 16px;border-radius:9999px;font-size:13px;font-weight:600;color:var(--muted);background:var(--card);box-shadow:var(--ring)}.tab:hover{color:var(--ink)}.tab.on{background:var(--ink);color:#fff}.steps{margin:8px 0 0;padding-left:20px;line-height:1.9;font-size:13px}code{font:12px ui-monospace,Menlo,monospace;background:#f2f2f2;padding:1px 5px;border-radius:6px}
+.traffic-stats{grid-template-columns:repeat(6,minmax(0,1fr))}
+.traffic-stats .stat{padding:18px 16px}
+.traffic-stats .stat b{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@media(max-width:1190px){.traffic-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:768px){.stats.traffic-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.traffic-stats .stat{padding:12px 14px}}
 .stat{margin:0;display:flex;flex-direction:column;gap:4px}.stat span{color:var(--gray);font-size:12px}.stat b{font-size:26px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .btn{font:600 13px/1 inherit;padding:9px 16px;border-radius:9999px;border:0;background:var(--fill);color:var(--ink);cursor:pointer;transition:transform .1s}
 .btn:active{transform:scale(.97)}.btn.sm{font-size:12px;padding:7px 12px}

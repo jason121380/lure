@@ -74,7 +74,7 @@ async function exercise(store: Store) {
   await sendLine(signed);
   expect(await report()).toMatchObject({ inquiries: 1, lineLinked: 1, revenue: 0 });
   const sale = { stage: "won", version: "0", amount: "4800", payment_ref: "invoice-1" };
-  for (const path of ["", "/sales", "/overview", "/pulse", "/" + lineThread]) {
+  for (const path of ["", "/queue", "/sales", "/overview", "/pulse", "/" + lineThread]) {
     const html = await page(path);
     expect(html).toContain('type="password"');
     expect(html).not.toContain("請問售價");
@@ -84,7 +84,7 @@ async function exercise(store: Store) {
   cookie = (await staff("/login", { password })).headers.get("set-cookie")!.split(";")[0];
   expect((await staff("/sales/" + lineThread, sale, origin)).status).toBe(403);
   expect(await store.sales.list()).toHaveLength(0);
-  expect(await page("")).toContain("請問售價");
+  expect(await page("/queue")).toContain("請問售價");
   expect(await page("/" + lineThread)).toContain("美髮冬季");
   expect(await store.intake.pending()).toHaveLength(1);
   const seen = String((await store.intake.pending())[0].id);
@@ -104,7 +104,7 @@ async function exercise(store: Store) {
   const thread = "/lulu/" + id;
   const inquiry = (content: string) => post("/lulu", { ...v, secret: key, messages: [{ role: "user", content }] });
   await inquiry("店長提問 <script>bad()</script>");
-  expect(await page("")).toContain("店長提問 &lt;script&gt;");
+  expect(await page("/queue")).toContain("店長提問 &lt;script&gt;");
   expect(await page(thread)).not.toContain(key);
   const recent = String((await store.intake.pending())[0].id);
   const reply = { text: "顧問 <test>", last: "0", seen: recent };
@@ -117,7 +117,7 @@ async function exercise(store: Store) {
   expect(await (await inquiry("可以試用嗎？")).json()).toEqual({ ok: true, human: true });
   expect(calls).toBe(1);
   expect((await (await staff("/pulse")).json()).version).not.toBe(before.version);
-  await staff("/ack" + thread, { id: recent });
+  expect((await staff("/ack" + thread, { id: recent })).headers.get("location")).toBe("/backstage/queue");
   expect(await store.intake.pending()).toHaveLength(1);
   expect(await page(thread)).toContain("顧問 &lt;test&gt;");
   await staff("/sales" + thread, sale);

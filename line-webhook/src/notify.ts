@@ -37,7 +37,7 @@ export function chatUrl(userId: string | null): string {
 }
 
 export function notifyFlex(c: CaseRow, name: string | null, base = DEFAULT_BASE, reply = OA_CHAT) {
-  const admin = base + (/^f_[0-9a-f]{20}$/.test(c.friend_code ?? "") ? "/backstage/oa/" + c.friend_code : "/backstage");
+  const admin = base + (/^f_[0-9a-f]{20}$/.test(c.friend_code ?? "") ? "/backstage/oa/" + c.friend_code : "/backstage/queue");
   const fmt = (iso: string) => new Date(iso).toLocaleString("zh-TW", { timeZone: "Asia/Taipei", hour12: false, month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
   const time = fmt(c.created_at);
   return {
