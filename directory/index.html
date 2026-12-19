@@ -2,14 +2,19 @@
 <html lang="zh-TW">
 
 <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-E85LBBXENY"></script>
+    <!-- Google tag (gtag.js). Only the public site sends hits; localhost and preview hosts do not. -->
     <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
+        if (location.protocol === 'https:' && ['lure.com.tw', 'www.lure.com.tw'].includes(location.hostname)) {
+            const tag = document.createElement('script');
+            tag.async = true;
+            tag.src = 'https://www.googletagmanager.com/gtag/js?id=G-E85LBBXENY';
+            document.head.append(tag);
+            window.dataLayer = window.dataLayer || [];
+            function gtag() { dataLayer.push(arguments); }
+            gtag('js', new Date());
 
-        gtag('config', 'G-E85LBBXENY');
+            gtag('config', 'G-E85LBBXENY');
+        }
     </script>
 
     <meta charset="UTF-8">

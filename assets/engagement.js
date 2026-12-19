@@ -394,7 +394,7 @@
   const context = {
     page_location: location.origin + source,
     page_referrer: /^https?:/.test(document.referrer) ? new URL(document.referrer).origin : '',
-    source_page: source, source: slug || 'home',
+    source_page: source, page_slug: slug || 'home',
     product, plan:'none', campaign: campaign.campaign || 'none',
     ...Object.fromEntries(Object.entries(campaign).map(([key,value]) => ['campaign_' + (key === 'campaign' ? 'name' : key), value]))
   };
@@ -418,9 +418,11 @@
       ...context,
       product: label(detail.product) || product,
       plan: label(detail.plan) || 'none',
-      source: label(detail.source) || context.source,
       send_to: measurement
     };
+    // GA4 reserves "source" for the traffic source, so the button or section goes out as click_source.
+    const clickSource = label(detail.source);
+    if (clickSource) data.click_source = clickSource;
     for (const key of ['demo','billing','method']) {
       if (label(detail[key])) data[key] = label(detail[key]);
     }
@@ -443,7 +445,8 @@
       seen.add(key);
       remember(key, true);
     }
-    window.lureJourney?.track(name, data);
+    // The site's own activity log keeps its source field.
+    window.lureJourney?.track(name, {...data, source: clickSource || context.page_slug});
     tag('event', name, data);
   }
   tag('event','page_view',{...context, send_to:measurement});
