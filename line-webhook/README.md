@@ -83,7 +83,9 @@ Postgres 的 SSL 設定：
 - 重複送出：顧客對還沒處理的同一件事再送一次（例如「找真人」），距離上次（建立或上次重複）不到 30 分鐘就擋下：不建新詢問、不通知，只在原詢問記 `pinged_at`、`pings`，後台顯示「重複送出 N 次」。超過 30 分鐘當成新的一次詢問，照常建立並通知群組。
 - LINE 對話紀錄（`oa_messages`）：存顧客傳給官方帳號的訊息和自動回覆的文字（Flex 只存 altText），以 friend_code 識別，加上 LINE 顯示名稱。不存 userId。**永久保留**。後台頁面：`/backstage/oa`。真人在 LINE OA Manager 回的訊息不會經過 webhook，所以不在紀錄裡（LINE 的限制，Messaging API 也沒有讀取 OA Manager 聊天紀錄的方法）。要留下完整對話，業務改從後台收件夾的回覆框回覆：用推播（push）送出，**每則算進官方帳號本月的訊息則數；推播到群組時，則數＝群組人數**（新詢問通知推到員工群組也一樣），回覆框下方顯示本月已用／上限（LINE quota API）。送出的訊息記成「［真人］…」。推播要用 userId，所以 `oa_contacts` 存 friend_code 對應的 userId（只有這張表存 userId）；回覆框上線前的顧客，要再傳一次訊息才能從後台回覆。顧客按的按鈕，記成顧客在 LINE 上看到的字（`src/buttons.ts`：從 `data/flex/*.json` 和 bot 送出的訊息學 data 對應的字；圖文選單用 act 對照表）。有 displayText 的按鈕照原文記，其他的前面加［按鈕］。官方帳號加入的群組，文字訊息也存在 `oa_messages`（friend_code 欄放群組 id，名稱是群組名稱，文字前加發言人），列在同一頁的「官方帳號加入的群組」。
 - 官網流量（`oa_hits`）：官網 `assets/components.js` 每次換頁用 sendBeacon 送到 `POST /hit`：頁面、來源網站（只存主機名稱）、UTM、裝置（由 User-Agent 判斷，不存 User-Agent），和存在訪客 localStorage 的隨機 id。不存 IP，不收機器人，只收 www.lure.com.tw／lure.com.tw 送來的。**永久保留**。後台頁面：`/backstage/traffic`。404 頁和 `directory/` 沒有載入 components.js，不計。
-- Google 搜尋關鍵字（`src/gsc.ts`）：流量頁讀 Search Console 最近 28 天的關鍵字和頁面（點擊、曝光、點擊率、平均排名）。Railway 變數 `GSC_CREDENTIALS`＝服務帳號 JSON（唯讀 scope `webmasters.readonly`），`GSC_SITE` 預設 `sc-domain:lure.com.tw`。成功結果記 1 小時，失敗記 5 分鐘。不存進資料庫。
+- 流量頁依來源主機估計最近 30 天的自然搜尋入口。只統計有外部來源、未帶 UTM 來源、媒介和活動標記的瀏覽。未帶標記的廣告可能被算進來。這裡顯示的是網頁瀏覽次數與訪客數，不能推算 LINE 詢問或成交件數。
+- Google 搜尋關鍵字（`src/gsc.ts`）使用服務帳號唯讀權限 `webmasters.readonly`。在 Railway 後台服務設定 `GSC_CREDENTIALS` 為服務帳號 JSON，並在 Search Console 授權該帳號存取資源。`GSC_SITE` 預設為 `sc-domain:lure.com.tw`。所有報表只統計授權範圍內的 `www.lure.com.tw` 和 `lure.com.tw`，排除客戶頁和其他子網域。成功結果快取 1 小時，失敗時快取 5 分鐘。資料不寫入資料庫。
+- 搜尋報表顯示近 28 天的前 50 個關鍵字和前 50 個頁面，另向 Google 查詢最多 2,000 組搜尋字詞和對應頁面。依字面排除品牌詞後，列出平均排名第 4 至 20 名中曝光最多的 20 組，方便檢查搜尋意圖和頁面內容。Google 依點擊次數回傳部分資料，可能省略少見字詞。明細查詢暫時失敗時仍保留原本的兩份報表。
 - 健檢的 5 個數字只在作答時暫存在 `oa_state.answers.audit`。送出結果卡後立即清除；中途離開健檢流程也會清除。
 - 好友選「分享建議類別給顧問」時，`oa_cases` 只存建議類別，例如 `unbooked`。
 - 日誌是 stdout 的 JSON，只記事件類型、act 和結果，不記 userId、訊息全文、健檢數字、token 或 secret。

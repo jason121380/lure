@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fafaf9">
+  <link rel="preload" href="shots/payroll.png" as="image" fetchpriority="high">
   <link rel="preload" href="../assets/type/dm-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/type/tc-400-1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/type/tc-700-1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/type/fonts.css">
   <link rel="stylesheet" href="../assets/components.css">
-<script src="../assets/subscriptions.js"></script>
+<script defer src="../assets/subscriptions.js"></script>
   <script defer src="../assets/components.js"></script>
 <link rel="stylesheet" href="../assets/landing.css">
   <link rel="stylesheet" href="../assets/systems.css">
@@ -17,8 +18,8 @@
   <script defer src="../assets/landing.js"></script>
   <script defer src="../assets/systems.js"></script>
 <link rel="stylesheet" href="../assets/engagement.css">
-  <title>meimate 店家端｜美髮沙龍營運、薪資抽成與 POS 結帳｜lure.ai</title>
-  <meta name="description" content="meimate 店家端協助店長與門市管理者處理預約、打帳單、結帳與核薪。依人員設定抽成級距、物料費和助理點數，用 44 張管理報表查看營運。每間門市每月 NT$1,980。">
+  <title>美髮 POS 系統與薪資抽成管理｜meimate 店家端｜lure.ai</title>
+  <meta name="description" content="美髮沙龍用 meimate 管理全店預約、POS 結帳和薪資。店長能設定抽成級距、物料費與助理點數，查閱 44 張報表。每間門市每月 NT$1,980。">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://www.lure.com.tw/beautyos/">
   <link rel="alternate" hreflang="zh-Hant" href="https://www.lure.com.tw/beautyos/">
@@ -26,19 +27,19 @@
   <meta property="og:locale" content="zh_TW">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="lure.ai">
-  <meta property="og:title" content="meimate 店家端｜美髮沙龍營運、薪資抽成與 POS 結帳｜lure.ai">
-  <meta property="og:description" content="meimate 店家端協助店長與門市管理者處理預約、打帳單、結帳與核薪。依人員設定抽成級距、物料費和助理點數，用 44 張管理報表查看營運。每間門市每月 NT$1,980。">
+  <meta property="og:title" content="美髮 POS 系統與薪資抽成管理｜meimate 店家端｜lure.ai">
+  <meta property="og:description" content="美髮沙龍用 meimate 管理全店預約、POS 結帳和薪資。店長能設定抽成級距、物料費與助理點數，查閱 44 張報表。每間門市每月 NT$1,980。">
   <meta property="og:url" content="https://www.lure.com.tw/beautyos/">
   <meta property="og:image" content="https://www.lure.com.tw/assets/og/beautyos.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="meimate 店家端｜美髮沙龍營運、薪資抽成與 POS 結帳｜lure.ai">
+  <meta property="og:image:alt" content="美髮 POS 系統與薪資抽成管理｜meimate 店家端｜lure.ai">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="meimate 店家端｜美髮沙龍營運、薪資抽成與 POS 結帳｜lure.ai">
-  <meta name="twitter:description" content="meimate 店家端協助店長與門市管理者處理預約、打帳單、結帳與核薪。依人員設定抽成級距、物料費和助理點數，用 44 張管理報表查看營運。每間門市每月 NT$1,980。">
+  <meta name="twitter:title" content="美髮 POS 系統與薪資抽成管理｜meimate 店家端｜lure.ai">
+  <meta name="twitter:description" content="美髮沙龍用 meimate 管理全店預約、POS 結帳和薪資。店長能設定抽成級距、物料費與助理點數，查閱 44 張報表。每間門市每月 NT$1,980。">
   <meta name="twitter:image" content="https://www.lure.com.tw/assets/og/beautyos.png">
-  <meta name="twitter:image:alt" content="meimate 店家端｜美髮沙龍營運、薪資抽成與 POS 結帳｜lure.ai">
+  <meta name="twitter:image:alt" content="美髮 POS 系統與薪資抽成管理｜meimate 店家端｜lure.ai">
   <link rel="icon" href="../assets/icons/meimate-desktop/favicon.ico?v=35" type="image/x-icon" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../assets/icons/meimate-desktop/favicon-32.png?v=35" type="image/png" sizes="32x32">
   <link rel="icon" href="../assets/icons/meimate-desktop/favicon.svg?v=35" type="image/svg+xml" sizes="any">
@@ -62,13 +63,6 @@
       },
       "telephone": "+886-2-2522-3061",
       "taxID": "90897371",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW",
-        "addressRegion": "台北市",
-        "addressLocality": "中山區",
-        "streetAddress": "南京東路二段53號2樓"
-      },
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "LINE 諮詢",
@@ -92,8 +86,8 @@
       "@type": "WebPage",
       "@id": "https://www.lure.com.tw/beautyos/#webpage",
       "url": "https://www.lure.com.tw/beautyos/",
-      "name": "meimate 店家端｜美髮沙龍營運、薪資抽成與 POS 結帳｜lure.ai",
-      "description": "meimate 店家端協助店長與門市管理者處理預約、打帳單、結帳與核薪。依人員設定抽成級距、物料費和助理點數，用 44 張管理報表查看營運。每間門市每月 NT$1,980。",
+      "name": "美髮 POS 系統與薪資抽成管理｜meimate 店家端｜lure.ai",
+      "description": "美髮沙龍用 meimate 管理全店預約、POS 結帳和薪資。店長能設定抽成級距、物料費與助理點數，查閱 44 張報表。每間門市每月 NT$1,980。",
       "inLanguage": "zh-Hant",
       "isPartOf": {
         "@id": "https://www.lure.com.tw/#website"
@@ -123,7 +117,7 @@
       "@id": "https://www.lure.com.tw/beautyos/#app",
       "name": "meimate 店家端",
       "url": "https://www.lure.com.tw/beautyos/",
-      "description": "meimate 店家端協助店長與門市管理者處理預約、打帳單、結帳與核薪。依人員設定抽成級距、物料費和助理點數，用 44 張管理報表查看營運。每間門市每月 NT$1,980。",
+      "description": "美髮沙龍用 meimate 管理全店預約、POS 結帳和薪資。店長能設定抽成級距、物料費與助理點數，查閱 44 張報表。每間門市每月 NT$1,980。",
       "inLanguage": "zh-Hant",
       "publisher": {
         "@id": "https://www.lure.com.tw/#organization"
@@ -324,7 +318,7 @@
     <section id="hero" class="hero" aria-labelledby="hero-title">
       <div class="eyebrow"><span class="product-category">店家端 · 門市營運與薪資管理</span></div>
       <div class="headline">
-        <h1 id="hero-title"><span>超強薪資管理，</span><span><mark class="key">照店裡的規則算</mark>。</span></h1>
+        <h1 id="hero-title"><span>設計師的<mark class="key">抽成</mark>，</span><span>照店裡的規則算。</span></h1>
         <p class="hero-intro">店長用 <strong>meimate 店家端</strong> 管理預約、打帳單和結帳，用 44 張報表追蹤營運。核薪時可依人員設定抽成、業績級距、物料費和助理點數，搭配數百種設定組合。</p>
         <div class="actions">
           <a class="pill" href="https://lin.ee/DGhde7E" target="_blank" rel="noopener noreferrer" data-consult data-product="meimate-store" data-source="store-hero" data-plan="meimate-store" data-message="您好，我想了解 meimate 店家端（每間門市每月 NT$1,980）。請協助評估門市的人員抽成、業績級距、材料費與助理點數如何設定。">諮詢薪資設定</a>
@@ -341,7 +335,7 @@
           <button type="button" aria-pressed="false" aria-controls="step-4">結帳</button>
         </div>
         <div class="walk-panel" id="step-0">
-          <div class="frame browser"><img src="shots/payroll.png" width="1440" height="900" alt="人員抽成設定｜指定與不指定業績的分段級距" loading="eager" decoding="async"></div>
+          <div class="frame browser"><img src="shots/payroll.png" width="1440" height="900" alt="人員抽成設定｜指定與不指定業績的分段級距" loading="eager" fetchpriority="high" decoding="async"></div>
           <div class="walk-note">指定與不指定的業績可以分開設定，每個級距各有自己的抽成比例。</div>
         </div>
         <div class="walk-panel" id="step-1" hidden>
@@ -410,6 +404,7 @@
         <p class="kicker">抽成試算範例 · 指定業績</p>
         <h2 id="payroll-example-title">同樣做 8 萬元，<br>抽成為什麼差 3,000 元？</h2>
         <p>假設抽成比例從 40% 起，達 6 萬元後調為 45%。全段採用同一比例，分段則把前 6 萬元和其餘 2 萬元分開算。這裡只比較抽成，未計其他薪資加扣項。</p>
+        <a class="text-link" href="../tools/commission-calculator/">用自己的業績試算抽成<i class="arrow" aria-hidden="true"></i></a>
       </div>
       <table aria-labelledby="payroll-example-title">
         <thead><tr><th scope="col">指定業績</th><th scope="col">全段</th><th scope="col">分段</th></tr></thead>
@@ -475,7 +470,7 @@
     <section class="feature" id="order" aria-labelledby="order-title">
       <div class="lead">
         <p class="kicker">04 · 打帳單與 POS 結帳</p>
-        <h2 id="order-title">客人還在做護髮，<br>櫃檯就能先開單。</h2>
+        <h2 id="order-title">客人還在做護髮，<br>櫃檯就能用 POS 開單。</h2>
         <p>林小姐入座後，櫃檯先登記服務。15:30 做完護髮，接班的同事打開原本的掛單，就能跟她逐項核對。</p>
       </div>
       <figure>
@@ -646,7 +641,7 @@
 
   <footer class="site-footer">
     <div class="footer-main">
-      <div><a href="../" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" width="1280" height="360" src="../lure-ai.svg" alt="lure.ai"></a><p>吸引力 AI 數位科技</p><p>美業的 AI 夥伴</p><address>台北市中山區南京東路二段53號2樓<br><a href="tel:+886225223061">02-2522-3061</a></address></div>
+      <div><a href="../" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" width="1280" height="360" src="../lure-ai.svg" alt="lure.ai"></a><p>吸引力 AI 數位科技</p><p>美業的 AI 夥伴</p><address><a href="tel:+886225223061">02-2522-3061</a></address></div>
       <div><b>你的 AI 員工</b><a href="../luredash/">luredash</a><a href="../lurebiz/">lurebiz</a><a href="../lurechat/">lurechat</a><a href="../lurebot/">lurebot</a></div>
       <div>
         <b>店務及預約系統</b>

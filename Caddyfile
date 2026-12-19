@@ -1,7 +1,4 @@
-# Railpack uses this file in place of its default Caddyfile. It is the default from
-# railwayapp/railpack core/providers/staticfile/Caddyfile.template, with three changes:
-# the root is this folder, the notes for maintainers (*.md) and this file are not served, and
-# line-webhook/ (a separate Railway service) is hidden by file_server, so none of its files are served.
+# Serve the public site on Railway. The LINE service runs from a separate root.
 {
 	admin off
 	persist_config off
@@ -48,27 +45,38 @@
 
 	root * .
 
+	# Only fold explicit index names. Leave the internal index.html rewrite alone.
+	@indexFile path_regexp indexFile ^(/(?:[a-zA-Z0-9_-]+/)*)index(?:\.html)?$
+	redir @indexFile {re.indexFile.1}{?query} 301
+	@article {
+		path_regexp article ^(/(?:en/)?blog/[a-z0-9-]+)$
+		file {path}.html
+	}
+	redir @article {re.article.1}.html{?query} 301
+
+	@directory {
+		path_regexp folder ^(/[a-zA-Z0-9_-]+(?:/[a-zA-Z0-9_-]+)*)$
+		file {path}/index.html
+	}
+	redir @directory {re.folder.1}/{?query} 301
+
+	# Fonts and static media can be reused across pages.
+	@fonts path *.woff2
+	header @fonts Cache-Control "public, max-age=2592000"
+	@media path *.webp *.svg *.png *.jpg *.ico
+	header @media Cache-Control "public, max-age=86400"
 	# Translated pages are added a few at a time (scripts/i18n.cjs). An /en/ address with no file yet
 	# goes to the same page in Chinese, so links that scripts build in the English pages always work.
 	@en_missing {
-		path_regexp en ^/en(/.*)$
+		path_regexp en ^/en(/(?:[a-zA-Z0-9._~-]+/)*[a-zA-Z0-9._~-]*)$
 		not file {path} {path}/index.html {path}.html
 	}
-	redir @en_missing {re.en.1}{query} 302
+	redir @en_missing {re.en.1}{?query} 302
 
-	# Notes for maintainers are in the repository, not on the site
-	@notes path *.md
-	error @notes 404
-
-	# Handle static files
+	# Keep the backend, build scripts and maintenance files out of the public site.
+	# Caddy reads a single list of paths for file_server.hide.
 	file_server {
-		hide .git
-		# line-webhook/ is a separate Railway service (rootDirectory line-webhook), not part of the site
-		hide line-webhook
-		hide .env*
-		hide Caddyfile
-		# The translation dictionaries are the source of the translated pages, not pages
-		hide i18n
+		hide .git .env* *.md Caddyfile i18n scripts line-webhook node_modules
 	}
 
 	# Compression with more formats
@@ -78,7 +86,7 @@
 	}
 
 	# Try files with HTML extension
-	try_files {path} {path}.html {path}/index.html
+	try_files {path} {path}.html
 
 	handle_errors {
 		rewrite * /{err.status_code}.html

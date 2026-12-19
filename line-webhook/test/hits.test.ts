@@ -61,4 +61,23 @@ describe("官網流量", () => {
     expect(page).toContain("facebook");
     expect(page).toContain("直接進站");
   });
+
+  test("搜尋入口只估計沒有 UTM、來源確實是搜尋引擎的瀏覽，排除站內換頁和有標記的廣告", async () => {
+    const c = setup();
+    const add = (page: string, ref: string, tags = {}) => c.send({ visitor: VISITOR, page, ref, ...tags });
+    await add("/organic/", "https://www.google.com.tw/search?q=test");
+    await add("/organic/", "https://www.bing.com/");
+    await add("/paid/", "https://www.google.com/", { utm_medium: "cpc" });
+    await add("/campaign/", "https://www.google.com/", { utm_campaign: "promo" });
+    await add("/referral/", "https://www.google.com.example.org/");
+    await add("/internal/", SITE + "/organic/");
+    const login = await c.backstage(new Request("http://x/backstage/login", { method: "POST", body: new URLSearchParams({ password: PASSWORD }) }));
+    const cookie = login.headers.get("set-cookie")!.split(";")[0];
+    const page = await (await c.backstage(new Request("http://x/backstage/traffic", { headers: { cookie } }))).text();
+    const table = page.split("<h2>自然搜尋入口")[1]?.split("</section>")[0];
+    expect(table).toContain("搜尋引擎 2 次");
+    expect(table).toContain("其他網站 1 次");
+    expect(table).toContain("/organic/</td><td>2</td><td>1</td>");
+    for (const path of ["/paid/", "/campaign/", "/internal/", "/referral/"]) expect(table).not.toContain(path);
+  });
 });

@@ -11,7 +11,7 @@
 | `--surface-soft` | `#f4f4f2` | 次要區塊 |
 | `--text-primary` | `#101010` | 標題、主要文字 |
 | `--text-secondary` | `#626262` | 內文 |
-| `--text-muted` | `#757575` | 輔助文字 |
+| `--text-muted` | `#6b6b6b` | 輔助文字 |
 | `--border` | `#e8e8e6` | 框線 |
 | `--brand` | `#ff640e` | lure 品牌橘 |
 | `--radius-sm/md/lg/xl` | 12 / 18 / 24 / 32px | 圓角 |

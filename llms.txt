@@ -1,0 +1,25 @@
+# lure.ai
+
+> 吸引力科技有限公司提供台灣美業 AI 客服、meimate 店務及預約系統與數位行銷服務。網站原文為繁體中文。月費以價格頁的新台幣金額為準，案例中的試算與工具範例僅供說明。
+
+## 公司與服務
+
+- [關於 lure.ai](https://www.lure.com.tw/about/)
+- [產品方案與月費](https://www.lure.com.tw/pricing/)
+- [美業 AI 工具比較](https://www.lure.com.tw/ai/)
+- [meimate 預約與店務系統](https://www.lure.com.tw/systems/)
+- [數位行銷方案](https://www.lure.com.tw/marketing/)
+- [資料安全與隱私政策](https://www.lure.com.tw/security/)
+
+## 經營資源
+
+- [合作案例與產品示範](https://www.lure.com.tw/cases/)
+- [依店型選擇經營指南](https://www.lure.com.tw/industries/)
+- [美業知識庫](https://www.lure.com.tw/blog/)
+- [免費試算與評論回覆工具](https://www.lure.com.tw/tools/)
+- [廣告成效健檢](https://www.lure.com.tw/audit/)
+
+## Optional
+
+- [English home page](https://www.lure.com.tw/en/)
+- [完整網站導覽](https://www.lure.com.tw/sitemap/)

@@ -26,6 +26,9 @@ lure.ai 的公開官網，網址是 https://www.lure.com.tw 。
 | `marketing/` `services/*` | 行銷代操：廣告、社群、SEO、網站、設計師陪跑 |
 | `audit/` | 免費美業健檢試算，結果用 LINE 傳出 |
 | `cases/` `blog/` | 客戶案例、文章 |
+| `industries/` | 依店型選擇的美業經營指南 |
+| `tools/` | 免費試算與評論回覆，來源為 `scripts/tools.cjs` 與 `assets/tools.js` |
+| `about/` | 公司、服務、內容說明與聯絡方式 |
 | `security/` | 資料安全與隱私中心 |
 | `directory/` | 不在選單上的產品目錄 |
 | `assets/` | 共用的 CSS、JS、logo、OG 圖、字型 |
@@ -45,10 +48,13 @@ node scripts/sync-subscriptions.cjs
 node scripts/sync-subscriptions.cjs --check
 ```
 
-修改任何頁面後，更新 sitemap：
+修改頁面後，更新相關檔案
 
 ```bash
+node scripts/tools.cjs
+node scripts/i18n.cjs
 node scripts/sitemap.cjs
+node scripts/lulu-knowledge.cjs
 ```
 
 執行測試：
@@ -65,7 +71,18 @@ node scripts/site.test.cjs
 node scripts/funnel.test.cjs
 ```
 
-`funnel.test.cjs` 需要 Playwright 和 Chromium。其他測試不需要。
+`funnel.test.cjs`、`tools-browser.test.cjs` 與製作分享預覽圖的 `share-cards.cjs` 需要 Playwright 和 Chromium。可用 `CHROMIUM_PATH` 指定 Chromium 路徑。其他網站測試只需 Node 和 Git。
+
+```bash
+node scripts/tools.cjs --check
+node scripts/tools.test.cjs
+node scripts/tools-browser.test.cjs
+node scripts/guides.test.cjs
+```
+
+測試站內連結、舊網址及語言轉址時，先啟動 `PORT=4169 caddy run --config Caddyfile`。另開終端機執行 `node scripts/check-routes.cjs`。部署後用 `node scripts/check-routes.cjs --live` 比對正式站。裸網域須在網域商保留路徑與參數，或直接接到這個服務，Caddy 才能處理舊連結。
+
+每 28 天用後台「官網流量」查看非品牌搜尋字詞對應的頁面，優先找曝光多且排名 4–20 的字詞，核對搜尋意圖、實際案例和下一步。官網的來源估算可能包含沒有標記的廣告。LINE 詢問的 `via-google/` 等代碼只在訪客送出草稿後才會出現在對話中。不要把點擊當成付費訂單。
 
 ## 本機預覽
 

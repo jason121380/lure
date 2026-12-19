@@ -77,7 +77,9 @@ test('no page changed after the sitemap was last written', () => {
 
 test('each article and case study shows its publication day, and search engines get the same day', () => {
   const stories = indexable.filter(page => graph(read(page)).some(node => ['BlogPosting', 'Article'].includes(node['@type'])));
-  assert.equal(stories.filter(page => language(page) === 'zh-Hant').length, 9, 'three articles and six case studies');
+  const editorial = indexable.filter(page => /^(blog\/(?!index\.html$).+\.html|cases\/[^/]+\/index\.html)$/.test(page.split(path.sep).join('/')));
+  assert.ok(editorial.length >= 24, 'expected at least eighteen guides and six cases');
+  for (const page of editorial) assert.ok(stories.includes(page), page + ' has no article markup');
   for (const page of stories) {
     const html = read(page);
     const story = graph(html).find(node => ['BlogPosting', 'Article'].includes(node['@type']));
@@ -131,6 +133,7 @@ test('every page in one language describes the same organization and names its p
 
 test('breadcrumbs lead through real pages: the section first, then the page itself', () => {
   const sections = [[/^(lurechat|lurebot|lurebiz|luredash)\//, 'ai/'], [/^(beautyos|meimate-[bc])\//, 'systems/'],
+    [/^tools\/[^/]+\//, 'tools/'], [/^industries\/[^/]+\//, 'industries/'],
     [/^cases\/[a-z]+\//, 'cases/'], [/^blog\/(?!index\.html$).+\.html$/, 'blog/']];
   for (const page of indexable) {
     const trail = graph(read(page)).find(node => node['@type'] === 'BreadcrumbList');
@@ -166,12 +169,14 @@ test('headings in each page go down one level at a time, and none is empty befor
   }
 });
 
-test('every page gives the company address and phone number in its footer', () => {
+test('Public pages show a phone number and keep the office location private', () => {
   for (const page of indexable) {
     const html = read(page);
     const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
-    const street = {'zh-Hant': '<address>台北市中山區南京東路二段53號2樓', en: 'Nanjing E. Rd.'}[language(page)];
-    assert.ok(footer.includes('<address>') && footer.includes(street), page + ': the footer has no address');
+    assert.match(footer, /<address>\s*<a href="tel:[^"]+">[^<]+<\/a>\s*<\/address>/, page);
+    assert.doesNotMatch(html, /"PostalAddress"|"streetAddress"/, page);
+    const company = graph(html).find(row => row['@type'] === 'Organization');
+    if (company) assert.equal(company.address, undefined, page);
     assert.ok(footer.includes('<a href="tel:+886225223061">02-2522-3061</a>'), page + ': the footer has no phone link');
   }
 });
@@ -247,4 +252,71 @@ test('each translated page and its Chinese original list each other, so search e
 test('the translated pages are complete and were built from the current Chinese pages', () => {
   const check = spawnSync(process.execPath, [path.join(__dirname, 'i18n.cjs'), '--check'], {encoding: 'utf8'});
   assert.equal(check.status, 0, check.stderr || check.stdout);
+});
+
+test('Indexable URLs have one main heading, unique search snippets and a 1200 by 630 preview', () => {
+  const titles = new Set(), descriptions = new Set(), previews = new Set();
+  for (const page of indexable) {
+    const html = read(page);
+    assert.equal((main(html).match(/<h1\b/g) || []).length, 1, page);
+    const title = meta(html, /<title>([^<]+)<\/title>/);
+    const description = meta(html, /<meta name="description" content="([^"]+)"/);
+    const url = meta(html, /<meta property="og:image" content="([^"]+)"/);
+    assert.ok(title && !titles.has(title), page + ' duplicate title');
+    assert.ok(description && !descriptions.has(description), page + ' duplicate description');
+    assert.equal(meta(html, /<meta property="og:url" content="([^"]+)"/), address(page), page);
+    assert.ok(url.startsWith(site + 'assets/og/'), url);
+    const png = fs.readFileSync(path.join(root, url.slice(site.length)));
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)], [1200,630], page);
+    if (language(page) === 'zh-Hant') {
+      assert.ok(!previews.has(url), page + ' shares its preview with another page');
+      previews.add(url);
+    }
+    titles.add(title);
+    descriptions.add(description);
+  }
+});
+
+test('Readers can reach every indexable page from the homepage by following static links', () => {
+  const paths = new Map(indexable.map(page => [address(page), page]));
+  const found = new Set([site]);
+  for (const url of found) {
+    for (const link of links(read(paths.get(url)))) {
+      const next = new URL(link, url);
+      next.hash = next.search = '';
+      if (paths.has(next.href)) found.add(next.href);
+    }
+  }
+  assert.deepEqual([...paths.keys()].filter(url => !found.has(url)), []);
+});
+
+test('Translated structured data uses local page IDs and translated breadcrumb destinations when available', () => {
+  for (const page of indexable.filter(page => language(page) === 'en')) {
+    const nodes = graph(read(page));
+    const web = nodes.find(n => n['@type'] === 'WebPage' || n['@type'] === 'CollectionPage');
+    assert.equal(web.url, address(page));
+    assert.ok(web['@id'].startsWith(address(page) + '#'), page);
+    const trail = nodes.find(n => n['@type'] === 'BreadcrumbList');
+    for (const stop of trail?.itemListElement ?? []) {
+      if (sitemap.has(stop.item.replace(site, site + 'en/'))) assert.fail('Untranslated breadcrumb on ' + page);
+    }
+  }
+});
+
+test('The Chinese site map includes every public guide, tool and service', () => {
+  const all = new URL('sitemap/',site);
+  const listed = new Set(links(read('sitemap/index.html')).map(href => new URL(href,all).href.split('#')[0]));
+  for (const page of indexable.filter(file => language(file) === 'zh-Hant' && file !== 'sitemap/index.html')) {
+    assert.ok(listed.has(address(page)), page);
+  }
+});
+
+test('All discovery links name canonical public pages and the generated knowledge contains no street location', () => {
+  const resources = [...read('llms.txt').matchAll(/\]\((https:\/\/[^)]+)\)/g)];
+  assert.ok(resources.length > 0);
+  for (const [,url] of resources) assert.ok(sitemap.has(url),url);
+  for (const file of [...pages,'lulu.txt','llms.txt']) {
+    // Reject a Taiwan street plus house number or a romanized numbered street.
+    assert.doesNotMatch(read(file), /[市縣][^<>\n]{1,8}[區鄉鎮][^<>\n]{1,15}[路街][^<>\n]{0,12}\d+號|No\.\s*\d+,[^<>\n]{0,56}(?:Rd|St)\./i, file);
+  }
 });

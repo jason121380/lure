@@ -3,24 +3,28 @@
 // Render the public rate cards and derive the indexed FAQ from the same page.
 const copy = {
   lurechat: {
+    topic: 'Facebook 粉專私訊客服與 AI 回覆',
     role: 'designer',
     note: '一個粉專就能開始。你可以先試用 AI 回覆建議，確認語氣和價目表，再決定是否導入。',
     fit: ['自己經營粉專的設計師', '同時接客的小型工作室', '分店共同管理預約私訊', '跨區經營多個品牌', '大量粉專與跨品牌協作'],
     bundle: '想把私訊、LINE 顧客管理和預約一起處理？'
   },
   lurebot: {
+    topic: 'LINE 群組機器人與 AI 顧客管理',
     role: 'designer',
     note: '依你平常聯繫客人的群組數選擇。用原本的 LINE 私人群組，客人不用另外加官方帳號。',
     fit: ['自己跟進顧客的設計師', '工作室整理多組客人需求', '多店團隊追蹤顧客待辦', '總部掌握各區群組動態', '大量群組與跨門市管理'],
     bundle: '也想管理粉專私訊和個人預約？'
   },
   lurebiz: {
+    topic: 'Google 商家評論管理與 AI 回覆',
     role: 'store',
     note: '每一份 Google 商家檔案各計一間。即使用同一個帳號登入，仍按管理的商家數計費。',
     fit: ['店長掌握單店評論', '小型品牌比較分店評價', '區域主管追蹤負評處理', '連鎖品牌監控各店口碑', '總部整合多地門市管理'],
     bundle: '也需要預約收銀、薪資抽成和營運報表？'
   },
   luredash: {
+    topic: 'Meta 廣告分析與 AI 成本警示',
     role: 'ads',
     note: 'Solo 適合自己投放廣告。若需要團隊協作、較高 AI 分析額度或自動報告，請比較 Starter 以上方案。廣告預算另計。',
     fit: ['團隊功能、AI 分析額度與自動報告有限制', '店長與夥伴一起追蹤成效', '多店或多品牌行銷團隊', '管理多位客戶的行銷公司', '多品牌、大量帳戶與企業導入'],
@@ -57,7 +61,7 @@ function renderCard(P, product, plan, fit) {
           <dl>${specs.map(([key,value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>
           <div class="plan-links">
             <a class="pill${solo ? '' : ' outline'}" href="https://lin.ee/DGhde7E" data-${solo ? 'trial' : 'consult'} data-product="${product.name}" data-plan="${plan.id}" data-plan-label="${label}" data-source="product-plans" target="_blank" rel="noopener noreferrer" aria-label="${action}，${label}">${action}</a>${plan.monthly == null ? '' : `
-            <a class="text-link rate-roi" href="#roi" data-fee="${plan.monthly}" aria-label="用 ${label} 月費試算效益">用此月費試算效益 →</a>`}
+            <a class="text-link rate-roi" href="#roi" data-fee="${plan.monthly}" aria-label="用此月費試算效益 → ${label}">用此月費試算效益 →</a>`}
           </div>
         </article>`;
 }
@@ -128,12 +132,12 @@ module.exports = function productPage(file, html, P) {
   const id = file.split('/')[0];
   const product = P.products[id];
   const solo = product.plans[0];
-  const title = `${id}｜${product.title}｜lure.ai`;
+  const title = `${copy[id].topic}｜${id}｜lure.ai`;
   const starting = `每月 ${P.money(solo.monthly)} 起`;
   const daily = P.daily(solo.monthly);
   const intro = html.match(/<p class="hero-intro">([^<]+)<\/p>/)[1];
-  // Name, price, then the first sentence of the page's own introduction: short enough for a search result.
-  const description = `${id} ${product.title}，Solo ${starting}。${intro.match(/^[^。]+。/)[0]}`;
+  // The first sentence describes the workflow. Keep the current entry price in the same snippet.
+  const description = `${intro.match(/^[^。]+。/)[0]}${id} Solo ${starting}。`;
   const pricingFAQ = product.plans.map(plan =>
     `${plan.name}（${capacity(product, plan)}）${P.money(plan.monthly)}${plan.minimum && plan.monthly != null ? ' 起' : ''}`
   ).join('、');

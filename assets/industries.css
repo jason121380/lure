@@ -1,0 +1,34 @@
+/* Keep the example legible alongside the overview even at tablet widths. */
+.guides { --port-gap:var(--space) }
+.guides .eyebrow { gap:12px; flex-wrap:wrap }
+.guides .eyebrow :is(a + a,span) { border-left:1px solid var(--border); padding-left:12px }
+.guides .eyebrow a { padding-block:6px }
+.guides .port-hero h1 { line-height:1.3 }
+.guides .port-caption { padding-bottom:4px }
+.guides .port-caption h2 { display:flex; gap:.55em; align-items:center }
+.guides .port-caption h2::before { content:""; width:.55em; height:.55em; background:var(--brand); border-radius:50% }
+.guide-board dl { margin:14px 0; font-variant-numeric:tabular-nums }
+.guide-board dl div { display:flex; flex-wrap:wrap; align-items:center; gap:2px 12px; padding:12px 0; border-top:1px solid var(--border) }
+.guide-board dt { color:var(--body); font-size:15px }
+.guide-board dd { margin-left:auto; font-weight:700 }
+.guides .port-steps li:first-child { padding-top:0 }
+.guides #template { padding:var(--card-pad); border-radius:var(--card-radius); background:var(--surface-soft) }
+.guides #template h2 { margin-bottom:16px; font-size:clamp(21px,2vw,28px) }
+.guides blockquote { line-height:1.9; user-select:all }
+.guides .copy-feedback { font-size:14px; color:var(--body) }
+.guides .port-link { margin-top:14px }
+.guides .port-end .port-link { margin-top:0 }
+.guides .port-end p { max-width:42em }
+.guides .guide-list { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.guide-label { display:flex; align-items:center; gap:14px; margin-bottom:14px }
+.guide-label svg:first-child { color:var(--accent) }
+.guide-label svg:last-child { margin-left:auto }
+.guides .guide-label h3 { margin:0 }
+@media (max-width:620px) {
+  .guides .eyebrow { gap:8px }
+  .guides .eyebrow :is(a + a,span) { padding-left:8px }
+  .guides .guide-list { grid-template-columns:1fr }
+  .guides .guide-label h3 { font-size:19px }
+  .guides .port-end .actions { gap:12px 20px }
+  .guide-board dd { font-size:15px }
+}

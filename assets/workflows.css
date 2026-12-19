@@ -181,7 +181,7 @@
   .wf-stage .wf-curve{stroke-dasharray:1;animation:trace 1.55s .4s ease-in-out backwards}
   .wf-stage .wf-counter>span{animation:wf-count 1.55s .4s steps(12,end) backwards}
   .wf-stage .wf-fill,.wf-stage .wf-plot i{animation:wf-up .45s 1.72s var(--flow-ease) backwards}
-  .wf-stage .wf-alert{animation:wf-up .55s 2s var(--flow-ease) backwards}
+  .wf-stage .wf-alert{animation:hero-line .55s 2s var(--flow-ease) backwards}
   .wf-stage .wf-stars i{animation:wf-spark .32s calc(.2s + var(--star) * 100ms) var(--ease-spring,ease) backwards}
   .wf-stage .wf-review-text{animation:wf-read .6s .86s ease backwards}
   .wf-stage .wf-incoming{animation:wf-up .55s .2s var(--flow-ease) backwards}
@@ -195,4 +195,13 @@
   .wf-stage .wf-tasks li+li{animation-delay:3.68s}
   .wf-stage .wf-tasks li:first-child span{animation:wf-check .34s 4.25s ease backwards}
   .work-area:not(.wf-visible) .demo-content *{animation-play-state:paused!important}
+}
+
+/* Reserve space while the interactive example loads so the glow and content don't jump. */
+.home #hero .work-area:has(#showcase:empty) .light{visibility:hidden}
+@media(scripting:enabled){
+  .home #showcase:empty{min-height:530px}
+}
+@media(scripting:enabled) and (max-width:590px){
+  .home #showcase:empty{min-height:608px}
 }

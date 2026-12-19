@@ -328,3 +328,12 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
 html[lang="en"] #roles h3 span,html[lang="en"] .usage-proof h2 span{white-space:normal}
 html[lang="en"] #hero h1>span{white-space:normal}
 html[lang="en"] .chat-entry strong{white-space:normal}
+
+/* Links stay visible without Javascript, even on narrow phones. */
+.library-sections{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,54px);margin-top:24px}
+.library-sections>div{border-top:2px solid var(--text-primary);padding-top:18px}
+.library-sections h3{font-size:clamp(19px,1.55vw,24px);margin-bottom:12px}
+.library-sections h3 a::after{content:" →";color:var(--brand)}
+.library-sections>div>a{display:flex;align-items:center;min-height:44px;padding:8px 0;border-top:1px solid var(--line);color:var(--body);font-size:16px;line-height:1.6}
+.library-sections a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.library-sections{grid-template-columns:1fr;gap:28px}}

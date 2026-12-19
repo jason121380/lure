@@ -4,12 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fafaf9">
+  <link rel="preload" href="shots/desktop-analytics.webp" as="image" fetchpriority="high">
   <link rel="preload" href="../assets/type/dm-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/type/tc-400-1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/type/tc-700-1.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../assets/type/fonts.css">
   <link rel="stylesheet" href="../assets/components.css">
-  <script src="../assets/subscriptions.js"></script>
+  <script defer src="../assets/subscriptions.js"></script>
   <script defer src="../assets/components.js"></script>
   <link rel="stylesheet" href="../assets/landing.css">
   <link rel="stylesheet" href="../assets/consult.css">
@@ -19,8 +20,8 @@
   <script defer src="../assets/consult.js"></script>
   <script defer src="../assets/value.js"></script>
 <link rel="stylesheet" href="../assets/engagement.css">
-  <title>lurebiz｜AI Google 商家管理｜lure.ai</title>
-  <meta name="description" content="lurebiz AI Google 商家管理，Solo 每月 NT$1,990 起。集中管理 Google 商家評論，透過 AI 分析顧客意見、掌握負評及協助回覆，持續改善門市服務品質。">
+  <title>Google 商家評論管理與 AI 回覆｜lurebiz｜lure.ai</title>
+  <meta name="description" content="店長能在同一個畫面查看各店的 Google 商家評論，找出未回覆的負評，核對 AI 草稿後再回覆。lurebiz Solo 每月 NT$1,990 起。">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://www.lure.com.tw/lurebiz/">
   <link rel="alternate" hreflang="zh-Hant" href="https://www.lure.com.tw/lurebiz/">
@@ -29,19 +30,19 @@
   <meta property="og:locale" content="zh_TW">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="lure.ai">
-  <meta property="og:title" content="lurebiz｜AI Google 商家管理｜lure.ai">
-  <meta property="og:description" content="lurebiz AI Google 商家管理，Solo 每月 NT$1,990 起。集中管理 Google 商家評論，透過 AI 分析顧客意見、掌握負評及協助回覆，持續改善門市服務品質。">
+  <meta property="og:title" content="Google 商家評論管理與 AI 回覆｜lurebiz｜lure.ai">
+  <meta property="og:description" content="店長能在同一個畫面查看各店的 Google 商家評論，找出未回覆的負評，核對 AI 草稿後再回覆。lurebiz Solo 每月 NT$1,990 起。">
   <meta property="og:url" content="https://www.lure.com.tw/lurebiz/">
   <meta property="og:image" content="https://www.lure.com.tw/assets/og/lurebiz.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="lurebiz｜AI Google 商家管理｜lure.ai">
+  <meta property="og:image:alt" content="Google 商家評論管理與 AI 回覆｜lurebiz｜lure.ai">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="lurebiz｜AI Google 商家管理｜lure.ai">
-  <meta name="twitter:description" content="lurebiz AI Google 商家管理，Solo 每月 NT$1,990 起。集中管理 Google 商家評論，透過 AI 分析顧客意見、掌握負評及協助回覆，持續改善門市服務品質。">
+  <meta name="twitter:title" content="Google 商家評論管理與 AI 回覆｜lurebiz｜lure.ai">
+  <meta name="twitter:description" content="店長能在同一個畫面查看各店的 Google 商家評論，找出未回覆的負評，核對 AI 草稿後再回覆。lurebiz Solo 每月 NT$1,990 起。">
   <meta name="twitter:image" content="https://www.lure.com.tw/assets/og/lurebiz.png">
-  <meta name="twitter:image:alt" content="lurebiz｜AI Google 商家管理｜lure.ai">
+  <meta name="twitter:image:alt" content="Google 商家評論管理與 AI 回覆｜lurebiz｜lure.ai">
   <link rel="icon" href="../favicon.ico?v=lu5" type="image/x-icon" sizes="16x16 32x32 48x48">
   <link rel="icon" href="../lure-32.png?v=lu5" type="image/png" sizes="32x32">
   <link rel="icon" href="../lure-192.png?v=lu5" type="image/png" sizes="192x192">
@@ -66,13 +67,6 @@
       },
       "telephone": "+886-2-2522-3061",
       "taxID": "90897371",
-      "address": {
-        "@type": "PostalAddress",
-        "addressCountry": "TW",
-        "addressRegion": "台北市",
-        "addressLocality": "中山區",
-        "streetAddress": "南京東路二段53號2樓"
-      },
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "LINE 諮詢",
@@ -96,8 +90,8 @@
       "@type": "WebPage",
       "@id": "https://www.lure.com.tw/lurebiz/#webpage",
       "url": "https://www.lure.com.tw/lurebiz/",
-      "name": "lurebiz｜AI Google 商家管理｜lure.ai",
-      "description": "lurebiz AI Google 商家管理，Solo 每月 NT$1,990 起。集中管理 Google 商家評論，透過 AI 分析顧客意見、掌握負評及協助回覆，持續改善門市服務品質。",
+      "name": "Google 商家評論管理與 AI 回覆｜lurebiz｜lure.ai",
+      "description": "店長能在同一個畫面查看各店的 Google 商家評論，找出未回覆的負評，核對 AI 草稿後再回覆。lurebiz Solo 每月 NT$1,990 起。",
       "inLanguage": "zh-Hant",
       "isPartOf": {
         "@id": "https://www.lure.com.tw/#website"
@@ -127,7 +121,7 @@
       "@id": "https://www.lure.com.tw/lurebiz/#app",
       "name": "lurebiz",
       "url": "https://www.lure.com.tw/lurebiz/",
-      "description": "lurebiz AI Google 商家管理，Solo 每月 NT$1,990 起。集中管理 Google 商家評論，透過 AI 分析顧客意見、掌握負評及協助回覆，持續改善門市服務品質。",
+      "description": "店長能在同一個畫面查看各店的 Google 商家評論，找出未回覆的負評，核對 AI 草稿後再回覆。lurebiz Solo 每月 NT$1,990 起。",
       "inLanguage": "zh-Hant",
       "publisher": {
         "@id": "https://www.lure.com.tw/#organization"
@@ -256,6 +250,14 @@
         },
         {
           "@type": "Question",
+          "name": "同一類負評一再出現，總部該怎麼追蹤？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "例如顧客常提到等候過久，先依門市與日期篩選評論，再和各店核對當天的預約與人力。調整排班後，固定比較同一時段提到久候的則數和評論總數，避免只看平均星等。"
+          }
+        },
+        {
+          "@type": "Question",
           "name": "怎麼只看還沒回覆的負評？",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -325,7 +327,7 @@
       <a href="#activation">開通方式</a>
     </nav>
     <div class="bar-actions">
-      <!-- lang --><details class="lang-menu"><summary aria-label="語言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>中文</span></summary><ul><li><a href="./" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="../en/lurebiz/" hreflang="en" lang="en">English</a></li></ul></details><!-- /lang -->      <a class="line-link" href="https://lurebiz.lure.com.tw" target="_blank" rel="noopener" aria-label="登入 lurebiz">登入</a>
+      <!-- lang --><details class="lang-menu"><summary aria-label="中文 · 語言"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>中文</span></summary><ul><li><a href="./" hreflang="zh-Hant" lang="zh-Hant" aria-current="true">繁體中文</a></li><li><a href="../en/lurebiz/" hreflang="en" lang="en">English</a></li></ul></details><!-- /lang -->      <a class="line-link" href="https://lurebiz.lure.com.tw" target="_blank" rel="noopener" aria-label="登入 lurebiz">登入</a>
       <a class="pill outline" href="https://lin.ee/DGhde7E" data-trial data-product="lurebiz" data-source="product-header" target="_blank" rel="noopener">申請試用</a>
       <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="開啟選單"><span></span><span></span></button>
     </div>
@@ -336,8 +338,8 @@
     <section id="hero" class="hero" aria-labelledby="hero-title">
       <div class="eyebrow"><span class="product-category">AI Google 商家管理</span></div>
       <div class="headline">
-        <h1 id="hero-title"><span>每一間門市的口碑，</span><span><mark class="key">一個畫面掌握</mark><span class="period">。</span></span></h1>
-        <p class="hero-intro">集中管理 Google 商家評論，透過 AI 分析顧客意見、掌握負評及協助回覆，持續改善門市服務品質。</p>
+        <h1 id="hero-title"><span>各店的 Google 評論，</span><span><mark class="key">一個畫面掌握</mark><span class="period">。</span></span></h1>
+        <p class="hero-intro">店長能在同一個畫面查看各店的 Google 商家評論，找出未回覆的負評，核對 AI 草稿後再回覆。總部可以比較各店的評分和常見問題。</p>
         <div class="actions three">
           <a class="pill" href="https://lin.ee/DGhde7E" data-trial data-product="lurebiz" data-source="product-hero" target="_blank" rel="noopener">申請試用</a>
           <a class="pill outline" href="#pricing">查看價格</a>
@@ -364,7 +366,7 @@
     <section class="product-value ruled" id="value" aria-labelledby="value-title">
       <div class="value-heading">
         <div>
-          <h2 id="value-title">能為你帶來什麼改變？</h2>
+          <h2 id="value-title">多家門市怎麼管理負評？</h2>
           <p><span>集中管理多店評價，</span><span>掌握各店的服務品質。</span></p>
         </div>
         <p>店長和門市管理者能快速找出還沒回覆的負評。企業總部也能比較各店評分和常見問題，掌握哪些門市需要協助。</p>
@@ -378,6 +380,7 @@
           <h3>使用情境示例</h3>
           <p>週會前，區主管發現幾則負評都提到等候過久。她按門市篩選，和店長核對尖峰時段的排班，下週再看同類留言是否減少。</p>
           <p class="value-reference">延伸閱讀，<a href="../cases/egroom/">EG ROOM 的社群口碑企劃</a>。這是行銷合作案例，未確認品牌使用 lurebiz。</p>
+          <p class="value-reference">遇到顧客反映久候？先用<a href="../tools/review-reply/">Google 評論回覆產生器</a>擬一份草稿。</p>
         </div>
         <div>
           <h3>哪些工作可以省下來？</h3>
@@ -669,7 +672,7 @@
           <dl><div><dt>Google 商家</dt><dd>1 間</dd></div></dl>
           <div class="plan-links">
             <a class="pill" href="https://lin.ee/DGhde7E" data-trial data-product="lurebiz" data-plan="solo" data-plan-label="lurebiz Solo" data-source="product-plans" target="_blank" rel="noopener noreferrer" aria-label="申請試用，lurebiz Solo">申請試用</a>
-            <a class="text-link rate-roi" href="#roi" data-fee="1990" aria-label="用 lurebiz Solo 月費試算效益">用此月費試算效益 →</a>
+            <a class="text-link rate-roi" href="#roi" data-fee="1990" aria-label="用此月費試算效益 → lurebiz Solo">用此月費試算效益 →</a>
           </div>
         </article>
         <article class="plan" aria-labelledby="starter-title">
@@ -682,7 +685,7 @@
           <dl><div><dt>Google 商家</dt><dd>3 間</dd></div></dl>
           <div class="plan-links">
             <a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebiz" data-plan="starter" data-plan-label="lurebiz Starter" data-source="product-plans" target="_blank" rel="noopener noreferrer" aria-label="洽詢方案，lurebiz Starter">洽詢方案</a>
-            <a class="text-link rate-roi" href="#roi" data-fee="4990" aria-label="用 lurebiz Starter 月費試算效益">用此月費試算效益 →</a>
+            <a class="text-link rate-roi" href="#roi" data-fee="4990" aria-label="用此月費試算效益 → lurebiz Starter">用此月費試算效益 →</a>
           </div>
         </article>
         <article class="plan" aria-labelledby="pro-title">
@@ -695,7 +698,7 @@
           <dl><div><dt>Google 商家</dt><dd>8 間</dd></div></dl>
           <div class="plan-links">
             <a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebiz" data-plan="pro" data-plan-label="lurebiz Pro" data-source="product-plans" target="_blank" rel="noopener noreferrer" aria-label="洽詢方案，lurebiz Pro">洽詢方案</a>
-            <a class="text-link rate-roi" href="#roi" data-fee="12900" aria-label="用 lurebiz Pro 月費試算效益">用此月費試算效益 →</a>
+            <a class="text-link rate-roi" href="#roi" data-fee="12900" aria-label="用此月費試算效益 → lurebiz Pro">用此月費試算效益 →</a>
           </div>
         </article>
         <article class="plan" aria-labelledby="business-title">
@@ -708,7 +711,7 @@
           <dl><div><dt>Google 商家</dt><dd>25 間</dd></div></dl>
           <div class="plan-links">
             <a class="pill outline" href="https://lin.ee/DGhde7E" data-consult data-product="lurebiz" data-plan="business" data-plan-label="lurebiz Business" data-source="product-plans" target="_blank" rel="noopener noreferrer" aria-label="洽詢方案，lurebiz Business">洽詢方案</a>
-            <a class="text-link rate-roi" href="#roi" data-fee="36900" aria-label="用 lurebiz Business 月費試算效益">用此月費試算效益 →</a>
+            <a class="text-link rate-roi" href="#roi" data-fee="36900" aria-label="用此月費試算效益 → lurebiz Business">用此月費試算效益 →</a>
           </div>
         </article>
         <article class="plan company" aria-labelledby="enterprise-title">
@@ -752,6 +755,10 @@
           <p>開通後，請<a href="https://lurebiz.lure.com.tw" target="_blank" rel="noopener">使用 Google 帳號登入</a>。你可以管理該帳號有權限的 Google 商家評論與數據。</p>
         </details>
         <details>
+          <summary>同一類負評一再出現，總部該怎麼追蹤？</summary>
+          <p>例如顧客常提到等候過久，先依門市與日期篩選評論，再和各店核對當天的預約與人力。調整排班後，固定比較同一時段提到久候的則數和評論總數，避免只看平均星等。</p>
+        </details>
+        <details>
           <summary>怎麼只看還沒回覆的負評？</summary>
           <p>在「AI 評論監控」同時勾選「只顯示負評」和「隱藏已回覆」。想看特定門市或問題，還可以依商家、星級或 AI 標籤篩選。</p>
         </details>
@@ -791,7 +798,7 @@
 
   <footer class="site-footer">
     <div class="footer-main">
-      <div><a href="../" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" width="1280" height="360" src="../lure-ai.svg" alt="lure.ai"></a><p>吸引力 AI 數位科技</p><p>美業的 AI 夥伴</p><address>台北市中山區南京東路二段53號2樓<br><a href="tel:+886225223061">02-2522-3061</a></address></div>
+      <div><a href="../" class="brand" aria-label="回到 lure.ai 首頁"><img class="logo" width="1280" height="360" src="../lure-ai.svg" alt="lure.ai"></a><p>吸引力 AI 數位科技</p><p>美業的 AI 夥伴</p><address><a href="tel:+886225223061">02-2522-3061</a></address></div>
       <div><b>你的 AI 員工</b><a href="../luredash/">luredash</a><a href="../lurebiz/" aria-current="page">lurebiz</a><a href="../lurechat/">lurechat</a><a href="../lurebot/">lurebot</a></div>
       <div class="biz-links">
         <b>評論管理</b>

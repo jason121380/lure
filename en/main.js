@@ -23,7 +23,7 @@ homeRoute();
 const logoWidths={"luredash":1678,"lurebot":1418,"lurechat":1604,"lurebiz":1319};
 function wordmark(index) {
   const name=featured[index].name;
-  return `<img class="product-wordmark" src="assets/${name}.svg" width="${logoWidths[name]}" height="324" alt="${name}">`;
+  return `<img class="product-wordmark" src="/assets/${name}.svg" width="${logoWidths[name]}" height="324" alt="${name}">`;
 }
 const cases=[
   {title:'Color + treatment trial ad', detail:'Last 7 days', duration:10000,
@@ -53,7 +53,7 @@ const sparkIcon=icon('M11 3Q12 11 20 12Q12 13 11 21Q10 13 2 12Q10 11 11 3ZM19 2v
 const stageViews=[
   `<div class="wf-metric">
     <div><span>Cost per message</span>
-      <strong aria-label="NT$86 (about US$3)"><span aria-hidden="true">NT$</span><span class="wf-counter" aria-hidden="true"><span>${Array.from({length:13},(_,i)=>74+i).join('<br>')}</span></span></strong>
+      <strong role="img" aria-label="NT$86 (about US$3)"><span aria-hidden="true">NT$</span><span class="wf-counter" aria-hidden="true"><span>${Array.from({length:13},(_,i)=>74+i).join('<br>')}</span></span></strong>
     </div>
     <span class="wf-alert">${icon('M5 16l5-5 3 3 7-8M14 6h6v6')}16.2% higher than last week</span>
    </div>

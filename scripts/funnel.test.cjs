@@ -31,7 +31,7 @@ test.before(async () => {
   });
   await new Promise(done => server.listen(0, '127.0.0.1', done));
   origin = 'http://127.0.0.1:' + server.address().port;
-  browser = await chromium.launch();
+  browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined});
 });
 test.after(async () => {
   await browser?.close();
@@ -208,4 +208,26 @@ test('The home page leaves the client logos until the visitor comes near them, t
   assert.ok(await page.evaluate(() => Array.from(document.querySelectorAll('.client-wall img')).every(image => image.loading === 'eager')),
     'some logos still wait until they are visible in their row');
   await context.close();
+});
+
+test('A search inquiry carries only the search engine name across pages, and a paid click supersedes it', async () => {
+  const page = await visit('/');
+  await page.goto(origin + '/blog/google-local-ranking.html', {referer:'https://www.google.com.tw/search?q=private-term'});
+  await page.goto(origin + '/services/seo/', {referer:origin + '/blog/google-local-ranking.html'});
+  const contact = page.locator('main a[href="https://lin.ee/DGhde7E"]').first();
+  await contact.click();
+  assert.match(await draft(page), /來源代碼：via-google\/services-seo/);
+  assert.doesNotMatch(await draft(page), /private-term/);
+  await page.goto(origin + '/services/seo/?gclid=paid-click', {referer:'https://www.google.com/'});
+  await contact.click();
+  assert.doesNotMatch(await draft(page), /via-google|paid-click/);
+  await page.context().close();
+});
+
+test('The English pricing links keep both the selected role and the recommendations anchor', async () => {
+  const page = await visit('/en/');
+  await page.locator('a[href="pricing/?role=store#recommendations"]').click();
+  await page.waitForURL(origin + '/en/pricing/?role=store#recommendations', {timeout:5000});
+  assert.equal(await page.locator('body').getAttribute('data-role'), 'store');
+  await page.context().close();
 });
