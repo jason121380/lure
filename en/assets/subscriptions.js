@@ -28,7 +28,7 @@
   });
   const meimate = {
     mobile: { name: 'meimate stylist app', monthly: 680, unit: 'per stylist' },
-    store: { name: 'meimate salon system', monthly: 1980, unit: 'per salon' },
+    store: { name: 'meimate salon app', monthly: 1980, unit: 'per salon' },
     customer: { name: 'meimate client app', monthly: 0, unit: 'used with the stylist app' }
   };
   const systemRates = { 'meimate-b': meimate.mobile, 'meimate-store': meimate.store };

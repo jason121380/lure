@@ -1,0 +1,11 @@
+{
+  "請輸入 0 或正整數作為每月工作量。": "Enter 0 or a whole number for the monthly workload.",
+  "請在每個欄位填入 0 或正數。": "Enter 0 or a positive number in each field.",
+  "數值超出可計算範圍，請調小後再試。": "The numbers are too large to calculate. Try smaller ones.",
+  "多花": "Costs an extra",
+  "省下": "Saves",
+  "小時，折合人力成本": "hours, worth a labor cost of",
+  "。": ".",
+  "投資報酬率": "ROI",
+  "月費為零，無法計算投資報酬率。": "The monthly fee is zero, so ROI cannot be calculated."
+}
