@@ -39,7 +39,10 @@
 	redir @apex https://www.lure.com.tw{uri} 301
 
 	# Old addresses: 301 (not a JavaScript redirect) so search engines move each page's ranking.
+	# /service-plans is served by try_files as service-plans.html, whose JavaScript redirect is not a 301.
+	redir /service-plans /pricing/{?query} 301
 	redir /service-plans.html /pricing/{?query} 301
+	redir /service-plans.html/ /pricing/{?query} 301
 	redir /services /marketing/{?query} 301
 	redir /services/ /marketing/{?query} 301
 

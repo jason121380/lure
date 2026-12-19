@@ -24,7 +24,7 @@ module.exports = function meimate(file, html, {meimate, bundles, money, daily}) 
     customerTerms: `${free}，顧客不需訂閱。手機端${price(mobile)}，3 位設計師每月共 ${money(mobile.monthly * 3)}。剪髮、染髮等服務費用由店家收取。`
   };
   const description = {
-    systems: `設計師用 meimate 手機端管理預約和顧客，${price(mobile)}。店長用店家端管理營運和薪資，${price(store)}。${free}。`,
+    systems: `meimate 美業預約系統與沙龍預約系統。設計師手機端${price(mobile)}。店長用店家端管理營運和薪資，${price(store)}。${free}。`,
     beautyos: `美髮沙龍用 meimate 管理全店預約、POS 結帳和薪資。店長能設定抽成級距、物料費與助理點數，查閱 44 張報表。${price(store)}。`,
     'meimate-b': `美髮設計師用 meimate 分享個人預約連結、安排排休、查看業績。客人回訪前，用手機核對髮況和上次的染髮配方。${price(mobile)}，顧客端免費。`,
     'meimate-c': `meimate ${free}。從髮廊的連結看作品、選服務、預約時段，綁定 LINE 接收預約提醒。回訪前還能查卡券與點數。`
