@@ -1,0 +1,5 @@
+{
+  "date": "2026-12-19",
+  "note": "TWD to each currency, about 1 USD = 32 TWD (late 2026 quotes: 31.8 to 33.0). Approximate amounts only. Update by hand, then run node scripts/i18n.cjs.",
+  "en": {"currency": "USD", "rate": 0.031, "round": 1}
+}

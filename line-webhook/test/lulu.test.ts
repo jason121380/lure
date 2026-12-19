@@ -85,11 +85,13 @@ describe("Lulu 對話", () => {
     expect((await res.json()).answer).toContain("lin.ee");
   });
 
-  test("規則要求只用網站知識、不編價格、用繁體中文", () => {
+  test("規則要求只用網站知識、不編價格、用訪客的語言回答（英文版官網的訪客會寫英文）", () => {
     const s = systemPrompt("K");
     expect(s).toContain("只根據下面的「網站知識」回答");
     expect(s).toContain("不要編造價格");
+    expect(s).toContain("用訪客的語言回答");
     expect(s).toContain("繁體中文");
+    expect(s).toContain("真人客服以中文為主");
     expect(s.endsWith("K")).toBe(true);
   });
 

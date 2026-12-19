@@ -23,7 +23,8 @@
 2. **不在 catalog 裡的文案寫在產生器裡。**
    例如定價頁的方案說明，寫在 `scripts/pricing-page.cjs`。
    HTML 裡由產生器輸出的區塊，不要手動改，否則下次 sync 會被蓋掉。
-3. **改了頁面，就更新 sitemap 和 Lulu 知識檔**：`node scripts/sitemap.cjs && node scripts/lulu-knowledge.cjs`。
+3. **改了頁面，就更新英文版、sitemap 和 Lulu 知識檔**：`node scripts/i18n.cjs && node scripts/sitemap.cjs && node scripts/lulu-knowledge.cjs`。
+   如果中文頁有新段落，`node scripts/i18n.cjs --check` 會失敗；用 `--missing` 列出要翻的段落，翻好寫進 `i18n/en/`。
    Lulu（官網右下角）用 `lulu.txt` 回答訪客。後端在 `line-webhook/src/lulu.ts`（Claude Haiku，key 是 Railway 的 `ANTHROPIC_API_KEY`）。
 4. **commit 前，跑完所有檢查**：
 
@@ -32,7 +33,8 @@ node scripts/sync-subscriptions.cjs --check && node scripts/subscriptions.test.c
 ```
 
 5. **不要加 framework、bundler 或 npm 依賴。** 網站刻意保持零依賴。
-6. **網站上的文案以繁體中文為原文。** 多語系（英、日、韓、越）正在規劃，做法和已決定的事寫在 `I18N.md`。外語版做好之前，新文案只寫中文。
+6. **網站上的文案以繁體中文為原文。** 英文版（`/en/`）由 `scripts/i18n.cjs` 從中文頁和 `i18n/en/*.json` 翻譯檔產生，不要手動改 `en/` 裡的檔案。
+   用語寫在 `i18n/GLOSSARY.md`，匯率在 `i18n/rates.json`。日、韓、越文還沒做，計畫寫在 `I18N.md`。
 
 ## 測試在檢查什麼
 

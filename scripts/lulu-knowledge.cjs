@@ -36,7 +36,7 @@ function prices() {
 
 function build() {
   const pages = fs.readdirSync(root, { recursive: true }).map(String)
-    .filter(f => f.endsWith('.html') && !/(^|[\\/])(\.git|node_modules)[\\/]/.test(f) && !skip.has(f.replace(/\\/g, '/')))
+    .filter(f => f.endsWith('.html') && !/(^|[\\/])(\.git|node_modules)[\\/]/.test(f) && !/^en[\\/]/.test(f) && !skip.has(f.replace(/\\/g, '/')))
     .map(f => f.replace(/\\/g, '/')).sort();
   const parts = [
     '# lure.ai 網站知識',
