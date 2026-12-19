@@ -21,25 +21,62 @@
   const links = [...nav.querySelectorAll('a[href^="#"]')].map(link => ({
     link, section: document.getElementById(link.hash.slice(1))
   })).filter(item => item.section);
+  const disclosures = [...bar.querySelectorAll('details')];
+  function closeExcept(target) {
+    for (const item of disclosures) {
+      if (item.open && !item.contains(target)) item.open = false;
+    }
+  }
   function setOpen(state) {
+    closeExcept(null);
     nav.classList.toggle('open', state);
     menu.setAttribute('aria-expanded', String(state));
     menu.setAttribute('aria-label', state ? '關閉選單' : '開啟選單');
+    if (state) {
+      nav.scrollTop = 0;
+      nav.querySelector('summary, a').focus({preventScroll:true});
+    }
   }
-  menu.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  const expanded = () => nav.classList.contains('open');
+  menu.addEventListener('click', () => setOpen(!expanded()));
+  // Keep the newly opened group in view, even when a previous panel collapsed above it.
+  for (const group of nav.querySelectorAll('details')) {
+    group.addEventListener('toggle', () => {
+      if (!group.open || !expanded()) return;
+      const panel = group.getBoundingClientRect();
+      const frame = nav.getBoundingClientRect();
+      if (panel.top < frame.top || panel.bottom > frame.bottom) {
+        nav.scrollTop += panel.top - frame.top;
+      }
+    });
+  }
+  // Closing another accordion before the click lands can move the tapped row.
   document.addEventListener('click', event => {
-    if (nav.classList.contains('open') && !menu.contains(event.target)) setOpen(false);
+    if (menu.contains(event.target)) return;
+    const selectedLink = bar.contains(event.target) && event.target.closest('a');
+    if ((expanded() && !nav.contains(event.target)) || selectedLink) {
+      setOpen(false);
+    } else {
+      closeExcept(event.target);
+    }
   });
   document.addEventListener('focusin', event => {
-    if (!bar.contains(event.target)) setOpen(false);
+    if (menu.contains(event.target)) return;
+    if (expanded() && !nav.contains(event.target)) setOpen(false);
+    else if (!bar.contains(event.target) || event.target.matches(':focus-visible')) closeExcept(event.target);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && nav.classList.contains('open')) {
+    if (event.key !== 'Escape') return;
+    const current = disclosures.find(item => item.open);
+    if (current) {
+      current.open = false;
+      current.querySelector('summary').focus();
+    } else if (expanded()) {
       setOpen(false);
       menu.focus();
     }
   });
-  matchMedia('(min-width:961px)').addEventListener('change', () => setOpen(false));
+  matchMedia('(max-width:1160px)').addEventListener('change', () => setOpen(false));
   let queued = false;
   function render() {
     queued = false;
@@ -68,6 +105,7 @@
 })();
 // Pageview for the backstage traffic page: page, referrer, UTM and a random browser id. No cookies, no IP stored.
 (() => {
+  if (document.querySelector('main.lost')) return;
   if (!/(^|\.)lure\.com\.tw$/.test(location.hostname) || !navigator.sendBeacon) return;
   let visitor = '';
   try {

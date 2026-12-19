@@ -62,12 +62,85 @@ main,.site-footer{width:var(--page-width);margin-inline:auto}
 
 .logo{display:block;width:100px;height:auto}
 .brand{min-height:44px;width:fit-content}
-#nav{position:absolute;left:50%;transform:translateX(-50%);gap:clamp(22px,2.27vw,52px);color:#676763;white-space:nowrap}
-#nav a,.line-link{padding:9px 0;transition:color .25s}
-#nav a[aria-current],#nav a:hover,.line-link:hover,.site-footer a:hover,.footer-main button:hover{color:#050505}
+/* Keep the brand and the page's action buttons in flow, including on product pages. */
+#nav{gap:clamp(18px,1.9vw,40px);white-space:nowrap;color:var(--body)}
+#nav details,.lang-menu{position:relative;border:0}
+#nav summary,#nav>a,.line-link{display:flex;align-items:center;min-height:44px;padding:0;transition:color var(--button-time)}
+#nav summary{font:inherit;letter-spacing:inherit;gap:8px}
+#nav summary:after{
+  content:"";width:6px;height:6px;margin:-3px 1px 0 0;transform:rotate(45deg);
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;color:inherit;transition:transform var(--icon-time)
+}
+#nav details[open]>summary:after{transform:translateY(3px) rotate(225deg);color:var(--brand)}
+#nav :is(a,summary):is(:hover,:focus-visible),#nav details:is([open],[data-active])>summary,
+#nav a[aria-current],.line-link:hover,.site-footer a:hover,.footer-main button:hover{color:var(--ink)}
+#nav a[aria-current],#nav [data-active]>summary{font-weight:700}
+#nav .nav-local summary{color:var(--ink)}
+.nav-panel{
+  position:absolute;top:calc(100% + 3px);left:50%;translate:-50% 0;z-index:1;
+  display:grid;grid-template-columns:1fr;gap:2px 8px;
+  width:max-content;min-width:226px;max-height:calc(100dvh - var(--bar) - 18px);
+  overflow:auto;overscroll-behavior:contain;scroll-padding-block:10px;
+  border:1px solid var(--line);border-radius:var(--radius-md);padding:10px;
+  background:var(--surface);box-shadow:var(--shadow-lg);font-size:14px;
+  animation:dropdown var(--dropdown-time) var(--ease-out)
+}
+#nav .nav-panel a{
+  min-height:44px;padding:10px 13px;display:flex;gap:12px;align-items:center;
+  border-radius:var(--radius-sm);line-height:1.5;transition:background-color var(--button-time),color var(--button-time)
+}
+#nav .nav-panel a:is(:hover,:focus-visible,[aria-current]){background:var(--pane);color:var(--ink)}
+.nav-panel b{min-width:76px;color:var(--ink);font-size:15px;letter-spacing:var(--heading-tracking)}
+.nav-panel small{margin-left:auto;color:var(--body);font-size:11px;letter-spacing:.05em}
+#nav .nav-group .nav-panel>a:first-child{
+  grid-column:1/-1;font-weight:700;color:var(--ink);position:relative;margin-bottom:8px
+}
+.nav-group .nav-panel>a:first-child:before{
+  content:"";position:absolute;left:12px;right:12px;bottom:-6px;height:1px;background:var(--line)
+}
+.nav-group .nav-panel>a:first-child:after{content:"→";margin-left:auto;font-size:18px;line-height:1;color:var(--ink)}
+.nav-group .nav-panel>a:first-child small{margin-left:0}
+.nav-group .nav-panel>a:first-child:hover:after{color:var(--brand)}
+.nav-industries-links,.nav-resources-links{grid-template-columns:repeat(2,minmax(144px,1fr))}
+#nav .nav-resources-links>a:nth-last-child(-n+2){font-weight:700;background:var(--pane);color:var(--ink);margin-top:6px}
+#nav .nav-resources-links>a:nth-last-child(-n+2):is(:hover,:focus-visible){background:var(--line)}
 .bar-actions{gap:24px}
-.line-link{color:var(--body)}
+.line-link{color:var(--body);white-space:nowrap}
 #menu{display:none}
+@media(min-width:1161px) and (max-width:1320px){
+  #nav{gap:16px;font-size:13px}
+  .bar-actions{gap:14px}
+}
+@media(max-width:1160px){
+  #nav{
+    display:none;position:absolute;inset:100% 0 auto;background:var(--paper);padding:4px 5% 18px;
+    box-shadow:var(--shadow-lg);font-size:16px;white-space:normal;
+    max-height:calc(100dvh - var(--bar) - var(--dock) - env(safe-area-inset-bottom,0px));
+    overflow:auto;overscroll-behavior:contain;scroll-padding-block:8px;overflow-anchor:none
+  }
+  #nav.open{display:block;animation:dropdown var(--dropdown-time) var(--ease-out)}
+  #nav>details,#nav>a[href]{border-top:1px solid var(--line)}
+  #nav summary,#nav>a{min-height:52px;justify-content:space-between}
+  #nav summary:after{width:8px;height:8px;margin-right:6px}
+  .nav-panel{
+    position:static;translate:none;width:100%;min-width:0;max-height:none;overflow:visible;
+    background:var(--surface);border:0;padding:6px;margin-bottom:14px;box-shadow:none;font-size:15px
+  }
+  #nav .nav-panel a{padding:10px 12px;gap:9px}
+  #menu{display:grid;place-content:center;gap:6px;width:44px;height:44px;margin-right:-10px}
+  #menu span{width:21px;height:1.5px;background:currentColor;transition:transform var(--icon-time) var(--ease-out)}
+  #menu[aria-expanded=true] span:first-child{transform:translateY(3.75px) rotate(45deg)}
+  #menu[aria-expanded=true] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+}
+@media(max-width:550px){
+  .nav-industries-links,.nav-resources-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[lang="en"] :is(.nav-industries-links,.nav-resources-links){grid-template-columns:1fr}
+  #nav .nav-resources-links a{padding-inline:7px;font-size:14px}
+}
+@media(max-width:360px){
+  #nav .nav-panel a{font-size:14px;padding-inline:8px}
+  .nav-resources-links{grid-template-columns:1fr}
+}
 #progress{transform:scaleX(0);transform-origin:left;height:1px;position:absolute;inset:auto 0 0;background:var(--orange);opacity:.74}
 .actions{gap:9px;flex-wrap:wrap}
 .pill{display:inline-flex;gap:8px;justify-content:center;align-self:start;width:fit-content;min-height:39px;padding:8px 17px;line-height:1.4;font-size:14px;font-weight:700;white-space:nowrap;background:var(--ink);color:white;border:1px solid var(--ink);border-radius:40px;transition-property:background-color,border-color,color,transform;transition-duration:var(--button-time);transition-timing-function:var(--ease-out)}
@@ -135,20 +208,8 @@ details[open] summary:after{transform:rotate(45deg)}
 }
 @media(max-width:1090px){
   :root{--page-width:88%}
-  #nav{gap:18px;font-size:13px}
   .bar-actions{gap:14px}
   .headline{column-gap:5%;grid-template-columns:minmax(0,1.66fr) minmax(0,1fr)}
-}
-@media(max-width:960px){
-  #nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);transform:none;padding:10px 5% 18px;box-shadow:0 17px 23px #1313130c;font-size:16px}
-  #nav.open{display:grid;gap:0;animation:dropdown var(--dropdown-time) var(--ease-out)}
-  #nav a{padding-block:14px;border-top:1px solid var(--line)}
-  #menu{display:grid;place-content:center;gap:6px;width:42px;height:42px;margin-right:-10px}
-  #menu span{width:21px;height:1.5px;background:var(--ink);transition:transform var(--icon-time) var(--ease-out)}
-  #menu[aria-expanded=true] span:first-child{transform:translateY(3.75px) rotate(45deg)}
-  #menu[aria-expanded=true] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
-
-  #nav{max-height:calc(100dvh - var(--bar) - var(--dock));overflow:auto}
 }
 @media(max-width:850px){
   :root{--page-width:90%;--space:76px;--bar:56px;--edge:19px;--inset:24px}
@@ -243,11 +304,6 @@ body[data-product] :focus-visible,body[data-product] #consult-message:focus{outl
 .login-items a:after{content:'↗';margin-left:auto}
 .login-items a:hover{color:var(--ink);background:var(--paper)}
 @media(max-width:360px){.login-items a{gap:9px;font-size:13px}.login-items img{width:87px}}
-#nav a[aria-current="page"]{font-weight:700}
-@media(min-width:961px) and (max-width:1160px){
-  #nav[aria-label="主選單"],#nav[aria-label="Main menu"]{font-size:13px;gap:16px}
-}
-
 /* The header uses the original wordmark paths. The dots bounce in sequence. */
 .site-header svg.logo{overflow:visible;flex:none}
 @media(prefers-reduced-motion:no-preference){
@@ -276,8 +332,7 @@ body[data-product] :focus-visible,body[data-product] #consult-message:focus{outl
   .site-footer .footer-end a:last-child{margin-inline-start:0}
 }
 
-/* Let the browser cross-fade same-origin pages without intercepting links. */
-@view-transition{navigation:auto}
+/* Opt in from the HTML head so a cold stylesheet cannot delay the page transition. */
 ::view-transition-group(root){animation-duration:var(--button-time);animation-timing-function:var(--ease-standard)}
 @media(prefers-reduced-motion:reduce){
   ::view-transition-old(root),::view-transition-new(root),::view-transition-group(root){animation:none!important}
@@ -306,7 +361,7 @@ h1 mark.key{color:inherit;background:linear-gradient(var(--key),var(--key)) 0 88
 @media(prefers-reduced-motion:reduce){h1 mark.key{animation:none}}
 /* Language menu in the header (written by scripts/i18n.cjs on pages that have a translation) */
 .lang-menu{position:relative;color:var(--body)}
-.lang-menu summary{gap:5px;padding:9px 0;cursor:pointer;list-style:none;font-size:13px;transition:color .25s}
+.lang-menu summary{min-height:44px;gap:5px;padding:9px 0;cursor:pointer;list-style:none;font-size:13px;transition:color .25s}
 .lang-menu summary::-webkit-details-marker{display:none}
 .lang-menu summary:after{content:none}
 .lang-menu summary:hover,.lang-menu[open] summary{color:var(--ink)}
@@ -315,19 +370,12 @@ h1 mark.key{color:inherit;background:linear-gradient(var(--key),var(--key)) 0 88
 .lang-menu a{display:block;padding:8px 10px;border-radius:8px;color:var(--body);font-size:14px}
 .lang-menu a:hover{background:var(--pane);color:var(--ink)}
 .lang-menu a[aria-current]{color:var(--ink);font-weight:700}
-html[lang="en"] #nav{gap:clamp(16px,1.6vw,40px)}
-/* The English menu labels are longer: use the menu button up to 1200px */
-@media(min-width:961px) and (max-width:1200px){
-  html[lang="en"] #nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);transform:none;padding:10px 5% 18px;box-shadow:0 17px 23px #1313130c;font-size:16px;max-height:calc(100dvh - var(--bar));overflow:auto}
-  html[lang="en"] #nav.open{display:grid;gap:0;animation:dropdown var(--dropdown-time) var(--ease-out)}
-  html[lang="en"] #nav a{padding-block:14px;border-top:1px solid var(--line)}
-  html[lang="en"] #menu{display:grid;place-content:center;gap:6px;width:42px;height:42px;margin-right:-10px}
-  html[lang="en"] #menu span{width:21px;height:1.5px;background:var(--ink);transition:transform var(--icon-time) var(--ease-out)}
-  html[lang="en"] #menu[aria-expanded=true] span:first-child{transform:translateY(3.75px) rotate(45deg)}
-  html[lang="en"] #menu[aria-expanded=true] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+@media(max-width:480px){
+  .lang-menu summary{min-width:26px;justify-content:center}
+  .lang-menu summary span{display:none}
+  .lang-menu ul{left:50%;right:auto;translate:-50% 0}
+  .lang-menu a{padding-block:11px}
 }
-@media(max-width:400px){.lang-menu summary span{display:none}}
-.line-link{white-space:nowrap}
 .fx{display:block;font-size:.8rem;font-weight:400;color:var(--sub)}
 html[lang="en"] :is(h1,h2,h3) :is(span,mark),html[lang="en"] .tool-prices dd,html[lang="en"] .social-plans strong,html[lang="en"] .rate-options span{white-space:normal!important}
 /* Keep the language switch and English action labels apart from the wordmark. */
@@ -340,7 +388,4 @@ html[lang="en"] :is(h1,h2,h3) :is(span,mark),html[lang="en"] .tool-prices dd,htm
   html[lang="en"] .site-header{padding-inline:12px}
   html[lang="en"] .site-header .brand .logo{max-width:21vw}
   html[lang="en"] .site-header .pill{font-size:12px}
-}
-@media(min-width:1201px) and (max-width:1300px){
-  html[lang="en"] .bar-actions{gap:14px}
 }

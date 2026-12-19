@@ -76,6 +76,27 @@ test('the sitemap lists exactly the pages a search engine may index', () => {
   assert.deepEqual([...sitemap.keys()].sort(), indexable.map(address).sort());
 });
 
+test('every menu exposes each tool, industry and service as a static link in the available language', () => {
+  const destinations = [...sitemap.keys()].filter(url =>
+    /^\/(?:industries|tools|services|ai|lurechat|lurebot|lurebiz|luredash|systems|meimate-[bc]|beautyos|marketing|cases|pricing|blog|audit)\//.test(new URL(url).pathname)
+    && !/^\/(?:blog|cases)\/.+/.test(new URL(url).pathname));
+  for (const page of [...indexable, '404.html']) {
+    const html = read(page);
+    const nav = html.match(/<nav id="nav"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+    assert.ok(nav, page + ' is missing the main menu');
+    const expected = destinations.map(url => {
+      const english = url.replace(site, site + 'en/');
+      return page.startsWith('en/') && sitemap.has(english) ? english : url;
+    });
+    const actual = [];
+    for (const href of links(nav)) {
+      if (href.startsWith('#')) assert.ok(html.includes(' id="' + href.slice(1) + '"'), page + href);
+      else actual.push(new URL(href, address(page)).href);
+    }
+    assert.deepEqual(actual.sort(), expected.sort(), page);
+  }
+});
+
 test('every sitemap entry carries a real day, not later than today, for when its page last changed', () => {
   for (const [url, day] of sitemap) {
     assert.match(day || '', /^\d{4}-\d{2}-\d{2}$/, url + ' has no day');

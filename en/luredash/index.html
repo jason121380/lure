@@ -3,6 +3,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fafaf9">
   <link rel="preload" href="../../assets/type/dm-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -306,13 +307,81 @@
   <a class="skip" href="#content">Skip to main content</a>
   <header class="site-header">
   <a href="../" class="brand product-brand" aria-label="luredash, back to the lure.ai home page"><img class="logo" src="../../assets/luredash.svg" width="1678" height="324" alt="luredash"></a>
-  <nav id="nav" aria-label="On this page">
-      <a href="#dashboard">Multi-account dashboard</a>
-      <a href="#alerts">Alerts</a>
-      <a href="#optimization">AI optimization report</a>
-      <a href="#line-push">LINE reports</a>
-      <a href="#pricing">Plans and pricing</a>
-      <a href="#faq">FAQ</a>
+  <nav id="nav" aria-label="Main menu">
+      <details class="nav-local" name="site-navigation">
+        <summary>On this page</summary>
+        <div class="nav-panel nav-local-links">
+          <a href="#dashboard">Multi-account dashboard</a>
+          <a href="#alerts">Alerts</a>
+          <a href="#optimization">AI optimization report</a>
+          <a href="#line-push">LINE reports</a>
+          <a href="#pricing">Plans and pricing</a>
+          <a href="#faq">FAQ</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation" data-active>
+        <summary>AI staff</summary>
+        <div class="nav-panel nav-ai-links">
+          <a href="/en/ai/">Compare AI staff</a>
+          <a href="/en/lurechat/"><b>lurechat</b> DM support</a>
+          <a href="/en/lurebot/"><b>lurebot</b> LINE customer care</a>
+          <a href="/en/lurebiz/"><b>lurebiz</b> Google Business Profile</a>
+          <a href="/en/luredash/" aria-current="page"><b>luredash</b> Ad analytics</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>Salon software</summary>
+        <div class="nav-panel nav-systems-links">
+          <a href="/systems/" hreflang="zh-Hant">Explore meimate <small title="Traditional Chinese">ZH</small></a>
+          <a href="/meimate-c/" hreflang="zh-Hant">Online booking <small title="Traditional Chinese">ZH</small></a>
+          <a href="/meimate-b/" hreflang="zh-Hant">Schedules and clients <small title="Traditional Chinese">ZH</small></a>
+          <a href="/beautyos/" hreflang="zh-Hant">Operations and commissions <small title="Traditional Chinese">ZH</small></a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>Marketing</summary>
+        <div class="nav-panel nav-marketing-links">
+          <a href="/en/marketing/">All marketing services</a>
+          <a href="/en/services/ads/">Paid advertising</a>
+          <a href="/en/services/seo/">Search optimization</a>
+          <a href="/en/services/web/">Web design</a>
+          <a href="/en/services/social/">Social media</a>
+          <a href="/en/services/marketing/">Marketing consulting</a>
+          <a href="/en/services/designer/">Stylist coaching</a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>Industries</summary>
+        <div class="nav-panel nav-industries-links">
+          <a href="/industries/" hreflang="zh-Hant">All industry guides <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/hair-salon/" hreflang="zh-Hant">Hair salons <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/beauty/" hreflang="zh-Hant">Beauty studios <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/nail/" hreflang="zh-Hant">Nail studios <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/eyelash/" hreflang="zh-Hant">Lash studios <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/spa/" hreflang="zh-Hant">Spas <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/scalp/" hreflang="zh-Hant">Scalp care centers <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/barber/" hreflang="zh-Hant">Barbershops <small title="Traditional Chinese">ZH</small></a>
+          <a href="/industries/chain/" hreflang="zh-Hant">Salon chains <small title="Traditional Chinese">ZH</small></a>
+        </div>
+      </details>
+      <details class="nav-group" name="site-navigation">
+        <summary>Free resources</summary>
+        <div class="nav-panel nav-resources-links">
+          <a href="/tools/" hreflang="zh-Hant">All free tools <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/commission-calculator/" hreflang="zh-Hant">Commission calculator <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/salon-cost/" hreflang="zh-Hant">Salon startup costs <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/break-even/" hreflang="zh-Hant">Break-even calculator <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/no-show-cost/" hreflang="zh-Hant">Cost of no-shows <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/roas-calculator/" hreflang="zh-Hant">ROAS calculator <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/ad-budget/" hreflang="zh-Hant">Ad budget planner <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/ai-roi/" hreflang="zh-Hant">AI support ROI <small title="Traditional Chinese">ZH</small></a>
+          <a href="/tools/review-reply/" hreflang="zh-Hant">Google review replies <small title="Traditional Chinese">ZH</small></a>
+          <a href="/blog/" hreflang="zh-Hant">Knowledge base <small title="Traditional Chinese">ZH</small></a>
+          <a href="/en/audit/">Free salon audit</a>
+        </div>
+      </details>
+      <a href="/en/cases/">Case studies</a>
+      <a href="/en/pricing/">Pricing</a>
     </nav>
   <div class="bar-actions">
     <!-- lang --><details class="lang-menu"><summary aria-label="EN · Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>EN</span></summary><ul><li><a href="../../luredash/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a></li><li><a href="./" hreflang="en" lang="en" aria-current="true">English</a></li></ul></details><!-- /lang -->    <a class="line-link" href="https://luredash.lure.com.tw/" target="_blank" rel="noopener" aria-label="Log in to luredash">Log in</a>

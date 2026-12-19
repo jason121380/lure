@@ -57,6 +57,10 @@ node scripts/sitemap.cjs
 node scripts/lulu-knowledge.cjs
 ```
 
+全站主選單由 `scripts/navigation.cjs` 維護，英文選單文字集中在 `i18n/en/navigation.json`。更新選單後，依上面的順序重建工具頁和中英文頁面。若目的頁還沒有英文版，英文選單會標示 ZH 並連到繁中頁面。
+
+產品頁和健檢頁的「本頁導覽」保留在各自的繁中 HTML。新增頁內捷徑時，在 `#nav` 內加入 `<a href="#段落ID">段落名稱</a>`，並在該頁的翻譯檔補上英文。
+
 執行測試：
 
 ```bash
@@ -71,12 +75,13 @@ node scripts/site.test.cjs
 node scripts/funnel.test.cjs
 ```
 
-`funnel.test.cjs`、`tools-browser.test.cjs` 與製作分享預覽圖的 `share-cards.cjs` 需要 Playwright 和 Chromium。可用 `CHROMIUM_PATH` 指定 Chromium 路徑。其他網站測試只需 Node 和 Git。
+`funnel.test.cjs`、`navigation.test.cjs`、`tools-browser.test.cjs` 與製作分享預覽圖的 `share-cards.cjs` 需要 Playwright 和 Chromium。可用 `CHROMIUM_PATH` 指定 Chromium 路徑。其他網站測試只需 Node 和 Git。
 
 ```bash
 node scripts/tools.cjs --check
 node scripts/tools.test.cjs
 node scripts/tools-browser.test.cjs
+node scripts/navigation.test.cjs
 node scripts/guides.test.cjs
 ```
 
