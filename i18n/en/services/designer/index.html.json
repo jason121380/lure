@@ -1,9 +1,6 @@
 {
   "lure.ai 吸引力": "lure.ai 吸引力",
   "吸引力 AI 數位科技": "吸引力 AI 數位科技",
-  "台北市": "Taipei City",
-  "中山區": "Zhongshan Dist.",
-  "南京東路二段53號2樓": "2F, No. 53, Sec. 2, Nanjing E. Rd.",
   "LINE 諮詢": "LINE inquiries",
   "美髮設計師一對一陪跑": "1-on-1 coaching for hair stylists",
   "每位設計師每月": "per stylist per month",
@@ -25,7 +22,6 @@
   "每月": " per month:",
   "常見問題": "FAQ",
   "美業的 AI 夥伴": "Your AI partner for beauty businesses",
-  "台北市中山區南京東路二段53號2樓<br><a href=\"tel:+886225223061\">02-2522-3061</a>": "2F, No. 53, Sec. 2, Nanjing E. Rd., Zhongshan Dist., Taipei City<br><a href=\"tel:+886225223061\">02-2522-3061</a>",
   "meimate 店家端": "meimate salon app",
   "meimate 手機端": "meimate mobile app",
   "meimate 顧客端": "meimate client app",
@@ -132,5 +128,8 @@
   "<img src=\"../../assets/lurebot.svg\" alt=\"lurebot\">AI LINE 顧客管理助理": "<img src=\"../../assets/lurebot.svg\" alt=\"lurebot\">AI LINE client assistant",
   "<img src=\"../../assets/meimate.svg\" alt=\"meimate\">店家端": "<img src=\"../../assets/meimate.svg\" alt=\"meimate\">Salon app",
   "<img src=\"../../assets/meimate.svg\" alt=\"meimate\">手機端（設計師）": "<img src=\"../../assets/meimate.svg\" alt=\"meimate\">Mobile app (stylists)",
-  "<img src=\"../../assets/meimate.svg\" alt=\"meimate\">顧客端": "<img src=\"../../assets/meimate.svg\" alt=\"meimate\">Client app"
+  "<img src=\"../../assets/meimate.svg\" alt=\"meimate\">顧客端": "<img src=\"../../assets/meimate.svg\" alt=\"meimate\">Client app",
+  "美髮設計師怎麼經營個人品牌？": "Building a personal brand as a stylist",
+  "看 EG ROOM 的髮型作品企劃": "How EG ROOM plans hairstyle posts",
+  "試著用一行記下「霧棕貼文｜詢問是否要漂｜已報價｜等客人確認日期」。如果好幾筆都停在同一步，下次就帶著去練習怎麼接話。": "Try a one-line note like “Ash brown post | Asked about bleach | Quoted | Waiting for a date.” If several inquiries stall at the same step, bring your notes to your next session and practice a follow-up."
 }

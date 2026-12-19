@@ -10,7 +10,7 @@
   const replay = icon('M3 5v6h6M3 11a9 9 0 1 1 2 7');
   const spark = icon('M12 2Q13 11 22 12Q13 13 12 22Q11 13 2 12Q11 11 12 2Z');
   const check = icon('M20 6L9 17l-5-5');
-  const brand = (file, text) => `<b class="film-app"><img src="../assets/platforms/${file}" alt="">${text}</b>`;
+  const brand = (file, text) => `<b class="film-app"><img src="/assets/platforms/${file}" alt="">${text}</b>`;
   const priceBar = (name, price, width) => `<div class="film-bar"><div class="film-line"><span>${name}</span><b>NT$${price}</b></div><div><i style="width:${width}%"></i></div></div>`;
   const reply = text => `<div class="film-draft"><b>${spark} AI reply suggestion</b>${text}</div>`;
   const steps = [
@@ -84,7 +84,7 @@
       ${steps.map(({label,product,context,concept,title,copy,screen},i)=>`
         <article id="journey-${i}" class="film-shot" data-product="${product}" aria-label="${number(i)} ${label}">
           <div class="film-text">
-            <div class="film-brand"><img src="../assets/${logos[product] || product}.svg" alt="${logos[product] || product}"><span>${context}</span>${concept?'<b>In development</b>':''}</div>
+            <div class="film-brand"><img src="/assets/${logos[product] || product}.svg" alt="${logos[product] || product}"><span>${context}</span>${concept?'<b>In development</b>':''}</div>
             <h3>${title}</h3>
             <p>${copy}</p>
           </div>

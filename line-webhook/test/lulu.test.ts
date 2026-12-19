@@ -89,6 +89,7 @@ describe("Lulu 對話", () => {
     const s = systemPrompt("K");
     expect(s).toContain("只根據下面的「網站知識」回答");
     expect(s).toContain("不要編造價格");
+    expect(s).toContain("不要提供或推測公司地址");
     expect(s).toContain("用訪客的語言回答");
     expect(s).toContain("繁體中文");
     expect(s).toContain("真人客服以中文為主");

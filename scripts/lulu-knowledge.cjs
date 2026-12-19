@@ -1,5 +1,5 @@
 // Builds lulu.txt: what the Lulu assistant knows about the site.
-// The LINE bot service (branch 2027, line-webhook) reads https://www.lure.com.tw/lulu.txt every hour.
+// The LINE bot service (main, line-webhook) reads https://www.lure.com.tw/lulu.txt every hour.
 // Run with: node scripts/lulu-knowledge.cjs   (--check: fail if lulu.txt is stale)
 const fs = require('node:fs');
 const path = require('node:path');
@@ -51,7 +51,10 @@ function build() {
       `## ${pick(html, /<title>([\s\S]*?)<\/title>/)}`,
       `網址：${url}`,
       `說明：${pick(html, /<meta name="description" content="([^"]*)"/)}`,
-      text(main),
+      // Keep hypothetical quotes and user-entered samples out of the assistant's pricing context.
+      /^(?:blog|tools|industries)\//.test(file)
+        ? text([...main.matchAll(/<h2\b[^>]*>[\s\S]*?<\/h2>/g)].map(m => m[0]).join(''))
+        : text(main),
     ].join('\n'));
   }
   return parts.join('\n\n') + '\n';

@@ -1,6 +1,7 @@
 // Generate static links, monthly examples and matching search snippets together.
 function roles({products, meimate, bundles, money}) {
   // A headline is a list of phrases. A line may end between phrases, never inside one.
+  const widths = {lurechat:1604, lurebot:1418, lurebiz:1319, luredash:1678, meimate:1714};
   const audiences = [
     ['designer', '我是設計師', ['客人問了就回，', '回了就約'], 'AI 幫你擬好私訊回覆、整理 LINE 裡的顧客需求，客人可以直接線上預約。你專心服務眼前的客人。'],
     ['store', '我是店家管理者', ['每間門市的狀況，', '一眼看清楚'], 'AI 追蹤各店的 Google 評論並擬好回覆，薪資和抽成照店裡的規則算好。'],
@@ -11,7 +12,7 @@ function roles({products, meimate, bundles, money}) {
     const plan = bundles[role];
     const marks = plan.products.map(key => {
       const name = systems[key] ? 'meimate' : key;
-      return `<img src="assets/${name}.svg" alt="${name}">`;
+      return `<img src="assets/${name}.svg" width="${widths[name]}" height="${name === 'meimate' ? 326 : 324}" alt="${name}">`;
     });
     // The large figure is the price of everything on the card. A saving is stated only where there is one.
     const [entry, note] = plan.savings > 0

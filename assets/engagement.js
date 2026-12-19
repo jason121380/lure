@@ -18,8 +18,8 @@
     return {product:'bundle', plan:bundle.id, name:bundle.name};
   }
   const svg = path => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg>';
-  const animatedMark = local('assets/lu.svg');
-  const stillMark = local('lure-app.svg');
+  const animatedMark = local('/assets/lu.svg');
+  const stillMark = local('/lure-app.svg');
   const mascot = '<img class="lulu-mark" width="56" height="56" alt="" src="' + animatedMark + '">';
   const next = svg('m9 5 7 7-7 7');
   const external = svg('M5 19 19 5M6 5h13v13');
@@ -286,13 +286,19 @@
   const query = new URLSearchParams(location.search);
   const utm = ['source','medium','campaign','content','term','id'];
   const incoming = utm.some(key => query.has('utm_' + key));
-  const cached = incoming ? null : read('campaign');
+  // A new search visit supersedes a previous ad in the same tab. Never store a search term or full referrer.
+  const ref = document.referrer && new URL(document.referrer);
+  const search = ref && /^(?:www\.)?(google\.com(?:\.tw)?|bing\.com|duckduckgo\.com)$/.exec(ref.hostname);
+  const clickId = ['gclid','gbraid','wbraid','msclkid','fbclid'].some(key => query.has(key));
+  const newSource = incoming || clickId || (ref && ref.origin !== location.origin);
+  if (newSource) remember('search', search && !incoming && !clickId ? search[1].split('.')[0] : null);
+  const cached = newSource ? null : read('campaign');
   const campaign = {};
   for (const key of utm) {
     const value = label(incoming ? query.get('utm_' + key) : cached?.[key]);
     if (/^[a-z0-9_.-]{1,64}$/i.test(value)) campaign[key] = value;
   }
-  if (incoming) remember('campaign', campaign);
+  if (newSource) remember('campaign', campaign);
   const context = {
     page_location: location.origin + source,
     page_referrer: /^https?:/.test(document.referrer) ? new URL(document.referrer).origin : '',

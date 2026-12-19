@@ -1,9 +1,6 @@
 {
   "lure.ai 吸引力": "lure.ai 吸引力",
   "吸引力 AI 數位科技": "吸引力 AI 數位科技",
-  "台北市": "Taipei City",
-  "中山區": "Zhongshan Dist.",
-  "南京東路二段53號2樓": "2F, No. 53, Sec. 2, Nanjing E. Rd.",
   "LINE 諮詢": "LINE inquiries",
   "免費 AI 美業健檢": "Free AI beauty business check-up",
   "跳至主要內容": "Skip to main content",
@@ -13,7 +10,6 @@
   "免登入": "No login",
   "輸入 5 個數字，立即了解你的廣告成效、預約轉換率及新客取得成本。": "Enter 5 numbers to see your ad results, booking conversion rate, and cost per new client.",
   "美業的 AI 夥伴": "Your AI partner for beauty businesses",
-  "台北市中山區南京東路二段53號2樓<br><a href=\"tel:+886225223061\">02-2522-3061</a>": "2F, No. 53, Sec. 2, Nanjing E. Rd., Zhongshan Dist., Taipei City<br><a href=\"tel:+886225223061\">02-2522-3061</a>",
   "你的 AI 員工": "Your AI staff",
   "店務及預約系統": "Salon system",
   "meimate 店家端": "meimate salon app",
@@ -30,7 +26,6 @@
   "取消及退款政策": "Cancellation & refund policy",
   "聯絡我們": "Contact us",
   "回到頂部 ↑": "Back to top ↑",
-  "免費 AI 美業健檢｜廣告成本、到店率與 ROAS 試算｜lure.ai": "Free Beauty Business Check-up: Ad Cost & ROAS | lure.ai",
   "用每月廣告預算、私訊、預約、到店人數與客單價，試算新客取得成本、廣告營收與 ROAS。免登入，可調整到店人數並下載個人化健檢報告。": "Enter your monthly ad budget, messages, bookings, visits, and average ticket to see cost per new client, ad revenue, and ROAS. No login needed.",
   "首頁": "Home",
   "免費 AI 美業健檢常見問題": "Free AI beauty business check-up FAQ",
@@ -47,8 +42,6 @@
   "廣告成效": "Ad results",
   "改善建議": "Suggestions",
   "計算方式": "How it works",
-  "你的廣告費，": "Is your ad spend ",
-  "真的有<mark class=\"key\">換來客人</mark>嗎<span class=\"period\">？</span>": "really <mark class=\"key\">bringing in clients</mark><span class=\"period\">?</span>",
   "請開啟 JavaScript，才能在這台裝置試算並下載報告。": "Please turn on JavaScript to run the numbers on this device and download the report.",
   "每月廣告成效試算": "Monthly ad results calculator",
   "本月數據": "This month's numbers",
@@ -88,6 +81,11 @@
   "把結果傳到 LINE，顧問免費解讀": "Get a free review on LINE",
   "下載報告": "Download report",
   "列印或存成 PDF": "Print or save as PDF",
-  "怎麼看這些數字？": "How to read these numbers",
-  "用 LINE 諮詢": "Ask on LINE (we reply in Chinese)"
+  "用 LINE 諮詢": "Ask on LINE (we reply in Chinese)",
+  "免費美業廣告成效健檢｜試算新客成本與到店率｜lure.ai": "Free salon ad check-up | Cost per new client | lure.ai",
+  "廣告帶來一位新客，": "What does it cost ",
+  "要花多少錢": "to win a new client",
+  "？": "?",
+  "怎麼看廣告成效？": "How did your ads perform?",
+  "從目標到店人數試算廣告預算 →": "Estimate a budget for your target visits (Chinese) →"
 }

@@ -4,7 +4,7 @@
 import crypto from "node:crypto";
 import { LULU_MODELS, luluModel } from "./lulu";
 import { caseLabel, OA_CHAT, type Group } from "./notify";
-import type { GscResult, GscRow } from "./gsc";
+import { PAIR_LIMIT, type GscResult, type GscRow } from "./gsc";
 import type { CaseRow, Hit, LuluTurn, OaMessage, Store } from "./store";
 import type { LineApi } from "./handler";
 
@@ -252,8 +252,17 @@ function rank(hs: Hit[], key: (h: Hit) => string | null, n = 15): [string, numbe
 }
 
 function rankTable(title: string, head: string, rows: [string, number, number][], note = "") {
-  return `<section class="card"><h2>${title}</h2>${note ? `<p class="muted">${note}</p>` : ""}${rows.length ? `<div class="table"><table><thead><tr><th>${head}</th><th>瀏覽</th><th>訪客</th></tr></thead><tbody>
+  return `<section class="card"><h2>${title}</h2>${note ? `<p class="muted">${note}</p>` : ""}${rows.length ? `<div class="table traffic"><table><thead><tr><th>${head}</th><th>瀏覽</th><th>訪客</th></tr></thead><tbody>
     ${rows.map(([k, v, p]) => `<tr><td>${esc(k)}</td><td>${v}</td><td>${p}</td></tr>`).join("")}</tbody></table></div>` : `<p class="muted">還沒有資料。</p>`}</section>`;
+}
+
+// Only the referrer host survives ingestion. Untagged ads can still appear here.
+const SEARCH_HOST = /^(?:(?:www\.)?(?:google\.com(?:\.tw)?|bing\.com|duckduckgo\.com)|(?:tw\.)?search\.yahoo\.com|search\.brave\.com)$/;
+function searchEntries(hs: Hit[]) {
+  const external = hs.filter((h) => h.referrer && !h.utm_source && !h.utm_medium && !h.utm_campaign);
+  const search = external.filter((h) => SEARCH_HOST.test(h.referrer!));
+  return rankTable("自然搜尋入口（最近 30 天，估計）", "入口頁面", rank(search, (h) => h.page),
+    `未帶 UTM 的外部瀏覽中，常見搜尋引擎 ${search.length} 次，其他網站 ${external.length - search.length} 次。下表只列搜尋來源，可能包含未標記的廣告。`);
 }
 
 function trafficPage(hs: Hit[], now: number, gsc = "") {
@@ -274,6 +283,7 @@ function trafficPage(hs: Hit[], now: number, gsc = "") {
     <div class="bars-axis"><span>${days[0][0].slice(5).replace("-", "/")}</span><span>今天</span></div></section>
   ${rankTable("熱門頁面（最近 30 天）", "頁面", rank(hs, (h) => h.page))}
   ${rankTable("來源（最近 30 天）", "來源", rank(hs, source), "有 UTM 的用 utm_source，沒有的用來源網站，都沒有的算「直接進站」。")}
+  ${searchEntries(hs)}
   ${rankTable("廣告活動（最近 30 天）", "utm_campaign", rank(hs, (h) => h.utm_campaign))}
   ${rankTable("裝置（最近 30 天）", "裝置", rank(hs, (h) => DEVICE[h.device] ?? h.device))}
   ${gsc}
@@ -282,8 +292,10 @@ function trafficPage(hs: Hit[], now: number, gsc = "") {
 
 function gscTable(head: string, rows: GscRow[], label: (k: string) => string = (k) => k) {
   if (!rows.length) return `<p class="muted">這段期間沒有資料。</p>`;
-  return `<div class="table"><table><thead><tr><th>${head}</th><th>點擊</th><th>曝光</th><th>點擊率</th><th>平均排名</th></tr></thead><tbody>
-    ${rows.map((r) => `<tr><td>${esc(label(r.key))}</td><td>${r.clicks}</td><td>${r.impressions}</td><td>${(r.ctr * 100).toFixed(1)}%</td><td>${r.position.toFixed(1)}</td></tr>`).join("")}</tbody></table></div>`;
+  const link = (page: string) => `<br><a href="${esc(page)}" target="_blank" rel="noopener noreferrer">${esc(page.replace(/^https?:\/\//, ""))}</a>`;
+  return `<div class="table traffic gsc"><table><thead><tr><th>${head}</th><th>點擊</th><th>曝光</th><th>點擊率</th><th>平均排名</th></tr></thead><tbody>
+    ${rows.map((r) => `<tr><td>${esc(label(r.key))}${r.page ? link(r.page) : ""}</td>
+      <td>${r.clicks}</td><td>${r.impressions}</td><td>${(r.ctr * 100).toFixed(1)}%</td><td>${r.position.toFixed(1)}</td></tr>`).join("")}</tbody></table></div>`;
 }
 
 function gscSection(g: GscResult) {
@@ -292,13 +304,18 @@ function gscSection(g: GscResult) {
     <ol class="steps"><li>在 Google Cloud Console 開一個專案，啟用「Google Search Console API」。</li>
     <li>建立服務帳號，新增 JSON 金鑰並下載。</li>
     <li>到 Search Console 的「設定 → 使用者和權限」，把服務帳號的 email 加成使用者（「受限」權限就夠）。</li>
-    <li>在 Railway 的 backstage 服務新增變數 <code>GSC_CREDENTIALS</code>，值是整個 JSON 檔的內容。資源不是網域資源的話，再加 <code>GSC_SITE</code>（例如 <code>https://www.lure.com.tw/</code>）。</li></ol></section>`;
+    <li>在 Railway 上執行 <code>/backstage</code> 的服務新增變數 <code>GSC_CREDENTIALS</code>，值是整個 JSON 檔的內容。若使用網址前置字元資源，再加 <code>GSC_SITE</code>（例如 <code>https://www.lure.com.tw/</code>）。</li></ol></section>`;
   if (!g.ok) return `<section class="card"><h2>Google 搜尋關鍵字</h2><p class="msg err">讀不到 Search Console 的資料：${esc(g.detail ?? "")}。請確認服務帳號已加進 Search Console，而且 API 已啟用。5 分鐘後會再試一次。</p></section>`;
   const d = g.data;
-  const path = (u: string) => { try { return new URL(u).pathname; } catch { return u; } };
-  return `<section class="card"><h2>Google 搜尋關鍵字（${esc(d.start.slice(5).replace("-", "/"))}–${esc(d.end.slice(5).replace("-", "/"))}）</h2>
-    <p class="muted">來自 Google Search Console（${esc(d.site)}）。資料大約晚 2 天，每小時更新一次。</p>${gscTable("關鍵字", d.queries)}</section>
-  <section class="card"><h2>從 Google 搜尋進來的頁面</h2>${gscTable("頁面", d.pages, path)}</section>`;
+  const period = `${esc(d.start)} 至 ${esc(d.end)}`;
+  return `<section class="card"><h2>值得優先改善的非品牌搜尋（${period}）</h2>
+    ${d.opportunities === null ? '<p class="msg warn">暫時無法取得關鍵字對應的頁面，5 分鐘後重新整理再試。</p>' : `
+    <p class="muted">先看曝光多、點擊少的搜尋字詞。打開對應頁面，檢查標題和第一段有沒有直接回答顧客的問題。</p>
+    ${d.opportunities.length ? gscTable("搜尋字詞及對應頁面", d.opportunities) : '<p>這段期間沒有符合條件的資料。</p>'}
+    <p class="note">從 Google 提供的前 ${PAIR_LIMIT} 組搜尋字詞與頁面中，排除含 lure、meimate 或吸引力等品牌詞的組合。取平均排名第 4 至 20 名，按曝光由多到少列出前 20 組。Google 可能隱藏部分搜尋字詞。</p>`}</section>
+  <section class="card"><h2>Google 搜尋關鍵字（${period}）</h2>
+    <p class="muted">Google Search Console（${esc(d.site)}）只計入資源範圍內的 www.lure.com.tw 和 lure.com.tw。資料約晚 2 天，每小時更新一次。</p>${gscTable("關鍵字", d.queries)}</section>
+  <section class="card"><h2>從 Google 搜尋進來的頁面</h2>${gscTable("頁面", d.pages, (u) => u.replace(/^https?:\/\//, ""))}</section>`;
 }
 
 /** LINE 對話收件夾：左邊是顧客和群組（最新的在上），右邊是選到的對話。 */
@@ -407,6 +424,8 @@ h2{font-size:15px;font-weight:700;margin:0 0 10px}
 .choices label{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:14px;background:var(--soft);cursor:pointer}
 .choices input{width:17px;height:17px;margin:0;accent-color:var(--ink);flex:none}.choices span{font-weight:600}.choices small{color:var(--faint);margin-left:auto;font-size:12px;text-align:right}
 .table{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px}
+.traffic td:first-child{overflow-wrap:anywhere}.traffic th{color:var(--muted)}.traffic td:not(:first-child),.traffic th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
+.gsc a{text-decoration:underline;color:var(--muted)}
 th{font-size:11px;font-weight:600;color:var(--faint);text-align:left;padding:8px 8px;white-space:nowrap}
 td{padding:10px 8px;border-top:1px solid var(--line);vertical-align:middle}tr:hover td{background:var(--soft)}
 td.act,td:nth-child(4){white-space:nowrap}td.act{text-align:right}td.act form{display:inline-block;margin-left:6px}tr.done td{color:var(--gray)}
@@ -461,6 +480,11 @@ a,button{-webkit-tap-highlight-color:transparent}
   .menu{display:grid}.page-title{font-size:28px}
   .stats{grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px}.stat{padding:14px}.stat b{font-size:20px}
   td:nth-child(1),th:nth-child(1),td:nth-child(5),th:nth-child(5){display:none}
+  .traffic td,.traffic th{display:table-cell}
+  .gsc table,.gsc tbody,.gsc thead{display:block}
+  .gsc tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .gsc th:first-child,.gsc td:first-child{grid-column:1/-1;text-align:left}
+  .gsc th,.gsc td{padding:6px 2px}.gsc td:not(:first-child){border:none}
 }
 </style></head><body>${body}</body></html>`;
 }

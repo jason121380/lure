@@ -29,9 +29,13 @@
   function reference(source) {
     let ad = {};
     try { ad = JSON.parse(sessionStorage.getItem('lure:campaign')) || {}; } catch { /* private browsing */ }
+    let search;
+    try { search = JSON.parse(sessionStorage.getItem('lure:search')); } catch { /* private browsing */ }
+    const engine = ['google','bing','duckduckgo'].includes(search) && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1' ? search : '';
     const origin = [...new Set([here, source === route ? '' : source])].filter(safe).join('/');
     const campaign = [ad.source, ad.campaign].filter(safe).join('/');
-    return '\n(Ref code / 來源代碼: ' + origin + (campaign ? ', ad: ' + campaign : '') + ')';
+    const ref = engine && !campaign ? 'via-' + engine + '/' + origin : origin;
+    return '\n(Ref code / 來源代碼: ' + ref + (campaign ? ', ad: ' + campaign : '') + ')';
   }
   function context(link) {
     const trial = link.hasAttribute('data-trial') || link.dataset.consult === 'trial' || /試用/.test(link.textContent);

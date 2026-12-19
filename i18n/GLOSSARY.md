@@ -35,7 +35,6 @@ Translators of `i18n/en/*.json` use these words, so the pages agree with each ot
 | 起 (NT$1,490 起) | from (from NT$1,490) |
 | 專人報價 | Custom quote |
 | 模擬、範例資料 | sample, sample data |
-| 台北市中山區南京東路二段53號2樓 | 2F, No. 53, Sec. 2, Nanjing E. Rd., Zhongshan Dist., Taipei City |
 
 LINE customer service answers in Chinese. On a button or link that sends the visitor to LINE, say so briefly,
 for example "Ask on LINE (we reply in Chinese)". Do not add it to every sentence that names LINE.

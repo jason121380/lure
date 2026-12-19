@@ -326,7 +326,7 @@ function menu(file, current) {
       ? `<li><a href="${href}" hreflang="${lang.code}" lang="${lang.code}" aria-current="true">${lang.name}</a></li>`
       : `<li><a href="${href}" hreflang="${lang.code}" lang="${lang.code}">${lang.name}</a></li>`;
   }).join('');
-  const label = current.dir ? 'Language' : '語言';
+  const label = current.dir ? 'EN · Language' : '中文 · 語言';
   return `<!-- lang --><details class="lang-menu"><summary aria-label="${label}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span>${current.short}</span></summary><ul>${items}</ul></details><!-- /lang -->`;
 }
 // The Chinese page gets the same head links and menu as its translations.
@@ -342,7 +342,7 @@ function withLanguageLinks(html, file, lang) {
 // anything else (assets, untranslated pages) points back at the Chinese file.
 function relink(value, file, lang) {
   if (!value || /^(#|[a-z][a-z0-9+.-]*:|\/|\{)/i.test(value)) return value;
-  const [address, rest = ''] = value.split(/(?=[?#])/);
+  const [, address, rest] = value.match(/^([^?#]*)(.*)$/);
   const fromDir = path.posix.dirname(file);
   const target = path.posix.normalize(path.posix.join(fromDir, address));
   const isPage = address === '' || address.endsWith('/') || address.endsWith('.html');
@@ -381,6 +381,8 @@ function buildPage(file, lang) {
   out = out.replace(/(<meta property="og:url" content=")[^"]*(")/, `$1${pageUrl(lang, file)}$2`);
   out = out.replace(/(<meta property="og:locale" content=")[^"]*(")/, `$1${lang.locale}$2`);
   out = withLanguageLinks(out, file, lang);
+  // English pages fetch Chinese font subsets only when a glyph on the page needs them.
+  if (lang.code === 'en') out = out.replace(/^[ \t]*<link rel="preload" href="[^"]*assets\/type\/tc-[^"]*\.woff2"[^>]*>\n/gm, '');
   // Big prices on plan cards (NT$<strong>1,490</strong><small>/month</small>) are not in a passage's text: add the
   // approximate amount after them.
   if (lang.fx) out = out.replace(/NT\$<strong>([\d,]+)<\/strong>(<small>[^<]*<\/small>)?/g, (all, n) =>
@@ -389,18 +391,26 @@ function buildPage(file, lang) {
   // Plan prices in <strong data-monthly> are big type: move the approximate amount to a small line under them.
   if (lang.fx) out = out.replace(/(<strong data-monthly="\d+">NT\$[\d,]+)( \([^)]*\))(<\/strong>[^<]*)/g, (all, price, fx, rest) =>
     `${price}${rest}<small class="fx">${fx.trim()}</small>`);
-  out = out.replace(/(\n[ \t]*)(<script src="[^"]*assets\/subscriptions\.js")/, `$1<script>window.lureFx=${JSON.stringify(lang.fx)}</script>$1$2`);
+  out = out.replace(/(\n[ \t]*)(<script (?:defer )?src="[^"]*assets\/subscriptions\.js")/, `$1<script>window.lureFx=${JSON.stringify(lang.fx)}</script>$1$2`);
   return `<!-- Built by scripts/i18n.cjs from ${file}. Do not edit: change the Chinese page or ${dictFile(lang, file)}. -->\n` + out;
 }
 function translateJson(raw, t, file, lang) {
   const data = JSON.parse(raw);
-  const zhUrl = pageUrl(LANGS[0], file);
+  // Keep the site and publisher IDs stable. Each translated WebPage, breadcrumb,
+  // FAQ and offer must refer to the URL where that version can actually be read.
+  const localized = value => {
+    if (!value.startsWith(site) || value === site + '#organization' || value === site + '#website') return value;
+    const [, route, tail] = value.slice(site.length).match(/^([^?#]*)(.*)$/);
+    const source = route === '' || route.endsWith('/') ? route + 'index.html' : route;
+    if (!source.endsWith('.html') || !translated(lang, source)) return value;
+    return pageUrl(lang, source) + tail;
+  };
   const walk = v => {
-    if (typeof v === 'string') return v === zhUrl ? pageUrl(lang, file) : CJK.test(v) ? (t(v, {collapse: true, plain: true}) ?? v) : v;
+    if (typeof v === 'string') return CJK.test(v) ? (t(v, {collapse: true, plain: true}) ?? v) : localized(v);
     if (Array.isArray(v)) return v.map(walk);
     // The organization is the same in every language: its address (url) stays the Chinese home page.
     if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) =>
-      [k, k === 'inLanguage' ? lang.code : k === 'url' && v['@type'] === 'Organization' ? x : walk(x)]));
+      [k, k === 'inLanguage' ? lang.code : k === 'url' && ['Organization', 'WebSite'].includes(v['@type']) ? x : walk(x)]));
     return v;
   };
   return '\n' + JSON.stringify(walk(data), null, 2) + '\n  ';

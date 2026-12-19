@@ -69,8 +69,8 @@ function recommendations(P) {
     agency:`想代理 lure.ai 的產品，提供給你的客戶？${agencyCta('pricing-role')}`
   };
   return `<section id="hero" aria-labelledby="hero-title">
-      <h1 id="hero-title"><span>選擇<mark class="key">適合你</mark>的方案<span class="period">。</span></span></h1>
-      <p>從個人設計師到連鎖品牌，依照你的經營需求，選擇合適的 AI 團隊。</p>
+      <h1 id="hero-title"><span>美業 AI <mark class="key">方案與月費</mark></span></h1>
+      <p>比較 AI 私訊客服、LINE 群組管理、商家評論與廣告分析的月費，也能單獨選購 meimate 預約系統。</p>
     </section>
 
     <section id="recommendations" aria-label="依照身分選擇方案">
@@ -139,7 +139,7 @@ function single(P) {
   const products=Object.values(P.products);
   return `<section id="products" aria-labelledby="products-title">
       <div class="price-heading"><h2 id="products-title">單一產品訂閱</h2><a class="price-link" href="#other-tools">其他工具 →</a></div>
-      <p>選擇產品，比較 Solo 到 Enterprise 的使用範圍與月費。</p>
+      <p>選擇產品，比較 Solo 到 Enterprise 的使用範圍與月費。<a class="price-link" href="../ai/">先看 4 款 AI 工具的操作示範</a></p>
       <nav class="rate-options" aria-label="比較單一產品">
         ${products.map(p=>`<a href="#${p.name}" data-rate="${p.name}">${logo(p.name)}<span>${P.money(p.plans[0].monthly)} 起</span></a>`).join('\n        ')}
       </nav>
@@ -166,7 +166,7 @@ function meimatePlans(P) {
   }
   return `<section id="meimate-plans" class="ruled" aria-labelledby="meimate-title">
       <div class="price-heading"><h2 id="meimate-title">meimate 店務及預約系統</h2></div>
-      <p>店家端與手機端分開計費。顧客端搭配設計師端免費使用。</p>
+      <p>店家端與手機端分開計費。顧客端搭配設計師端免費使用。<a class="price-link" href="../systems/">比較 3 種使用方式</a></p>
       <div class="price-cards meimate-rates">
         ${card('mobile','meimate-b','designer','設計師人數','設計師管理個人預約、顧客資料與服務紀錄，顧客可免費選擇時段。','<a class="price-link" href="../meimate-b/">看設計師端</a><a class="price-link" href="../meimate-c/">看顧客端</a>')}
         ${card('store','meimate-store','store','門市數','店長管理全店預約、打帳單、結帳與薪資抽成，查看各式營運報表。','<a class="price-link" href="../beautyos/">看店家端</a>')}
@@ -221,6 +221,8 @@ function updateSchema(graph, P, description, questions) {
   const list=node('ItemList');
   const offer = (name,url,t,summary) => {
     const result={'@type':'Offer',name,url,description:summary};
+    // Keep the exact price field for fixed monthly rates.
+    if (t.monthly!=null && !t.minimum) Object.assign(result,{price:t.monthly,priceCurrency:'TWD'});
     if (t.monthly!=null) result.priceSpecification = {
       '@type':'UnitPriceSpecification',priceCurrency:'TWD',unitCode:'MON',
       [t.minimum?'minPrice':'price']:t.monthly
@@ -241,7 +243,7 @@ function updateSchema(graph, P, description, questions) {
 }
 
 module.exports = function pricingPage(html,P) {
-  const description=`比較個人設計師、店長、廣告主與連鎖企業的 AI 訂閱方案。lurechat 每月 ${P.money(P.products.lurechat.plans[0].monthly)} 起，Designer Pro ${P.money(P.bundles.designer.monthly)}，Store Pro ${P.money(P.bundles.store.monthly)}。開放試用申請與諮詢。`;
+  const description=`比較美業 AI 工具和 meimate 預約系統的單訂與組合月費。lurechat 每月 ${P.money(P.products.lurechat.plans[0].monthly)} 起，Designer Pro ${P.money(P.bundles.designer.monthly)}，Store Pro ${P.money(P.bundles.store.monthly)}。開放試用申請與諮詢。`;
   const questions=faq(P);
   const main=html.indexOf('<section id="hero"');
   const other=html.indexOf('<section id="other-tools"');

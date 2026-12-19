@@ -64,7 +64,7 @@
   addEventListener('resize', queue);
   addEventListener('pageshow', () => { setOpen(false); queue(); });
   if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
-  render();
+  queue();
 })();
 // Pageview for the backstage traffic page: page, referrer, UTM and a random browser id. No cookies, no IP stored.
 (() => {
@@ -76,7 +76,7 @@
   } catch { return; }
   const q = new URLSearchParams(location.search);
   navigator.sendBeacon('https://lure-master.up.railway.app/hit', JSON.stringify({
-    visitor, page: location.pathname, ref: document.referrer,
+    visitor, page: location.pathname, ref: document.referrer ? new URL(document.referrer).origin : '',
     utm_source: q.get('utm_source'), utm_medium: q.get('utm_medium'), utm_campaign: q.get('utm_campaign'),
   }));
 })();

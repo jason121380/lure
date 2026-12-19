@@ -27,7 +27,7 @@
   "六": "Sat",
   "日": "Sun",
   "<span>週": "<span>",
-  "<span>每則私訊成本</span>\n      <strong aria-label=\"{NT$1}\"><span aria-hidden=\"true\">NT$</span><span class=\"wf-counter\" aria-hidden=\"true\"><span>{0}</span></span></strong>": "<span>Cost per message</span>\n      <strong aria-label=\"{NT$1}\"><span aria-hidden=\"true\">NT$</span><span class=\"wf-counter\" aria-hidden=\"true\"><span>{0}</span></span></strong>",
+  "<span>每則私訊成本</span>\n      <strong role=\"img\" aria-label=\"{NT$1}\"><span aria-hidden=\"true\">NT$</span><span class=\"wf-counter\" aria-hidden=\"true\"><span>{0}</span></span></strong>": "<span>Cost per message</span>\n      <strong role=\"img\" aria-label=\"{NT$1}\"><span aria-hidden=\"true\">NT$</span><span class=\"wf-counter\" aria-hidden=\"true\"><span>{0}</span></span></strong>",
   "<span class=\"wf-alert\">{1}比上週高 16.2%</span>": "<span class=\"wf-alert\">{1}16.2% higher than last week</span>",
   "<span>廣告花費 <b>{NT$1}</b></span><span>私訊 <b>100 則</b></span>": "<span>Ad spend <b>{NT$1}</b></span><span>Messages <b>100</b></span>",
   "<span class=\"wf-avatar\">林</span><strong>林小姐</strong>\n       <span class=\"wf-stars\" role=\"img\" aria-label=\"5 顆星\">{0}</span>": "<span class=\"wf-avatar\">L</span><strong>Ms. Lin</strong>\n       <span class=\"wf-stars\" role=\"img\" aria-label=\"5 stars\">{0}</span>",

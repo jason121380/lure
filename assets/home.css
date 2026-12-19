@@ -25,7 +25,8 @@
 .entry-routes i{font-size:18px;font-weight:400;font-style:normal;line-height:1;transition:transform var(--icon-time) var(--ease-out)}
 .entry-audit{display:inline-flex;align-items:center;gap:7px;width:fit-content;min-height:40px;font-size:15px;font-weight:700}
 @media(prefers-reduced-motion:no-preference){
-  .home #hero .hero-copy p,.home #hero .entry-routes>a{animation:rise 600ms .24s var(--ease-out) backwards}
+  .home #hero h1>span{animation:none}
+  .home #hero .entry-routes>a{animation:rise 600ms .24s var(--ease-out) backwards}
   .home #hero .entry-route:first-child{animation-delay:.36s}
   .home #hero .entry-route:nth-child(2){animation-delay:.46s}
   .home #hero .entry-audit{animation-delay:.55s}

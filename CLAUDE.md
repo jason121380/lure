@@ -39,8 +39,10 @@ node scripts/sync-subscriptions.cjs --check && node scripts/subscriptions.test.c
 ## 測試在檢查什麼
 
 - `subscriptions.test.cjs`：價格 catalog 的規則。
-- `site.test.cjs`：沒有壞掉的連結、sitemap 正確、title 和 description 的長度、OG、結構化資料、標題層級、footer 的地址和電話。
+- `site.test.cjs`：沒有壞掉的連結、sitemap 正確、title 和 description 的長度、OG、結構化資料、標題層級、頁尾電話與公司地址隱私。
 - `funnel.test.cjs`（需要 Playwright）：訪客走到 LINE 詢問的路徑、LINE 草稿裡的來源代碼、UTM 歸因、404 頁、首頁延後載入 logo。
+
+不要在頁尾、正文、結構化資料、翻譯或 Lulu 知識檔公開公司地址。保留電話和 LINE 聯絡方式。
 
 ## 新增頁面時
 
