@@ -11,6 +11,19 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const main = html => html.slice(html.indexOf('<main'), html.indexOf('</main>'));
 const links = html => [...html.matchAll(/<a\b[^>]*?\bhref="([^"]*)"/g)].map(match => match[1]);
 
+test('AI comparison links name the product in the visible text in both languages', () => {
+  for (const page of ['ai/index.html', 'en/ai/index.html']) {
+    const cards = main(read(page)).match(/<article\b[^>]*class="role-detail"[^>]*>[\s\S]*?<\/article>/g) || [];
+    assert.equal(cards.length, 4, page);
+    for (const card of cards) {
+      const product = card.match(/data-product="([^"]+)"/)[1];
+      const link = [...card.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)]
+        .find(([, href]) => href === '../' + product + '/');
+      assert.ok(link && link[2].replace(/<[^>]+>/g, '').includes(product), page + ' needs descriptive link text for ' + product);
+    }
+  }
+});
+
 test('each article sends its readers to the pages that sell what it explains', () => {
   const next = {
     'blog/meta-google-ads.html': ['../services/ads/', '../luredash/', '../audit/'],
