@@ -246,7 +246,7 @@ body[data-product] :focus-visible,body[data-product] #consult-message:focus{outl
 @media(max-width:360px){.login-items a{gap:9px;font-size:13px}.login-items img{width:87px}}
 #nav a[aria-current="page"]{font-weight:700}
 @media(min-width:961px) and (max-width:1160px){
-  #nav[aria-label="主選單"]{font-size:13px;gap:16px}
+  #nav[aria-label="主選單"],#nav[aria-label="Main menu"]{font-size:13px;gap:16px}
 }
 
 /* The header uses the original wordmark paths. The dots bounce in sequence. */
@@ -305,3 +305,27 @@ body[data-theme="meimate"] h1 mark.key{--key:color-mix(in srgb,#ff6b75 60%,white
 h1 mark.key{color:inherit;background:linear-gradient(var(--key),var(--key)) 0 88%/100% .3em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .04em;animation:key-draw .7s var(--ease-out) .45s backwards}
 @keyframes key-draw{from{background-size:0 .3em}}
 @media(prefers-reduced-motion:reduce){h1 mark.key{animation:none}}
+/* Language menu in the header (written by scripts/i18n.cjs on pages that have a translation) */
+.lang-menu{position:relative;color:var(--body)}
+.lang-menu summary{gap:5px;padding:9px 0;cursor:pointer;list-style:none;font-size:13px;transition:color .25s}
+.lang-menu summary::-webkit-details-marker{display:none}
+.lang-menu summary:after{content:none}
+.lang-menu summary:hover,.lang-menu[open] summary{color:var(--ink)}
+.lang-menu svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.lang-menu ul{position:absolute;right:0;top:calc(100% + 6px);min-width:140px;margin:0;padding:6px;list-style:none;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow-sm);z-index:30}
+.lang-menu a{display:block;padding:8px 10px;border-radius:8px;color:var(--body);font-size:14px}
+.lang-menu a:hover{background:var(--pane);color:var(--ink)}
+.lang-menu a[aria-current]{color:var(--ink);font-weight:700}
+html[lang="en"] #nav{gap:clamp(16px,1.6vw,40px)}
+/* The English menu labels are longer: use the menu button up to 1200px */
+@media(min-width:961px) and (max-width:1200px){
+  html[lang="en"] #nav{display:none;position:absolute;inset:100% 0 auto;background:var(--paper);transform:none;padding:10px 5% 18px;box-shadow:0 17px 23px #1313130c;font-size:16px;max-height:calc(100dvh - var(--bar));overflow:auto}
+  html[lang="en"] #nav.open{display:grid;gap:0;animation:dropdown var(--dropdown-time) var(--ease-out)}
+  html[lang="en"] #nav a{padding-block:14px;border-top:1px solid var(--line)}
+  html[lang="en"] #menu{display:grid;place-content:center;gap:6px;width:42px;height:42px;margin-right:-10px}
+  html[lang="en"] #menu span{width:21px;height:1.5px;background:var(--ink);transition:transform var(--icon-time) var(--ease-out)}
+  html[lang="en"] #menu[aria-expanded=true] span:first-child{transform:translateY(3.75px) rotate(45deg)}
+  html[lang="en"] #menu[aria-expanded=true] span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+}
+@media(max-width:360px){.lang-menu summary span{display:none}}
+.line-link{white-space:nowrap}

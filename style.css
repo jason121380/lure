@@ -324,3 +324,7 @@ input[type=range]{width:100%;accent-color:#141414;cursor:pointer;min-height:22px
   .system-card{padding-inline:20px}
   .web-group a span{font-size:13px}
 }
+/* English pages: the Chinese headings keep each phrase on one line; English lines are longer and wrap */
+html[lang="en"] #roles h3 span,html[lang="en"] .usage-proof h2 span{white-space:normal}
+html[lang="en"] #hero h1>span{white-space:normal}
+html[lang="en"] .chat-entry strong{white-space:normal}

@@ -48,6 +48,14 @@
 
 	root * .
 
+	# Translated pages are added a few at a time (scripts/i18n.cjs). An /en/ address with no file yet
+	# goes to the same page in Chinese, so links that scripts build in the English pages always work.
+	@en_missing {
+		path_regexp en ^/en(/.*)$
+		not file {path} {path}/index.html {path}.html
+	}
+	redir @en_missing {re.en.1}{query} 302
+
 	# Notes for maintainers are in the repository, not on the site
 	@notes path *.md
 	error @notes 404
@@ -59,6 +67,8 @@
 		hide line-webhook
 		hide .env*
 		hide Caddyfile
+		# The translation dictionaries are the source of the translated pages, not pages
+		hide i18n
 	}
 
 	# Compression with more formats

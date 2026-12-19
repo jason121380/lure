@@ -115,12 +115,18 @@ test('a shared link shows the same title and description as the search result', 
   }
 });
 
-test('every page describes the same organization and names its public profile', () => {
+// Translated pages live under a language folder (en/…); the Chinese pages have none.
+const language = page => (page.split(path.sep).join('/').match(/^(en)\//) || [, 'zh-Hant'])[1];
+
+test('every page in one language describes the same organization and names its public profile', () => {
   const described = indexable.map(page => [page, graph(read(page)).find(node => node['@type'] === 'Organization')])
     .filter(([, organization]) => organization);
-  const [, first] = described[0];
-  assert.deepEqual(first.sameAs, ['https://www.instagram.com/lure_marketing/']);
-  for (const [page, organization] of described) assert.deepEqual(organization, first, page + ' describes the organization differently');
+  for (const lang of new Set(described.map(([page]) => language(page)))) {
+    const same = described.filter(([page]) => language(page) === lang);
+    const [, first] = same[0];
+    assert.deepEqual(first.sameAs, ['https://www.instagram.com/lure_marketing/']);
+    for (const [page, organization] of same) assert.deepEqual(organization, first, page + ' describes the organization differently');
+  }
 });
 
 test('breadcrumbs lead through real pages: the section first, then the page itself', () => {
@@ -164,7 +170,8 @@ test('every page gives the company address and phone number in its footer', () =
   for (const page of indexable) {
     const html = read(page);
     const footer = html.slice(html.indexOf('<footer'), html.indexOf('</footer>'));
-    assert.ok(footer.includes('<address>台北市中山區南京東路二段53號2樓'), page + ': the footer has no address');
+    const street = {'zh-Hant': '<address>台北市中山區南京東路二段53號2樓', en: 'Nanjing E. Rd.'}[language(page)];
+    assert.ok(footer.includes('<address>') && footer.includes(street), page + ': the footer has no address');
     assert.ok(footer.includes('<a href="tel:+886225223061">02-2522-3061</a>'), page + ': the footer has no phone link');
   }
 });
@@ -217,4 +224,27 @@ test('Lulu answers from what the site says today: lulu.txt matches every page an
   const build = require('./lulu-knowledge.cjs');
   assert.equal(read('lulu.txt'), build(), 'lulu.txt is stale: run node scripts/lulu-knowledge.cjs');
   for (const price of ['NT$1,490', 'NT$2,990', 'NT$680']) assert.ok(read('lulu.txt').includes(price), `lulu.txt does not know ${price}`);
+});
+
+test('each translated page and its Chinese original list each other, so search engines show the reader\'s language', () => {
+  const alternates = html => [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(m => m[1] + ' ' + m[2]);
+  const groups = indexable.filter(page => alternates(read(page)).length > 2);
+  assert.ok(groups.some(page => language(page) === 'en'), 'no English page is listed');
+  for (const page of groups) {
+    const own = alternates(read(page));
+    assert.ok(own.includes('x-default ' + site + page.split(path.sep).join('/').replace(/^en\//, '').replace(/(^|\/)index\.html$/, '$1')),
+      page + ': x-default is not the Chinese page');
+    assert.ok(own.some(line => line.endsWith(' ' + address(page))), page + ' does not list itself');
+    for (const line of own) {
+      const url = line.split(' ')[1];
+      assert.ok(sitemap.has(url), `${page} lists ${url}, which is not in the sitemap`);
+      const other = indexable.find(p => address(p) === url);
+      assert.deepEqual(alternates(read(other)), own, `${page} and ${other} list different languages`);
+    }
+  }
+});
+
+test('the translated pages are complete and were built from the current Chinese pages', () => {
+  const check = spawnSync(process.execPath, [path.join(__dirname, 'i18n.cjs'), '--check'], {encoding: 'utf8'});
+  assert.equal(check.status, 0, check.stderr || check.stdout);
 });

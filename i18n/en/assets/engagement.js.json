@@ -1,0 +1,18 @@
+{
+  "企業客製方案": "Enterprise custom plan",
+  "嗨！我是 Lulu，<br>今天想了解什麼呢？": "Hi! I'm Lulu.<br>What would you like to know today?",
+  "<a href=\"{5}\">{6}了解 AI 團隊{7}</a>\n        <a href=\"{8}\" data-pricing>{9}比較產品價格{10}</a>\n        <a href=\"{11}\" target=\"_blank\" rel=\"noopener noreferrer\" data-trial>{12}<span>申請產品試用</span>{13}</a>\n        <a href=\"{14}\">{15}免費美業健檢{16}</a>\n        <a href=\"{17}\">{18}數位行銷服務{19}</a>\n        <a href=\"{20}\">{21}店務及預約系統{22}</a>": "<a href=\"{5}\">{6}Meet the AI team{7}</a>\n        <a href=\"{8}\" data-pricing>{9}Compare product prices{10}</a>\n        <a href=\"{11}\" target=\"_blank\" rel=\"noopener noreferrer\" data-trial>{12}<span>Request a product trial</span>{13}</a>\n        <a href=\"{14}\">{15}Free beauty business check-up{16}</a>\n        <a href=\"{17}\">{18}Digital marketing services{19}</a>\n        <a href=\"{20}\">{21}Salon management & booking{22}</a>",
+  "<a class=\"lulu-line\" data-source=\"lulu\" data-consult href=\"{23}\" target=\"_blank\" rel=\"noopener noreferrer\">聯繫真人顧問{24}</a>": "<a class=\"lulu-line\" data-source=\"lulu\" data-consult href=\"{23}\" target=\"_blank\" rel=\"noopener noreferrer\">Talk to a person (we reply in Chinese){24}</a>",
+  "洽詢企業導入": "Ask about enterprise setup",
+  "申請試用": "Request a trial of",
+  "申請產品試用": "Request a product trial",
+  "開啟 Lulu 諮詢": "Open Lulu chat",
+  "關閉 Lulu 諮詢": "Close Lulu chat",
+  "思考中…": "Thinking…",
+  "暫時連不上 Lulu。你可以直接問真人客服：": "Can't reach Lulu right now. You can ask our team on LINE (we reply in Chinese): ",
+  "Lulu 諮詢": "Ask Lulu",
+  "關閉諮詢選單": "Close the help menu",
+  "送出問題": "Send the question",
+  "問 Lulu": "Ask Lulu",
+  "問 Lulu 任何問題": "Ask Lulu anything"
+}
